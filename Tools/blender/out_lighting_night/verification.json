@@ -1,0 +1,2132 @@
+{
+ "generated": "2026-12-01T06:23:51",
+ "renderer": "EEVEE (Blender 4.2)",
+ "resolution": [
+  720,
+  900
+ ],
+ "samples": 48,
+ "view_transform": "AgX",
+ "bar": {
+  "face_p99_min": 25,
+  "torso_p99_min": 25,
+  "floor_front_over_face_min": 1.5,
+  "floor_zone_min_diff_pct": 15.0,
+  "rim_bright_over_body_min": 0.03,
+  "rim_band_mean_min": 120.0,
+  "under_lowbody_over_torso_min": 1.3,
+  "under_feet_over_torso_min": 1.3,
+  "clipped_max": 0,
+  "background_darkness_max": 40.0,
+  "floor_mean_min": 45.0,
+  "floor_mean_max": 175.0
+ },
+ "window": {
+  "face_p99": [
+   60.0,
+   180.0
+  ],
+  "torso_p99": [
+   60.0,
+   180.0
+  ],
+  "floor_mean": [
+   45.0,
+   175.0
+  ],
+  "floor_pool": [
+   95.0,
+   150.0
+  ],
+  "floor_shadow": [
+   45.0,
+   105.0
+  ],
+  "background_darkness": [
+   0.0,
+   40.0
+  ],
+  "rim_band_mean": [
+   120.0,
+   240.0
+  ]
+ },
+ "skipped": [],
+ "enemies": {
+  "BESTIARY_Harrower": {
+   "width": 720,
+   "height": 900,
+   "clipped_white_pixels": 0,
+   "clipped_white_saturated": 1418,
+   "clipped_body_pixels": 0,
+   "clipped_body_pixels_on_subject": 0,
+   "clipped_colour_pixels_non_emissive": 0,
+   "clipped_colour_pixels_emissive": 0,
+   "clip_definitions": {
+    "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+    "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+    "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+    "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+    "clipped_colour_pixels_emissive": "same test on emissive pixels",
+    "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+    "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+   },
+   "bright_pixels_gt190": 26686,
+   "emissive_pixels": 14733,
+   "rim_pixels": 72226,
+   "background_darkness": 16.739,
+   "background_darkness_by_side": {
+    "top": 0.93,
+    "bottom": 29.35,
+    "left": 9.38,
+    "right": 29.34
+   },
+   "zone_stats": {
+    "face": {
+     "n": 13087,
+     "mean_lum": 0.421,
+     "p50_lum": 0.0,
+     "p99_lum": 1.0,
+     "max_lum": 1.787,
+     "max_channel": 2,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.000128
+    },
+    "torso": {
+     "n": 26831,
+     "mean_lum": 6.381,
+     "p50_lum": 6.285,
+     "p99_lum": 16.425,
+     "max_lum": 23.715,
+     "max_channel": 24,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.001971
+    },
+    "lowbody": {
+     "n": 22159,
+     "mean_lum": 15.176,
+     "p50_lum": 12.719,
+     "p99_lum": 201.848,
+     "max_lum": 238.171,
+     "max_channel": 247,
+     "bright_gt190": 363,
+     "saturated_gt190": 363,
+     "mean_lin": 0.017155
+    },
+    "feet": {
+     "n": 4249,
+     "mean_lum": 16.178,
+     "p50_lum": 10.719,
+     "p99_lum": 200.443,
+     "max_lum": 227.961,
+     "max_channel": 239,
+     "bright_gt190": 62,
+     "saturated_gt190": 62,
+     "mean_lin": 0.019822
+    },
+    "floor_front": {
+     "n": 1025,
+     "mean_lum": 6.001,
+     "p50_lum": 3.791,
+     "p99_lum": 18.805,
+     "max_lum": 21.877,
+     "max_channel": 31,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.001903
+    },
+    "floor_shadow_side": {
+     "n": 0,
+     "mean_lum": 0.0,
+     "p50_lum": 0.0,
+     "p99_lum": 0.0,
+     "max_lum": 0.0,
+     "max_channel": 0,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.0
+    },
+    "floor_key_side": {
+     "n": 950,
+     "mean_lum": 105.905,
+     "p50_lum": 105.758,
+     "p99_lum": 109.898,
+     "max_lum": 110.613,
+     "max_channel": 140,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.178046
+    }
+   },
+   "body_pixels": 132421,
+   "visible_body_pixels": 5673,
+   "silhouette_components": 3,
+   "detached_piece_pixels": 1161,
+   "largest_component_pixels": 131260,
+   "rim_band_pixels": 12914,
+   "rim_band_bright_pixels": 1166,
+   "rim_band_mean_lum": 22.54,
+   "rim_band_hot_mean_lum": 209.216,
+   "rim_band_clipped_pixels": 0,
+   "rim_bright_over_body": 0.00881,
+   "rim_bright_over_visible_body": 0.20553,
+   "contact_shadow_pixels": 16213,
+   "contact_shadow_mean_lum": 60.45,
+   "contact_shadow_p50_lum": 29.809,
+   "contact_shadow_ratio_mask": 10.0733,
+   "exposure": 1.0,
+   "wash_gain": 1.0,
+   "under_gain": 1.0,
+   "rim_azimuth": 175.0,
+   "rim_gain": 1.0,
+   "under_aim": 0.05,
+   "emissive_only": {
+    "width": 720,
+    "height": 900,
+    "clipped_white_pixels": 0,
+    "clipped_white_saturated": 0,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 0,
+    "emissive_pixels": 0,
+    "rim_pixels": 0,
+    "background_darkness": 0.404,
+    "background_darkness_by_side": {
+     "top": 0.41,
+     "bottom": 0.4,
+     "left": 0.4,
+     "right": 0.4
+    },
+    "zone_stats": {
+     "face": {
+      "n": 13087,
+      "mean_lum": 0.415,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000126
+     },
+     "torso": {
+      "n": 26831,
+      "mean_lum": 0.407,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "lowbody": {
+      "n": 22159,
+      "mean_lum": 0.404,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "feet": {
+      "n": 4249,
+      "mean_lum": 0.403,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     },
+     "floor_front": {
+      "n": 1025,
+      "mean_lum": 0.396,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.00012
+     },
+     "floor_shadow_side": {
+      "n": 0,
+      "mean_lum": 0.0,
+      "p50_lum": 0.0,
+      "p99_lum": 0.0,
+      "max_lum": 0.0,
+      "max_channel": 0,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.0
+     },
+     "floor_key_side": {
+      "n": 950,
+      "mean_lum": 0.401,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     }
+    },
+    "body_pixels": 132421,
+    "visible_body_pixels": 0,
+    "silhouette_components": 3,
+    "detached_piece_pixels": 1161,
+    "largest_component_pixels": 131260,
+    "rim_band_pixels": 12914,
+    "rim_band_bright_pixels": 0,
+    "rim_band_mean_lum": 0.403,
+    "rim_band_hot_mean_lum": 0.0,
+    "rim_band_clipped_pixels": 0,
+    "rim_bright_over_body": 0.0,
+    "rim_bright_over_visible_body": 0.0,
+    "contact_shadow_pixels": 16213,
+    "contact_shadow_mean_lum": 0.401,
+    "contact_shadow_p50_lum": 0.0,
+    "contact_shadow_ratio_mask": 1.0126
+   },
+   "studio_vs_reveal": {
+    "width": 1440,
+    "height": 900,
+    "clipped_white_pixels": 943,
+    "clipped_white_saturated": 16442,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 162789,
+    "emissive_pixels": 70047,
+    "rim_pixels": 72226,
+    "background_darkness": 63.699,
+    "background_darkness_by_side": {
+     "top": 4.64,
+     "bottom": 116.91,
+     "left": 106.04,
+     "right": 29.11
+    }
+   },
+   "zones": {
+    "face": {
+     "box": [
+      0.0,
+      0.15777777777777777,
+      1.0,
+      0.2534222222222222
+     ],
+     "of": "body"
+    },
+    "torso": {
+     "box": [
+      0.0,
+      0.4077777777777778,
+      1.0,
+      0.4922222222222222
+     ],
+     "of": "body"
+    },
+    "lowbody": {
+     "box": [
+      0.0,
+      0.5522222222222222,
+      1.0,
+      0.6355555555555555
+     ],
+     "of": "body"
+    },
+    "feet": {
+     "box": [
+      0.0,
+      0.6955555555555556,
+      1.0,
+      0.7555555555555555
+     ],
+     "of": "body"
+    },
+    "floor_front": {
+     "box": [
+      0.23150461626052857,
+      0.8367821708917618,
+      0.2875046162605286,
+      0.8647821708917618
+     ],
+     "of": "floor"
+    },
+    "floor_shadow_side": {
+     "box": [
+      0.7368706951141357,
+      0.6832473392486572,
+      0.7848706951141358,
+      0.7092473392486572
+     ],
+     "of": "floor"
+    },
+    "floor_key_side": {
+     "box": [
+      0.8023157348632812,
+      0.7849412546157837,
+      0.8543157348632813,
+      0.8129412546157837
+     ],
+     "of": "floor"
+    },
+    "_probe_screen": {
+     "pool": [
+      0.2595,
+      0.8508
+     ],
+     "shadow": [
+      0.7609,
+      0.6962
+     ],
+     "key_side": [
+      0.8283,
+      0.7989
+     ]
+    }
+   },
+   "rig": {
+    "key": 120.0,
+    "rim": 5000.0,
+    "under": 3200.0,
+    "pool": 26.0,
+    "wash": 0.5
+   },
+   "emissive_materials": {
+    "accent": "BESTIARY_Harrower_ACCENT_EMISSIVE"
+   },
+   "emission_strength": {
+    "accent": 0.01,
+    "eye": 0.01,
+    "core": 0.01,
+    "plasma": 0.01
+   },
+   "body_height": 1.0278,
+   "body_size": 1.623,
+   "torso_mean_lum": 6.381,
+   "face_mean_lum": 0.421,
+   "under_lowbody_over_torso": 2.3783,
+   "under_feet_over_torso": 2.5353,
+   "floor_zone_min_diff_pct": 94.33,
+   "floor_zone_means": {
+    "floor_front": 6.0,
+    "floor_shadow_side": 0.0,
+    "floor_key_side": 105.91
+   },
+   "contact_shadow_ratio": 0.0,
+   "criteria": {
+    "no_clipped_white": true,
+    "no_clipped_body": true,
+    "no_colour_clip_off_emissive": true,
+    "floor_zones_in_window": false,
+    "floor_zones_differ_15pct": true,
+    "background_darkness_le_40": true,
+    "contact_shadow_present": false,
+    "face_p99_ge_25": false,
+    "torso_p99_ge_25": false,
+    "rim_3pct_of_body": false,
+    "rim_band_mean_ge_120": false,
+    "under_lowbody_1_3x_torso": true,
+    "under_feet_1_3x_torso": true
+   },
+   "all_criteria_pass": false,
+   "criteria_passed": 7,
+   "failed_criteria": [
+    "floor_zones_in_window",
+    "contact_shadow_present",
+    "face_p99_ge_25",
+    "torso_p99_ge_25",
+    "rim_3pct_of_body",
+    "rim_band_mean_ge_120"
+   ]
+  },
+  "BESTIARY_Bulwark": {
+   "width": 720,
+   "height": 900,
+   "clipped_white_pixels": 29,
+   "clipped_white_saturated": 63,
+   "clipped_body_pixels": 28,
+   "clipped_body_pixels_on_subject": 28,
+   "clipped_colour_pixels_non_emissive": 0,
+   "clipped_colour_pixels_emissive": 0,
+   "clip_definitions": {
+    "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+    "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+    "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+    "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+    "clipped_colour_pixels_emissive": "same test on emissive pixels",
+    "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+    "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+   },
+   "bright_pixels_gt190": 101798,
+   "emissive_pixels": 101715,
+   "rim_pixels": 21419,
+   "background_darkness": 44.779,
+   "background_darkness_by_side": {
+    "top": 0.97,
+    "bottom": 126.01,
+    "left": 2.69,
+    "right": 53.02
+   },
+   "zone_stats": {
+    "face": {
+     "n": 3655,
+     "mean_lum": 35.867,
+     "p50_lum": 12.375,
+     "p99_lum": 236.814,
+     "max_lum": 237.814,
+     "max_channel": 247,
+     "bright_gt190": 405,
+     "saturated_gt190": 405,
+     "mean_lin": 0.091704
+    },
+    "torso": {
+     "n": 10582,
+     "mean_lum": 69.15,
+     "p50_lum": 56.814,
+     "p99_lum": 222.364,
+     "max_lum": 235.602,
+     "max_channel": 245,
+     "bright_gt190": 995,
+     "saturated_gt190": 995,
+     "mean_lin": 0.103787
+    },
+    "lowbody": {
+     "n": 5882,
+     "mean_lum": 91.274,
+     "p50_lum": 66.986,
+     "p99_lum": 211.614,
+     "max_lum": 213.827,
+     "max_channel": 227,
+     "bright_gt190": 740,
+     "saturated_gt190": 740,
+     "mean_lin": 0.166606
+    },
+    "feet": {
+     "n": 2501,
+     "mean_lum": 94.685,
+     "p50_lum": 71.288,
+     "p99_lum": 255.0,
+     "max_lum": 255.0,
+     "max_channel": 255,
+     "bright_gt190": 450,
+     "saturated_gt190": 383,
+     "mean_lin": 0.179445
+    },
+    "floor_front": {
+     "n": 1000,
+     "mean_lum": 118.96,
+     "p50_lum": 132.56,
+     "p99_lum": 203.906,
+     "max_lum": 205.19,
+     "max_channel": 220,
+     "bright_gt190": 317,
+     "saturated_gt190": 317,
+     "mean_lin": 0.265614
+    },
+    "floor_shadow_side": {
+     "n": 782,
+     "mean_lum": 59.287,
+     "p50_lum": 22.23,
+     "p99_lum": 202.349,
+     "max_lum": 203.62,
+     "max_channel": 218,
+     "bright_gt190": 133,
+     "saturated_gt190": 133,
+     "mean_lin": 0.128783
+    },
+    "floor_key_side": {
+     "n": 950,
+     "mean_lum": 181.992,
+     "p50_lum": 222.251,
+     "p99_lum": 224.608,
+     "max_lum": 224.893,
+     "max_channel": 236,
+     "bright_gt190": 707,
+     "saturated_gt190": 707,
+     "mean_lin": 0.563969
+    }
+   },
+   "body_pixels": 64800,
+   "visible_body_pixels": 53534,
+   "silhouette_components": 2,
+   "detached_piece_pixels": 513,
+   "largest_component_pixels": 64287,
+   "rim_band_pixels": 8008,
+   "rim_band_bright_pixels": 2390,
+   "rim_band_mean_lum": 89.335,
+   "rim_band_hot_mean_lum": 204.379,
+   "rim_band_clipped_pixels": 0,
+   "rim_bright_over_body": 0.03688,
+   "rim_bright_over_visible_body": 0.04464,
+   "contact_shadow_pixels": 9083,
+   "contact_shadow_mean_lum": 40.369,
+   "contact_shadow_p50_lum": 1.0,
+   "contact_shadow_ratio_mask": 0.3393,
+   "exposure": 0.6,
+   "wash_gain": 1.0,
+   "under_gain": 1.0,
+   "rim_azimuth": 175.0,
+   "rim_gain": 1.6,
+   "under_aim": 0.02,
+   "emissive_only": {
+    "width": 720,
+    "height": 900,
+    "clipped_white_pixels": 0,
+    "clipped_white_saturated": 0,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 0,
+    "emissive_pixels": 0,
+    "rim_pixels": 0,
+    "background_darkness": 0.404,
+    "background_darkness_by_side": {
+     "top": 0.41,
+     "bottom": 0.4,
+     "left": 0.4,
+     "right": 0.4
+    },
+    "zone_stats": {
+     "face": {
+      "n": 3655,
+      "mean_lum": 0.413,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000125
+     },
+     "torso": {
+      "n": 10582,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     },
+     "lowbody": {
+      "n": 5882,
+      "mean_lum": 0.411,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000125
+     },
+     "feet": {
+      "n": 2501,
+      "mean_lum": 0.405,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "floor_front": {
+      "n": 1000,
+      "mean_lum": 0.402,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     },
+     "floor_shadow_side": {
+      "n": 782,
+      "mean_lum": 0.405,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "floor_key_side": {
+      "n": 950,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     }
+    },
+    "body_pixels": 64800,
+    "visible_body_pixels": 0,
+    "silhouette_components": 2,
+    "detached_piece_pixels": 513,
+    "largest_component_pixels": 64287,
+    "rim_band_pixels": 8008,
+    "rim_band_bright_pixels": 0,
+    "rim_band_mean_lum": 0.413,
+    "rim_band_hot_mean_lum": 0.0,
+    "rim_band_clipped_pixels": 0,
+    "rim_bright_over_body": 0.0,
+    "rim_bright_over_visible_body": 0.0,
+    "contact_shadow_pixels": 9083,
+    "contact_shadow_mean_lum": 0.419,
+    "contact_shadow_p50_lum": 0.0,
+    "contact_shadow_ratio_mask": 1.0423
+   },
+   "studio_vs_reveal": {
+    "width": 1440,
+    "height": 900,
+    "clipped_white_pixels": 149,
+    "clipped_white_saturated": 2066,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 146908,
+    "emissive_pixels": 133436,
+    "rim_pixels": 21814,
+    "background_darkness": 65.248,
+    "background_darkness_by_side": {
+     "top": 4.93,
+     "bottom": 140.14,
+     "left": 73.78,
+     "right": 54.43
+    }
+   },
+   "zones": {
+    "face": {
+     "box": [
+      0.0,
+      0.15333333333333332,
+      1.0,
+      0.24737777777777775
+     ],
+     "of": "body"
+    },
+    "torso": {
+     "box": [
+      0.0,
+      0.4,
+      1.0,
+      0.4822222222222222
+     ],
+     "of": "body"
+    },
+    "lowbody": {
+     "box": [
+      0.0,
+      0.5411111111111111,
+      1.0,
+      0.6233333333333333
+     ],
+     "of": "body"
+    },
+    "feet": {
+     "box": [
+      0.0,
+      0.6822222222222222,
+      1.0,
+      0.7411111111111112
+     ],
+     "of": "body"
+    },
+    "floor_front": {
+     "box": [
+      0.3228489727973938,
+      0.7802764014005661,
+      0.3788489727973938,
+      0.8082764014005661
+     ],
+     "of": "floor"
+    },
+    "floor_shadow_side": {
+     "box": [
+      0.8087260613441467,
+      0.7046864147186279,
+      0.8567260613441467,
+      0.7306864147186279
+     ],
+     "of": "floor"
+    },
+    "floor_key_side": {
+     "box": [
+      0.8220190634727478,
+      0.7802763864994049,
+      0.8740190634727478,
+      0.8082763864994049
+     ],
+     "of": "floor"
+    },
+    "_probe_screen": {
+     "pool": [
+      0.3508,
+      0.7943
+     ],
+     "shadow": [
+      0.8327,
+      0.7177
+     ],
+     "key_side": [
+      0.848,
+      0.7943
+     ]
+    }
+   },
+   "rig": {
+    "key": 120.0,
+    "rim": 9000.0,
+    "under": 3200.0,
+    "pool": 26.0,
+    "wash": 0.9
+   },
+   "emissive_materials": {
+    "accent": "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   },
+   "emission_strength": {
+    "accent": 0.01,
+    "eye": 0.01,
+    "core": 0.01,
+    "plasma": 0.01
+   },
+   "body_height": 2.0688,
+   "body_size": 2.0688,
+   "torso_mean_lum": 69.15,
+   "face_mean_lum": 35.867,
+   "under_lowbody_over_torso": 1.3199,
+   "under_feet_over_torso": 1.3693,
+   "floor_zone_min_diff_pct": 34.63,
+   "floor_zone_means": {
+    "floor_front": 118.96,
+    "floor_shadow_side": 59.29,
+    "floor_key_side": 181.99
+   },
+   "contact_shadow_ratio": 0.4984,
+   "criteria": {
+    "no_clipped_white": false,
+    "no_clipped_body": false,
+    "no_colour_clip_off_emissive": true,
+    "floor_zones_in_window": false,
+    "floor_zones_differ_15pct": true,
+    "background_darkness_le_40": false,
+    "contact_shadow_present": true,
+    "face_p99_ge_25": true,
+    "torso_p99_ge_25": true,
+    "rim_3pct_of_body": true,
+    "rim_band_mean_ge_120": false,
+    "under_lowbody_1_3x_torso": true,
+    "under_feet_1_3x_torso": true
+   },
+   "all_criteria_pass": false,
+   "criteria_passed": 8,
+   "failed_criteria": [
+    "no_clipped_white",
+    "no_clipped_body",
+    "floor_zones_in_window",
+    "background_darkness_le_40",
+    "rim_band_mean_ge_120"
+   ]
+  },
+  "BESTIARY_Drifter": {
+   "width": 720,
+   "height": 900,
+   "clipped_white_pixels": 0,
+   "clipped_white_saturated": 1361,
+   "clipped_body_pixels": 0,
+   "clipped_body_pixels_on_subject": 0,
+   "clipped_colour_pixels_non_emissive": 0,
+   "clipped_colour_pixels_emissive": 0,
+   "clip_definitions": {
+    "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+    "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+    "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+    "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+    "clipped_colour_pixels_emissive": "same test on emissive pixels",
+    "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+    "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+   },
+   "bright_pixels_gt190": 1883,
+   "emissive_pixels": 253,
+   "rim_pixels": 0,
+   "background_darkness": 5.807,
+   "background_darkness_by_side": {
+    "top": 0.97,
+    "bottom": 0.4,
+    "left": 7.22,
+    "right": 12.58
+   },
+   "zone_stats": {
+    "face": {
+     "n": 2475,
+     "mean_lum": 86.282,
+     "p50_lum": 1.0,
+     "p99_lum": 242.973,
+     "max_lum": 248.022,
+     "max_channel": 255,
+     "bright_gt190": 874,
+     "saturated_gt190": 115,
+     "mean_lin": 0.302612
+    },
+    "torso": {
+     "n": 6380,
+     "mean_lum": 10.97,
+     "p50_lum": 5.583,
+     "p99_lum": 24.175,
+     "max_lum": 25.175,
+     "max_channel": 40,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.004202
+    },
+    "lowbody": {
+     "n": 6298,
+     "mean_lum": 4.877,
+     "p50_lum": 1.932,
+     "p99_lum": 22.387,
+     "max_lum": 23.387,
+     "max_channel": 38,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.001674
+    },
+    "feet": {
+     "n": 634,
+     "mean_lum": 1.482,
+     "p50_lum": 0.86,
+     "p99_lum": 17.196,
+     "max_lum": 21.387,
+     "max_channel": 36,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.000476
+    },
+    "floor_front": {
+     "n": 2175,
+     "mean_lum": 49.014,
+     "p50_lum": 49.894,
+     "p99_lum": 51.822,
+     "max_lum": 51.894,
+     "max_channel": 69,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.031613
+    },
+    "floor_shadow_side": {
+     "n": 2175,
+     "mean_lum": 53.013,
+     "p50_lum": 52.894,
+     "p99_lum": 53.966,
+     "max_lum": 54.894,
+     "max_channel": 72,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.036407
+    },
+    "floor_key_side": {
+     "n": 2175,
+     "mean_lum": 25.037,
+     "p50_lum": 27.809,
+     "p99_lum": 48.034,
+     "max_lum": 48.034,
+     "max_channel": 64,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.013229
+    }
+   },
+   "body_pixels": 36492,
+   "visible_body_pixels": 3073,
+   "silhouette_components": 1,
+   "detached_piece_pixels": 0,
+   "largest_component_pixels": 36492,
+   "rim_band_pixels": 4989,
+   "rim_band_bright_pixels": 366,
+   "rim_band_mean_lum": 19.207,
+   "rim_band_hot_mean_lum": 229.186,
+   "rim_band_clipped_pixels": 0,
+   "rim_bright_over_body": 0.01003,
+   "rim_bright_over_visible_body": 0.1191,
+   "contact_shadow_pixels": 18817,
+   "contact_shadow_mean_lum": 0.583,
+   "contact_shadow_p50_lum": 0.0,
+   "contact_shadow_ratio_mask": 0.0119,
+   "exposure": 1.6,
+   "wash_gain": 1.0,
+   "under_gain": 2.0,
+   "rim_azimuth": 175.0,
+   "rim_gain": 1.0,
+   "under_aim": 0.05,
+   "emissive_only": {
+    "width": 720,
+    "height": 900,
+    "clipped_white_pixels": 0,
+    "clipped_white_saturated": 0,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 0,
+    "emissive_pixels": 0,
+    "rim_pixels": 0,
+    "background_darkness": 0.404,
+    "background_darkness_by_side": {
+     "top": 0.41,
+     "bottom": 0.4,
+     "left": 0.4,
+     "right": 0.4
+    },
+    "zone_stats": {
+     "face": {
+      "n": 2475,
+      "mean_lum": 0.396,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.00012
+     },
+     "torso": {
+      "n": 6380,
+      "mean_lum": 0.398,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000121
+     },
+     "lowbody": {
+      "n": 6298,
+      "mean_lum": 0.398,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000121
+     },
+     "feet": {
+      "n": 634,
+      "mean_lum": 0.402,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     },
+     "floor_front": {
+      "n": 2175,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     },
+     "floor_shadow_side": {
+      "n": 2175,
+      "mean_lum": 0.389,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000118
+     },
+     "floor_key_side": {
+      "n": 2175,
+      "mean_lum": 0.409,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000124
+     }
+    },
+    "body_pixels": 36492,
+    "visible_body_pixels": 0,
+    "silhouette_components": 1,
+    "detached_piece_pixels": 0,
+    "largest_component_pixels": 36492,
+    "rim_band_pixels": 4989,
+    "rim_band_bright_pixels": 0,
+    "rim_band_mean_lum": 0.569,
+    "rim_band_hot_mean_lum": 0.0,
+    "rim_band_clipped_pixels": 0,
+    "rim_bright_over_body": 0.0,
+    "rim_bright_over_visible_body": 0.0,
+    "contact_shadow_pixels": 18817,
+    "contact_shadow_mean_lum": 0.407,
+    "contact_shadow_p50_lum": 0.0,
+    "contact_shadow_ratio_mask": 0.9737
+   },
+   "studio_vs_reveal": {
+    "width": 1440,
+    "height": 900,
+    "clipped_white_pixels": 119,
+    "clipped_white_saturated": 3622,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 45888,
+    "emissive_pixels": 32180,
+    "rim_pixels": 935,
+    "background_darkness": 49.84,
+    "background_darkness_by_side": {
+     "top": 4.94,
+     "bottom": 69.15,
+     "left": 108.7,
+     "right": 12.29
+    }
+   },
+   "zones": {
+    "face": {
+     "box": [
+      0.0,
+      0.43777777777777777,
+      1.0,
+      0.45484444444444444
+     ],
+     "of": "body"
+    },
+    "torso": {
+     "box": [
+      0.0,
+      0.4822222222222222,
+      1.0,
+      0.49666666666666665
+     ],
+     "of": "body"
+    },
+    "lowbody": {
+     "box": [
+      0.0,
+      0.5077777777777778,
+      1.0,
+      0.5222222222222223
+     ],
+     "of": "body"
+    },
+    "feet": {
+     "box": [
+      0.0,
+      0.5333333333333333,
+      1.0,
+      0.5444444444444444
+     ],
+     "of": "body"
+    },
+    "floor_front": {
+     "box": [
+      0.44,
+      0.586242018699646,
+      0.56,
+      0.614242018699646
+     ],
+     "of": "floor"
+    },
+    "floor_shadow_side": {
+     "box": [
+      0.24,
+      0.586242018699646,
+      0.36,
+      0.614242018699646
+     ],
+     "of": "floor"
+    },
+    "floor_key_side": {
+     "box": [
+      0.64,
+      0.586242018699646,
+      0.76,
+      0.614242018699646
+     ],
+     "of": "floor"
+    },
+    "_probe_screen": {
+     "pool": [
+      0.3262,
+      0.6002
+     ],
+     "shadow": [
+      0.5304,
+      0.5288
+     ],
+     "key_side": [
+      0.5415,
+      0.5384
+     ]
+    }
+   },
+   "rig": {
+    "key": 120.0,
+    "rim": 5000.0,
+    "under": 3200.0,
+    "pool": 26.0,
+    "wash": 0.5
+   },
+   "emissive_materials": {
+    "accent": "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   },
+   "emission_strength": {
+    "accent": 0.01,
+    "eye": 0.01,
+    "core": 0.01,
+    "plasma": 0.01
+   },
+   "body_height": 0.2898,
+   "body_size": 2.48,
+   "torso_mean_lum": 10.97,
+   "face_mean_lum": 86.282,
+   "under_lowbody_over_torso": 0.4446,
+   "under_feet_over_torso": 0.1351,
+   "floor_zone_min_diff_pct": 7.54,
+   "floor_zone_means": {
+    "floor_front": 49.01,
+    "floor_shadow_side": 53.01,
+    "floor_key_side": 25.04
+   },
+   "contact_shadow_ratio": 1.0816,
+   "criteria": {
+    "no_clipped_white": true,
+    "no_clipped_body": true,
+    "no_colour_clip_off_emissive": true,
+    "floor_zones_in_window": false,
+    "floor_zones_differ_15pct": false,
+    "background_darkness_le_40": true,
+    "contact_shadow_present": true,
+    "face_p99_ge_25": true,
+    "torso_p99_ge_25": false,
+    "rim_3pct_of_body": false,
+    "rim_band_mean_ge_120": false,
+    "under_lowbody_1_3x_torso": false,
+    "under_feet_1_3x_torso": false
+   },
+   "all_criteria_pass": false,
+   "criteria_passed": 6,
+   "failed_criteria": [
+    "floor_zones_in_window",
+    "floor_zones_differ_15pct",
+    "torso_p99_ge_25",
+    "rim_3pct_of_body",
+    "rim_band_mean_ge_120",
+    "under_lowbody_1_3x_torso",
+    "under_feet_1_3x_torso"
+   ]
+  },
+  "BESTIARY_Ratline": {
+   "width": 720,
+   "height": 900,
+   "clipped_white_pixels": 0,
+   "clipped_white_saturated": 0,
+   "clipped_body_pixels": 0,
+   "clipped_body_pixels_on_subject": 0,
+   "clipped_colour_pixels_non_emissive": 0,
+   "clipped_colour_pixels_emissive": 0,
+   "clip_definitions": {
+    "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+    "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+    "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+    "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+    "clipped_colour_pixels_emissive": "same test on emissive pixels",
+    "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+    "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+   },
+   "bright_pixels_gt190": 93177,
+   "emissive_pixels": 93177,
+   "rim_pixels": 17626,
+   "background_darkness": 41.736,
+   "background_darkness_by_side": {
+    "top": 0.97,
+    "bottom": 110.76,
+    "left": 2.51,
+    "right": 57.45
+   },
+   "zone_stats": {
+    "face": {
+     "n": 3713,
+     "mean_lum": 37.205,
+     "p50_lum": 16.164,
+     "p99_lum": 188.438,
+     "max_lum": 222.605,
+     "max_channel": 235,
+     "bright_gt190": 166,
+     "saturated_gt190": 166,
+     "mean_lin": 0.058817
+    },
+    "torso": {
+     "n": 8511,
+     "mean_lum": 68.443,
+     "p50_lum": 71.88,
+     "p99_lum": 202.543,
+     "max_lum": 218.393,
+     "max_channel": 231,
+     "bright_gt190": 220,
+     "saturated_gt190": 220,
+     "mean_lin": 0.085528
+    },
+    "lowbody": {
+     "n": 4585,
+     "mean_lum": 93.939,
+     "p50_lum": 77.377,
+     "p99_lum": 212.181,
+     "max_lum": 215.751,
+     "max_channel": 229,
+     "bright_gt190": 513,
+     "saturated_gt190": 513,
+     "mean_lin": 0.164398
+    },
+    "feet": {
+     "n": 2540,
+     "mean_lum": 100.849,
+     "p50_lum": 77.968,
+     "p99_lum": 213.895,
+     "max_lum": 222.037,
+     "max_channel": 233,
+     "bright_gt190": 440,
+     "saturated_gt190": 440,
+     "mean_lin": 0.186212
+    },
+    "floor_front": {
+     "n": 1000,
+     "mean_lum": 47.936,
+     "p50_lum": 42.461,
+     "p99_lum": 106.255,
+     "max_lum": 113.462,
+     "max_channel": 137,
+     "bright_gt190": 0,
+     "saturated_gt190": 0,
+     "mean_lin": 0.034489
+    },
+    "floor_shadow_side": {
+     "n": 782,
+     "mean_lum": 122.309,
+     "p50_lum": 150.972,
+     "p99_lum": 224.264,
+     "max_lum": 225.322,
+     "max_channel": 236,
+     "bright_gt190": 352,
+     "saturated_gt190": 352,
+     "mean_lin": 0.337279
+    },
+    "floor_key_side": {
+     "n": 950,
+     "mean_lum": 94.91,
+     "p50_lum": 40.254,
+     "p99_lum": 225.893,
+     "max_lum": 226.25,
+     "max_channel": 237,
+     "bright_gt190": 356,
+     "saturated_gt190": 356,
+     "mean_lin": 0.285382
+    }
+   },
+   "body_pixels": 41502,
+   "visible_body_pixels": 35105,
+   "silhouette_components": 2,
+   "detached_piece_pixels": 3512,
+   "largest_component_pixels": 37990,
+   "rim_band_pixels": 7882,
+   "rim_band_bright_pixels": 1948,
+   "rim_band_mean_lum": 87.843,
+   "rim_band_hot_mean_lum": 197.818,
+   "rim_band_clipped_pixels": 0,
+   "rim_bright_over_body": 0.04694,
+   "rim_bright_over_visible_body": 0.05549,
+   "contact_shadow_pixels": 5084,
+   "contact_shadow_mean_lum": 90.699,
+   "contact_shadow_p50_lum": 1.0,
+   "contact_shadow_ratio_mask": 1.8921,
+   "exposure": 1.0,
+   "wash_gain": 1.0,
+   "under_gain": 1.0,
+   "rim_azimuth": 175.0,
+   "rim_gain": 1.0,
+   "under_aim": 0.05,
+   "emissive_only": {
+    "width": 720,
+    "height": 900,
+    "clipped_white_pixels": 0,
+    "clipped_white_saturated": 0,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 0,
+    "emissive_pixels": 0,
+    "rim_pixels": 0,
+    "background_darkness": 0.404,
+    "background_darkness_by_side": {
+     "top": 0.41,
+     "bottom": 0.4,
+     "left": 0.4,
+     "right": 0.4
+    },
+    "zone_stats": {
+     "face": {
+      "n": 3713,
+      "mean_lum": 0.417,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     },
+     "torso": {
+      "n": 8511,
+      "mean_lum": 0.416,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.715,
+      "max_channel": 2,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000126
+     },
+     "lowbody": {
+      "n": 4585,
+      "mean_lum": 0.423,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000128
+     },
+     "feet": {
+      "n": 2540,
+      "mean_lum": 0.426,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000129
+     },
+     "floor_front": {
+      "n": 1000,
+      "mean_lum": 0.402,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     },
+     "floor_shadow_side": {
+      "n": 782,
+      "mean_lum": 0.405,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "floor_key_side": {
+      "n": 950,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     }
+    },
+    "body_pixels": 41502,
+    "visible_body_pixels": 0,
+    "silhouette_components": 2,
+    "detached_piece_pixels": 3512,
+    "largest_component_pixels": 37990,
+    "rim_band_pixels": 7882,
+    "rim_band_bright_pixels": 0,
+    "rim_band_mean_lum": 0.417,
+    "rim_band_hot_mean_lum": 0.0,
+    "rim_band_clipped_pixels": 0,
+    "rim_bright_over_body": 0.0,
+    "rim_bright_over_visible_body": 0.0,
+    "contact_shadow_pixels": 5084,
+    "contact_shadow_mean_lum": 0.417,
+    "contact_shadow_p50_lum": 0.0,
+    "contact_shadow_ratio_mask": 1.0373
+   },
+   "studio_vs_reveal": {
+    "width": 1440,
+    "height": 900,
+    "clipped_white_pixels": 124,
+    "clipped_white_saturated": 2020,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 138510,
+    "emissive_pixels": 124893,
+    "rim_pixels": 18003,
+    "background_darkness": 64.252,
+    "background_darkness_by_side": {
+     "top": 4.93,
+     "bottom": 132.59,
+     "left": 73.9,
+     "right": 58.34
+    }
+   },
+   "zones": {
+    "face": {
+     "box": [
+      0.0,
+      0.15666666666666668,
+      1.0,
+      0.25124444444444444
+     ],
+     "of": "body"
+    },
+    "torso": {
+     "box": [
+      0.0,
+      0.40444444444444444,
+      1.0,
+      0.4866666666666667
+     ],
+     "of": "body"
+    },
+    "lowbody": {
+     "box": [
+      0.0,
+      0.5466666666666666,
+      1.0,
+      0.6288888888888889
+     ],
+     "of": "body"
+    },
+    "feet": {
+     "box": [
+      0.0,
+      0.6877777777777778,
+      1.0,
+      0.7477777777777778
+     ],
+     "of": "body"
+    },
+    "floor_front": {
+     "box": [
+      0.32284903240203855,
+      0.7802765653133392,
+      0.3788490324020386,
+      0.8082765653133392
+     ],
+     "of": "floor"
+    },
+    "floor_shadow_side": {
+     "box": [
+      0.8087261209487915,
+      0.7046865935325622,
+      0.8567261209487915,
+      0.7306865935325623
+     ],
+     "of": "floor"
+    },
+    "floor_key_side": {
+     "box": [
+      0.8220191230773926,
+      0.7802765653133392,
+      0.8740191230773926,
+      0.8082765653133392
+     ],
+     "of": "floor"
+    },
+    "_probe_screen": {
+     "pool": [
+      0.3508,
+      0.7943
+     ],
+     "shadow": [
+      0.8327,
+      0.7177
+     ],
+     "key_side": [
+      0.848,
+      0.7943
+     ]
+    }
+   },
+   "rig": {
+    "key": 120.0,
+    "rim": 9000.0,
+    "under": 3200.0,
+    "pool": 26.0,
+    "wash": 0.9
+   },
+   "emissive_materials": {
+    "accent": "BESTIARY_Ratline_ACCENT_EMISSIVE"
+   },
+   "emission_strength": {
+    "accent": 0.01,
+    "eye": 0.01,
+    "core": 0.01,
+    "plasma": 0.01
+   },
+   "body_height": 2.0586,
+   "body_size": 2.0586,
+   "torso_mean_lum": 68.443,
+   "face_mean_lum": 37.205,
+   "under_lowbody_over_torso": 1.3725,
+   "under_feet_over_torso": 1.4735,
+   "floor_zone_min_diff_pct": 22.4,
+   "floor_zone_means": {
+    "floor_front": 47.94,
+    "floor_shadow_side": 122.31,
+    "floor_key_side": 94.91
+   },
+   "contact_shadow_ratio": 2.5515,
+   "criteria": {
+    "no_clipped_white": true,
+    "no_clipped_body": true,
+    "no_colour_clip_off_emissive": true,
+    "floor_zones_in_window": true,
+    "floor_zones_differ_15pct": true,
+    "background_darkness_le_40": false,
+    "contact_shadow_present": false,
+    "face_p99_ge_25": true,
+    "torso_p99_ge_25": true,
+    "rim_3pct_of_body": true,
+    "rim_band_mean_ge_120": false,
+    "under_lowbody_1_3x_torso": true,
+    "under_feet_1_3x_torso": true
+   },
+   "all_criteria_pass": false,
+   "criteria_passed": 10,
+   "failed_criteria": [
+    "background_darkness_le_40",
+    "contact_shadow_present",
+    "rim_band_mean_ge_120"
+   ]
+  },
+  "BESTIARY_Graytide": {
+   "width": 720,
+   "height": 900,
+   "clipped_white_pixels": 0,
+   "clipped_white_saturated": 3781,
+   "clipped_body_pixels": 0,
+   "clipped_body_pixels_on_subject": 0,
+   "clipped_colour_pixels_non_emissive": 1270,
+   "clipped_colour_pixels_emissive": 0,
+   "clip_definitions": {
+    "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+    "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+    "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+    "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+    "clipped_colour_pixels_emissive": "same test on emissive pixels",
+    "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+    "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+   },
+   "bright_pixels_gt190": 101203,
+   "emissive_pixels": 98412,
+   "rim_pixels": 42060,
+   "background_darkness": 45.928,
+   "background_darkness_by_side": {
+    "top": 0.97,
+    "bottom": 132.32,
+    "left": 9.11,
+    "right": 45.84
+   },
+   "zone_stats": {
+    "face": {
+     "n": 11013,
+     "mean_lum": 65.401,
+     "p50_lum": 28.82,
+     "p99_lum": 249.304,
+     "max_lum": 251.013,
+     "max_channel": 255,
+     "bright_gt190": 1861,
+     "saturated_gt190": 1356,
+     "mean_lin": 0.160361
+    },
+    "torso": {
+     "n": 11666,
+     "mean_lum": 121.065,
+     "p50_lum": 123.696,
+     "p99_lum": 248.76,
+     "max_lum": 251.225,
+     "max_channel": 255,
+     "bright_gt190": 1174,
+     "saturated_gt190": 899,
+     "mean_lin": 0.254284
+    },
+    "lowbody": {
+     "n": 7795,
+     "mean_lum": 142.219,
+     "p50_lum": 145.711,
+     "p99_lum": 249.304,
+     "max_lum": 250.371,
+     "max_channel": 255,
+     "bright_gt190": 1396,
+     "saturated_gt190": 1059,
+     "mean_lin": 0.342694
+    },
+    "feet": {
+     "n": 3845,
+     "mean_lum": 127.611,
+     "p50_lum": 116.005,
+     "p99_lum": 241.026,
+     "max_lum": 248.734,
+     "max_channel": 255,
+     "bright_gt190": 922,
+     "saturated_gt190": 911,
+     "mean_lin": 0.288428
+    },
+    "floor_front": {
+     "n": 1000,
+     "mean_lum": 116.31,
+     "p50_lum": 119.427,
+     "p99_lum": 199.841,
+     "max_lum": 201.408,
+     "max_channel": 217,
+     "bright_gt190": 261,
+     "saturated_gt190": 261,
+     "mean_lin": 0.244706
+    },
+    "floor_shadow_side": {
+     "n": 782,
+     "mean_lum": 48.982,
+     "p50_lum": 32.737,
+     "p99_lum": 179.62,
+     "max_lum": 182.346,
+     "max_channel": 200,
+     "bright_gt190": 34,
+     "saturated_gt190": 34,
+     "mean_lin": 0.075234
+    },
+    "floor_key_side": {
+     "n": 950,
+     "mean_lum": 91.381,
+     "p50_lum": 30.308,
+     "p99_lum": 222.965,
+     "max_lum": 223.893,
+     "max_channel": 235,
+     "bright_gt190": 323,
+     "saturated_gt190": 323,
+     "mean_lin": 0.253337
+    }
+   },
+   "body_pixels": 71417,
+   "visible_body_pixels": 63739,
+   "silhouette_components": 1,
+   "detached_piece_pixels": 0,
+   "largest_component_pixels": 71417,
+   "rim_band_pixels": 7825,
+   "rim_band_bright_pixels": 2879,
+   "rim_band_mean_lum": 127.83,
+   "rim_band_hot_mean_lum": 233.583,
+   "rim_band_clipped_pixels": 473,
+   "rim_bright_over_body": 0.04031,
+   "rim_bright_over_visible_body": 0.04517,
+   "contact_shadow_pixels": 6324,
+   "contact_shadow_mean_lum": 84.275,
+   "contact_shadow_p50_lum": 6.151,
+   "contact_shadow_ratio_mask": 0.7246,
+   "exposure": 0.6,
+   "wash_gain": 1.0,
+   "under_gain": 2.0,
+   "rim_azimuth": 175.0,
+   "rim_gain": 1.6,
+   "under_aim": 0.02,
+   "emissive_only": {
+    "width": 720,
+    "height": 900,
+    "clipped_white_pixels": 0,
+    "clipped_white_saturated": 0,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 0,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 0,
+    "emissive_pixels": 0,
+    "rim_pixels": 0,
+    "background_darkness": 0.404,
+    "background_darkness_by_side": {
+     "top": 0.41,
+     "bottom": 0.4,
+     "left": 0.4,
+     "right": 0.4
+    },
+    "zone_stats": {
+     "face": {
+      "n": 11013,
+      "mean_lum": 0.417,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000126
+     },
+     "torso": {
+      "n": 11666,
+      "mean_lum": 0.413,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000125
+     },
+     "lowbody": {
+      "n": 7795,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     },
+     "feet": {
+      "n": 3845,
+      "mean_lum": 0.415,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000126
+     },
+     "floor_front": {
+      "n": 1000,
+      "mean_lum": 0.402,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000122
+     },
+     "floor_shadow_side": {
+      "n": 782,
+      "mean_lum": 0.405,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000123
+     },
+     "floor_key_side": {
+      "n": 950,
+      "mean_lum": 0.418,
+      "p50_lum": 0.0,
+      "p99_lum": 1.0,
+      "max_lum": 1.0,
+      "max_channel": 1,
+      "bright_gt190": 0,
+      "saturated_gt190": 0,
+      "mean_lin": 0.000127
+     }
+    },
+    "body_pixels": 71417,
+    "visible_body_pixels": 0,
+    "silhouette_components": 1,
+    "detached_piece_pixels": 0,
+    "largest_component_pixels": 71417,
+    "rim_band_pixels": 7825,
+    "rim_band_bright_pixels": 0,
+    "rim_band_mean_lum": 0.422,
+    "rim_band_hot_mean_lum": 0.0,
+    "rim_band_clipped_pixels": 0,
+    "rim_bright_over_body": 0.0,
+    "rim_bright_over_visible_body": 0.0,
+    "contact_shadow_pixels": 6324,
+    "contact_shadow_mean_lum": 0.415,
+    "contact_shadow_p50_lum": 0.0,
+    "contact_shadow_ratio_mask": 1.0323
+   },
+   "studio_vs_reveal": {
+    "width": 1440,
+    "height": 900,
+    "clipped_white_pixels": 338,
+    "clipped_white_saturated": 9074,
+    "clipped_body_pixels": 0,
+    "clipped_body_pixels_on_subject": 0,
+    "clipped_colour_pixels_non_emissive": 1269,
+    "clipped_colour_pixels_emissive": 0,
+    "clip_definitions": {
+     "clipped_white_pixels": "r,g,b all > 248 (white blowout), frame wide",
+     "clipped_white_saturated": "max channel >= 250 AND all channels >= 200",
+     "clipped_body_pixels": "r,g,b all > 248 on the subject silhouette",
+     "clipped_colour_pixels_non_emissive": "max channel >= 250 and max-min >= 25 on NON-emissive pixels (the emissive glow and its bloom are excluded)",
+     "clipped_colour_pixels_emissive": "same test on emissive pixels",
+     "emissive_pixels": "max channel > 190 and max-min >= 25 (coloured glow)",
+     "rim_pixels": "g - r > 55 and g > 90 (alien green rim)"
+    },
+    "bright_pixels_gt190": 227091,
+    "emissive_pixels": 170693,
+    "rim_pixels": 44245,
+    "background_darkness": 69.335,
+    "background_darkness_by_side": {
+     "top": 4.93,
+     "bottom": 152.86,
+     "left": 83.47,
+     "right": 48.37
+    }
+   },
+   "zones": {
+    "face": {
+     "box": [
+      0.0,
+      0.14,
+      1.0,
+      0.23848888888888886
+     ],
+     "of": "body"
+    },
+    "torso": {
+     "box": [
+      0.0,
+      0.3977777777777778,
+      1.0,
+      0.48444444444444446
+     ],
+     "of": "body"
+    },
+    "lowbody": {
+     "box": [
+      0.0,
+      0.5455555555555556,
+      1.0,
+      0.6322222222222222
+     ],
+     "of": "body"
+    },
+    "feet": {
+     "box": [
+      0.0,
+      0.6933333333333334,
+      1.0,
+      0.7555555555555555
+     ],
+     "of": "body"
+    },
+    "floor_front": {
+     "box": [
+      0.3228491516113281,
+      0.7802766100168228,
+      0.37884915161132815,
+      0.8082766100168228
+     ],
+     "of": "floor"
+    },
+    "floor_shadow_side": {
+     "box": [
+      0.8087261805534363,
+      0.7046865935325622,
+      0.8567261805534363,
+      0.7306865935325623
+     ],
+     "of": "floor"
+    },
+    "floor_key_side": {
+     "box": [
+      0.8220193018913269,
+      0.7802766100168228,
+      0.8740193018913269,
+      0.8082766100168228
+     ],
+     "of": "floor"
+    },
+    "_probe_screen": {
+     "pool": [
+      0.3508,
+      0.7943
+     ],
+     "shadow": [
+      0.8327,
+      0.7177
+     ],
+     "key_side": [
+      0.848,
+      0.7943
+     ]
+    }
+   },
+   "rig": {
+    "key": 120.0,
+    "rim": 8000.0,
+    "under": 3200.0,
+    "pool": 26.0,
+    "wash": 0.5
+   },
+   "emissive_materials": {
+    "accent": "BESTIARY_Graytide_ACCENT_EMISSIVE"
+   },
+   "emission_strength": {
+    "accent": 0.01,
+    "eye": 0.01,
+    "core": 0.01,
+    "plasma": 0.01
+   },
+   "body_height": 1.3918,
+   "body_size": 1.3918,
+   "torso_mean_lum": 121.065,
+   "face_mean_lum": 65.401,
+   "under_lowbody_over_torso": 1.1747,
+   "under_feet_over_torso": 1.0541,
+   "floor_zone_min_diff_pct": 21.43,
+   "floor_zone_means": {
+    "floor_front": 116.31,
+    "floor_shadow_side": 48.98,
+    "floor_key_side": 91.38
+   },
+   "contact_shadow_ratio": 0.4211,
+   "criteria": {
+    "no_clipped_white": true,
+    "no_clipped_body": true,
+    "no_colour_clip_off_emissive": false,
+    "floor_zones_in_window": true,
+    "floor_zones_differ_15pct": true,
+    "background_darkness_le_40": false,
+    "contact_shadow_present": true,
+    "face_p99_ge_25": true,
+    "torso_p99_ge_25": true,
+    "rim_3pct_of_body": true,
+    "rim_band_mean_ge_120": true,
+    "under_lowbody_1_3x_torso": false,
+    "under_feet_1_3x_torso": false
+   },
+   "all_criteria_pass": false,
+   "criteria_passed": 9,
+   "failed_criteria": [
+    "no_colour_clip_off_emissive",
+    "background_darkness_le_40",
+    "under_lowbody_1_3x_torso",
+    "under_feet_1_3x_torso"
+   ]
+  }
+ }
+}

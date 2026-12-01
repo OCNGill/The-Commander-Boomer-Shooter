@@ -529,3 +529,26 @@ test the logic path with a real RHI. Do not read a `ViewportRHI` assertion as a 
 > instead a defect in the instrument. Telling the two apart — by checking whether the
 > same code path succeeds on a real RHI elsewhere — is the whole discipline here, and
 > it is the reason the conclusion is stated with evidence instead of with confidence.
+
+---
+
+## [2026-12-01a] — v3 enemy bestiary regenerated on HTPC + Ebert round-3 re-score
+
+### Added
+- **v3 enemy kit regenerated end-to-end on HTPC** (Blender 4.2.23 headless, deterministic generator `Tools/blender/bestiary_build.py`, Cycles 64-sample render pass): 5 enemies (Graytide, Ratline, Drifter, Bulwark, Harrower), 27 files, hash-verified laptop↔HTPC (`BESTIARY_Graytide.fbx` `fad9df71…` match). Stale 10-26 renders replaced; `out_bestiary/` + published gallery `CommandCenter/outputs/enemy_models/` now carry v3.
+- **v3 deltas closed in source and render**: Graytide 22-deg forward hunch + enlarged clasped hands + alien almond eyes + no mouth (nasal slit/brow ridge/chin plate) + foot contact patches; Drifter rods+spheres **deleted** — single continuous manta planform, two rear filaments only; all five: alien almond eyes (socket/ball/iris, no chrome bezel), foot contact patches, metallic-ankle-ball artifact removed.
+- **Ebert round-3 re-score** (`CommandCenter/outputs/ebert/EBERT_V3_ENEMY_VERDICT.md`): **4.85/7.0 ITERATE** — +1.525 over the 3.33 v1 baseline, gap 1.35 to the 6.2 bar, no categorical fail. Axis table: Visual Craft 5.0 / Truthfulness 4.5 / Clarity 5.0 / Technical 5.0 / Interaction 4.5 / Brand 5.5 / First-Impression 4.5. v1 delta reconciliation: silhouettes MOSTLY FIXED, renders FIXED, emissives FIXED, weapons PARTIAL (structure unresolved at hero resolution), detached parts **NOT FIXED** (Ratline head-neck seam), contact shadow PARTIAL.
+- **13-criterion lighting rig re-measured on the v3 kit** (`Tools/blender/out_lighting_night/`): Graytide 9/13, Ratline 10/13, Bulwark 8/13, Harrower 7/13, Drifter 6/13 = **40/65** vs 42/65 on the v2-era live set (live gallery untouched — no regression shipped).
+
+### Measured
+- **Per-subject rig retune proved NEUTRAL**: Graytide rim 8000→7200 + under-aim 0.05→0.15 and Bulwark wash 0.9→0.7 + emissive 0.40→0.30 reproduced the identical 40/65 (same clips, same band). Per the publish rule, a tie is not an improvement — the retune was **not** shipped. The band criterion (`rim_band_mean ≥ 120`) fails on 4/5 enemies and is governed by the pool/under balance; the measured next lever is a pool/under **aim** sweep in the full rig, not per-subject energy knobs.
+- **Ratline head-neck seam independently verified** (second vision pass, full-res turnaround): thin dark sliver of background through the head/neck junction in all three panels — head attached but not watertight. Confirmed as a v4 build task, not a critic artifact.
+
+### v4 build targets (from the Ebert delta list)
+1. Ratline: close the head-neck gap (watertight join, no background sliver in any turnaround panel).
+2. Drifter: resolve the underside lobe breaking the body's bottom edge (reposition as in-plane front head pod or merge into the planform).
+3. Set-wide: kill blown whites (Graytide shins, floor light pools) and make foot contact patches actually read in-frame on Ratline and Bulwark.
+
+### Verse
+> *"Test everything; hold fast what is good."* — 1 Thessalonians 5:21 (ESV)
+> Chosen because this round's whole value was the testing: hash-verified kit transfer, a 13-criterion instrument that measured a tie and was refused promotion for it, and an independent second vision pass that confirmed the critic's lead finding before it was allowed to steer the next build.
