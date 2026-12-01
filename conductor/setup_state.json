@@ -1,20 +1,35 @@
 {
   "repo": "The_Commander_Boomer_Shooter",
-  "last_updated": "2026-10-24",
+  "last_updated": "2026-12-01",
   "conductor_version": "1.0",
   "engine": "Unreal Engine 5.8",
   "genre": "boomer shooter (backbone, locked) + story/crew/choices as a layer on top (not a genre swap)",
-  "status": "Core four crew BUILT + VERIFIED (HERMES, LIARA locked, GEORDI, EDI) — FBX + reveal/turn PNGs + manifest (Tools/blender/out_crew/). Render-setup bug fixed (all-black PNGs → TRACK_TO camera + Filmic + opaque film); pixel-verified via PIL (38,400/38,400 center pixels bright on all 4). Manifest matches BESTIARY schema. NEXT: Ebert gate on the four (>=8.5 to ship), then UE import to /Game/Characters/Crew/, then the interactive editor session for the boomer combat loop + story mechanics. Blender path = D:\\Blender\\blender-4.2.23-windows-x64\\blender.exe (NOT D:\\Blender\\blender.exe).",
+  "status": "v3 ENEMY BESTIARY on HTPC, hash-verified to laptop. EBERT v3 RE-SCORE: 4.85/7 ITERATE (+1.525 vs 3.33 v1, gap 1.35 to 6.2 bar, no categorical fail). v1 deltas: silhouettes MOSTLY FIXED, renders FIXED, emissives FIXED, weapons PARTIAL, detached parts NOT FIXED (Ratline head-neck seam, independently verified), contact shadow PARTIAL. Lighting rig on v3 = 40/65 (13-criterion); targeted per-subject retune TIED at 40/65 and was NOT shipped (tie != improvement). NEXT: v4 kit against the 3-delta list + pool/under aim probe for the band.",
   "boomer_core": "Doom 2016 movement, 144+ FPS, gibs, overpowered guns — DESIGN.md locked, unchanged",
   "story_layer": {
     "enemy": "The System — real-world shadow architecture (shadow govt, big corps/insurance cartels, AI corps, captured institutions). Ground zero: Plymouth MA.",
     "acts": 5,
-    "mechanics": ["branching dialogue + choice wheel", "audio logs", "augments (capabilities, not stats)", "loyalty missions", "the price of everything (flavor)"],
-    "influence": ["Deus Ex", "Bioshock", "Mass Effect"]
+    "mechanics": [
+      "branching dialogue + choice wheel",
+      "audio logs",
+      "augments (capabilities, not stats)",
+      "loyalty missions",
+      "the price of everything (flavor)"
+    ],
+    "influence": [
+      "Deus Ex",
+      "Bioshock",
+      "Mass Effect"
+    ]
   },
   "crew": {
     "total": 16,
-    "core_four": ["HERMES", "LIARA", "GEORDI", "EDI"],
+    "core_four": [
+      "HERMES",
+      "LIARA",
+      "GEORDI",
+      "EDI"
+    ],
     "liara_lock": "semi-liara + cyberpunk, no antennae/tentacles, hair up, neural fiber + left-ear data jack, violet/black"
   },
   "pipeline": {
@@ -22,5 +37,37 @@
     "anim": "Mixamo (free) or Blender-authored",
     "quality_gate": "Ebert >= 8.5 (hard gate)",
     "inference": "Qwen3.8-27B on Main (sovereign, no cloud) — no DeepSeek/DeepInfer"
+  },
+  "enemy_bestiary": {
+    "kit": "v3 (2026-12-01)",
+    "generator": "Tools/blender/bestiary_build.py (Blender 4.2.23 headless, EEVEE, 48 samples, Cycles render pass on HTPC)",
+    "location": "Tools/blender/out_bestiary/ (canonical) + CommandCenter/outputs/enemy_models/ (published gallery)",
+    "render_node": "HTPC (Blender + GPU); working tree ~/boomer_night",
+    "evidence": "Tools/blender/out_lighting_night/ (v3 rig measurement, 40/65, 2026-12-01T06:23Z)",
+    "ebert_baseline": "v1 verdict 3.33/7.0 ITERATE (CommandCenter/outputs/ebert/EBERT_ENEMY_VERDICT.md); v3 rescore pending",
+    "ebert_v3": {
+      "verdict": "ITERATE",
+      "weighted_total": 4.85,
+      "bar": 6.2,
+      "gap": 1.35,
+      "delta_from_v1": 1.525,
+      "categorical_fail": false,
+      "axes": {
+        "visual_craft": 5.0,
+        "truthfulness": 4.5,
+        "clarity": 5.0,
+        "technical": 5.0,
+        "interaction": 4.5,
+        "brand": 5.5,
+        "first_impression": 4.5
+      },
+      "file": "CommandCenter/outputs/ebert/EBERT_V3_ENEMY_VERDICT.md",
+      "top_deltas": [
+        "Ratline head-neck gap (thin seam, background visible in all 3 turnaround panels) - VERIFIED by independent vision pass 2026-12-01",
+        "Drifter underside lobe breaks body bottom edge in 6 views - reposition or merge into planform",
+        "Blown whites: Graytide shins clip + floor pools; contact patches not reading in-frame on Ratline/Bulwark"
+      ]
+    },
+    "next": "v4 kit: close the 3 deltas in bestiary_build.py, regenerate on HTPC, Ebert round 4. Lighting band (rim_band_mean>=120 on 4/5) is the rig-side target; per-subject knob retune PROVEN NEUTRAL (40/65 tie) - pool/under aim sweep is the measured next lever."
   }
 }
