@@ -179,6 +179,14 @@ void ACommanderEnemy::BeginPlay()
             MC->SetComponentTickEnabled(true);
             UE_LOG(LogCommander, Warning, TEXT("Enemy: re-enabled movement component tick on %s"), *GetName());
         }
+        // Decisive physics probe: is UpdatedComponent registered? Does LaunchCharacter move us?
+        if (MC)
+        {
+            USceneComponent* UC = MC->GetUpdatedComponent();
+            UE_LOG(LogCommander, Log, TEXT("Enemy phys probe: %s UpdatedComp=%s registered=%d"),
+                *GetName(), UC ? *UC->GetName() : TEXT("NULL"), UC ? UC->IsRegistered() : false);
+            LaunchCharacter(FVector(0.0f, 0.0f, 120.0f), true, true);
+        }
     }
 
     UE_LOG(LogCommander, Log, TEXT("Enemy spawn: %s type=%d hp=%.0f"),
