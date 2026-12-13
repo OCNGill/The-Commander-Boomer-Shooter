@@ -170,6 +170,15 @@ def append_notes_and_ledger(nnn, ev, report, v, now):
         f.write(f"NIGHT-{nnn:03d} | nightshift | {report.relative_to(REPO).as_posix()} | {v} | {now.isoformat()}\n")
 
 
+def skip(reason):
+    """Record a skipped round silently - stdout stays empty so a no_agent cron
+    delivers nothing while the Commander games. skip.log keeps observability."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / "skip.log").open("a", encoding="utf-8") as f:
+        f.write(f"{datetime.datetime.now().isoformat()} SKIP {reason}\n")
+    return 0
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if not NOTES.exists():
@@ -177,17 +186,17 @@ def main():
 
     # --- Guard 1: node board
     if main_off():
-        print("SKIP: MAIN marked OFF on fleet_node_status.json")
-        return 0
+        return skip("MAIN marked OFF on fleet_node_status.json")
 
     # --- Guard 2/3: Commander gaming or previous round alive
     busy = gaming_on_main()
     if busy is None:
-        print("SKIP: cannot read tasklist on MAIN (infra unknown -> safe skip)")
-        return 0
+        # SSH/tasklist unreadable = the lane is dead; that MUST notify (never
+        # let a job fail silently - rebuild doctrine).
+        print("INFRA FAULT: cannot read tasklist on MAIN")
+        return 2
     if busy:
-        print(f"SKIP: MAIN busy (Commander gaming?): {busy}")
-        return 0
+        return skip(f"MAIN busy (Commander gaming?): {busy}")
 
     # --- Bot round
     nnn = round_number()
