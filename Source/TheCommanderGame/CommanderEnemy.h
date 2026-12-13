@@ -48,7 +48,7 @@ public:
 
     /** Damage entry point for the player's fire. Flat damage, v1. */
     UFUNCTION(BlueprintCallable, Category = "Commander|Enemy")
-    void TakeEnemyDamage(float Damage, AActor* Instigator);
+    void TakeEnemyDamage(float Damage, AActor* DamageInstigator);
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Commander|Enemy")
     TObjectPtr<UCommanderHealthComponent> HealthComp;
@@ -86,6 +86,6 @@ protected:
     /** Cached player pawn, refreshed every tick (cheap: one find). */
     APawn* CachedPlayer = nullptr;
 
-    void HandleDeath(AActor* Instigator, float LingeringDamage);
+    void HandleDeath(AActor* DamageInstigator, float LingeringDamage);
     void DoAttack(APawn* Player);
 };

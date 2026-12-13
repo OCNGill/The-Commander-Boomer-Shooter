@@ -217,13 +217,13 @@ void ACommanderEnemy::DoAttack(APawn* Player)
     }
 }
 
-void ACommanderEnemy::TakeEnemyDamage(float Damage, AActor* Instigator)
+void ACommanderEnemy::TakeEnemyDamage(float Damage, AActor* DamageInstigator)
 {
     if (bDead || !HealthComp)
     {
         return;
     }
-    HealthComp->TakeDamage(Damage, Instigator);
+    HealthComp->TakeDamage(Damage, DamageInstigator);
 }
 
 float ACommanderEnemy::GetHealth() const
@@ -231,12 +231,12 @@ float ACommanderEnemy::GetHealth() const
     return HealthComp ? HealthComp->Health : 0.0f;
 }
 
-void ACommanderEnemy::HandleDeath(AActor* Instigator, float LingeringDamage)
+void ACommanderEnemy::HandleDeath(AActor* DamageInstigator, float LingeringDamage)
 {
     bDead = true;
 
     UE_LOG(LogCommander, Log, TEXT("Enemy death: %s type=%d killer=%s"),
-        *GetName(), (int32)EnemyType, *GetNameSafe(Instigator));
+        *GetName(), (int32)EnemyType, *GetNameSafe(DamageInstigator));
 
     // Corpse v1: stop moving, drop collision, tip over. No ragdoll, no gibs yet.
     if (UCharacterMovementComponent* Movement = GetCharacterMovement())

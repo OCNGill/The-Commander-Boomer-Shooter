@@ -205,9 +205,9 @@ void ACommanderCharacter::FireOnce()
     }
 }
 
-void ACommanderCharacter::HandlePlayerDeath(AActor* Instigator, float LingeringDamage)
+void ACommanderCharacter::HandlePlayerDeath(AActor* DamageInstigator, float LingeringDamage)
 {
-    UE_LOG(LogCommander, Log, TEXT("PLAYER DIED (instigator=%s)"), *GetNameSafe(Instigator));
+    UE_LOG(LogCommander, Log, TEXT("PLAYER DIED (instigator=%s)"), *GetNameSafe(DamageInstigator));
     if (UWorld* W = GetWorld())
     {
         if (ACommanderGameMode* Mode = Cast<ACommanderGameMode>(W->GetAuthGameMode()))

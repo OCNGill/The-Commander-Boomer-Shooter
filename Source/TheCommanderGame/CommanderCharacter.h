@@ -79,5 +79,5 @@ private:
     void FireOnce();
 
     /** Health component death -> game mode lose state. */
-    void HandlePlayerDeath(AActor* Instigator, float LingeringDamage);
+    void HandlePlayerDeath(AActor* DamageInstigator, float LingeringDamage);
 };
