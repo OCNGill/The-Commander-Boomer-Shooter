@@ -183,8 +183,9 @@ void ACommanderEnemy::BeginPlay()
         if (MC)
         {
             USceneComponent* UC = MC->GetUpdatedComponent();
-            UE_LOG(LogCommander, Log, TEXT("Enemy phys probe: %s UpdatedComp=%s registered=%d"),
-                *GetName(), UC ? *UC->GetName() : TEXT("NULL"), UC ? UC->IsRegistered() : false);
+            UE_LOG(LogCommander, Log, TEXT("Enemy phys probe: %s UpdatedComp=%s registered=%d HasValidData=%d StillInWorld=%d role=%d"),
+                *GetName(), UC ? *UC->GetName() : TEXT("NULL"), UC ? UC->IsRegistered() : false,
+                MC->HasValidData(), CheckStillInWorld(), (int32)GetLocalRole());
             LaunchCharacter(FVector(0.0f, 0.0f, 120.0f), true, true);
         }
     }
