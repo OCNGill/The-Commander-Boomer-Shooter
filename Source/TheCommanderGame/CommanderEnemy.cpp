@@ -32,6 +32,12 @@ ACommanderEnemy::ACommanderEnemy()
         Movement->bOrientRotationToMovement = true;
         Movement->RotationRate = FRotator(0.0f, 240.0f, 0.0f);
         Movement->MaxWalkSpeed = 300.0f;
+        // ROOT CAUSE OF FROZEN ENEMIES: unpossessed characters skip
+        // ControlledCharacterMove entirely unless this is set (engine
+        // CharacterMovementComponent.cpp: bShouldPerformControlledCharMove =
+        // IsLocallyControlled() || (!Controller && bRunPhysicsWithNoController)
+        // || ...). Without it: no gravity, no acceleration, mode stuck, vel=0.
+        Movement->bRunPhysicsWithNoController = true;
     }
 
     EnemyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnemyMesh"));
@@ -159,34 +165,13 @@ void ACommanderEnemy::BeginPlay()
         HealthComp->OnDeath.AddDynamic(this, &ACommanderEnemy::HandleDeathBound);
     }
 
-    // Spawned characters can sit in MOVE_None (no gravity, no walking,
-    // AddMovementInput inert). Force the falling state once; the movement
-    // component transitions to Walking on landing.
+    // Spawned characters can sit in MOVE_None; force the falling state once
+    // (safety net - the root cause was bRunPhysicsWithNoController=false).
     if (UCharacterMovementComponent* MC = GetCharacterMovement())
     {
-        UE_LOG(LogCommander, Log, TEXT("Enemy BeginPlay: %s MC=%s tickOn=%d canTick=%d mode=%d"),
-            *GetName(), MC ? *MC->GetName() : TEXT("NULL"),
-            MC ? MC->IsComponentTickEnabled() : false,
-            MC ? MC->PrimaryComponentTick.bCanEverTick : false,
-            MC ? (int32)MC->MovementMode : -1);
-        if (MC && MC->MovementMode == EMovementMode::MOVE_None)
+        if (MC->MovementMode == EMovementMode::MOVE_None)
         {
             MC->SetMovementMode(EMovementMode::MOVE_Falling);
-        }
-        // Diag proved the component can sit unticked (frozen at mode=0, vel=0).
-        if (MC && !MC->IsComponentTickEnabled())
-        {
-            MC->SetComponentTickEnabled(true);
-            UE_LOG(LogCommander, Warning, TEXT("Enemy: re-enabled movement component tick on %s"), *GetName());
-        }
-        // Decisive physics probe: is UpdatedComponent registered? Does LaunchCharacter move us?
-        if (MC)
-        {
-            USceneComponent* UC = MC->UpdatedComponent;
-            UE_LOG(LogCommander, Log, TEXT("Enemy phys probe: %s UpdatedComp=%s registered=%d HasValidData=%d StillInWorld=%d role=%d"),
-                *GetName(), UC ? *UC->GetName() : TEXT("NULL"), UC ? UC->IsRegistered() : false,
-                MC->HasValidData(), CheckStillInWorld(), (int32)GetLocalRole());
-            LaunchCharacter(FVector(0.0f, 0.0f, 120.0f), true, true);
         }
     }
 
@@ -241,9 +226,14 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
 
     if (DistSq > RangeSq * 0.64f)
     {
-        // Chase: move toward the player, facing from movement.
+        // Chase: drive the movement component's input vector directly.
+        // (AddInputVector is unambiguous for unpossessed characters; the
+        // APawn::AddMovementInput controller routing is not.)
         const FVector Dir = ToPlayer.GetSafeNormal2D();
-        AddMovementInput(Dir, 1.0f);
+        if (UCharacterMovementComponent* MC = GetCharacterMovement())
+        {
+            MC->AddInputVector(Dir, 1.0f);
+        }
     }
     else
     {
