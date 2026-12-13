@@ -15,3 +15,4 @@ PARITY-01 | Hermes-session | CommandCenter/outputs/ue_verify/UE_PARITY_ENEMY_VER
 NIGHT-001 | nightshift | CommandCenter/outputs/nightshift/round_001_report.md | BOT NEVER FIRED - no live target or aim code broken; TOP BUG | 2026-12-13T18:33:42.861573
 NIGHT-002 | nightshift | CommandCenter/outputs/nightshift/round_002_report.md | FIRE-HIT LINK BROKEN - shots land nowhere; trace channel/aim; TOP BUG | 2026-12-13T18:40:26.479227
 NIGHT-003 | nightshift | CommandCenter/outputs/nightshift/round_003_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived | 2026-12-13T18:49:10.744699
+NIGHT-004 | nightshift | CommandCenter/outputs/nightshift/round_004_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived | 2026-12-13T18:54:18.471593
