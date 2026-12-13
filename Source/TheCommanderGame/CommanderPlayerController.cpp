@@ -56,9 +56,12 @@ void ACommanderPlayerController::BeginPlay()
         GetWorldTimerManager().SetTimerForNextTick(this, &ACommanderPlayerController::RunInputAudit);
     }
 
-    // Bot playtest arm: -CommanderBotPlaytest[=seconds] (default 90).
+    // Bot playtest arm: -CommanderBotPlaytest OR -CommanderBotPlaytest=<seconds>.
+    // Round 001 proved FParse::Param does NOT match the =value form (the param
+    // reached the process - LogInit shows it - and the arm line never printed).
     int32 BotSeconds = 90;
-    if (FParse::Param(FCommandLine::Get(), TEXT("CommanderBotPlaytest")))
+    if (FParse::Param(FCommandLine::Get(), TEXT("CommanderBotPlaytest"))
+        || FParse::Value(FCommandLine::Get(), TEXT("CommanderBotPlaytest="), BotSeconds))
     {
         bBotPlaytest = true;
         FParse::Value(FCommandLine::Get(), TEXT("CommanderBotPlaytest="), BotSeconds);
@@ -168,7 +171,10 @@ void ACommanderPlayerController::BotTick()
     }
 
     BotElapsed += 0.25f;
-    if (BotElapsed >= BotDuration)
+    // End early on a decided run (win/lose) - don't burn seconds firing at
+    // corpses after the outcome is already on the board.
+    ACommanderGameMode* ModeNow = GetWorld() ? Cast<ACommanderGameMode>(GetWorld()->GetAuthGameMode()) : nullptr;
+    if (BotElapsed >= BotDuration || (ModeNow && (ModeNow->bWon || ModeNow->bLost)))
     {
         BotComplete();
         return;
