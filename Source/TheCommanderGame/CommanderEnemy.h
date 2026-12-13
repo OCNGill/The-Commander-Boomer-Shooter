@@ -91,4 +91,7 @@ protected:
 
     void HandleDeath(AActor* DamageInstigator, float LingeringDamage);
     void DoAttack(APawn* Player);
+
+    UFUNCTION()
+    void HandleDeathBound(AActor* DamageInstigator, float LingeringDamage);
 };

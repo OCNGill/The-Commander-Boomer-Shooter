@@ -155,10 +155,39 @@ void ACommanderEnemy::BeginPlay()
     Super::BeginPlay();
     if (HealthComp)
     {
-        HealthComp->OnDeath.AddDynamic(this, &ACommanderEnemy::HandleDeath);
+        // AddDynamic requires a UFUNCTION - bind through the UFUNCTION wrapper.
+        HealthComp->OnDeath.AddDynamic(this, &ACommanderEnemy::HandleDeathBound);
     }
+
+    // Spawned characters can sit in MOVE_None (no gravity, no walking,
+    // AddMovementInput inert). Force the falling state once; the movement
+    // component transitions to Walking on landing.
+    if (UCharacterMovementComponent* MC = GetCharacterMovement())
+    {
+        UE_LOG(LogCommander, Log, TEXT("Enemy BeginPlay: %s MC=%s tickOn=%d canTick=%d mode=%d"),
+            *GetName(), MC ? *MC->GetName() : TEXT("NULL"),
+            MC ? MC->IsComponentTickEnabled() : false,
+            MC ? MC->PrimaryComponentTick.bCanEverTick : false,
+            MC ? (int32)MC->MovementMode : -1);
+        if (MC && MC->MovementMode == EMovementMode::MOVE_None)
+        {
+            MC->SetMovementMode(EMovementMode::MOVE_Falling);
+        }
+        // Diag proved the component can sit unticked (frozen at mode=0, vel=0).
+        if (MC && !MC->IsComponentTickEnabled())
+        {
+            MC->SetComponentTickEnabled(true);
+            UE_LOG(LogCommander, Warning, TEXT("Enemy: re-enabled movement component tick on %s"), *GetName());
+        }
+    }
+
     UE_LOG(LogCommander, Log, TEXT("Enemy spawn: %s type=%d hp=%.0f"),
         *GetName(), (int32)EnemyType, TypeMaxHealth);
+}
+
+void ACommanderEnemy::HandleDeathBound(AActor* DamageInstigator, float LingeringDamage)
+{
+    HandleDeath(DamageInstigator, LingeringDamage);
 }
 
 void ACommanderEnemy::Tick(float DeltaSeconds)

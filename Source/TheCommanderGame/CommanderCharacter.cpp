@@ -98,10 +98,16 @@ void ACommanderCharacter::BeginPlay()
     Super::BeginPlay();
 
     // Combat loop: player death routes to the game mode's lose state.
+    // AddDynamic requires a UFUNCTION - bind through the wrapper.
     if (HealthComp)
     {
-        HealthComp->OnDeath.AddDynamic(this, &ACommanderCharacter::HandlePlayerDeath);
+        HealthComp->OnDeath.AddDynamic(this, &ACommanderCharacter::HandlePlayerDeathBound);
     }
+}
+
+void ACommanderCharacter::HandlePlayerDeathBound(AActor* DamageInstigator, float LingeringDamage)
+{
+    HandlePlayerDeath(DamageInstigator, LingeringDamage);
 }
 
 void ACommanderCharacter::Tick(float DeltaSeconds)

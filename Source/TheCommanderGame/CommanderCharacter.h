@@ -80,4 +80,7 @@ private:
 
     /** Health component death -> game mode lose state. */
     void HandlePlayerDeath(AActor* DamageInstigator, float LingeringDamage);
+
+    UFUNCTION()
+    void HandlePlayerDeathBound(AActor* DamageInstigator, float LingeringDamage);
 };
