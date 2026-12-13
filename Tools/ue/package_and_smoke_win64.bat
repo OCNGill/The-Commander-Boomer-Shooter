@@ -96,7 +96,7 @@ if exist "%SMOKELOG%" (
   goto smoke_verdict
 )
 
-powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%" -Exe "%EXE%" -Log "%SMOKELOG%" -Savedir "%OUT%\Saved" -TimeoutSec %SMOKE_TIMEOUT% -GracefulExit -LogPso -CommanderInputAudit -windowed -ResX=1280 -ResY=720 -nosplash -unattended -nopause > "%SMOKELOG%.pwsh" 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%" -Exe "%EXE%" -Log "%SMOKELOG%" -Savedir "%OUT%\Saved" -TimeoutSec %SMOKE_TIMEOUT% -GracefulExit -LogPso > "%SMOKELOG%.pwsh" 2>&1
 set "PS1_EXIT1=%ERRORLEVEL%"
 echo     powershell exit (pass1) = %PS1_EXIT1%
 
@@ -171,7 +171,7 @@ if not defined SKIP2 (
   if not exist "%CACHEDIR%" mkdir "%CACHEDIR%" >nul 2>&1
   copy /y "%MERGED_CACHE%" "%CACHEDIR%\TheCommander_PCD3D_SM6.stable.upipelinecache" >nul 2>&1
   echo     installed stable cache to %CACHEDIR%
-  powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%" -Exe "%EXE%" -Log "%SMOKELOG2%" -Savedir "%OUT%\Saved2" -TimeoutSec %SMOKE_TIMEOUT% -CommanderInputAudit -windowed -ResX=1280 -ResY=720 -nosplash -unattended -nopause > "%SMOKELOG2%.pwsh" 2>&1
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%" -Exe "%EXE%" -Log "%SMOKELOG2%" -Savedir "%OUT%\Saved2" -TimeoutSec %SMOKE_TIMEOUT% > "%SMOKELOG2%.pwsh" 2>&1
   set "PS1_EXIT2=%ERRORLEVEL%"
   echo     powershell exit (pass2) = %PS1_EXIT2%
 )
