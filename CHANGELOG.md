@@ -574,3 +574,31 @@ test the logic path with a real RHI. Do not read a `ViewportRHI` assertion as a 
 ### Verse
 > *"Though the righteous fall seven times, they rise again."* — Proverbs 24:16 (ESV)
 > Chosen because the v4 kit fell into an uncommitted tree and still rose: recovered, hashed, scored, and documented instead of lost — and because a fourth iteration round on the same five enemies is exactly the seven-times falling this verse is about.
+
+---
+
+## [2026-12-13b] — COMBAT LOOP v1 LIVE: packaged build plays (spawn → chase → attack → damage → death → lose-state, all log-proven)
+
+### The milestone
+- **The game has a combat loop for the first time.** Packaged Win64 build (`Tools\ue\package_and_smoke_win64.bat` → RESULT: PASS, BOOTED, FSR ENGAGED) ran a 75s unattended playtest whose log proves the full chain: Wave 1 spawns 3 enemies → they fall (vel Z=-490) → land → walk (mode 3→1) → chase (dist2d 1182→606→151) → stop in attack range (151uu < 160 threshold) → hit the player for 10 → player health 100→90→…→30→DIED → "PLAYER DOWN - run lost after 0 kills" → survivor sweep kills all 3 (99999 dmg, corpse path fires per enemy).
+- **Not yet log-proven (playtest item):** player fire → enemy damage → kill counter → wave 2/3 → WIN state. The fire code compiles and the enemy-death path was exercised by the lose-state sweep; only the mouse-input hit registration needs a human hand.
+
+### Root cause of the frozen enemies (4 diagnostic cycles, engine source confirmed)
+- Symptom: enemies spawned but sat frozen — `mode=0` (MOVE_None), `vel=V(0)`, position static for 75s, while the PLAYER moved fine (input audit vel 531).
+- **Engine gate** (`CharacterMovementComponent.cpp:1751`): `bShouldPerformControlledCharMove = IsLocallyControlled() || (!Controller && bRunPhysicsWithNoController) || (!Controller && IsPlayingRootMotion())`. Unpossessed enemies hit NONE of these → `ControlledCharacterMove` never runs → no gravity, no acceleration, forever. The flag exists precisely for AI characters.
+- **Fix:** `bRunPhysicsWithNoController = true` in the enemy ctor; chase drives `MC->AddInputVector` directly (unambiguous for unpossessed pawns); BeginPlay force-Falling kept as a safety net.
+
+### Fix chain that got there (each commit compiled clean on MAIN)
+1. `8981383` — loop v1 code (health component, enemy class ×5 types, wave spawner 3/5/7, win/lose, hold-to-fire).
+2. `6a9bd64` — UHT: `Instigator` param shadowing AActor → `DamageInstigator`.
+3. C2039/C2440 round — `bRigidBodyPhysics` (not a member), `GetScale3D`→`GetRelativeScale3D`, `Cast<APlayerController>`.
+4. `aaa9763` — **dead death delegates**: `AddDynamic` requires UFUNCTION; log proved "Unable to bind delegate to 'HandlePlayerDeath'". Fixed with UFUNCTION wrappers (`HandleDeathBound`/`HandlePlayerDeathBound`).
+5. Packaging: `package_and_smoke_win64.bat` passed undeclared params to `smoke_win64.ps1` (smoke leg died at param binding before the game launched) — bat now passes only declared params.
+6. `467ccf7` — **the root cause** above.
+
+### Diagnostics kept
+- Throttled (2s) enemy diag line (pos/dist2d/vel/mode) stays in the Tick — it is what proved the fix and will prove the playtest tuning. Remove or keep-permanent is a Commander call.
+
+### Verse
+> *"Blessed be the Lord, my rock, who trains my hands for war and my fingers for battle."* — Psalm 144:1 (ESV)
+> Chosen because this is the loop's first blood: hands trained for war (enemies that chase, strike, and kill) and fingers trained for battle (the trigger that answers) — the first time this project's violence has a working pipeline from spawn to corpse.
