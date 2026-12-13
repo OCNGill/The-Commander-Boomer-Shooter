@@ -15,6 +15,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "CommanderHealthComponent.h"
 #include "CommanderCharacter.generated.h"
 
 class UCameraComponent;
@@ -36,6 +37,7 @@ public:
     ACommanderCharacter();
 
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
 
     /** Axis handlers - bound to the MoveForward / MoveRight / Turn / LookUp axis mappings. */
@@ -46,8 +48,13 @@ public:
 
     /** Action handlers - bound to the Fire / Jump / Dash action mappings. */
     void OnFirePressed();
+    void OnFireReleased();
     void OnJumpPressed();
     void OnDashPressed();
+
+    /** Health component: player HP for the combat loop (v1). */
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Commander")
+    TObjectPtr<UCommanderHealthComponent> HealthComp;
 
 protected:
     /** First person camera. */
@@ -61,4 +68,16 @@ protected:
 private:
     /** Seconds remaining before the next dash is allowed. */
     float DashCooldown = 0.0f;
+
+    /** True while the Fire action is held (hold-to-refire, weapon stats table). */
+    bool bFireHeld = false;
+
+    /** Seconds until the next shot is allowed (Pilgrim Puckle: 12 rps). */
+    float FireCooldown = 0.0f;
+
+    /** One shot: trace, damage, log. Gated by FireCooldown. */
+    void FireOnce();
+
+    /** Health component death -> game mode lose state. */
+    void HandlePlayerDeath(AActor* Instigator, float LingeringDamage);
 };

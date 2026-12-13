@@ -8,6 +8,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "Math/RotationMatrix.h"
+#include "CommanderEnemy.h"
+#include "CommanderGameMode.h"
 #include "TheCommanderGame.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -59,6 +61,14 @@ ACommanderCharacter::ACommanderCharacter()
         CommanderCamera->SetRelativeLocation(FVector(0.0f, 0.0f, 64.0f));
         CommanderCamera->bUsePawnControlRotation = true;
     }
+
+    // Combat loop v1: player health. 100 HP baseline; enemy damage and the
+    // playtest report re-tune from there.
+    HealthComp = CreateDefaultSubobject<UCommanderHealthComponent>(TEXT("HealthComp"));
+    if (HealthComp)
+    {
+        HealthComp->MaxHealth = 100.0f;
+    }
 }
 
 void ACommanderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -78,8 +88,20 @@ void ACommanderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 
     // Action mappings - names must match Config/DefaultInput.ini exactly.
     PlayerInputComponent->BindAction(TEXT("Fire"), IE_Pressed, this, &ACommanderCharacter::OnFirePressed);
+    PlayerInputComponent->BindAction(TEXT("Fire"), IE_Released, this, &ACommanderCharacter::OnFireReleased);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACommanderCharacter::OnJumpPressed);
     PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &ACommanderCharacter::OnDashPressed);
+}
+
+void ACommanderCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+
+    // Combat loop: player death routes to the game mode's lose state.
+    if (HealthComp)
+    {
+        HealthComp->OnDeath.AddDynamic(this, &ACommanderCharacter::HandlePlayerDeath);
+    }
 }
 
 void ACommanderCharacter::Tick(float DeltaSeconds)
@@ -89,6 +111,16 @@ void ACommanderCharacter::Tick(float DeltaSeconds)
     if (DashCooldown > 0.0f)
     {
         DashCooldown = FMath::Max(0.0f, DashCooldown - DeltaSeconds);
+    }
+
+    // Hold-to-refire (weapon stats table: every weapon holds to refire).
+    if (FireCooldown > 0.0f)
+    {
+        FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
+    }
+    if (bFireHeld)
+    {
+        FireOnce();
     }
 }
 
@@ -132,11 +164,25 @@ void ACommanderCharacter::LookUp(float Value)
 
 void ACommanderCharacter::OnFirePressed()
 {
+    bFireHeld = true;
+    FireOnce();
+}
+
+void ACommanderCharacter::OnFireReleased()
+{
+    bFireHeld = false;
+}
+
+void ACommanderCharacter::FireOnce()
+{
     UWorld* World = GetWorld();
-    if (World == nullptr)
+    if (World == nullptr || FireCooldown > 0.0f)
     {
         return;
     }
+
+    // Pilgrim Puckle: 12 rounds per second (weapon_stats_table.md).
+    FireCooldown = 1.0f / 12.0f;
 
     const FVector Start = CommanderCamera ? CommanderCamera->GetComponentLocation() : GetActorLocation();
     const FVector End = Start + GetActorForwardVector() * 10000.0f;
@@ -146,10 +192,28 @@ void ACommanderCharacter::OnFirePressed()
     if (World->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params))
     {
         UE_LOG(LogCommander, Log, TEXT("Fire: hit %s at %s"), *Hit.GetActor()->GetName(), *Hit.ImpactPoint.ToCompactString());
+
+        // Combat loop v1: hits on an enemy deal weapon damage.
+        if (ACommanderEnemy* Enemy = Cast<ACommanderEnemy>(Hit.GetActor()))
+        {
+            Enemy->TakeEnemyDamage(12.0f, this);
+        }
     }
     else
     {
         UE_LOG(LogCommander, Verbose, TEXT("Fire: no hit along %s"), *End.ToCompactString());
+    }
+}
+
+void ACommanderCharacter::HandlePlayerDeath(AActor* Instigator, float LingeringDamage)
+{
+    UE_LOG(LogCommander, Log, TEXT("PLAYER DIED (instigator=%s)"), *GetNameSafe(Instigator));
+    if (UWorld* W = GetWorld())
+    {
+        if (ACommanderGameMode* Mode = Cast<ACommanderGameMode>(W->GetAuthGameMode()))
+        {
+            Mode->OnPlayerDeath(this);
+        }
     }
 }
 
