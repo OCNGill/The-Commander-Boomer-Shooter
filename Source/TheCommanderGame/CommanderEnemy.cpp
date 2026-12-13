@@ -32,7 +32,6 @@ ACommanderEnemy::ACommanderEnemy()
         Movement->bOrientRotationToMovement = true;
         Movement->RotationRate = FRotator(0.0f, 240.0f, 0.0f);
         Movement->MaxWalkSpeed = 300.0f;
-        Movement->bRigidBodyPhysics = false;
     }
 
     EnemyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnemyMesh"));
@@ -131,7 +130,7 @@ void ACommanderEnemy::ApplyEnemyType(EEnemyType InType)
     {
         EnemyMesh->SetStaticMesh(MeshByType[(int32)InType]);
         const FVector BoxExtent = EnemyMesh->Bounds.BoxExtent;
-        const float CurrentHeight = (BoxExtent.Z * 2.0f) * EnemyMesh->GetScale3D().Z;
+        const float CurrentHeight = (BoxExtent.Z * 2.0f) * EnemyMesh->GetRelativeScale3D().Z;
         const float TargetHeightCm = 120.0f; // baseline; per-type tweak below
         float TargetCm = TargetHeightCm;
         switch (InType)

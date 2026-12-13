@@ -158,7 +158,7 @@ void ACommanderGameMode::OnPlayerDeath(ACommanderCharacter* Player)
             Movement->StopMovementImmediately();
             Movement->SetMovementMode(MOVE_None);
         }
-        if (APlayerController* PC = Player->GetController())
+        if (APlayerController* PC = Cast<APlayerController>(Player->GetController()))
         {
             PC->DisableInput(PC);
         }
