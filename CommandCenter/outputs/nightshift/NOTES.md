@@ -25,15 +25,21 @@ Rules:
   running or the node board says MAIN is off. NEVER override that guard.
 
 ## Current harshest self-review (seeded 2026-12-13, combat loop v1)
-- **FIRE→HIT is unproven.** The bot (`-CommanderBotPlaytest`) exists to prove it.
-  If a round shows shots>0, hits=0 → trace/aim is the TOP BUG. Candidates:
-  ECC_Visibility vs pawn-capsule collision response, camera height vs capsule
-  span, actor yaw not following control rotation.
+- **FIRE→HIT→KILL is PROVEN (round 003, 2026-12-13).** 46 shots / 38 hits /
+  8 kills, wave 1 cleared, wave 2 spawned, lose-state + survivor sweep fired.
+  Two bugs fixed to get here: (1) enemy capsule did not block ECC_Visibility -
+  traces passed through; (2) FireOnce traced the ACTOR forward (yaw-only,
+  bUseControllerRotationPitch=false) instead of the CAMERA forward - the
+  crosshair lied. Bot aims full 3D now; human pitch-aim fixed as a side effect.
+- **WIN state is still NEVER exercised.** The bot dies standing still (9
+  attacks / 15.2s) before clearing wave 3. Either the bot kites (back off while
+  firing) or wave 1 gets a difficulty pass - that is the FUN job, not a bug.
 - **No HUD.** Health/wave are engine on-screen debug messages only. A real player
   cannot see state without them.
 - **No hit feedback.** No sound, no VFX, no hit flash — hits are log lines.
-- **Pacing unknown.** Enemy speed 300 vs player ~531 uu/s — kiting may trivialize
-  waves. Wave 1 = 3 enemies @ ~10 dmg/s each: a passive player dies in ~35s.
+- **Pacing measured, not guessed.** Round 003: standing bot dies in 15.2s to
+  9 attacks (~90 dmg) while clearing waves 1-2. Kiting is mandatory to win.
+  Enemy speed 300 vs player MaxWalkSpeed 600 - the gap exists; use it.
 - **Bestiary never seen in-game.** Meshes imported 5/5 but zero in-engine
   screenshots exist. Visual parity unproven.
 - **Contact patches HALF-CLOSED.** Ratline/Bulwark grounding still fails to read.
@@ -46,3 +52,6 @@ Rules:
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
+| 001 | 2026-12-13 18:33 | shots=? hits=? kills=? wave=? | BOT NEVER FIRED - no live target or aim code broken; TOP BUG |
+| 002 | 2026-12-13 18:40 | shots=52 hits=0 kills=3 wave=0 | FIRE-HIT LINK BROKEN - shots land nowhere; trace channel/aim; TOP BUG |
+| 003 | 2026-12-13 18:49 | shots=46 hits=38 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived |

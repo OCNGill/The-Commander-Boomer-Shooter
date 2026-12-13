@@ -602,3 +602,27 @@ test the logic path with a real RHI. Do not read a `ViewportRHI` assertion as a 
 ### Verse
 > *"Blessed be the Lord, my rock, who trains my hands for war and my fingers for battle."* — Psalm 144:1 (ESV)
 > Chosen because this is the loop's first blood: hands trained for war (enemies that chase, strike, and kill) and fingers trained for battle (the trigger that answers) — the first time this project's violence has a working pipeline from spawn to corpse.
+
+## [2026-12-13c] Night-iteration lane + bot playtester: FIRE→KILL PROVEN in 3 rounds
+- **Bot playtester** `-CommanderBotPlaytest[=seconds]`: autonomous aim (full 3D at
+  nearest live enemy), fire (cooldown-gated), strafe, BOT SUMMARY line, graceful
+  exit. Counters in Character; wave/kill state public in GameMode.
+- **Night-shift lane**: `Tools/ue/bot_playtest.ps1` (round runner on MAIN) +
+  `Tools/ue/nightshift_run.py` (zero-token driver: node-board guard, gaming
+  guard, log retrieval, marker parse, round report, NOTES+LEDGER append) +
+  `CommandCenter/outputs/nightshift/NOTES.md` (the lane's self-notes: fixed-order
+  job board bugs→looks→content→fun→playthrough + harshest current review).
+  Session lane registered in session_lanes.json before fleet roll-out.
+- **Round 001** (evidence): param reached the process but `FParse::Param` does
+  NOT match the `=value` form → arm via Param OR Value; early-complete on
+  win/lose. Commit 187d84a.
+- **Round 002** (evidence): 52 shots, 0 enemy hits, every trace hit a wall at
+  constant Z=154.15 → (1) enemy capsule now explicitly blocks ECC_Visibility;
+  (2) FireOnce traces the CAMERA forward, not the yaw-only actor forward -
+  fixes human pitch-aim too; bot aims full 3D.
+- **Round 003** (proof): 46 shots / 38 hits / 8 kills, wave 1 cleared, wave 2
+  spawned, player death → lose-state → survivor sweep, graceful exit, 0 errors.
+  The combat loop's last unproven link (fire→kill→wave progression) is now
+  log-proven in the packaged build. WIN remains unexercised (bot dies standing).
+- Verse: Proverbs 24:16 - "for the righteous falls seven times and rises
+  again" - the lane fell twice (rounds 001/002) and the evidence made it rise.
