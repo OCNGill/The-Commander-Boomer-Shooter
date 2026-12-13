@@ -121,6 +121,12 @@ void ACommanderGameMode::SpawnEnemyAt(EEnemyType Type, const FVector& Location)
     if (Enemy)
     {
         Enemy->ApplyEnemyType(Type);
+        UE_LOG(LogCommander, Log, TEXT("SpawnEnemyAt: %s at %s type=%d"),
+            *Enemy->GetName(), *Location.ToCompactString(), (int32)Type);
+    }
+    else
+    {
+        UE_LOG(LogCommander, Warning, TEXT("SpawnEnemyAt: SPAWN FAILED at %s"), *Location.ToCompactString());
     }
 }
 

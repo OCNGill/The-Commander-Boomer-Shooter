@@ -175,7 +175,24 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
     CachedPlayer = UGameplayStatics::GetPlayerPawn(this, 0);
     if (CachedPlayer == nullptr)
     {
+        DiagCooldown -= DeltaSeconds;
+        if (DiagCooldown <= 0.0f)
+        {
+            DiagCooldown = 2.0f;
+            UE_LOG(LogCommander, Warning, TEXT("Enemy diag: %s NO PLAYER PAWN"), *GetName());
+        }
         return;
+    }
+
+    // Throttled diagnostics (loop v1 bring-up): where is this enemy, is it moving?
+    DiagCooldown -= DeltaSeconds;
+    if (DiagCooldown <= 0.0f)
+    {
+        DiagCooldown = 2.0f;
+        UE_LOG(LogCommander, Log, TEXT("Enemy diag: %s pos=%s dist2d=%.0f vel=%s mode=%d"),
+            *GetName(), *GetActorLocation().ToCompactString(),
+            (CachedPlayer->GetActorLocation() - GetActorLocation()).Size2D(),
+            *GetVelocity().ToCompactString(), (int32)GetCharacterMovement()->GetMovementMode());
     }
 
     const FVector ToPlayer = CachedPlayer->GetActorLocation() - GetActorLocation();

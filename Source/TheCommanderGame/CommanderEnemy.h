@@ -83,6 +83,9 @@ protected:
     /** Seconds until the next swing is allowed. */
     float AttackCooldown = 0.0f;
 
+    /** Throttled diagnostic log timer (loop bring-up). */
+    float DiagCooldown = 0.5f;
+
     /** Cached player pawn, refreshed every tick (cheap: one find). */
     APawn* CachedPlayer = nullptr;
 
