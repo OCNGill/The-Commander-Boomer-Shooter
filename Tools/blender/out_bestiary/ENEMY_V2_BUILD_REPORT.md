@@ -14,13 +14,13 @@ Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE Next). 
 
 ### BESTIARY_Graytide
 
-- **Triangles:** 7308  |  **FBX:** BESTIARY_Graytide.fbx (187.0 KB)  |  **Height:** 1.39 m  |  **Width:** 0.52 m  |  **Length:** 0.70 m
+- **Triangles:** 7308  |  **FBX:** BESTIARY_Graytide.fbx (186.8 KB)  |  **Height:** 1.39 m  |  **Width:** 0.52 m  |  **Length:** 0.70 m
 - **Silhouette:** small + gaunt, oversized smooth cranium, symmetric glowing eyes, NO mouth (nasal slit + brow ridge + chin plate), stick-thin limbs that end at the hip - the smallest frame in the kit
 - **What changed vs v1:** v1 read as the same generic biped and v2 still stood to attention like a mannequin. v3: the torso is pitched 22 deg forward about the pelvis and the head an extra 8 deg, so the figure is a compact forward-curved hunch; the shoulders are a rounded, UNEQUAL mass rather than a level bar; the cranium merges into a fleshy nape instead of a mechanical collar; the eyes are alien almond eyes (dark socket, dark ball, glowing lens) with no chrome bezel; there is no mouth (nasal slit, brow ridge, chin plate); the legs are short, tapered and knee-bent with the weight on the right leg; the hands are enlarged and clasped forward and outboard so the gesture breaks the torso outline; and both feet have a tight dark contact patch on the floor.
 - **Ground contact:** True   **Emissive:** True   **Weapon:** False   **Face detail:** True   **Hover clearance:** 0.0 m
-- **Emissive proof:** 27209 hot pixels in the hero render (green 9312 / cyan 17897). Control render with emission forced to 0: 6668 hot pixels at half resolution.
-- **Ground/shadow check (bottom 5% of rows, the floor):** min 77.0 / mean 139.5 / p05 87.9 / p95 250.2, dark-pixel fraction 0.0.
-- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(294, 827, 100.7, 198.3), (397, 808, 86.7, 138.3)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
+- **Emissive proof:** 47 hot pixels in the hero render (green 47 / cyan 0). Control render with emission forced to 0: 5 hot pixels at half resolution.
+- **Ground/shadow check (bottom 5% of rows, the floor):** min 79.1 / mean 136.7 / p05 92.1 / p95 213.7, dark-pixel fraction 0.0.
+- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(294, 827, 107.7, 182.0), (397, 808, 91.3, 144.3)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
 - **Torso pitch:** 22 deg forward about the pelvis (plus a further 8 deg on the head).
 - **Where the contact shadow comes from:** tight dark occlusion patch painted under each foot + a real cast shadow from the 700 W near-vertical reveal_cast spot.
 - **Renders:** `BESTIARY_Graytide.png`, `BESTIARY_Graytide_turn.png`, `BESTIARY_Graytide_scale.png`, `BESTIARY_Graytide_silh.png` (silhouette plate)
@@ -31,21 +31,21 @@ Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE Next). 
 - **Silhouette:** tall + narrow reptilian hunter, forward-projecting elongated snout, raised ribbed dorsal spine, plasma pistol held out front
 - **What changed vs v1:** v1 had no snout and no weapon. v2: 2.10 m tall and narrow, a 45 cm forward-projecting tapered snout with a plated nasal ridge, six bone teeth in a recessed jaw seam, a raised five-rib dorsal spine, and a real plasma pistol (body, angled grip, trigger guard, barrel, glowing coil) in the right hand. v3: the chrome eye bezel was replaced by an alien almond eye (dark socket, dark ball, glowing lens) and both feet now carry a tight dark contact patch on the floor.
 - **Ground contact:** True   **Emissive:** True   **Weapon:** True   **Face detail:** True   **Hover clearance:** 0.0 m
-- **Emissive proof:** 6529 hot pixels in the hero render (green 3313 / cyan 3216). Control render with emission forced to 0: 1696 hot pixels at half resolution.
-- **Ground/shadow check (bottom 5% of rows, the floor):** min 50.3 / mean 125.1 / p05 57.4 / p95 255.0, dark-pixel fraction 0.0.
-- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(311, 812, 86.0, 117.7), (386, 806, 26.3, 112.7)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
+- **Emissive proof:** 14 hot pixels in the hero render (green 14 / cyan 0). Control render with emission forced to 0: 0 hot pixels at half resolution.
+- **Ground/shadow check (bottom 5% of rows, the floor):** min 46.6 / mean 120.1 / p05 54.6 / p95 222.5, dark-pixel fraction 0.0.
+- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(311, 812, 89.3, 125.3), (386, 806, 20.7, 120.3)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
 - **Where the contact shadow comes from:** tight dark occlusion patch painted under each foot + a real cast shadow from the 700 W near-vertical reveal_cast spot.
 - **Renders:** `BESTIARY_Ratline.png`, `BESTIARY_Ratline_turn.png`, `BESTIARY_Ratline_scale.png`, `BESTIARY_Ratline_silh.png` (silhouette plate)
 
 ### BESTIARY_Drifter
 
-- **Triangles:** 2184  |  **FBX:** BESTIARY_Drifter.fbx (65.7 KB)  |  **Height:** 0.29 m  |  **Width:** 2.48 m  |  **Length:** 1.40 m
-  - The Drifter is a FLAT body: 1.40 m front-to-back and only 0.29 m thick, and it hovers 0.90 m above the floor. Its `height_m` is the body thickness, not a standing height.
+- **Triangles:** 2184  |  **FBX:** BESTIARY_Drifter.fbx (65.6 KB)  |  **Height:** 0.17 m  |  **Width:** 2.48 m  |  **Length:** 1.40 m
+  - The Drifter is a FLAT body: 1.40 m front-to-back and only 0.17 m thick, and it hovers 1.02 m above the floor. Its `height_m` is the body thickness, not a standing height.
 - **Silhouette:** LEGLESS broad manta parasite: ONE continuous swept planform from tip to tip (2.5 m span, no separate wing parts and no notches), a low segmented glowing dorsal core, and NOTHING under the body - no legs, no feet, no rods, no rounded tips; it hovers over a soft body-shaped ellipse
 - **What changed vs v1:** v1 gave the Drifter legs. v2 still had FIVE descending rods ending in glowing spheres, which read as a spider stance. v3: those rods and spheres are DELETED - there is no leg, no foot, no descending appendage and no rounded tip under the body; the only appendage is a pair of hair-fine filaments trailing off the REAR, angled upward so they can never read as limbs. The body is now ONE continuous swept manta planform from tip to tip (2.5 m span) instead of a body plus separate wing parts, so the underside has no lobes or notches that could be mistaken for limbs; the dorsal core is three low segmented lens segments (no canopy/dome); and the body-shaped hover ellipse on the floor is the only thing beneath it.
-- **Ground contact:** False   **Emissive:** True   **Weapon:** False   **Face detail:** True   **Hover clearance:** 0.9 m
-- **Emissive proof:** 4120 hot pixels in the hero render (green 2060 / cyan 2060). Control render with emission forced to 0: 102 hot pixels at half resolution.
-- **Ground/shadow check (bottom 5% of rows, the floor):** min 29.7 / mean 38.4 / p05 33.1 / p95 46.2, dark-pixel fraction 0.0.
+- **Ground contact:** False   **Emissive:** True   **Weapon:** False   **Face detail:** True   **Hover clearance:** 1.02 m
+- **Emissive proof:** 309 hot pixels in the hero render (green 83 / cyan 226). Control render with emission forced to 0: 0 hot pixels at half resolution.
+- **Ground/shadow check (bottom 5% of rows, the floor):** min 22.5 / mean 32.7 / p05 26.2 / p95 42.3, dark-pixel fraction 0.0.
 - **Contact-shadow probe (luminance at the real foot pixel positions):** `[]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
 - **Where the contact shadow comes from:** soft body-shaped hover ellipse on the floor; nothing touches the ground.
 - **Renders:** `BESTIARY_Drifter.png`, `BESTIARY_Drifter_turn.png`, `BESTIARY_Drifter_scale.png`, `BESTIARY_Drifter_silh.png` (silhouette plate)
@@ -56,9 +56,9 @@ Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE Next). 
 - **Silhouette:** heavy + wide armoured slab, horizontal emissive visor slit, huge pauldrons, two-handed plasma rifle with foregrip, oxblood chest plate - a walking tank
 - **What changed vs v1:** v1 had a white "hook" mass on the face and a flat chest rectangle. v2: 2.05 m, the widest mass in the kit, huge angled pauldrons, a HORIZONTAL EMISSIVE VISOR SLIT in a dark recess (the hook is gone), a brow bar, a helmet crest and a slatted respirator, and a detailed oxblood chest plate with panel seams, a 3-slat vent grille and a rank insignia. The heavy plasma rifle (body, stock, grip, trigger guard, foregrip, barrel, muzzle, glowing coil) is held in two hands. v3: both feet now carry a tight dark contact patch on the floor and the armour is darker and less dusty than v2 so the oxblood chest plate is the focal point.
 - **Ground contact:** True   **Emissive:** True   **Weapon:** True   **Face detail:** True   **Hover clearance:** 0.0 m
-- **Emissive proof:** 7643 hot pixels in the hero render (green 3888 / cyan 3755). Control render with emission forced to 0: 1938 hot pixels at half resolution.
-- **Ground/shadow check (bottom 5% of rows, the floor):** min 47.3 / mean 124.0 / p05 56.7 / p95 255.0, dark-pixel fraction 0.0.
-- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(297, 809, 74.0, 129.0), (404, 807, 25.0, 116.0)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
+- **Emissive proof:** 32 hot pixels in the hero render (green 32 / cyan 0). Control render with emission forced to 0: 10 hot pixels at half resolution.
+- **Ground/shadow check (bottom 5% of rows, the floor):** min 43.0 / mean 119.1 / p05 53.6 / p95 222.0, dark-pixel fraction 0.0.
+- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(297, 809, 74.0, 135.3), (404, 807, 20.0, 124.0)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
 - **Where the contact shadow comes from:** tight dark occlusion patch painted under each foot + a real cast shadow from the 700 W near-vertical reveal_cast spot.
 - **Renders:** `BESTIARY_Bulwark.png`, `BESTIARY_Bulwark_turn.png`, `BESTIARY_Bulwark_scale.png`, `BESTIARY_Bulwark_silh.png` (silhouette plate)
 
@@ -68,9 +68,9 @@ Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE Next). 
 - **Silhouette:** low + wide forward-pitched stalker on four long digitigrade legs, two scythe forelimbs sweeping forward, venom glow - a fast crouch
 - **What changed vs v1:** v1 was a biped. v2: NOT a biped - four long digitigrade legs (femur, tibia, tarsus, clawed foot touching the floor), a low forward-pitched body, TWO real scythe forelimbs sweeping forward with a bone cutting edge, a dorsal ridge of bone spurs, a low head with emissive eyes, mandibles, a mouth seam and a glowing venom sac. v3: the chrome eye bezel was replaced by an alien almond eye and all four feet now carry a tight dark contact patch on the floor.
 - **Ground contact:** True   **Emissive:** True   **Weapon:** False   **Face detail:** True   **Hover clearance:** 0.0 m
-- **Emissive proof:** 2087 hot pixels in the hero render (green 1139 / cyan 948). Control render with emission forced to 0: 535 hot pixels at half resolution.
-- **Ground/shadow check (bottom 5% of rows, the floor):** min 19.4 / mean 93.3 / p05 33.5 / p95 233.2, dark-pixel fraction 0.0.
-- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(221, 764, 45.3, 71.3), (504, 862, 21.3, 49.3), (341, 698, 32.7, 52.7), (563, 760, 21.0, 45.7)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
+- **Emissive proof:** 0 hot pixels in the hero render (green 0 / cyan 0). Control render with emission forced to 0: 0 hot pixels at half resolution.
+- **Ground/shadow check (bottom 5% of rows, the floor):** min 14.4 / mean 91.6 / p05 29.5 / p95 195.8, dark-pixel fraction 0.0.
+- **Contact-shadow probe (luminance at the real foot pixel positions):** `[(221, 764, 42.0, 71.3), (504, 862, 16.7, 46.3), (341, 698, 27.7, 50.0), (563, 760, 16.3, 42.7)]` (px, py, min, median). A value well below the surrounding floor confirms a real dark contact patch.
 - **Where the contact shadow comes from:** tight dark occlusion patch painted under each foot + a real cast shadow from the 700 W near-vertical reveal_cast spot.
 - **Renders:** `BESTIARY_Harrower.png`, `BESTIARY_Harrower_turn.png`, `BESTIARY_Harrower_scale.png`, `BESTIARY_Harrower_silh.png` (silhouette plate)
 

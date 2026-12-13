@@ -9,6 +9,19 @@ visible emissive reveal rig, distinct silhouettes):
   * DRIFTER is LEGLESS: wide manta body, NO feet, hovering (hover-shadow ellipse
     only, no ground contact), glowing emissive dorsal core, trailing tendrils,
     wings spread.
+  v4 (2026-12-01, Ebert round-3 deltas):
+    * Ratline: the neck taper now runs UP INTO the skull (top z 1.952, inside the
+      skull bottom 1.861) - v3 left a real 7 cm geometric gap that the jaw only
+      masked from the front; background showed through the seam in the 3/4 and
+      profile panels.
+    * Drifter: the head pod is raised from a z-0.902 hanging lobe to an in-plane
+      front boss whose lowest point (1.0725) is tangent to the shell bottom -
+      the underside silhouette is one unbroken line in every view; the eyes and
+      mouth seam moved onto the boss.
+    * Render: view transform Standard -> AgX (Standard hard-clipped the 1400 W
+      key on the shins/floor pools to pure white); the floor wash is dimmed so
+      the contact patches read. AgX matches the rig_evidence path so hero and
+      rig renders now use the same grade.
   * RATLINE is TALL + NARROW: forward-projecting elongated snout, raised ribbed dorsal
     spine, visible plasma pistol (body + grip + trigger guard + barrel + emissive
     coil), reptilian head.
@@ -844,7 +857,9 @@ def add_reveal_lights(target=(0, 0, 1.1), under=1.0, hover=False):
     # grazing floor wash: a dim, wide, low light raking the wet concrete so
     # the floor texture AND the contact shadow under the feet are both visible
     ld6 = bpy.data.lights.new('reveal_floorwash', 'SPOT')
-    ld6.energy = 85.0 * (0.55 if hover else 1.0)
+    # v4: dimmed from 85 so the floor reads mid-grey and the dark contact
+    # patches (already strength 1.0) show instead of washing out
+    ld6.energy = 45.0 * (0.55 if hover else 1.0)
     ld6.color = (0.58, 0.68, 0.90)
     ld6.spot_size = DEG(74)
     ld6.spot_blend = 0.85
@@ -903,9 +918,11 @@ def setup_render():
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGB'
     try:
-        sc.view_settings.view_transform = 'Standard'
-        sc.view_settings.look = 'None'
-        sc.view_settings.exposure = -0.35
+        # v4: AgX (the rig_evidence path already uses it) - Standard hard-clipped
+        # the 1400 W key on shins and floor pools to pure white.
+        sc.view_settings.view_transform = 'AgX'
+        sc.view_settings.look = 'AgX - Base Contrast'
+        sc.view_settings.exposure = -0.15
         sc.view_settings.gamma = 1.0
     except Exception:
         pass
@@ -1128,7 +1145,10 @@ def build_ratline(M):
                   bevel=0.010))
     panel_line(o, 'ratline_seam1', (0, -0.108, 1.530), (0.120, 0.005, 0.007), M['plate_dark'])
     panel_line(o, 'ratline_seam2', (0, -0.108, 1.340), (0.104, 0.005, 0.007), M['plate_dark'])
-    o.append(taper('ratline_neck', (0, 0.0, 1.540), (0, -0.012, 1.790), 0.066, 0.058,
+    # v4: the neck top runs UP INTO the skull (skull bottom 1.861; at z 1.952
+    # the skull cross-section is ~0.094 x 0.116, so r=0.058 is buried). v3
+    # stopped at 1.790 and left a 7 cm gap the jaw only masked from the front.
+    o.append(taper('ratline_neck', (0, 0.0, 1.540), (0, -0.012, 1.952), 0.066, 0.058,
                    M['chitin'], verts=10))
     # raised ribbed dorsal spine (bone ridges)
     for i in range(5):
@@ -1204,20 +1224,25 @@ def build_drifter(M):
     for i, cy in enumerate((-0.235, 0.020, 0.275)):
         hp.append(sphere('float_core%d' % i, (0, cy, 1.160), 0.160, M['accent'],
                          scale=(0.34, 1.25, 0.20), segs=14, rings=9))
-    # blunt head pod, integrated into the front of the shell
-    hp.append(sphere('float_head', (0, -0.455, 1.020), 0.155, M['chitin'],
-                     scale=(1.02, 1.16, 0.76), segs=16, rings=11))
+    # blunt head pod, integrated into the front of the shell.
+    # v4: v3 sat the pod at z 1.020 with a 0.118 z-half-extent - its bottom
+    # (z 0.902) hung 0.17 m below the shell bottom (1.0725 at x=0) and read as
+    # an underside lobe in six views. Now the pod is an in-plane front boss:
+    # lowest point tangent to the shell bottom, top a raised boss above the
+    # shell top. The underside silhouette stays one unbroken line.
+    hp.append(sphere('float_head', (0, -0.455, 1.120), 0.155, M['chitin'],
+                     scale=(1.02, 1.16, 0.306), segs=16, rings=11))
     for s in (-1, 1):
-        alien_eye(hp, 'float_eye%d' % s, (s * 0.070, -0.552, 1.038), 0.046,
+        alien_eye(hp, 'float_eye%d' % s, (s * 0.070, -0.556, 1.150), 0.046,
                   M['chitin'], M['plate_dark'], M['accent'], forward=(s * 0.070, -1, 0.14))
-    hp.append(mouth_seam('float_mouth', (-0.058, -0.618, 0.972), (0.058, -0.618, 0.972),
+    hp.append(mouth_seam('float_mouth', (-0.058, -0.606, 1.098), (0.058, -0.606, 1.098),
                          0.026, M['plate_dark'], up=(0, 0, 1)))
     # two hair-fine filaments trailing off the REAR, angled slightly UP so they
     # can never be read as legs under the body
     for i, fx in enumerate((-0.085, 0.085)):
         hp.append(taper('float_filament%d' % i, (fx, 0.470, 1.075),
                         (fx * 1.20, 0.760, 1.115), 0.010, 0.0008, M['chitin'], verts=6))
-    rotate_about(hp, (0, -0.455, 1.020), (0, 0, 6))
+    rotate_about(hp, (0, -0.455, 1.120), (0, 0, 6))
     o.extend(hp)
     return join_objects(o, 'BESTIARY_Drifter')
 

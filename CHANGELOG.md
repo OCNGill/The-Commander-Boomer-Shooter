@@ -552,3 +552,25 @@ test the logic path with a real RHI. Do not read a `ViewportRHI` assertion as a 
 ### Verse
 > *"Test everything; hold fast what is good."* — 1 Thessalonians 5:21 (ESV)
 > Chosen because this round's whole value was the testing: hash-verified kit transfer, a 13-criterion instrument that measured a tie and was refused promotion for it, and an independent second vision pass that confirmed the critic's lead finding before it was allowed to steer the next build.
+
+---
+
+## [2026-12-13a] — v4 bestiary state recovered from uncommitted tree; Ebert round-4 verdict committed; combat-loop build ordered
+
+### Recovered
+- **The 2026-12-03 v4 iteration was sitting uncommitted** (53 dirty files) when this session took the repo. It is now committed rather than lost: v4 FBX + renders in `Tools/blender/out_bestiary/` (generator canonical dir, `OUT` constant), v4 generator changes in `bestiary_build.py` header (Ratline neck buried into skull; Drifter head pod raised to in-plane front boss; render Standard → AgX + floor wash dimmed).
+- **Ebert round-4 verdict committed** (`CommandCenter/outputs/ebert/EBERT_V4_ENEMY_VERDICT.md`): **5.25/7.0 ITERATE** (+0.40 over v3's 4.85; gap 0.95 to the 6.2 bar; no categorical fail). Of the three v3 named deltas: Ratline head-neck seam **CLOSED**, Drifter underside lobe **CLOSED**, blown whites **CLOSED**, contact patches **HALF** (Ratline/Bulwark still do not read in-frame; Harrower foot-1 patch lost per Ebert's own pixel probe — partial regression, 3 of 4 remain).
+
+### Provenance gap (disclosed, not guessed)
+- Ebert's round-4 pixel fingerprint for Graytide (**113 px ≥254 in one ~40×20 cluster at y 760–780, x 280–320**) matches **NEITHER** on-disk render dir — both `out_bestiary/` (12-03 18:27) and `out_bestiary_v4/` (12-03 21:10) measure **0 px ≥254** on `BESTIARY_Graytide.png`. The renders Ebert scored were most likely re-run after his review. The on-disk kits are identical in generation (same report text, same 7,308-tri Graytide, manifests differ only in trailing bytes) and are the **v5 scoring candidates**, not verified v4.
+- `Tools/blender/out_bestiary_v4/` (27 files, 21:10) and `Tools/blender/out_lighting_v4/` (19 entries) are left **UNTRACKED** pending v5 disposition — the lighting dir is the parallel 13-criterion rig re-measure the verdict references. Neither blocks the combat loop.
+
+### Ordered
+- **Combat loop build STARTED** (Commander, 2026-12-13): the loop has never existed — `Source/` is 567 lines, `grep TakeDamage|Health|Damage` = 0 hits, no enemy AI, no spawning. Track 4 sat "READY TO BUILD" for a month on specs that were on disk all along (`Docs/generated/`: weapons_enemies_v1.json, weapon_stats_table.md, blueprint_build_spec.md, level1_bible.md — all verified present and valid). Next: v4 import → C++ loop (health/damage/AI/spawn/score/win-lose) → package → smoke → 10-min playtest on MAIN.
+
+### Lane note
+- Lanes 20261019_005823 / 20261021_055448 / 20261019_005400 verified dead in state.db (last activity 10-21/10-22); lane "reclaimed 12-01" last active 12-01/02. All marked SUPERSEDED; git ops reclaimed by the main session under direct Commander order.
+
+### Verse
+> *"Though the righteous fall seven times, they rise again."* — Proverbs 24:16 (ESV)
+> Chosen because the v4 kit fell into an uncommitted tree and still rose: recovered, hashed, scored, and documented instead of lost — and because a fourth iteration round on the same five enemies is exactly the seven-times falling this verse is about.
