@@ -192,7 +192,12 @@ void ACommanderCharacter::FireOnce()
     ++ShotsFired;
 
     const FVector Start = CommanderCamera ? CommanderCamera->GetComponentLocation() : GetActorLocation();
-    const FVector End = Start + GetActorForwardVector() * 10000.0f;
+    // Round-002 evidence: the trace followed the ACTOR forward (yaw-only -
+    // bUseControllerRotationPitch is false), so pitch never changed the shot
+    // and every trace flew horizontal at Z~154. An FPS hitscan must follow the
+    // CAMERA forward - where the crosshair actually points.
+    const FVector Dir = CommanderCamera ? CommanderCamera->GetForwardVector() : GetActorForwardVector();
+    const FVector End = Start + Dir * 10000.0f;
 
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(CommanderFire), true, this);

@@ -210,9 +210,10 @@ void ACommanderPlayerController::BotTick()
         const FVector ToTarget = Nearest->GetActorLocation() - Me;
         if (!ToTarget.IsNearlyZero())
         {
-            const float TargetYaw = ToTarget.Rotation().Yaw;
-            SetControlRotation(FRotator(0.0f, TargetYaw, 0.0f));
-            MyPawn->SetActorRotation(FRotator(0.0f, TargetYaw, 0.0f));
+            // Full 3D aim at the enemy's capsule center: the camera uses pawn
+            // control rotation and FireOnce traces the camera forward, so the
+            // pitch matters now (round 002: horizontal traces flew through).
+            SetControlRotation(ToTarget.Rotation());
         }
         MyChar->FireOnce();
     }

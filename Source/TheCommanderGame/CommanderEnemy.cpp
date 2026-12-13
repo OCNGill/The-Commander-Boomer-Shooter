@@ -23,6 +23,10 @@ ACommanderEnemy::ACommanderEnemy()
 
     // Chunky capsule: the bestiary bodies are wide, not tall.
     GetCapsuleComponent()->InitCapsuleSize(40.0f, 90.0f);
+    // Round-002 evidence: 52 shots, 0 enemy hits - every trace passed THROUGH
+    // the capsule and hit a wall. Make the movement capsule block the
+    // Visibility channel explicitly so hitscan lands.
+    GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;
     bUseControllerRotationRoll = false;
