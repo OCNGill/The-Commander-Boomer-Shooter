@@ -189,10 +189,12 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
     if (DiagCooldown <= 0.0f)
     {
         DiagCooldown = 2.0f;
+        UCharacterMovementComponent* MoveComp = GetCharacterMovement();
         UE_LOG(LogCommander, Log, TEXT("Enemy diag: %s pos=%s dist2d=%.0f vel=%s mode=%d"),
             *GetName(), *GetActorLocation().ToCompactString(),
             (CachedPlayer->GetActorLocation() - GetActorLocation()).Size2D(),
-            *GetVelocity().ToCompactString(), (int32)GetCharacterMovement()->GetMovementMode());
+            *GetVelocity().ToCompactString(),
+            (int32)(MoveComp ? MoveComp->MovementMode : 255));
     }
 
     const FVector ToPlayer = CachedPlayer->GetActorLocation() - GetActorLocation();
