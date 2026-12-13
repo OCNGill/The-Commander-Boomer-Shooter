@@ -182,7 +182,7 @@ void ACommanderEnemy::BeginPlay()
         // Decisive physics probe: is UpdatedComponent registered? Does LaunchCharacter move us?
         if (MC)
         {
-            USceneComponent* UC = MC->GetUpdatedComponent();
+            USceneComponent* UC = MC->UpdatedComponent;
             UE_LOG(LogCommander, Log, TEXT("Enemy phys probe: %s UpdatedComp=%s registered=%d HasValidData=%d StillInWorld=%d role=%d"),
                 *GetName(), UC ? *UC->GetName() : TEXT("NULL"), UC ? UC->IsRegistered() : false,
                 MC->HasValidData(), CheckStillInWorld(), (int32)GetLocalRole());
