@@ -48,6 +48,20 @@ public:
     void RunInputAuditAfterTick();
 
     /**
+     * Bot playtest tick (-CommanderBotPlaytest[=seconds]).
+     *
+     * The night-iteration lane needs gameplay evidence without human hands
+     * (Code Bear pattern: the model plays the game and fixes what it sees).
+     * Every 0.25s the bot aims at the nearest LIVE enemy, pulls the trigger
+     * (FireOnce is cooldown-gated, so every-tick calls are safe) and strafes
+     * periodically so it is not a static turret.
+     */
+    void BotTick();
+
+    /** Bot playtest end: log the BOT SUMMARY line, then graceful exit. */
+    void BotComplete();
+
+    /**
      * Ask the engine to shut down normally.
      *
      * A killed process never runs FEngineLoop::PreExit, which is where the
@@ -67,4 +81,14 @@ protected:
 
     /** Handle for the post-audit graceful-exit timer. */
     FTimerHandle CommanderExitTimerHandle;
+
+    // --- bot playtest state (-CommanderBotPlaytest[=seconds]) ---
+    bool bBotPlaytest = false;
+    float BotDuration = 90.0f;
+    float BotElapsed = 0.0f;
+    FTimerHandle BotTimerHandle;
+    float BotLogCooldown = 0.0f;
+    FVector BotStrafeDir = FVector::ZeroVector;
+    float BotStrafeTimeLeft = 0.0f;
+    float BotStrafeCooldown = 2.0f;
 };

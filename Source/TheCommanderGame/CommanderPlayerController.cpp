@@ -1,6 +1,8 @@
 #include "CommanderPlayerController.h"
 
 #include "CommanderCharacter.h"
+#include "CommanderEnemy.h"
+#include "CommanderGameMode.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -52,6 +54,17 @@ void ACommanderPlayerController::BeginPlay()
     {
         bInputAuditStarted = true;
         GetWorldTimerManager().SetTimerForNextTick(this, &ACommanderPlayerController::RunInputAudit);
+    }
+
+    // Bot playtest arm: -CommanderBotPlaytest[=seconds] (default 90).
+    int32 BotSeconds = 90;
+    if (FParse::Param(FCommandLine::Get(), TEXT("CommanderBotPlaytest")))
+    {
+        bBotPlaytest = true;
+        FParse::Value(FCommandLine::Get(), TEXT("CommanderBotPlaytest="), BotSeconds);
+        BotDuration = FMath::Clamp(static_cast<float>(BotSeconds), 10.0f, 600.0f);
+        UE_LOG(LogCommander, Display, TEXT("=== BOT PLAYTEST ARMED: duration=%.0fs ==="), BotDuration);
+        GetWorldTimerManager().SetTimer(BotTimerHandle, this, &ACommanderPlayerController::BotTick, 0.25f, true);
     }
 }
 
@@ -144,6 +157,111 @@ void ACommanderPlayerController::RunInputAuditAfterTick()
             GracefulExitDelay,
             false);
     }
+}
+
+void ACommanderPlayerController::BotTick()
+{
+    UWorld* World = GetWorld();
+    if (World == nullptr)
+    {
+        return;
+    }
+
+    BotElapsed += 0.25f;
+    if (BotElapsed >= BotDuration)
+    {
+        BotComplete();
+        return;
+    }
+
+    APawn* MyPawn = GetPawn();
+    ACommanderCharacter* MyChar = MyPawn ? Cast<ACommanderCharacter>(MyPawn) : nullptr;
+
+    // Nearest LIVE enemy (IsDead corpses are skipped).
+    ACommanderEnemy* Nearest = nullptr;
+    float BestDistSq = TNumericLimits<float>::Max();
+    const FVector Me = MyPawn ? MyPawn->GetActorLocation() : FVector::ZeroVector;
+    for (TActorIterator<ACommanderEnemy> It(World); It; ++It)
+    {
+        ACommanderEnemy* E = *It;
+        if (E == nullptr || E->IsDead())
+        {
+            continue;
+        }
+        const float DistSq = FVector::DistSquared(E->GetActorLocation(), Me);
+        if (DistSq < BestDistSq)
+        {
+            BestDistSq = DistSq;
+            Nearest = E;
+        }
+    }
+
+    // Aim + fire. Yaw-only rotation on BOTH control and actor: FireOnce traces
+    // along GetActorForwardVector(), so the actor yaw is what must turn. A
+    // horizontal trace from camera height crosses the enemy capsule (0..~190uu).
+    if (Nearest != nullptr && MyChar != nullptr)
+    {
+        const FVector ToTarget = Nearest->GetActorLocation() - Me;
+        if (!ToTarget.IsNearlyZero())
+        {
+            const float TargetYaw = ToTarget.Rotation().Yaw;
+            SetControlRotation(FRotator(0.0f, TargetYaw, 0.0f));
+            SetActorRotation(FRotator(0.0f, TargetYaw, 0.0f));
+        }
+        MyChar->FireOnce();
+    }
+
+    // Strafe periodically (every ~4s for 0.5s) - movement while firing.
+    BotStrafeCooldown -= 0.25f;
+    if (BotStrafeCooldown <= 0.0f && BotStrafeTimeLeft <= 0.0f && MyPawn != nullptr)
+    {
+        const float Yaw = FMath::FRandRange(0.0f, 2.0f) * PI;
+        BotStrafeDir = FVector(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0f);
+        BotStrafeTimeLeft = 0.5f;
+        BotStrafeCooldown = 4.0f;
+    }
+    if (BotStrafeTimeLeft > 0.0f && MyPawn != nullptr)
+    {
+        MyPawn->AddMovementInput(BotStrafeDir, 1.0f);
+        BotStrafeTimeLeft -= 0.25f;
+    }
+
+    // Throttled heartbeat (2s).
+    BotLogCooldown -= 0.25f;
+    if (BotLogCooldown <= 0.0f)
+    {
+        BotLogCooldown = 2.0f;
+        UE_LOG(LogCommander, Display, TEXT("BOT: elapsed=%.1fs target=%s dist=%.0f shots=%d hits=%d"),
+            BotElapsed,
+            Nearest ? *Nearest->GetName() : TEXT("none"),
+            Nearest ? FMath::Sqrt(BestDistSq) : -1.0f,
+            MyChar ? MyChar->ShotsFired : 0,
+            MyChar ? MyChar->HitsLanded : 0);
+    }
+}
+
+void ACommanderPlayerController::BotComplete()
+{
+    GetWorldTimerManager().ClearTimer(BotTimerHandle);
+
+    APawn* MyPawn = GetPawn();
+    ACommanderCharacter* MyChar = MyPawn ? Cast<ACommanderCharacter>(MyPawn) : nullptr;
+    ACommanderGameMode* Mode = GetWorld() ? Cast<ACommanderGameMode>(GetWorld()->GetAuthGameMode()) : nullptr;
+
+    const float Health = (MyChar && MyChar->HealthComp) ? MyChar->HealthComp->Health : -1.0f;
+    UE_LOG(LogCommander, Display,
+        TEXT("BOT SUMMARY: elapsed=%.1f shots=%d hits=%d kills=%d wave=%d health=%.0f won=%d lost=%d"),
+        BotElapsed,
+        MyChar ? MyChar->ShotsFired : 0,
+        MyChar ? MyChar->HitsLanded : 0,
+        Mode ? Mode->TotalKills : -1,
+        Mode ? Mode->CurrentWave : -99,
+        Health,
+        Mode ? Mode->bWon : false,
+        Mode ? Mode->bLost : false);
+    UE_LOG(LogCommander, Display, TEXT("=== BOT PLAYTEST COMPLETE ==="));
+
+    RequestGracefulExit();
 }
 
 void ACommanderPlayerController::RequestGracefulExit()

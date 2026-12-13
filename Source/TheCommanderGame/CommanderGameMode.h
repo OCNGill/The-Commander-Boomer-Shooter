@@ -33,21 +33,20 @@ public:
     /** Called by ACommanderCharacter when its health component dies. */
     void OnPlayerDeath(ACommanderCharacter* Player);
 
+    /** Read directly by the -CommanderBotPlaytest BOT SUMMARY line. */
+    /** Current wave index (0-based); -1 before the first wave. */
+    int32 CurrentWave = -1;
+    /** Kills this session. */
+    int32 TotalKills = 0;
+    bool bWon = false;
+    bool bLost = false;
+
 protected:
     /** Waves: per-wave count of each enemy type (order = EEnemyType order). */
     static const int32 WaveTypeCounts[3][(int32)EEnemyType::Count];
 
-    /** Current wave index (0-based); -1 before the first wave. */
-    int32 CurrentWave = -1;
-
-    /** Kills this session. */
-    int32 TotalKills = 0;
-
     /** Enemies spawned in the current wave that are still alive. */
     int32 AliveInWave = 0;
-
-    bool bWon = false;
-    bool bLost = false;
 
     /** Handle for the delayed first wave. */
     FTimerHandle FirstWaveTimerHandle;

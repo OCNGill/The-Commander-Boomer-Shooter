@@ -52,6 +52,14 @@ public:
     void OnJumpPressed();
     void OnDashPressed();
 
+    /** One shot: trace, damage, log. Gated by FireCooldown.
+     *  Public so the -CommanderBotPlaytest bot can pull the trigger. */
+    void FireOnce();
+
+    /** Bot playtest counters - read by the BOT SUMMARY line. */
+    int32 ShotsFired = 0;
+    int32 HitsLanded = 0;
+
     /** Health component: player HP for the combat loop (v1). */
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Commander")
     TObjectPtr<UCommanderHealthComponent> HealthComp;
@@ -74,9 +82,6 @@ private:
 
     /** Seconds until the next shot is allowed (Pilgrim Puckle: 12 rps). */
     float FireCooldown = 0.0f;
-
-    /** One shot: trace, damage, log. Gated by FireCooldown. */
-    void FireOnce();
 
     /** Health component death -> game mode lose state. */
     void HandlePlayerDeath(AActor* DamageInstigator, float LingeringDamage);

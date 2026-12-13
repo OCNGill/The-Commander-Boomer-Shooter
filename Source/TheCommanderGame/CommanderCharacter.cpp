@@ -189,6 +189,7 @@ void ACommanderCharacter::FireOnce()
 
     // Pilgrim Puckle: 12 rounds per second (weapon_stats_table.md).
     FireCooldown = 1.0f / 12.0f;
+    ++ShotsFired;
 
     const FVector Start = CommanderCamera ? CommanderCamera->GetComponentLocation() : GetActorLocation();
     const FVector End = Start + GetActorForwardVector() * 10000.0f;
@@ -202,6 +203,7 @@ void ACommanderCharacter::FireOnce()
         // Combat loop v1: hits on an enemy deal weapon damage.
         if (ACommanderEnemy* Enemy = Cast<ACommanderEnemy>(Hit.GetActor()))
         {
+            ++HitsLanded;
             Enemy->TakeEnemyDamage(12.0f, this);
         }
     }
