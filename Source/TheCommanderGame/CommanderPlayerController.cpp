@@ -206,7 +206,7 @@ void ACommanderPlayerController::BotTick()
         {
             const float TargetYaw = ToTarget.Rotation().Yaw;
             SetControlRotation(FRotator(0.0f, TargetYaw, 0.0f));
-            SetActorRotation(FRotator(0.0f, TargetYaw, 0.0f));
+            MyPawn->SetActorRotation(FRotator(0.0f, TargetYaw, 0.0f));
         }
         MyChar->FireOnce();
     }
