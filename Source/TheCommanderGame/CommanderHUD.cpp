@@ -1,6 +1,5 @@
 #include "CommanderHUD.h"
 
-#include "Canvas.h"
 #include "CommanderCharacter.h"
 #include "CommanderGameMode.h"
 #include "CommanderHealthComponent.h"

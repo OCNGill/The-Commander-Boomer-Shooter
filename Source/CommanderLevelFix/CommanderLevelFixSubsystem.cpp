@@ -409,9 +409,9 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				ASkyLight::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, Params);
 			if (SkyLight)
 			{
-				SkyLight->SetMobility(EComponentMobility::Movable);
 				if (USkyLightComponent* LC = SkyLight->GetLightComponent())
 				{
+					LC->SetMobility(EComponentMobility::Movable);
 					LC->SetRealTimeCapture(true);
 				}
 				++Fixed;
@@ -427,9 +427,9 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				AExponentialHeightFog::StaticClass(), FVector(0.0f, 0.0f, 200.0f), FRotator::ZeroRotator, Params);
 			if (Fog)
 			{
-				Fog->SetMobility(EComponentMobility::Movable);
 				if (UExponentialHeightFogComponent* FC = Fog->FindComponentByClass<UExponentialHeightFogComponent>())
 				{
+					FC->SetMobility(EComponentMobility::Movable);
 					// Subtle depth cue only - thin fog, cool inscattering, bounded opacity.
 					FC->SetFogDensity(0.012f);
 					FC->SetFogHeightFalloff(0.16f);
