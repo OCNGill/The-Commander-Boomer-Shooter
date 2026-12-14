@@ -3,12 +3,14 @@
 #include "CommanderLevelFix.h"
 #include "CommanderLevelFixValues.h"
 
+#include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/ActorComponent.h"
+#include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/SkyLight.h"
 #include "Engine/StaticMeshActor.h"
@@ -413,6 +415,10 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				{
 					LC->SetMobility(EComponentMobility::Movable);
 					LC->SetRealTimeCapture(true);
+					// Round-008 evidence: skylight at full default doubled the ambient
+					// on already-blown walls. Half-strength fill keeps the sky tint
+					// without washing the arena out.
+					LC->SetIntensity(0.55f);
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky light added (real-time capture)"));
@@ -431,13 +437,43 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				{
 					FC->SetMobility(EComponentMobility::Movable);
 					// Subtle depth cue only - thin fog, cool inscattering, bounded opacity.
+					// Round-008: 0.25 max opacity hazed the whole wall; 0.15 keeps the
+					// depth read without the milk.
 					FC->SetFogDensity(0.012f);
 					FC->SetFogHeightFalloff(0.16f);
-					FC->SetFogMaxOpacity(0.25f);
+					FC->SetFogMaxOpacity(0.15f);
 					FC->SetFogInscatteringColor(FLinearColor(0.45f, 0.52f, 0.62f));
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Exponential height fog added"));
+			}
+		}
+
+		// ------------------------------------------------------------------
+		// 7. Tame the frozen map's key light.
+		//
+		// Rounds 006-008: the white BasicShapes blow out under the map's own
+		// directional light even before the new sky ambient. Scale every
+		// directional light down 30% and LOG the numbers so the next round
+		// re-tunes from evidence instead of guesswork. Auto-exposure rebalances
+		// the midtones; what we buy back is highlight detail.
+		// ------------------------------------------------------------------
+		for (TActorIterator<ADirectionalLight> It(World); It; ++It)
+		{
+			ADirectionalLight* Dir = *It;
+			if (Dir == nullptr || Dir->HasTag(TEXT("CommanderDimmed")))
+			{
+				continue;  // already scaled in a previous ApplyFixes pass - never double-dim
+			}
+			if (UDirectionalLightComponent* DC = Dir->GetComponent())
+			{
+				const float Old = DC->Intensity;
+				DC->SetIntensity(Old * 0.7f);
+				Dir->SetTag(TEXT("CommanderDimmed"));
+				++Fixed;
+				UE_LOG(LogCommanderLevelFix, Log,
+					TEXT("Directional light %s intensity %.2f -> %.2f"),
+					*Dir->GetName(), Old, DC->Intensity);
 			}
 		}
 	}
