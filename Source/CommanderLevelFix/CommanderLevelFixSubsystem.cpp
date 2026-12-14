@@ -458,10 +458,15 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 		// re-tunes from evidence instead of guesswork. Auto-exposure rebalances
 		// the midtones; what we buy back is highlight detail.
 		// ------------------------------------------------------------------
-		for (TActorIterator<ADirectionalLight> It(World); It; ++It)
+		for (TActorIterator<ADirectionalLight> It(&World); It; ++It)
 		{
 			ADirectionalLight* Dir = *It;
-			if (Dir == nullptr || Dir->HasTag(TEXT("CommanderDimmed")))
+			if (Dir == nullptr)
+			{
+				continue;
+			}
+			const FString DirName = Dir->GetName();
+			if (DirName.EndsWith(TEXT("_CmdrDimmed")))
 			{
 				continue;  // already scaled in a previous ApplyFixes pass - never double-dim
 			}
@@ -469,11 +474,11 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 			{
 				const float Old = DC->Intensity;
 				DC->SetIntensity(Old * 0.7f);
-				Dir->SetTag(TEXT("CommanderDimmed"));
+				Dir->Rename(*FString::Printf(TEXT("%s_CmdrDimmed"), *DirName), nullptr, REN_DontCreateRedirectors);
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log,
 					TEXT("Directional light %s intensity %.2f -> %.2f"),
-					*Dir->GetName(), Old, DC->Intensity);
+					*DirName, Old, DC->Intensity);
 			}
 		}
 	}
