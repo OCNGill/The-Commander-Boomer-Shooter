@@ -3,6 +3,7 @@
 #include "CommanderCharacter.h"
 #include "CommanderEnemy.h"
 #include "CommanderGameMode.h"
+#include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -216,6 +217,32 @@ void ACommanderPlayerController::BotTick()
             SetControlRotation(ToTarget.Rotation());
         }
         MyChar->FireOnce();
+    }
+
+    // Bestiary screenshot capture (LOOKS job): opening wide shot at t=3s,
+    // then one framed shot per 4s while the nearest enemy is in frame
+    // (<=1400uu). The driver scans MAIN for fresh PNGs after the run.
+    BotShotCooldown -= 0.25f;
+    if (BotShotCount < 8)
+    {
+        const bool OpeningShot = !bBotShotOpeningDone && BotElapsed >= 3.0f;
+        const bool FramedShot = BotShotCooldown <= 0.0f && Nearest != nullptr
+            && BestDistSq <= 1400.0f * 1400.0f;
+        if (OpeningShot || FramedShot)
+        {
+            if (GEngine && GEngine->GameViewport)
+            {
+                GEngine->GameViewport->ConsoleCommand(TEXT("HighResShot 1280x720"));
+            }
+            BotShotCount++;
+            BotShotCooldown = 4.0f;
+            bBotShotOpeningDone = true;
+            UE_LOG(LogCommander, Display, TEXT("BOT SHOT: elapsed=%.1fs target=%s dist=%.0f count=%d"),
+                BotElapsed,
+                Nearest ? *Nearest->GetName() : TEXT("level"),
+                Nearest ? FMath::Sqrt(BestDistSq) : -1.0f,
+                BotShotCount);
+        }
     }
 
     // Strafe periodically (every ~4s for 0.5s) - movement while firing.

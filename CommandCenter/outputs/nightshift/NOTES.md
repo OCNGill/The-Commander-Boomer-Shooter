@@ -56,3 +56,4 @@ Rules:
 | 002 | 2026-12-13 18:40 | shots=52 hits=0 kills=3 wave=0 | FIRE-HIT LINK BROKEN - shots land nowhere; trace channel/aim; TOP BUG |
 | 003 | 2026-12-13 18:49 | shots=46 hits=38 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived |
 | 004 | 2026-12-13 18:54 | shots=46 hits=37 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived |
+| 005 | 2026-12-14 07:20 | shots=43 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived |

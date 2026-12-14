@@ -31,6 +31,8 @@ MAIN = "GillsystemsMain@10.0.0.164"
 MAIN_REPO = r"C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter"
 MAIN_BOT_PS1 = MAIN_REPO + r"\Tools\ue\bot_playtest.ps1"
 MAIN_BOT_LOG = r"C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/_bot_run.log"
+MAIN_RETRIEVE_PS1 = MAIN_REPO + r"\Tools\ue\retrieve_shots.ps1"
+MAIN_RETRIEVE_PS1_SCP = "C:/Users/steph/source/repos/OCNGill/The_Commander_Boomer_Shooter/Tools/ue/retrieve_shots.ps1"
 BOT_SECONDS = 90
 LAUNCHERS = ["Steam.exe", "Upc.exe", "EpicGamesLauncher.exe", "EADesktop.exe",
              "Battle.net.exe", "RiotClientServices.exe", "TheCommanderGame.exe"]
@@ -95,6 +97,7 @@ def parse_log(text):
     ev["fsr"] = bool(re.search(r"FSR", text))
     ev["errors"] = len(re.findall(r"Error:", text))
     ev["bot_heartbeats"] = len(re.findall(r"BOT: elapsed", text))
+    ev["bot_shot_markers"] = len(re.findall(r"BOT SHOT:", text))
     return ev
 
 
@@ -113,6 +116,37 @@ def verdict(ev):
     if ev.get("lost") or ev.get("player_death"):
         return f"FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave {ev.get('wave')}, {ev.get('elapsed')}s survived"
     return f"FIRE->KILL PROVEN - kills={kills}, run ended without win/lose (elapsed {ev.get('elapsed')}s)"
+
+
+def retrieve_shots(nnn):
+    """Pull fresh in-engine screenshots (HighResShot PNGs) from MAIN into
+    round_NNN_shots/. Deterministic: ship the scanner, list PNGs newer than
+    the run window, scp them back. Returns count pulled (0 = none found,
+    -1 = scanner missing locally; markers vs pulled is the diagnosis)."""
+    ps1_local = REPO / "Tools" / "ue" / "retrieve_shots.ps1"
+    if not ps1_local.exists():
+        return -1
+    p = subprocess.run(["scp", "-o", "BatchMode=yes", str(ps1_local), f"{MAIN}:{MAIN_RETRIEVE_PS1_SCP}"],
+                       capture_output=True, timeout=60)
+    if p.returncode != 0:
+        return -1
+    rc, out, err = ssh(
+        f'powershell -ExecutionPolicy Bypass -File "{MAIN_RETRIEVE_PS1}" -SinceMinutes 10', timeout=120)
+    if rc != 0:
+        return -1
+    paths = [l.strip() for l in out.splitlines() if l.strip().lower().endswith(".png")]
+    if not paths:
+        return 0
+    dest = OUT / f"round_{nnn:03d}_shots"
+    dest.mkdir(parents=True, exist_ok=True)
+    pulled = 0
+    for i, rp in enumerate(paths, 1):
+        local = dest / f"shot_{i:02d}.png"
+        r = subprocess.run(["scp", "-o", "BatchMode=yes", f"{MAIN}:{rp.replace(chr(92), '/')}", str(local)],
+                           capture_output=True, timeout=60)
+        if r.returncode == 0 and local.exists():
+            pulled += 1
+    return pulled
 
 
 def write_report(nnn, ev, raw_path):
@@ -143,6 +177,8 @@ def write_report(nnn, ev, raw_path):
         f"| FSR engaged | {ev.get('fsr', '?')} |",
         f"| Log errors | {ev.get('errors', '?')} |",
         f"| Bot heartbeats | {ev.get('bot_heartbeats', '?')} |",
+        f"| BOT SHOT markers | {ev.get('bot_shot_markers', '?')} |",
+        f"| Screenshots pulled | {ev.get('shots_retrieved', '?')} |",
         "",
         "## Verdict",
         "",
@@ -218,6 +254,8 @@ def main():
 
     text = raw.read_text(encoding="utf-8", errors="replace")
     ev = parse_log(text)
+    # LOOKS-job evidence: pull fresh in-engine screenshots (if the run fired any).
+    ev["shots_retrieved"] = retrieve_shots(nnn) if ev.get("bot_shot_markers", 0) > 0 else 0
     report, v, now = write_report(nnn, ev, raw.name)
     append_notes_and_ledger(nnn, ev, report, v, now)
     print(f"ROUND {nnn:03d} COMPLETE: {report}")

@@ -91,4 +91,12 @@ protected:
     FVector BotStrafeDir = FVector::ZeroVector;
     float BotStrafeTimeLeft = 0.0f;
     float BotStrafeCooldown = 2.0f;
+
+    // --- bestiary screenshot capture (LOOKS job, round 006+) ---
+    // One opening wide shot at t=3s, then a framed shot every 4s while the
+    // nearest LIVE enemy is within 1400uu. HighResShot PNGs are scanned and
+    // pulled back by Tools/ue/nightshift_run.py after the run.
+    int32 BotShotCount = 0;
+    float BotShotCooldown = 4.0f;
+    bool bBotShotOpeningDone = false;
 };
