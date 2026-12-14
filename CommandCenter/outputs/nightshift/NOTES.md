@@ -78,6 +78,61 @@ time the game was ever SEEN from inside. The Ebert zero-trust passes on
   Content/Enemies/BESTIARY next to the BESTIARY_* set — IP-name trace, now
   cooked into the pak by the directory rule. Delete after round 007 verifies.
 
+## ROUNDS 008-009 — LOOKS PASS LANDED (2026-12-14)
+
+- **Round 008** (87/69/15 kills, wave 3, 27.5s — best run yet): log-proven sky dome +
+  real-time skylight + height fog (16 level fixes, was 12). Canvas HUD live in-engine:
+  crosshair, health bar, WAVE/KILLS text. Ebert: VC 4/10, **FI 2 -> 5**. Creature reads
+  as a shadow-silhouette on the lit wall — atmospheric but placeholder-grade.
+- **Round 009** (56/44/8, wave 1, 17.8s): exposure tune verified — key light logged at
+  **10.00 -> 7.00**, skylight 0.55, fog 0.15. Walls/floor no longer clipped; tonal range
+  restored. Residual blow: foreground white geometry only. VC 4/10 FI 5/10 held.
+- **Ceiling analysis:** what caps the score now is ART DIRECTION, not lighting — greybox
+  walls, placeholder props, low-detail creature read at distance.
+- **Next vector:** the meshes in UE are the **Oct-21 generation** (out_bestiary_new), but
+  the **Dec-3 v4 generation** (out_bestiary_v4, built by the current bestiary_build.py:
+  asymmetric shoulders, unequal deltoids, panel seams, AgX-era specs) was never imported.
+  Re-import v4 via BESTIARY_FBX_DIR override (designed path, no file edits), repackage,
+  round 010 re-score. Render-level art pass (chitin darkening, shin clip) queued after.
+- **Compile-drift lesson:** the editor target can pass while the GAME target fails —
+  ADirectionalLight::GetComponent() is WITH_EDITOR-only. Gate now builds the GAME target.
+
+## HANDOFF — STATE AT SESSION END (2026-12-14, lane b16104)
+
+**Verified live (packaged build, pkg14 PASS, round 010, 0 errors):**
+- Combat loop: spawn -> chase -> attack -> damage -> death -> lose-state, log-proven every round.
+- Bestiary visible in-engine (cook fix 8f95a6c: DirectoriesToAlwaysCook /Game/Enemies+/Game/Weapons).
+- Canvas HUD live: crosshair, health bar, WAVE/KILLS, win/lose banner (278d45a).
+- Sky dome + real-time skylight + height fog + exposure tune (key light 10->7 LOGGED, skylight 0.55, fog 0.15).
+- Ebert trajectory: FI 2 -> 5, VC 3 -> 4. Residual ceiling = ART DIRECTION, not lighting.
+- v4 bestiary uassets COMMITTED (ef82cfa from MAIN; they were NEVER in git before — working-tree-only).
+
+**Next jobs, fixed order:**
+1. LOOKS: creature material pass. In-engine the FBX-authored materials are FLAT (procedural
+   Blender nodes do not convert). Lever: darken Graytide chitin spec in bestiary_build.py
+   (0.34,0.36,0.40) -> ~(0.24,0.26,0.30), rebuild FBX on MAIN Blender (F:\blender-4.2.23-windows-x64),
+   re-import (BESTIARY_FBX_DIR env override + reimport_v4.bat pattern), repackage, re-score.
+   Also: UE-side M_BESTIARY_Chitin normal/roughness detail if flat still reads placeholder.
+2. LOOKS: arena art direction — greybox walls/floor are the biggest VC drag (round-009 read).
+3. BUGS/content: WIN state never exercised — bot dies wave 1-2 every round. Options: bot
+   accuracy/health tuning for a win run, or a -CommanderWinTest instrumentation flag.
+4. CLEANUP: 40 XCOM_* legacy uassets (IP trace) still tracked — VERIFY no map reference before
+   deleting (map is frozen; deletion of a referenced mesh breaks it).
+5. LOW: PSO cache — -logpso records nothing, merge skips; game boots fine without it.
+
+**Process lessons baked this session:**
+- Compile gate must build the GAME target, not the editor: ADirectionalLight::GetComponent()
+  is WITH_EDITOR-only — editor passed, game failed. gate_package.bat now builds TheCommanderGame.
+- UWorld is a REFERENCE in ApplyFixesToWorld — TActorIterator needs &World.
+- HasTag/SetTag are not AActor members — dim marker is the _CmdrDimmed name suffix via Rename.
+- Blender out_* dirs are gitignored — v4 FBX had to be scp'd to MAIN before re-import.
+- UE import report fbx_dir field proves WHICH generation imported — always read it, not the env var.
+- .bat = CRLF written via Python; no inline chained cmd over ssh (write bat, scp, run, redirect).
+
+**Ops state:** crons 315d7b9039fc + 45b270041289 PAUSED (manual-fire only, Commander order).
+Model policy: Main/HTPC local only — no OpenRouter free. MAIN is Commander's gaming box —
+night lane self-skips when he games. Laptop = control plane, no batch.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
@@ -90,3 +145,4 @@ time the game was ever SEEN from inside. The Ebert zero-trust passes on
 | 007 | 2026-12-14 07:34 | shots=43 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived |
 | 008 | 2026-12-14 07:52 | shots=87 hits=69 kills=15 wave=2 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 2, 27.5s survived |
 | 009 | 2026-12-14 08:02 | shots=56 hits=44 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 17.8s survived |
+| 010 | 2026-12-14 08:10 | shots=42 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.2s survived |
