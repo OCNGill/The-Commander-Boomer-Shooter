@@ -3,9 +3,14 @@
 #include "CommanderLevelFix.h"
 #include "CommanderLevelFixValues.h"
 
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/ActorComponent.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/SkyLight.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -365,6 +370,74 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Keycard beacon column added on the pillar top"));
+			}
+		}
+		// ------------------------------------------------------------------
+		// 6. Sky dome, ambient fill, depth fog.
+		//
+		// Round 006/007 in-engine screenshots: the frozen map carries one
+		// soft light and no sky - the arena floats in a black void. Spawn
+		// the three actors that give it a sky dome, sky-tinted ambient fill
+		// and subtle depth fog. Same spawn pattern as the beacon; idempotent
+		// by FName. API names verified against the 5.8 engine headers.
+		// ------------------------------------------------------------------
+		if (!FindByName(World, TEXT("CommanderSkyAtmosphere")))
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Params.Name = TEXT("CommanderSkyAtmosphere");
+			AStaticMeshActor* Holder = World.SpawnActor<AStaticMeshActor>(
+				AStaticMeshActor::StaticClass(), FVector(0.0f, 0.0f, 600.0f), FRotator::ZeroRotator, Params);
+			if (Holder)
+			{
+				USkyAtmosphereComponent* Sky = NewObject<USkyAtmosphereComponent>(Holder, TEXT("CommanderSkyComp"));
+				if (Sky)
+				{
+					Sky->RegisterComponent();
+					Sky->AttachToComponent(Holder->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+					++Fixed;
+					UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky atmosphere dome added"));
+				}
+			}
+		}
+		if (!FindByName(World, TEXT("CommanderSkyLight")))
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Params.Name = TEXT("CommanderSkyLight");
+			ASkyLight* SkyLight = World.SpawnActor<ASkyLight>(
+				ASkyLight::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, Params);
+			if (SkyLight)
+			{
+				SkyLight->SetMobility(EComponentMobility::Movable);
+				if (USkyLightComponent* LC = SkyLight->GetLightComponent())
+				{
+					LC->SetRealTimeCapture(true);
+				}
+				++Fixed;
+				UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky light added (real-time capture)"));
+			}
+		}
+		if (!FindByName(World, TEXT("CommanderHeightFog")))
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Params.Name = TEXT("CommanderHeightFog");
+			AExponentialHeightFog* Fog = World.SpawnActor<AExponentialHeightFog>(
+				AExponentialHeightFog::StaticClass(), FVector(0.0f, 0.0f, 200.0f), FRotator::ZeroRotator, Params);
+			if (Fog)
+			{
+				Fog->SetMobility(EComponentMobility::Movable);
+				if (UExponentialHeightFogComponent* FC = Fog->FindComponentByClass<UExponentialHeightFogComponent>())
+				{
+					// Subtle depth cue only - thin fog, cool inscattering, bounded opacity.
+					FC->SetFogDensity(0.012f);
+					FC->SetFogHeightFalloff(0.16f);
+					FC->SetFogMaxOpacity(0.25f);
+					FC->SetFogInscatteringColor(FLinearColor(0.45f, 0.52f, 0.62f));
+				}
+				++Fixed;
+				UE_LOG(LogCommanderLevelFix, Log, TEXT("Exponential height fog added"));
 			}
 		}
 	}

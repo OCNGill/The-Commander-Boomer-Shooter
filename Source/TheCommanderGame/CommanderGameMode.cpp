@@ -5,6 +5,7 @@
 
 #include "CommanderCharacter.h"
 #include "CommanderEnemy.h"
+#include "CommanderHUD.h"
 #include "CommanderPlayerController.h"
 #include "CommanderHealthComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -28,6 +29,9 @@ ACommanderGameMode::ACommanderGameMode()
 {
     PlayerControllerClass = ACommanderPlayerController::StaticClass();
     DefaultPawnClass = ACommanderCharacter::StaticClass();
+    // Round 006/007 evidence: debug text is a log line, not a HUD. Real canvas
+    // HUD - crosshair, health, wave, win/lose banner.
+    HUDClass = ACommanderHUD::StaticClass();
 
     bStartPlayersAsSpectators = false;
 }
