@@ -6,6 +6,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
+#include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -29,23 +30,32 @@ void ACommanderHUD::DrawHUD()
     }
 
     APlayerController* PC = GetOwningPlayerController();
-    if (PC == nullptr)
+    if (PC == nullptr || PC->GetWorld() == nullptr)
     {
         return;
     }
 
-    const float CX = SizeX * 0.5f;
-    const float CY = SizeY * 0.5f;
+    // Screen size from the player controller (5.8 AHUD carries no SizeX/SizeY).
+    int32 ViewW = 0, ViewH = 0;
+    PC->GetViewportSize(ViewW, ViewH);
+    if (ViewW <= 0) { ViewW = static_cast<int32>(Canvas->ClipX); }
+    if (ViewH <= 0) { ViewH = static_cast<int32>(Canvas->ClipY); }
+    if (ViewW <= 0 || ViewH <= 0)
+    {
+        return;
+    }
+
+    const float CX = ViewW * 0.5f;
+    const float CY = ViewH * 0.5f;
 
     // ------------------------------------------------------------------
-    // Crosshair: four ticks + center dot, dark shadow pass then white.
+    // Crosshair: four ticks + center dot. Dark shadow pass, then white.
     // ------------------------------------------------------------------
     const float Gap = 5.0f;
     const float Len = 9.0f;
+    const float T = 2.0f;
     const FLinearColor Shadow(0.0f, 0.0f, 0.0f, 0.75f);
     const FLinearColor White(1.0f, 1.0f, 1.0f, 0.95f);
-    const float T = 2.0f;
-    // up / down / left / right, shadow at +1px then white
     const FVector2D Segments[4][2] = {
         { FVector2D(CX, CY - Gap - Len), FVector2D(CX, CY - Gap) },
         { FVector2D(CX, CY + Gap),       FVector2D(CX, CY + Gap + Len) },
@@ -54,16 +64,17 @@ void ACommanderHUD::DrawHUD()
     };
     for (const auto& Seg : Segments)
     {
-        Canvas->DrawLine(Seg[0] + FVector2D(1.0f, 1.0f), Seg[1] + FVector2D(1.0f), Shadow, T);
-        Canvas->DrawLine(Seg[0], Seg[1], White, T);
+        Canvas->K2_DrawLine(Seg[0] + FVector2D(1.0f, 1.0f), Seg[1] + FVector2D(1.0f), T, Shadow);
+        Canvas->K2_DrawLine(Seg[0], Seg[1], T, White);
     }
-    Canvas->DrawRect(CX - 1.5f + 1.0f, CY - 1.5f + 1.0f, 3.0f, 3.0f, Shadow);
-    Canvas->DrawRect(CX - 1.5f, CY - 1.5f, 3.0f, 3.0f, White);
+    Canvas->K2_DrawLine(FVector2D(CX - 1.0f, CY), FVector2D(CX + 1.0f, CY), 3.0f, Shadow);
+    Canvas->K2_DrawLine(FVector2D(CX, CY - 1.0f), FVector2D(CX, CY + 1.0f), 3.0f, Shadow);
 
     // ------------------------------------------------------------------
-    // Health bar, bottom-left: border, fill, numeric read.
+    // Health bar, bottom-left: dark backing band, colored fill band, number.
     // ------------------------------------------------------------------
-    const FVector BarPos(24.0f, SizeY - 56.0f);
+    const float BarX = 24.0f;
+    const float BarY = ViewH - 56.0f;
     const float BarW = 260.0f;
     const float BarH = 20.0f;
     float Health = -1.0f;
@@ -76,43 +87,51 @@ void ACommanderHUD::DrawHUD()
             MaxHealth = HC->MaxHealth;
         }
     }
-    Canvas->DrawRect(BarPos.X - 2.0f, BarPos.Y - 2.0f, BarW + 4.0f, BarH + 4.0f, FLinearColor(0.05f, 0.05f, 0.08f, 0.85f));
+    Canvas->K2_DrawLine(FVector2D(BarX, BarY), FVector2D(BarX + BarW, BarY), BarH + 4.0f,
+        FLinearColor(0.05f, 0.05f, 0.08f, 0.85f));
     const float Pct = (MaxHealth > 0.0f) ? FMath::Clamp(Health / MaxHealth, 0.0f, 1.0f) : 0.0f;
     const FLinearColor Fill = (Pct > 0.5f) ? FLinearColor(0.25f, 0.85f, 0.3f, 1.0f)
                             : (Pct > 0.25f) ? FLinearColor(0.95f, 0.8f, 0.15f, 1.0f)
                                             : FLinearColor(0.9f, 0.15f, 0.1f, 1.0f);
-    Canvas->DrawRect(BarPos.X, BarPos.Y, BarW * Pct, BarH, Fill);
+    if (Pct > 0.0f)
+    {
+        Canvas->K2_DrawLine(FVector2D(BarX, BarY), FVector2D(BarX + BarW * Pct, BarY), BarH, Fill);
+    }
     if (MaxHealth > 0.0f)
     {
-        Canvas->DrawText(FString::Printf(TEXT("%.0f / %.0f"), Health, MaxHealth),
-            BarPos.X + 8.0f, BarPos.Y + 2.0f, HudFont, 1.1f, FLinearColor::White);
+        Canvas->K2_DrawText(HudFont,
+            FString::Printf(TEXT("%.0f / %.0f"), Health, MaxHealth),
+            FVector2D(BarX + 8.0f, BarY - BarH * 0.5f - 6.0f),
+            FVector2D(1.1f, 1.1f), FLinearColor::White,
+            0.0f, FLinearColor(0.0f, 0.0f, 0.0f, 0.8f), FVector2D(1.0f, 1.0f));
     }
 
     // ------------------------------------------------------------------
     // Wave / kills, top-left.
     // ------------------------------------------------------------------
-    if (ACommanderGameMode* Mode = Cast<ACommanderGameMode>(PC->GetAuthGameMode()))
+    if (ACommanderGameMode* Mode = Cast<ACommanderGameMode>(PC->GetWorld()->GetAuthGameMode()))
     {
-        const FString WaveText = FString::Printf(TEXT("WAVE %d / 3    KILLS %d"),
-            FMath::Min(Mode->CurrentWave + 1, 3), Mode->TotalKills);
-        Canvas->DrawText(WaveText, 24.0f, 20.0f, HudFont, 1.3f, FLinearColor(1.0f, 0.85f, 0.4f, 1.0f));
+        Canvas->K2_DrawText(HudFont,
+            FString::Printf(TEXT("WAVE %d / 3    KILLS %d"),
+                FMath::Min(Mode->CurrentWave + 1, 3), Mode->TotalKills),
+            FVector2D(24.0f, 20.0f), FVector2D(1.3f, 1.3f),
+            FLinearColor(1.0f, 0.85f, 0.4f, 1.0f),
+            0.0f, FLinearColor(0.0f, 0.0f, 0.0f, 0.8f), FVector2D(1.0f, 1.0f));
 
         // ------------------------------------------------------------------
-        // Win / lose banner, centered.
+        // Win / lose banner, centered (bCentreX handles placement).
         // ------------------------------------------------------------------
         if (Mode->bWon || Mode->bLost)
         {
             const FLinearColor BannerColor = Mode->bWon
                 ? FLinearColor(0.3f, 1.0f, 0.45f, 1.0f)
                 : FLinearColor(1.0f, 0.2f, 0.15f, 1.0f);
-            const FString BannerText = Mode->bWon ? TEXT("ARENA CLEARED") : TEXT("YOU DIED");
-            const float Scale = 3.2f;
-            const FVector2D TextSize = Canvas->TextSize(BannerText, HudFont, Scale);
-            Canvas->DrawText(BannerText,
-                (SizeX - TextSize.X) * 0.5f + 2.0f, CY * 0.45f + 2.0f, HudFont, Scale,
-                FLinearColor(0.0f, 0.0f, 0.0f, 0.8f));
-            Canvas->DrawText(BannerText,
-                (SizeX - TextSize.X) * 0.5f, CY * 0.45f, HudFont, Scale, BannerColor);
+            Canvas->K2_DrawText(HudFont,
+                Mode->bWon ? TEXT("ARENA CLEARED") : TEXT("YOU DIED"),
+                FVector2D(ViewW * 0.5f, ViewH * 0.42f),
+                FVector2D(3.2f, 3.2f), BannerColor,
+                0.0f, FLinearColor(0.0f, 0.0f, 0.0f, 0.8f), FVector2D(2.0f, 2.0f),
+                /*bCentreX*/ true);
         }
     }
 }
