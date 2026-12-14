@@ -470,7 +470,7 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 			{
 				continue;  // already scaled in a previous ApplyFixes pass - never double-dim
 			}
-			if (UDirectionalLightComponent* DC = Dir->GetComponent())
+			if (UDirectionalLightComponent* DC = Dir->FindComponentByClass<UDirectionalLightComponent>())
 			{
 				const float Old = DC->Intensity;
 				DC->SetIntensity(Old * 0.7f);
