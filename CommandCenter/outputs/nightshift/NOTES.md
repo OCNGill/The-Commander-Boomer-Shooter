@@ -49,6 +49,35 @@ Rules:
 - **Wave 2/3 + WIN state never exercised** (bot died in wave 1 in the first
   evidence run). Win path is code-reviewed only.
 
+## ROUND 006 FINDINGS — THE BESTIARY WAS INVISIBLE (2026-12-14, LOOKS job)
+
+The screenshot-capture tooling fired 4 HighResShots and pulled them back — first
+time the game was ever SEEN from inside. The Ebert zero-trust passes on
+`round_006_shots/shot_01/02/04.png`:
+
+- **Enemies do not render.** At 138uu (shot_04) and 390uu (shot_02) there is no
+  Graytide silhouette, no glowing eyes, no creature — only graybox geometry and
+  floating orange pickup spheres. Visual Craft 1-2/10, First-Impression 1-2/10.
+- **Root cause proven, not guessed:** the BESTIARY_*.uasset files EXIST in
+  MAIN's Content (imported 12/13 05:44, 5/5 OK, tris 7308/5764/2184/5216/6252)
+  but `Saved/Cooked` contains ZERO BESTIARY assets and the package log never
+  mentions them. The cooker only follows references from cooked maps; enemies
+  are runtime-spawned from C++, never placed → dropped from the pak → every
+  FObjectFinder returns null → invisible enemies with live capsules.
+- **Fix:** `+DirectoriesToAlwaysCook=(Path="/Game/Enemies")` +
+  `(/Game/Weapons)` in DefaultGame.ini — commit `8f95a6c`, the same medicine
+  this file's BasicShapes note already proved for the identical failure class.
+- **Fresh Ebert read of the Blender render** (out_bestiary/BESTIARY_Graytide.png):
+  3.85/7 FAIL — blown-out lower legs, muddy weapon/hand cluster, primitive
+  segmentation, noise head texture, flat shadow decal. The meshes need a
+  materials/lighting pass BEFORE in-engine visibility means much. That is the
+  next LOOKS job after round 007 proves the meshes render at all.
+- **Also proven absent in-engine:** HUD/crosshair (none), skybox (black void),
+  hit feedback (none). All still on the board.
+- **Housekeeping flag:** stale XCOM_* uassets (28 files) sit in
+  Content/Enemies/BESTIARY next to the BESTIARY_* set — IP-name trace, now
+  cooked into the pak by the directory rule. Delete after round 007 verifies.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
@@ -57,3 +86,5 @@ Rules:
 | 003 | 2026-12-13 18:49 | shots=46 hits=38 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived |
 | 004 | 2026-12-13 18:54 | shots=46 hits=37 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived |
 | 005 | 2026-12-14 07:20 | shots=43 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived |
+| 006 | 2026-12-14 07:28 | shots=55 hits=43 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 17.5s survived |
+| 007 | 2026-12-14 07:34 | shots=43 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived |

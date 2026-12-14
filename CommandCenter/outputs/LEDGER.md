@@ -17,3 +17,5 @@ NIGHT-002 | nightshift | CommandCenter/outputs/nightshift/round_002_report.md | 
 NIGHT-003 | nightshift | CommandCenter/outputs/nightshift/round_003_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived | 2026-12-13T18:49:10.744699
 NIGHT-004 | nightshift | CommandCenter/outputs/nightshift/round_004_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 15.2s survived | 2026-12-13T18:54:18.471593
 NIGHT-005 | nightshift | CommandCenter/outputs/nightshift/round_005_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived | 2026-12-14T07:20:01.038110
+NIGHT-006 | nightshift | CommandCenter/outputs/nightshift/round_006_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 17.5s survived | 2026-12-14T07:28:00.170040
+NIGHT-007 | nightshift | CommandCenter/outputs/nightshift/round_007_report.md | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.5s survived | 2026-12-14T07:34:17.802814
