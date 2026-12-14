@@ -1,0 +1,1593 @@
+﻿Log file open, 12/14/26 07:52:19
+LogWindows: Failed to load 'aqProf.dll' (GetLastError=448)
+LogWindows: File 'aqProf.dll' does not exist
+LogProfilingDebugging: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+LogWindows: Failed to load 'VtuneApi.dll' (GetLastError=448)
+LogWindows: File 'VtuneApi.dll' does not exist
+LogWindows: Failed to load 'VtuneApi32e.dll' (GetLastError=448)
+LogWindows: File 'VtuneApi32e.dll' does not exist
+LogWindows: Custom abort handler registered for crash reporting.
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogCore: Display: UTS: The Unreal Trace Server binary is not available ('../../../Engine/Binaries/Win64/UnrealTraceServer.exe')
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56057345"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.1-56057345+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.1"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10251] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 9 5900X 12-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" -CommanderBotPlaytest=90 -windowed -ResX=1280 -ResY=720 -nosplash -unattended -nopause -log -abslog=C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\_bot_run.log""
+LogCsvProfiler: Display: Metadata set : loginid="889d38954b6e011bdaebff87c9f50518"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogPakFile: Initializing PakPlatformFile
+LogIoDispatcher: Display: Mounted container '../../../TheCommander/Content/Paks/global.utoc', Id='ffffffffffffffff', Order=0, Slot=0, Options=(None), Flags=(), HasSoftRefs=False
+LogPakFile: Display: Initialized I/O dispatcher file backend. Mounted the global container: ../../../TheCommander/Content/Paks/global.utoc
+LogPakFile: Display: Found Pak file ../../../TheCommander/Content/Paks/TheCommander-Windows.pak attempting to mount.
+LogPakFile: Display: Mounting pak file ../../../TheCommander/Content/Paks/TheCommander-Windows.pak.
+LogIoDispatcher: Display: Mounted container '../../../TheCommander/Content/Paks/TheCommander-Windows.utoc', Id='7bc699f5732bc444', Order=4, Slot=0, Options=(None), Flags=(Compressed|Indexed), HasSoftRefs=False
+LogFilePackageStore: Mounting container: Id=7bc699f5732bc444, Order=4, NumPackages=612
+LogPakFile: Display: Mounted IoStore container "../../../TheCommander/Content/Paks/TheCommander-Windows.utoc"
+LogPakFile: Display: Mounted Pak file '../../../TheCommander/Content/Paks/TheCommander-Windows.pak', mount point: '../../../'
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogStats: Stats thread started at 0.133322
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogICUInternationalization: OS requested locale 'en-US' is not supported. Using the OS requested language of 'en-US' as the locale.
+LogICUInternationalization: ICU TimeZone Detection - Raw Offset: -5:00, Platform Override: ''
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Windows-1B5375704EB29ABBFEF4FFA6438BAE5C
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../TheCommander/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogAudio: Display: Pre-Initializing Audio Device Manager...
+LogAudio: Display: AudioInfo: 'OPUS' Registered
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogAudio: Display: AudioInfo: 'OGG' Registered
+LogAudio: Display: AudioInfo: 'ADPCM' Registered
+LogAudio: Display: AudioInfo: 'PCM' Registered
+LogAudio: Display: AudioInfo: 'BINKA' Registered
+LogAudio: Display: AudioInfo: 'RADA' Registered
+LogAudio: Display: Audio Device Manager Pre-Initialized
+LogPluginManager: Mounting Project plugin DLSSMoviePipelineSupport
+LogAssetRegistry: Premade AssetRegistry loaded from '../../../TheCommander/AssetRegistry.bin'.
+LogPluginManager: Mounting Project plugin DLSS
+LogPluginManager: Mounting Project plugin FSR
+LogPluginManager: Mounting Project plugin NIS
+LogPluginManager: Mounting Project plugin StreamlineCore
+LogPluginManager: Mounting Project plugin StreamlineDLSSG
+LogPluginManager: Mounting Project plugin StreamlineNGXCommon
+LogPluginManager: Mounting Project plugin StreamlineReflex
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin AnimatorKit
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin EaseCurveTool
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin PhysicsControl
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin AudioInsightsRuntime
+LogPluginManager: Mounting Engine plugin AudioInsights
+LogPluginManager: Mounting Engine plugin AudioModulationInsights
+LogPluginManager: Mounting Engine plugin BaseMaterial
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin ChaosClothAsset
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OpenColorIO
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin ConcertMain
+LogPluginManager: Mounting Engine plugin ConcertSyncClient
+LogPluginManager: Mounting Engine plugin ConcertSyncCore
+LogPluginManager: Mounting Engine plugin ConcertSharedSlate
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin GPUReshape
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin FileSandbox
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin BlueprintMaterialTextureNodes
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ConsoleVariables
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin MaterialAssetWizard
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin Scribble
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin Buoyancy
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin ControlRigPhysics
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin EditorTRSGizmo
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin GizmoFramework
+LogPluginManager: Mounting Engine plugin GlobalConfigurationData
+LogPluginManager: Mounting Engine plugin InterchangeAxfAssets
+LogPluginManager: Mounting Engine plugin Landmass
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin MutableAssetUserData
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin Water
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin NiagaraPreviewContent
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MP4Utilities
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin TmvMedia
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin MovieRenderPipeline
+LogPluginManager: Mounting Engine plugin SequenceValidator
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin Mutable
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin PCG
+LogPluginManager: Mounting Engine plugin AutomatedPerfTestTools
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin SQLiteCore
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin ModelViewViewModel
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SkeletalMerging
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogConfig: Applying CVar settings from Section [/Script/FFXFSRSettings.FFXFSRSettings] File [Engine]
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogDLSSBlueprint: Loaded DLSS-SR plugin version 8.9.0-NGX310.9.16
+LogDLSSNGXVulkanRHIPreInit: FNGXVulkanRHIPreInitModule::StartupModule Enter
+LogRHI: Using Default RHI: D3D12
+LogRHI: Using Highest Feature Level of D3D12: SM6
+LogRHI: Loading RHI module D3D12RHI
+LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+LogD3D12RHI: Found D3D12 adapter 0: AMD Radeon RX 7900 XTX (VendorId: 1002, DeviceId: 744c, SubSysId: 79011eae, Revision: 00c8
+LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+LogD3D12RHI:   Adapter has 24516MB of dedicated video memory, 0MB of dedicated system memory, and 32676MB of shared system memory, 0 output[s], TileBased:false UMA:false CacheCoherentUMA:false GPU Upload Heaps:true
+LogD3D12RHI:   Driver Version: AMD Software: Adrenalin Edition 26.11.2 (internal:32.0.32029.2010, unified:32.0.32029.2010)
+LogD3D12RHI:      Driver Date: 11-18-2026
+LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 32676MB of shared system memory, 0 output[s], TileBased:false UMA:true CacheCoherentUMA:true GPU Upload Heaps:true
+LogD3D12RHI:   D3D10Warp Version: 10.0.26100.10248
+LogD3D12RHI: DirectX Agility SDK runtime found.
+LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+LogDLSSNGXVulkanRHIPreInit: GetSelectedDynamicRHIModuleName = D3D12RHI
+LogDLSSNGXVulkanRHIPreInit: VulkanRHI is not the active DynamicRHI; skipping of pregistering the required NGX DLSS Vulkan device and instance extensions via the VulkanRHIBridge
+LogDLSSNGXVulkanRHIPreInit: FNGXVulkanRHIPreInitModule::StartupModule Leave
+LogFSR: FSR Temporal Upscaling Module Started
+LogFFXFI: FFX Frame Interpolation Module Started
+LogStreamlineShaders: Loaded Streamline plugin version 8.9.0-SL2.14.16
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=448)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogNFORDenoise: NFORDenoise function starting up
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.15.0
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - CVarHttpReuseConnectionEnabled = true  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 251 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogInit: ExecutableName: TheCommanderGame.exe
+LogInit: Build: ++UE5+Release-5.8-CL-56057345
+LogInit: Platform=Windows
+LogInit: MachineId=889d38954b6e011bdaebff87c9f50518
+LogInit: DeviceId=
+LogInit: Engine Version: 5.8.1-56057345+++UE5+Release-5.8
+LogInit: Compatible Engine Version: 5.8.0-55116800+++UE5+Release-5.8
+LogInit: Net CL: 55116800
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10251] (), CPU: AMD Ryzen 9 5900X 12-Core Processor            , GPU: GenericGPUBrand
+LogInit: CPU Model ID: 19210, microcode revision: a20102b
+LogInit: Compiled (64-bit): Jul 23 2026 03:25:18
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.44.35228.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.8
+LogInit: Command Line:  -CommanderBotPlaytest=90 -windowed -ResX=1280 -ResY=720 -nosplash -unattended -nopause -log -abslog=C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\_bot_run.log
+LogInit: Base Directory: C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Binaries/Win64/
+LogInit: Allocator: Binned3
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 44
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 268
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 20
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 123
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 25
+LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 43
+LogDevObjectVersion:   Dev-PhysicsControl (E68A5C1A-42C3-CA0D-B014-41B228C1F2DD): 33
+LogDevObjectVersion:   Dev-RigPhysics (B7F3D285-4A1C-5E08-2D6B-9F71C50E8A14): 6
+LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 14
+LogDevObjectVersion:   FN-Main-InterchangePipeline (B69D2E47-E2A8-4003-BF77-18A492C4D899): 2
+LogDevObjectVersion:   Dev-Scribble (DC49359B-53C0-4DE7-9126-EA885E1C5D39): 0
+LogInit: Presizing for max 2097152 objects, including 1 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: true, Async Post Load: true, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:434][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:434][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.14-12.52.19:434][  0]LogConfig: Set CVar [[r.setres:1280x720]]
+[2026.12.14-12.52.19:434][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.14-12.52.19:434][  0]LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+[2026.12.14-12.52.19:434][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Substrate.RoughDiffuse:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Substrate.ShadingQuality:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Substrate.TileCoord8bits:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Substrate.Glints:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Substrate.ClosuresPerPixel:4]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Refraction.Blur:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.ShaderPipelineCache.Enabled:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.ShaderPipelineCache.ReportPSO:1]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.ShaderPipelineCache.BatchSize:50]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.ShaderPipelineCache.BatchTime:1.0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[r.DefaultFeature.Projector:0]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.DefaultFeature.Bloom:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.DefaultFeature.AmbientOcclusion:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.DefaultFeature.AutoExposure:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.DefaultFeature.MotionBlur:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.14-12.52.19:435][  0]LogConfig: Set CVar [[r.AllowGlobalClipPlane:0]]
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[r.AllowMultipleGamesOfType:0]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: CVar [[DefaultFeatureAntiAliasing:2]] deferred - dummy variable created
+[2026.12.14-12.52.19:435][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.14-12.52.19:436][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.14-12.52.19:436][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.14-12.52.19:436][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.14-12.52.19:436][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.14-12.52.19:436][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.14-12.52.19:436][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.14-12.52.19:437][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.14-12.52.19:437][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.14-12.52.19:437][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
+[2026.12.14-12.52.19:437][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="853"
+[2026.12.14-12.52.19:437][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="640"
+[2026.12.14-12.52.19:437][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.ShadowQuality:5]]
+[2026.12.14-12.52.19:437][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.14-12.52.19:438][  0]LogConsoleManager: Warning: Setting the console variable 'r.Shadow.MaxCSMResolution' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '2048'
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.MegaLights.NumSamplesPerPixel:4]]
+[2026.12.14-12.52.19:438][  0]LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.ScreenTraces.Quality:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.Allow:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.Spatial.UseHistorySpatialVariance:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:8]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:128]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.Lumen.FinalGatherMethod:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.AtlasSize:4096]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardTexelDensityScale:100]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMinResolution:2]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMaxResolution:512]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.14-12.52.19:439][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount:2]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.FoliageOcclusionStrength:.7]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.ShareRadianceCacheWithOpaque:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.SpatialFilter:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.GridResolution:24]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.HardwareRayTracing.HitLighting.Allowed:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.RayTracing.Geometry.SkeletalMeshes:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.MeshCardRepresentation.SkeletalMesh:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame:-1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:2]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.14-12.52.19:440][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.LUT.Shaper:0]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.LUT.Size:32]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.14-12.52.19:442][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.14-12.52.19:443][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:-1	; Allow fog separate composition when FSSS is enabled.]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Allowed:1]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[pcg.Quality:3]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.14-12.52.19:444][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.14-12.52.19:445][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.14-12.52.19:445][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.14-12.52.19:445][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.14-12.52.19:445][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.14-12.52.19:445][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.14-12.52.19:445][  0]LogInit: Selected Device Profile: [Windows]
+[2026.12.14-12.52.19:445][  0]LogHAL: Display: Platform has ~ 48 GB [51443834880 / 68719476736 / 48], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.14-12.52.19:445][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.14-12.52.19:445][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.14-12.52.19:445][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.14-12.52.19:445][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[WindowsApplication.UseWorkerThreadForRawInput:0]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[r.VSync:0]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[r.FidelityFX.FSR.Enabled:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[r.FidelityFX.FSR.RequestProvider:0]]
+[2026.12.14-12.52.19:445][  0]LogConfig: Set CVar [[r.TemporalAA.Upscaler:1]]
+[2026.12.14-12.52.19:445][  0]LogConfig: CVar [[r.XeFG.OverrideSwapChain:0]] deferred - dummy variable created
+[2026.12.14-12.52.19:445][  0]LogInit: Computer: GILLSYSTEMS-MAI
+[2026.12.14-12.52.19:445][  0]LogInit: User: GillsystemsMain
+[2026.12.14-12.52.19:445][  0]LogInit: CPU Page size=4096, Cores=12
+[2026.12.14-12.52.19:445][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.14-12.52.19:445][  0]LogInit: Gaming Handheld Device: 0
+[2026.12.14-12.52.19:445][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.14-12.52.19:445][  0]LogMemory: Memory total: Physical=47.9GB (48GB approx) Virtual=119.9GB
+[2026.12.14-12.52.19:445][  0]LogMemory: Platform Memory Stats for Windows
+[2026.12.14-12.52.19:445][  0]LogMemory: Process Physical Memory: 248.33 MB used, 248.33 MB peak
+[2026.12.14-12.52.19:445][  0]LogMemory: Process Virtual Memory: 194.87 MB used, 194.87 MB peak
+[2026.12.14-12.52.19:446][  0]LogMemory: Physical Memory: 36380.20 MB used,  12680.46 MB free, 49060.66 MB total
+[2026.12.14-12.52.19:446][  0]LogMemory: Virtual Memory: 57813.19 MB used,  64975.47 MB free, 122788.66 MB total
+[2026.12.14-12.52.19:446][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.14-12.52.19:447][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.14-12.52.19:447][  0]LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
+[2026.12.14-12.52.19:447][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.14-12.52.19:447][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.14-12.52.19:448][  0]LogInit: Using OS detected language (en-US).
+[2026.12.14-12.52.19:448][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.14-12.52.19:448][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.14-12.52.19:491][  0]LogWindowsTouchpad: Display: CacheForceMaxTouchpadSensitivityMode SetMaxTouchpadSensitivity
+[2026.12.14-12.52.19:492][  0]LogInputDeviceRegistry: RegisterDevice: DeviceId=0 InputDeviceName=WindowsApplication HardwareDeviceIdentifier=KBM (changed=true)
+[2026.12.14-12.52.19:494][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.14-12.52.19:495][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.14-12.52.19:495][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.14-12.52.19:510][  0]LogInit: Running DelayedAutoRegister Phase PreRHIInit
+[2026.12.14-12.52.19:510][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.14-12.52.19:510][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.12.14-12.52.19:510][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.14-12.52.19:510][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.12.14-12.52.19:510][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.12.14-12.52.19:524][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.12.14-12.52.19:524][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.12.14-12.52.19:534][  0]LogD3D12RHI: AMD asicFamily=0
+[2026.12.14-12.52.19:534][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
+	- TDR settings OK - Level: Recover, Delay: 2, DdiDelay: 5
+[2026.12.14-12.52.19:534][  0]LogWindows: Attached monitors:
+[2026.12.14-12.52.19:534][  0]LogWindows:     resolution: 1024x768, work area: (0, 0) -> (1024, 768), device: 'WinDisc' [PRIMARY]
+[2026.12.14-12.52.19:535][  0]LogWindows: Found 1 attached monitors.
+[2026.12.14-12.52.19:535][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.14-12.52.19:535][  0]LogRHI: RHI Adapter Info:
+[2026.12.14-12.52.19:535][  0]LogRHI:             Name: AMD Radeon RX 7900 XTX
+[2026.12.14-12.52.19:535][  0]LogRHI:   Driver Version: AMD Software: Adrenalin Edition 26.11.2 (internal:32.0.32029.2010, unified:32.0.32029.2010)
+[2026.12.14-12.52.19:535][  0]LogRHI:      Driver Date: 11-18-2026
+[2026.12.14-12.52.19:535][  0]LogRHI: Performing driver check for denylisted drivers.
+[2026.12.14-12.52.19:535][  0]LogD3D12RHI:     GPU DeviceId: 0x744c (for the marketing name, search the web for "GPU Device Id")
+[2026.12.14-12.52.19:535][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.14-12.52.19:535][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.14-12.52.19:605][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Bindless is supported. MaxNonSamplerDescriptors: 33554432, MaxSamplerDescriptors: 4096
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Stencil ref from pixel shader is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=64).
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI:      Legacy Barriers Present in Build: Yes
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI:    Enhanced Barriers Present in Build: Yes
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI:      Enhanced Barriers Driver Support: Yes
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Preferred Barrier Implementation Type: Legacy
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI:         Chosen Barrier Implementation: D3D12LegacyBarriers
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Work Graphs are supported
+[2026.12.14-12.52.19:606][  0]LogD3D12RHI: Bindless is enabled (Configuration=RayTracing). Initializing allocators with 32768 Resource and 2048 Sampler descriptors
+[2026.12.14-12.52.19:621][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2BCCF2C00)
+[2026.12.14-12.52.19:621][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2BCCF2EC0)
+[2026.12.14-12.52.19:622][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF2BCCF3180)
+[2026.12.14-12.52.19:622][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.14-12.52.19:622][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.14-12.52.19:623][  0]LogD3D12RHI: AMD hit token extension is not supported
+[2026.12.14-12.52.19:623][  0]LogRHI: Texture pool is 13175 MB (70% of 18821 MB)
+[2026.12.14-12.52.19:623][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.14-12.52.19:623][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.14-12.52.19:632][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.14-12.52.19:633][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : gpu="AMD Radeon RX 7900 XTX"
+[2026.12.14-12.52.19:633][  0]LogCsvProfiler: Display: Metadata set : gpudriver="AMD Software: Adrenalin Edition 26.11.2"
+[2026.12.14-12.52.19:633][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.14-12.52.19:637][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.14-12.52.19:637][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 8236 unique shaders.
+[2026.12.14-12.52.19:637][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library Global
+[2026.12.14-12.52.19:637][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library, components 1
+[2026.12.14-12.52.19:638][  0]LogTemp: Display: Clearing the OS Cache
+[2026.12.14-12.52.19:638][  0]LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM6 (49)
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+[2026.12.14-12.52.19:657][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.14-12.52.19:658][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+[2026.12.14-12.52.19:658][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+[2026.12.14-12.52.19:658][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+[2026.12.14-12.52.19:658][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.14-12.52.19:658][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.14-12.52.19:667][  0]LogSlate: Using FreeType 2.14.1
+[2026.12.14-12.52.19:667][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.14-12.52.19:675][  0]LogStreamlineRHI: FStreamlineRHIModule::StartupModule Enter
+[2026.12.14-12.52.19:675][  0]LogObj: Display: Attempting to load config data for Default__StreamlineSettings before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.14-12.52.19:675][  0]LogStreamlineRHI: Setting bLoadDebugOverlay         to 0 default. See -sl{no}debugoverlay command line or project and project user settings
+[2026.12.14-12.52.19:675][  0]LogStreamlineRHI: Using Streamline production binaries from ../../../TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64/. Can be overridden via -slbinaries={production,development,debug,<path>} command line switches for non-shipping builds
+[2026.12.14-12.52.19:675][  0]LogStreamlineRHI: loading core Streamline functions from Streamline interposer at ../../../TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64/sl.interposer.dll
+[2026.12.14-12.52.19:695][  0]LogStreamlineRHI: File '..\..\..\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\sl.interposer.dll' is signed by NVIDIA and the signature was verified.
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: SLInterPoserLibrary = 00007FF9CE170000
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slInit = 00007FF9CE176D40
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slShutdown = 00007FF9CE177100
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slIsFeatureSupported = 00007FF9CE178A70
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slIsFeatureLoaded = 00007FF9CE1773B0
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slSetFeatureLoaded = 00007FF9CE177400
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slEvaluateFeature = 00007FF9CE177BD0
+[2026.12.14-12.52.19:696][  0]LogStreamlineRHI: slAllocateResources = 00007FF9CE177950
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slFreeResources = 00007FF9CE177AA0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slSetTag = 00007FF9CE177500
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slSetTagForFrame = 00007FF9CE1777B0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slGetFeatureRequirements = 00007FF9CE17A1F0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slGetFeatureVersion = 00007FF9CE179C70
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slUpgradeInterface = 00007FF9CE178120
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slSetConstants = 00007FF9CE1778F0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slGetNativeInterface = 00007FF9CE177EA0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slGetFeatureFunction = 00007FF9CE17B870
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slGetNewFrameToken = 00007FF9CE17BA10
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: slSetD3DDevice = 00007FF9CE177CE0
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: PlatformCreateStreamlineRHI Enter
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: GDynamicRHIName AMD D3D12
+[2026.12.14-12.52.19:697][  0]LogStreamlineD3D12RHI: FStreamlineD3D12RHIModule::StartupModule Enter
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Loading Streamline Reflex since the corresponding cvar r.Streamline.Load.Reflex is set to true
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Skipping loading Streamline DeepDVC since the corresponding UE StreamlineDeepDVC plugin is not enabled
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Loading Streamline DLSS-FG since the corresponding cvar r.Streamline.Load.DLSSG is set to true
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: DLSS plugin enabled, adding DLSS plugin binary search paths to Streamline init paths
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA Streamline interposer plugin sl.interposer.dll found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA NGX DLSS binary nvngx_dlss.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA Streamline interposer plugin sl.interposer.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Binaries/ThirdParty/NVIDIA/NGX/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA NGX DLSS binary nvngx_dlss.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Binaries/ThirdParty/NVIDIA/NGX/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA Streamline interposer plugin sl.interposer.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Binaries/Win64/Binaries/ThirdParty/NVIDIA/NGX/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA NGX DLSS binary nvngx_dlss.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Binaries/Win64/Binaries/ThirdParty/NVIDIA/NGX/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA Streamline interposer plugin sl.interposer.dll not found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Plugins/DLSS/Binaries/ThirdParty/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: NVIDIA NGX DLSS binary nvngx_dlss.dll found in search path C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Plugins/DLSS/Binaries/ThirdParty/Win64
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Setting bLoadDebugOverlay         to 0 default. See -sl{no}debugoverlay command line or project and project user settings
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Setting bAllowOTAUpdate           to 1 default. See -sl{no}ota command line or project and project user settings
+[2026.12.14-12.52.19:697][  0]LogStreamlineRHI: Setting bUseSlSetTag              to 0 default. See -sl{no}settag command line or project and project user settings
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: Initializing Streamline
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: sl::Preferences::logLevel    = 1. Can be overridden via -slloglevel={0,1,2} command line switches
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: sl::Preferences::showConsole = 0. Can be overridden via -sllogconsole={0,1} command line switches
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: sl::Preferences::flags       = 0xcd PreferenceFlags::eUseFrameBasedResourceTagging|PreferenceFlags::eLoadDownloadedPlugins|PreferenceFlags::eAllowOTA|PreferenceFlags::eUseManualHooking|PreferenceFlags::eDisableCLStateTracking
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: sl::Preferences::featuresToLoad = {kFeatureReflex (3), kFeatureDLSS_G (1000)}. Feature loading can be overridden on the command line and console variables:
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: command line -sl{no}reflex, -sl{no}dlssg -sl{no}debugoverlay (non-shipping)
+[2026.12.14-12.52.19:699][  0]LogStreamlineRHI: console/config r.Streamline.Load.Reflex, r.Streamline.Load.DLSSG
+[2026.12.14-12.52.19:699][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:000ms:544us]pluginManager.cpp:430[setHostSDKVersion] Streamline v2.14.16.b742680bf - built on Wed Sep 30 11:45:07 2026 - host SDK v2.14.16
+[2026.12.14-12.52.19:699][  0]LogStreamlineAPI: Warning: [07-52-19][streamline][warn][tid:20624][0s:001ms:391us]ota.cpp:743[readServerManifest] Failed to open manifest file at: C:\ProgramData\NVIDIA/NGX/models/nvngx_config.txt
+[2026.12.14-12.52.19:699][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:001ms:945us]pluginManager.cpp:545[findPlugins] Looking for plugins in C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64 ...
+[2026.12.14-12.52.19:700][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:002ms:478us]pluginManager.cpp:1030[loadPlugins] Searching for OTA'd plugins...
+[2026.12.14-12.52.19:700][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:002ms:993us]pluginManager.cpp:1033[loadPlugins] Unable to find all requested plugins in OTA cache, OTA'd plugins will not be loaded!
+[2026.12.14-12.52.19:703][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:006ms:855us]plugin.cpp:94[isAppDenylisted] Plugin path: C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\Win64\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\
+[2026.12.14-12.52.19:704][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:007ms:287us]plugin.cpp:110[isAppDenylisted] Plugin is not from OTA - denylist does not apply
+[2026.12.14-12.52.19:705][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:007ms:703us]commonInterface.cpp:165[getSystemCaps] Enumerating up to 8 adapters but only one of them can be used to create a device - no mGPU support in this SDK
+[2026.12.14-12.52.19:705][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:008ms:178us]commonEntry.cpp:2045[getOSVersionAndUpdateTimerResolution] Changed high resolution timer resolution to 5000 [100 ns units].
+[2026.12.14-12.52.19:705][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:008ms:571us]commonEntry.cpp:2124[updateEmbeddedJSON] Detected Windows OS version 10.0.26300
+[2026.12.14-12.52.19:706][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:008ms:988us]pluginManager.cpp:907[mapPlugins] Loaded plugin 'sl.common' - version 2.14.16.b742680bf PRODUCTION - id 4294967295 - priority 0 - adapter mask 0x1 - interposer 'no'
+[2026.12.14-12.52.19:709][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:011ms:803us]plugin.cpp:94[isAppDenylisted] Plugin path: C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\Win64\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\
+[2026.12.14-12.52.19:710][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:012ms:226us]plugin.cpp:110[isAppDenylisted] Plugin is not from OTA - denylist does not apply
+[2026.12.14-12.52.19:710][  0]LogStreamlineAPI: Warning: [07-52-19][streamline][warn][tid:20624][0s:012ms:650us]pluginManager.cpp:797[mapPlugins] Ignoring plugin 'sl.deepdvc' since it is was not requested by the host
+[2026.12.14-12.52.19:714][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:016ms:560us]plugin.cpp:94[isAppDenylisted] Plugin path: C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\Win64\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\
+[2026.12.14-12.52.19:714][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:016ms:983us]plugin.cpp:110[isAppDenylisted] Plugin is not from OTA - denylist does not apply
+[2026.12.14-12.52.19:715][  0]LogStreamlineAPI: Warning: [07-52-19][streamline][warn][tid:20624][0s:017ms:402us]dlss_gEntry.cpp:143[updateEmbeddedJSON] Failed to obtain DLSS-G min spec requirements from NGX, using SL defaults
+[2026.12.14-12.52.19:715][  0]LogStreamlineAPI: Warning: [07-52-19][streamline][warn][tid:20624][0s:017ms:794us]dlss_gEntry.cpp:345[updateEmbeddedJSON] Disabling DLSS-G since it is not supported on current hardware
+[2026.12.14-12.52.19:716][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:018ms:260us]pluginManager.cpp:907[mapPlugins] Loaded plugin 'sl.dlss_g' - version 2.14.16.b742680bf PRODUCTION - id 1000 - priority 1000 - adapter mask 0x0 - interposer 'no'
+[2026.12.14-12.52.19:718][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:020ms:818us]plugin.cpp:94[isAppDenylisted] Plugin path: C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\Win64\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\
+[2026.12.14-12.52.19:719][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:021ms:255us]plugin.cpp:110[isAppDenylisted] Plugin is not from OTA - denylist does not apply
+[2026.12.14-12.52.19:719][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:021ms:672us]pluginManager.cpp:907[mapPlugins] Loaded plugin 'sl.pcl' - version 2.14.16.b742680bf PRODUCTION - id 4 - priority 2 - adapter mask 0x1 - interposer 'no'
+[2026.12.14-12.52.19:722][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:024ms:916us]plugin.cpp:94[isAppDenylisted] Plugin path: C:\Users\steph\AppData\Local\Temp\TheCommander_Pkg\Win64\TheCommander\Plugins\StreamlineCore\Binaries\ThirdParty\Win64\
+[2026.12.14-12.52.19:723][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:025ms:353us]plugin.cpp:110[isAppDenylisted] Plugin is not from OTA - denylist does not apply
+[2026.12.14-12.52.19:723][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:025ms:686us]pluginManager.cpp:907[mapPlugins] Loaded plugin 'sl.reflex' - version 2.14.16.b742680bf PRODUCTION - id 3 - priority 100 - adapter mask 0x1 - interposer 'no'
+[2026.12.14-12.52.19:723][  0]LogStreamlineD3D12RHI: FStreamlineD3D12RHIModule::StartupModule Leave
+[2026.12.14-12.52.19:723][  0]LogStreamlineAPI: Warning: [07-52-19][streamline][warn][tid:20624][0s:026ms:015us]pluginManager.cpp:1090[loadPlugins] Ignoring plugin 'sl.dlss_g' since it is not supported on this platform
+[2026.12.14-12.52.19:723][  0]LogStreamlineRHI: PluginBaseDir ../../../TheCommander/Plugins/StreamlineCore
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: SLBinariesDir ../../../TheCommander/Plugins/StreamlineCore/Binaries/ThirdParty/Win64/
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: FStreamlineRHI::FStreamlineRHI Enter
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: FStreamlineRHI::FStreamlineRHI Leave
+[2026.12.14-12.52.19:724][  0]LogStreamlineD3D12RHI: FStreamlineD3D12RHI::FStreamlineD3D12RHI Enter
+[2026.12.14-12.52.19:724][  0]LogStreamlineD3D12RHI: Skip registering IDXGISwapchainProvider, due to no supported feature needing a swap chain provider: (kFeatureDLSS_G, Result::eErrorNoSupportedAdapterFound),(kFeatureImGUI, Result::eErrorFeatureMissing). This can be overriden with -sl{no}swapchainprovider
+[2026.12.14-12.52.19:724][  0]LogStreamlineD3D12RHI: FStreamlineD3D12RHI::FStreamlineD3D12RHI Leave
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: Streamline supported by the AMD D3D12 RHI in the StreamlineD3D12RHI module at runtime
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: RequestedFeatures = kFeatureReflex (3), kFeatureDLSS_G (1000))
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: SupportedFeatures = kFeatureReflex (3)
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: LoadedFeatures = kFeatureReflex (3)
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: PlatformCreateStreamlineRHI Leave
+[2026.12.14-12.52.19:724][  0]LogStreamlineRHI: FStreamlineRHIModule::StartupModule Leave
+[2026.12.14-12.52.19:724][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:026ms:404us]pluginManager.cpp:1190[loadPlugins] Plugin execution order based on priority:
+[2026.12.14-12.52.19:724][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:026ms:822us]pluginManager.cpp:1193[loadPlugins] P0 - sl.common
+[2026.12.14-12.52.19:724][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:027ms:189us]pluginManager.cpp:1193[loadPlugins] P2 - sl.pcl
+[2026.12.14-12.52.19:725][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:027ms:582us]pluginManager.cpp:1193[loadPlugins] P100 - sl.reflex
+[2026.12.14-12.52.19:725][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:027ms:999us]pluginManager.cpp:1393[initializePlugins] Initializing plugins - api 0.0.1 - application ID 100721531
+[2026.12.14-12.52.19:726][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:028ms:397us]pluginManager.cpp:1499[mapPluginCallbacks] Callback sl.common:slSetData:0x0
+[2026.12.14-12.52.19:726][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:028ms:755us]pluginManager.cpp:1500[mapPluginCallbacks] Callback sl.common:slGetData:0x0
+[2026.12.14-12.52.19:726][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:029ms:090us]pluginManager.cpp:1501[mapPluginCallbacks] Callback sl.common:slAllocateResources:0x0
+[2026.12.14-12.52.19:727][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:029ms:448us]pluginManager.cpp:1502[mapPluginCallbacks] Callback sl.common:slFreeResources:0x0
+[2026.12.14-12.52.19:727][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:029ms:828us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.common:slEvaluateFeature:0x7ff9c6f8a0c0
+[2026.12.14-12.52.19:727][  0]LogWindowsTextInputMethodSystem: Warning: Initialization failed while creating the IMM context.
+[2026.12.14-12.52.19:727][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:030ms:180us]pluginManager.cpp:1504[mapPluginCallbacks] Callback sl.common:slSetTag:0x7ff9c6f88ba0
+[2026.12.14-12.52.19:728][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:030ms:576us]pluginManager.cpp:1505[mapPluginCallbacks] Callback sl.common:slSetTagForFrame:0x7ff9c6f88d10
+[2026.12.14-12.52.19:728][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:030ms:980us]pluginManager.cpp:1506[mapPluginCallbacks] Callback sl.common:slSetConsts:0x7ff9c6f89ba0
+[2026.12.14-12.52.19:728][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:031ms:587us]pluginManager.cpp:1266[processPluginHooks] Hook sl.common:slHookVkPresent:before - skipped
+[2026.12.14-12.52.19:729][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:031ms:980us]pluginManager.cpp:1266[processPluginHooks] Hook sl.common:slHookVkAfterPresent:after - skipped
+[2026.12.14-12.52.19:730][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:032ms:418us]pluginManager.cpp:1266[processPluginHooks] Hook sl.common:slHookVkCmdBindPipeline:after - skipped
+[2026.12.14-12.52.19:730][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:032ms:845us]pluginManager.cpp:1266[processPluginHooks] Hook sl.common:slHookVkCmdBindDescriptorSets:after - skipped
+[2026.12.14-12.52.19:731][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:033ms:354us]pluginManager.cpp:1266[processPluginHooks] Hook sl.common:slHookVkBeginCommandBuffer:after - skipped
+[2026.12.14-12.52.19:731][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:033ms:770us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookCreateSwapChain:before - OK
+[2026.12.14-12.52.19:732][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:034ms:253us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookCreateSwapChainForHwnd:before - OK
+[2026.12.14-12.52.19:732][  0]LogD3D12RHI: Found a custom swapchain provider: 'FSRSwapchainProvider'.
+[2026.12.14-12.52.19:732][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:034ms:662us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookCreateSwapChainForCoreWindow:before - OK
+[2026.12.14-12.52.19:732][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:035ms:074us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookResizeSwapChainPre:before - OK
+[2026.12.14-12.52.19:733][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:035ms:351us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookPresent:before - OK
+[2026.12.14-12.52.19:733][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:035ms:764us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookAfterPresent:after - OK
+[2026.12.14-12.52.19:734][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:036ms:211us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookPresent1:before - OK
+[2026.12.14-12.52.19:734][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:036ms:650us]pluginManager.cpp:1290[processPluginHooks] Hook sl.common:slHookAfterPresent:after - OK
+[2026.12.14-12.52.19:734][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:037ms:127us]pluginManager.cpp:1499[mapPluginCallbacks] Callback sl.pcl:slSetData:0x7ff9fcc9b850
+[2026.12.14-12.52.19:734][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:037ms:537us]pluginManager.cpp:1500[mapPluginCallbacks] Callback sl.pcl:slGetData:0x7ff9fcc9b860
+[2026.12.14-12.52.19:735][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:037ms:927us]pluginManager.cpp:1501[mapPluginCallbacks] Callback sl.pcl:slAllocateResources:0x0
+[2026.12.14-12.52.19:736][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:038ms:386us]pluginManager.cpp:1502[mapPluginCallbacks] Callback sl.pcl:slFreeResources:0x0
+[2026.12.14-12.52.19:736][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:038ms:895us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.pcl:slEvaluateFeature:0x0
+[2026.12.14-12.52.19:737][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:039ms:311us]pluginManager.cpp:1504[mapPluginCallbacks] Callback sl.pcl:slSetTag:0x0
+[2026.12.14-12.52.19:737][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:039ms:803us]pluginManager.cpp:1505[mapPluginCallbacks] Callback sl.pcl:slSetTagForFrame:0x0
+[2026.12.14-12.52.19:738][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:040ms:216us]pluginManager.cpp:1506[mapPluginCallbacks] Callback sl.pcl:slSetConsts:0x0
+[2026.12.14-12.52.19:738][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:040ms:670us]pluginManager.cpp:1251[processPluginHooks] Plugin 'sl.pcl' has no registered hooks
+[2026.12.14-12.52.19:738][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:041ms:086us]pluginManager.cpp:1499[mapPluginCallbacks] Callback sl.reflex:slSetData:0x7ff9f95ebae0
+[2026.12.14-12.52.19:738][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:041ms:566us]pluginManager.cpp:1500[mapPluginCallbacks] Callback sl.reflex:slGetData:0x7ff9f95ec450
+[2026.12.14-12.52.19:739][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:042ms:098us]pluginManager.cpp:1501[mapPluginCallbacks] Callback sl.reflex:slAllocateResources:0x0
+[2026.12.14-12.52.19:740][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:042ms:534us]pluginManager.cpp:1502[mapPluginCallbacks] Callback sl.reflex:slFreeResources:0x0
+[2026.12.14-12.52.19:740][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:043ms:000us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.reflex:slEvaluateFeature:0x0
+[2026.12.14-12.52.19:741][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:043ms:435us]pluginManager.cpp:1504[mapPluginCallbacks] Callback sl.reflex:slSetTag:0x0
+[2026.12.14-12.52.19:741][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:043ms:819us]pluginManager.cpp:1505[mapPluginCallbacks] Callback sl.reflex:slSetTagForFrame:0x0
+[2026.12.14-12.52.19:741][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:044ms:203us]pluginManager.cpp:1506[mapPluginCallbacks] Callback sl.reflex:slSetConsts:0x0
+[2026.12.14-12.52.19:742][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:044ms:603us]pluginManager.cpp:1266[processPluginHooks] Hook sl.reflex:slHookVkCreateSwapchainKHRBefore:before - skipped
+[2026.12.14-12.52.19:742][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:044ms:976us]pluginManager.cpp:1266[processPluginHooks] Hook sl.reflex:slHookVkCreateSwapchainKHRAfter:after - skipped
+[2026.12.14-12.52.19:742][  0]LogStreamlineAPI: [07-52-19][streamline][info][tid:20624][0s:045ms:298us]pluginManager.cpp:1266[processPluginHooks] Hook sl.reflex:slHookVkDestroySwapchainKHRBefore:before - skipped
+[2026.12.14-12.52.19:802][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library TheCommander. Total 2113 unique shaders.
+[2026.12.14-12.52.19:802][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library TheCommander
+[2026.12.14-12.52.19:802][  0]LogShaderLibrary: Display: Logical shader library 'TheCommander' has been created as a monolithic library, components 1
+[2026.12.14-12.52.19:802][  0]LogRHI: Could not open FPipelineCacheFile: ../../../TheCommander/Content/PipelineCaches/Windows/TheCommander_PCD3D_SM6.stable.upipelinecache
+[2026.12.14-12.52.19:802][  0]LogRHI: Could not open FPipelineCacheFile: ../../../TheCommander/Content/PipelineCaches/Windows/TheCommander_PCD3D_SM6.stable.upipelinecache
+[2026.12.14-12.52.19:802][  0]LogShaderLibrary: Display: Tried to open again shader library 'TheCommander', but could not find new components for it (existing components: 1).
+[2026.12.14-12.52.19:802][  0]LogRHI: Could not open FPipelineCacheFile: ../../../TheCommander/Content/PipelineCaches/Windows/TheCommander_PCD3D_SM6.stable.upipelinecache
+[2026.12.14-12.52.19:802][  0]LogInit: Using OS detected language (en-US).
+[2026.12.14-12.52.19:802][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.14-12.52.19:802][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.14-12.52.19:802][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.14-12.52.19:802][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.14-12.52.19:802][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.14-12.52.19:803][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.14-12.52.19:803][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.12.14-12.52.19:806][  0]LogInit: Running DelayedAutoRegister Phase PreObjectSystemReady
+[2026.12.14-12.52.19:939][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.14-12.52.19:939][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.14-12.52.19:941][  0]LogDeviceProfileManager: Active device profile: [00007FE85D5F8930][00007FF3BCD14800 82] Windows
+[2026.12.14-12.52.19:941][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+[2026.12.14-12.52.19:941][  0]LogInit: Running DelayedAutoRegister Phase DeviceProfileManagerReady
+[2026.12.14-12.52.19:942][  0]LogStreaming: Display: FlushAsyncLoading(8): 8 QueuedPackages, 0 AsyncPackages
+[2026.12.14-12.52.19:942][  0]LogFilePackageStore: Updated: NewPackages=612, OldPackages=0, TotalPackages=612
+[2026.12.14-12.52.19:949][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.14-12.52.19:954][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.14-12.52.19:956][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.14-12.52.19:958][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.14-12.52.20:034][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.14-12.52.20:049][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.14-12.52.20:051][  0]LogPackageLocalizationCache: Processed 89 localized package path(s) for 1 prioritized culture(s) in 0.000126 seconds
+[2026.12.14-12.52.20:056][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+[2026.12.14-12.52.20:057][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.14-12.52.20:069][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.14-12.52.20:089][  0]LogInit: Running DelayedAutoRegister Phase ObjectSystemReady
+[2026.12.14-12.52.20:089][  0]LogModuleManager: StartProcessingNewlyLoadedObjects
+[2026.12.14-12.52.20:090][  0]LogMoviePlayer: Initializing movie player
+[2026.12.14-12.52.20:093][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 333A310B151843E0800000000000E300 | Instance: 1D22C62C4DDA7E53B7DDE2ACF01F2D8D (GILLSYSTEMS-MAI-10212).
+[2026.12.14-12.52.20:100][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.14-12.52.20:100][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.14-12.52.20:100][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.14-12.52.20:100][  0]LogNNERuntimeORT:   D3D12:     n/a (checked in CanCreateModelGPU)
+[2026.12.14-12.52.20:101][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.14-12.52.20:101][  0]LogNNERuntimeORT:   GPU: n/a (checked in CanCreateModelGPU)
+[2026.12.14-12.52.20:101][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.14-12.52.20:108][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.14-12.52.20:108][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.14-12.52.20:109][  0]LogCommander: TheCommanderGame module started
+[2026.12.14-12.52.20:109][  0]LogCommanderLevelFix: CommanderLevelFix module started
+[2026.12.14-12.52.20:116][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.14-12.52.20:124][  0]LogUObjectArray: 36061 objects as part of root set at end of initial load.
+[2026.12.14-12.52.20:124][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+[2026.12.14-12.52.20:124][  0]LogUObjectArray: CloseDisregardForGC: 36061/36061 objects in disregard for GC pool
+[2026.12.14-12.52.20:237][  0]LogEngine: Initializing Engine...
+[2026.12.14-12.52.20:342][  0]LogNetVersion: Set ProjectVersion to 1.0.0.0. Version Checksum will be recalculated on next use.
+[2026.12.14-12.52.20:343][  0]LogInit: Texture streaming: Enabled
+[2026.12.14-12.52.20:343][  0]LogAudio: Display: Initializing Audio Device Manager...
+[2026.12.14-12.52.20:343][  0]LogAudio: Display: Loading Default Audio Settings Objects...
+[2026.12.14-12.52.20:344][  0]LogAudio: Display: No default SoundConcurrencyObject specified (or failed to load).
+[2026.12.14-12.52.20:344][  0]LogAudio: Display: Audio Device Manager Initialized
+[2026.12.14-12.52.20:344][  0]LogAudio: Display: Creating Audio Device:                 Id: 1, Scope: Shared, Realtime: True
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: bUseRenderScheduler set to true.
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.14-12.52.20:344][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2026.12.14-12.52.20:345][  0]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2026.12.14-12.52.20:345][  0]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2026.12.14-12.52.20:345][  0]LogAudio: Display: AudioDevice MaxSources: 32
+[2026.12.14-12.52.20:345][  0]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2026.12.14-12.52.20:345][  0]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2026.12.14-12.52.20:345][  0]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2026.12.14-12.52.20:354][  0]LogAudioEnumeration: Display: Refreshing FWindowsMMDeviceCache
+[2026.12.14-12.52.20:365][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Console', Device='Speakers (THX Spatial)'
+[2026.12.14-12.52.20:368][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Console', Device='Microphone (FDUCE PRO AUDIO)'
+[2026.12.14-12.52.20:370][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Multimedia', Device='Speakers (THX Spatial)'
+[2026.12.14-12.52.20:372][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Multimedia', Device='Microphone (FDUCE PRO AUDIO)'
+[2026.12.14-12.52.20:375][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Communications', Device='Speakers (THX Spatial)'
+[2026.12.14-12.52.20:377][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Communications', Device='Microphone (FDUCE PRO AUDIO)'
+[2026.12.14-12.52.20:379][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher started.
+[2026.12.14-12.52.20:379][  0]LogAudioMixer: Display: Initializing audio mixer using platform API: 'WASAPIMixer'
+[2026.12.14-12.52.20:379][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher initial state: Audiosrv=RUNNING, AudioEndpointBuilder=RUNNING
+[2026.12.14-12.52.20:382][  0]LogAudioMixerWasapi: FAudioMixerWasapiRenderStream::InitializeHardware DefaultDevicePeriod: 480 requesting buffer size: 1920
+[2026.12.14-12.52.20:396][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware audio mixer requested num channels: 8, Wasapi render stream hardware supports num channels: 8
+[2026.12.14-12.52.20:397][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware succeeded with sample rate: 48000, buffer period: 1024
+[2026.12.14-12.52.20:397][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=8 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
+[2026.12.14-12.52.20:397][  0]LogAudioMixer: Display: Using Audio Hardware Device Speakers (THX Spatial)
+[2026.12.14-12.52.20:397][  0]LogAudioMixer: Display: Initializing Sound Submixes...
+[2026.12.14-12.52.20:398][  0]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2026.12.14-12.52.20:398][  0]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2026.12.14-12.52.20:399][  0]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=8, Samples=8192, InstanceID=1
+[2026.12.14-12.52.20:399][  0]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
+[2026.12.14-12.52.20:401][  0]LogInit: FAudioDevice initialized with ID 1.
+[2026.12.14-12.52.20:401][  0]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 1
+[2026.12.14-12.52.20:401][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.14-12.52.20:407][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.14-12.52.20:412][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Untitled'.
+[2026.12.14-12.52.20:412][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.14-12.52.20:413][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.14-12.52.20:413][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.14-12.52.20:414][  0]LogMutable: Creating Mutable Customizable Object System.
+[2026.12.14-12.52.20:424][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.14-12.52.20:424][  0]LogDLSS: FDLSSModule::StartupModule Enter
+[2026.12.14-12.52.20:424][  0]LogDLSS: PluginBaseDir ../../../TheCommander/Plugins/DLSS
+[2026.12.14-12.52.20:424][  0]LogDLSS: NGXBinariesDir ../../../TheCommander/Plugins/DLSS/Binaries/ThirdParty/Win64/
+[2026.12.14-12.52.20:425][  0]LogDLSS: GDynamicRHIName AMD D3D12
+[2026.12.14-12.52.20:425][  0]LogDLSS: NVIDIA NGX DLSS requires an NVIDIA RTX series graphics card
+[2026.12.14-12.52.20:425][  0]LogDLSS: NVIDIA NGX DLSS supported DLSS-SR=0 DLSS-RR=0
+[2026.12.14-12.52.20:425][  0]LogDLSS: FDLSSModule::StartupModule Leave
+[2026.12.14-12.52.20:425][  0]LogDLSSNGXRHI: FNGXRHIModule::StartupModule Enter
+[2026.12.14-12.52.20:425][  0]LogDLSSNGXRHI: FNGXRHIModule::StartupModule Leave
+[2026.12.14-12.52.20:425][  0]LogNIS: FNISCoreModule::StartupModule Enter
+[2026.12.14-12.52.20:425][  0]LogNIS: FNISCoreModule::StartupModule Leave
+[2026.12.14-12.52.20:425][  0]LogStreamline: FStreamlineCoreModule::StartupModule Enter
+[2026.12.14-12.52.20:425][  0]LogStreamline: RegisterStreamlineReflexHooks Enter
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: SLisFeatureSupported(kFeatureReflex) -> (0, Result::eOk)
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: SLgetFeatureVersion(kFeatureReflex)  versionSL = 2.14.16, versionNGX = 0.0.0 -> (0, Result::eOk)
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: SLgetFeatureRequirements(kFeatureReflex) -> (0, Result::eOk)
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: FeatureRequirements kFeatureReflex: flags FeatureRequirementFlags::eVulkanSupported|FeatureRequirementFlags::eD3D12Supported|FeatureRequirementFlags::eD3D11Supported
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: maxNumCPUThreads : 0
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: maxNumViewports  : 0
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: osVersion     detected: 10.0.26300, required: 10.0.0
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: driverVersion detected: 0.0.0, required: 512.15.0
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: requiredTags (0): {}
+[2026.12.14-12.52.20:425][  0]LogStreamline: FStreamlineLatencyBase::IsStreamlineReflexSupported sl::ReflexState::lowLatencyAvailable=0
+[2026.12.14-12.52.20:425][  0]LogStreamline: RegisterStreamlineReflexHooks Leave
+[2026.12.14-12.52.20:425][  0]LogStreamlineRHI: SLisFeatureSupported(kFeatureImGUI) -> (31, Result::eErrorFeatureMissing)
+[2026.12.14-12.52.20:426][  0]LogStreamline: NVIDIA Streamline supported 1
+[2026.12.14-12.52.20:426][  0]LogStreamline: FStreamlineCoreModule::StartupModule Leave
+[2026.12.14-12.52.20:436][  0]LogInit: Display: Starting Game.
+[2026.12.14-12.52.20:436][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Game/Maps/M_Blockout01?Name=Player"
+[2026.12.14-12.52.20:436][  0]LogNet: Browse: /Game/Maps/M_Blockout01?Name=Player
+[2026.12.14-12.52.20:436][  0]LogLoad: LoadMap: /Game/Maps/M_Blockout01?Name=Player
+[2026.12.14-12.52.20:436][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.14-12.52.20:436][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.14-12.52.20:436][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.14-12.52.20:438][  0]LogAudio: Display: Audio Device unregistered from world 'Untitled'.
+[2026.12.14-12.52.20:440][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.77ms
+[2026.12.14-12.52.20:444][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'M_Blockout01'.
+[2026.12.14-12.52.20:444][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world M_Blockout01
+[2026.12.14-12.52.20:446][  0]LogLoad: Game class is 'CommanderGameMode'
+[2026.12.14-12.52.20:447][  0]LogWorld: Bringing World /Game/Maps/M_Blockout01.M_Blockout01 up for play (max tick rate 0) at 2026.12.14-07.52.20
+[2026.12.14-12.52.20:447][  0]LogCommander: ACommanderGameMode::InitGame map=M_Blockout01 controller=CommanderPlayerController pawn=CommanderCharacter
+[2026.12.14-12.52.20:447][  0]LogWorld: Bringing up level for play took: 0.001267
+[2026.12.14-12.52.20:447][  0]LogEnhancedInput: Enhanced Input local player subsystem has initialized the user settings!
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit rim StaticMeshActor_36 lowered to a 0.25 m lip
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit rim StaticMeshActor_37 lowered to a 0.25 m lip
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit rim StaticMeshActor_38 lowered to a 0.25 m lip
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit rim StaticMeshActor_43 lowered to a 0.25 m lip
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit rim StaticMeshActor_44 lowered to a 0.25 m lip
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pit ramp StaticMeshActor_52 sunk 0.25 m (flush landing)
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pillar ledge StaticMeshActor_56 moved to 30 deg / 3.20 m radius
+[2026.12.14-12.52.20:448][  0]LogCommanderLevelFix: Pillar ledge StaticMeshActor_57 moved to 90 deg / 3.20 m radius
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Pillar ledge StaticMeshActor_58 moved to 150 deg / 3.20 m radius
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Cover block added at x=7.50 m near the pillar
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Cover block added at x=-7.50 m near the pillar
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Keycard beacon column added on the pillar top
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Sky atmosphere dome added
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Sky light added (real-time capture)
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Exponential height fog added
+[2026.12.14-12.52.20:450][  0]LogCommanderLevelFix: Level fixes applied: 15 changes
+[2026.12.14-12.52.20:450][  0]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CapturePermanently
+[2026.12.14-12.52.20:450][  0]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> LockAlways
+[2026.12.14-12.52.20:450][  0]LogViewport: Display: Viewport HideCursorDuringCapture Changed, False -> True
+[2026.12.14-12.52.20:450][  0]LogCommander: PlayerController CommanderPlayerController_2147482388 ready: pawn=CommanderCharacter_2147482376 playerinput=EnhancedPlayerInput_2147482382
+[2026.12.14-12.52.20:450][  0]LogCommander: Display: === BOT PLAYTEST ARMED: duration=90s ===
+[2026.12.14-12.52.20:450][  0]LogCommander: GameMode: combat loop armed, first wave in 1.5s
+[2026.12.14-12.52.20:451][  0]LogLoad: Took 0.013992 seconds to LoadMap(/Game/Maps/M_Blockout01)
+[2026.12.14-12.52.20:451][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/Maps/M_Blockout01
+[2026.12.14-12.52.20:458][  0]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
+[2026.12.14-12.52.20:458][  0]LogSlate: Display: Took 0.000306 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
+[2026.12.14-12.52.20:458][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
+[2026.12.14-12.52.20:459][  0]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.12.14-12.52.20:460][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.12.14-12.52.20:461][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=24576, DirTreeIndexSize=163748, TotalSize=188372
+[2026.12.14-12.52.20:461][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.12.14-12.52.20:461][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.12.14-12.52.20:461][  0]LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
+[2026.12.14-12.52.20:461][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.14-12.52.20:461][  0]LogLoad: (Engine Initialization) Total time: 1.41 seconds
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: SLisFeatureSupported(kFeaturePCL) -> (0, Result::eOk)
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: SLgetFeatureVersion(kFeaturePCL)  versionSL = 2.14.16, versionNGX = 0.0.0 -> (0, Result::eOk)
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: SLgetFeatureRequirements(kFeaturePCL) -> (0, Result::eOk)
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: FeatureRequirements kFeaturePCL: flags FeatureRequirementFlags::eVulkanSupported|FeatureRequirementFlags::eD3D12Supported|FeatureRequirementFlags::eD3D11Supported
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: maxNumCPUThreads : 0
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: maxNumViewports  : 0
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: osVersion     detected: 10.0.26300, required: 10.0.0
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: driverVersion detected: 0.0.0, required: 512.15.0
+[2026.12.14-12.52.20:462][  0]LogStreamlineRHI: requiredTags (0): {}
+[2026.12.14-12.52.20:465][  0]LogInputDeviceRegistry: RegisterDevice: DeviceId=1 InputDeviceName=XInputInterface HardwareDeviceIdentifier=XInputController (changed=true)
+[2026.12.14-12.52.20:465][  0]LogInputDeviceProperties: Input device connection change: NewState=EInputDeviceConnectionState::Connected, DeviceId=1, PlatformUser=0, Device Info=XInputInterface::XInputController
+[2026.12.14-12.52.20:467][  0]LogContentStreaming: Texture pool size now 1000 MB
+[2026.12.14-12.52.20:467][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.12.14-12.52.20:467][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.14-12.52.20:467][  0]LogSlate: Display: Flushing composite font cache on Game thread. Clearing 1 entries in composite font map and 1 entries in font face map.
+[2026.12.14-12.52.20:470][  0]LogRenderer: Pixel format for LUT is PF_A2B10G10R10
+[2026.12.14-12.52.20:539][  0]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.20:551][  0]LogRHI: Display: Encountered a new graphics PSO: 265281650 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 1998208102 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 2110166719 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new compute PSO: 4089058298 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 4026005998 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 1252366740 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 2237898254 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 2351639685 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:552][  0]LogRHI: Display: Encountered a new graphics PSO: 564257618 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 1782547413 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 244749455 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 45228890 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 91820909 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 3228235678 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:553][  0]LogRHI: Display: Encountered a new graphics PSO: 3372292158 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:554][  0]LogRHI: Display: Encountered a new graphics PSO: 1148996969 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:554][  0]LogRHI: Display: Encountered a new graphics PSO: 1818476037 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:554][  0]LogRHI: Display: Encountered a new graphics PSO: 757723822 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:554][  0]LogRHI: Display: Encountered a new graphics PSO: 3869606958 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:555][  0]LogRHI: Display: Encountered a new graphics PSO: 1440837915 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:555][  0]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.14-12.52.20:592][  0]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.20:593][  0]LogRHI: Display: Encountered a new graphics PSO: 544261722 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:594][  0]LogRHI: Display: Encountered a new graphics PSO: 3809084492 (PSOPrecacheState: Missed)
+[2026.12.14-12.52.20:607][  0]LogSlate: Slate font cache was flushed
+[2026.12.14-12.52.20:607][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.14-12.52.20:608][  0]LogTrace: Display: Control listening on port 1985
+[2026.12.14-12.52.20:613][  1]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
+[2026.12.14-12.52.20:613][  1]LogSlate: Display: Took 0.000309 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
+[2026.12.14-12.52.20:613][  1]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
+[2026.12.14-12.52.20:613][  1]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.12.14-12.52.20:713][ 34]LogCommander: Display: BOT: elapsed=0.2s target=none dist=-1 shots=0 hits=0
+[2026.12.14-12.52.21:962][694]LogCommander: Enemy spawn: CommanderEnemy_2147482373 type=0 hp=100
+[2026.12.14-12.52.21:962][694]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482373 at V(X=1199.54, Y=-1466.60, Z=240.15) type=0
+[2026.12.14-12.52.21:963][694]LogCommander: Enemy spawn: CommanderEnemy_2147482372 type=0 hp=100
+[2026.12.14-12.52.21:963][694]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482372 at V(X=699.45, Y=-524.93, Z=240.15) type=0
+[2026.12.14-12.52.21:963][694]LogCommander: Enemy spawn: CommanderEnemy_2147482371 type=0 hp=100
+[2026.12.14-12.52.21:963][694]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482371 at V(X=93.17, Y=-303.62, Z=240.15) type=1
+[2026.12.14-12.52.21:963][694]LogCommander: Wave 1: spawned 3 enemies
+[2026.12.14-12.52.22:213][820]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=1172.21, Y=-1500.00, Z=154.15)
+[2026.12.14-12.52.22:213][820]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 88.0
+[2026.12.14-12.52.22:460][942]LogCommander: Enemy diag: CommanderEnemy_2147482373 pos=V(X=1181.33, Y=-1467.10, Z=117.56) dist2d=1182 vel=V(X=-63.62, Y=-1.77, Z=-490.18) mode=3
+[2026.12.14-12.52.22:460][942]LogCommander: Enemy diag: CommanderEnemy_2147482372 pos=V(X=672.09, Y=-563.07, Z=192.15) dist2d=1153 vel=V(X=-174.86, Y=-243.77) mode=1
+[2026.12.14-12.52.22:460][942]LogCommander: Enemy diag: CommanderEnemy_2147482371 pos=V(X=91.75, Y=-321.78, Z=117.56) dist2d=1182 vel=V(X=-4.94, Y=-63.45, Z=-490.18) mode=3
+[2026.12.14-12.52.22:462][943]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=652.81, Y=-589.94, Z=265.48)
+[2026.12.14-12.52.22:462][943]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 88.0
+[2026.12.14-12.52.22:712][ 65]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=604.86, Y=-656.79, Z=245.99)
+[2026.12.14-12.52.22:712][ 65]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 76.0
+[2026.12.14-12.52.22:712][ 65]LogCommander: Display: BOT: elapsed=2.2s target=CommanderEnemy_2147482372 dist=1082 shots=3 hits=3
+[2026.12.14-12.52.22:962][189]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=561.05, Y=-717.86, Z=245.27)
+[2026.12.14-12.52.22:962][189]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 64.0
+[2026.12.14-12.52.23:212][313]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=517.31, Y=-778.84, Z=244.46)
+[2026.12.14-12.52.23:212][313]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 52.0
+[2026.12.14-12.52.23:462][437]LogCommander: Fire: hit CommanderEnemy_2147482371 at V(X=59.35, Y=-737.82, Z=147.39)
+[2026.12.14-12.52.23:462][437]LogCommander: Health: CommanderEnemy_2147482371 took 12.0 -> 48.0
+[2026.12.14-12.52.23:462][437]LogCommander: Display: BOT SHOT: elapsed=3.0s target=CommanderEnemy_2147482371 dist=793 count=1
+[2026.12.14-12.52.23:480][438]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.23:548][442]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00000.png
+[2026.12.14-12.52.23:563][442]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.23:612][442]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' with subface index 0 in Game thread.
+[2026.12.14-12.52.23:612][442]LogSlate: Display: Took 0.000260 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' (160K) on Game thread.
+[2026.12.14-12.52.23:612][442]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' subface 0 in Game thread.
+[2026.12.14-12.52.23:612][442]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.12.14-12.52.23:712][457]LogCommander: Fire: hit CommanderEnemy_2147482371 at V(X=50.63, Y=-849.80, Z=147.57)
+[2026.12.14-12.52.23:712][457]LogCommander: Health: CommanderEnemy_2147482371 took 12.0 -> 36.0
+[2026.12.14-12.52.23:963][501]LogCommander: Fire: hit CommanderEnemy_2147482371 at V(X=41.92, Y=-961.59, Z=147.80)
+[2026.12.14-12.52.23:963][501]LogCommander: Health: CommanderEnemy_2147482371 took 12.0 -> 24.0
+[2026.12.14-12.52.24:212][619]LogCommander: Fire: hit CommanderEnemy_2147482371 at V(X=33.20, Y=-1073.57, Z=148.12)
+[2026.12.14-12.52.24:212][619]LogCommander: Health: CommanderEnemy_2147482371 took 12.0 -> 12.0
+[2026.12.14-12.52.24:460][734]LogCommander: Enemy diag: CommanderEnemy_2147482373 pos=V(X=606.49, Y=-1483.12, Z=92.15) dist2d=607 vel=V(X=-299.88, Y=-8.35) mode=1
+[2026.12.14-12.52.24:461][734]LogCommander: Enemy diag: CommanderEnemy_2147482372 pos=V(X=322.23, Y=-1050.80, Z=92.15) dist2d=553 vel=V(X=-174.86, Y=-243.77) mode=1
+[2026.12.14-12.52.24:461][734]LogCommander: Enemy diag: CommanderEnemy_2147482371 pos=V(X=27.00, Y=-1116.00, Z=82.15) dist2d=385 vel=V(X=-27.85) mode=1
+[2026.12.14-12.52.24:463][735]LogCommander: Fire: hit CommanderEnemy_2147482371 at V(X=27.74, Y=-1143.68, Z=147.87)
+[2026.12.14-12.52.24:463][735]LogCommander: Health: CommanderEnemy_2147482371 took 12.0 -> 0.0
+[2026.12.14-12.52.24:463][735]LogCommander: Health: CommanderEnemy_2147482371 DIED
+[2026.12.14-12.52.24:463][735]LogCommander: Enemy death: CommanderEnemy_2147482371 type=1 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.24:463][735]LogCommander: Kill: CommanderEnemy_2147482371 (total 1, alive in wave 2)
+[2026.12.14-12.52.24:713][853]LogCommander: Fire: hit StaticMeshActor_23 at V(X=92.91, Y=-176.02, Z=126.57)
+[2026.12.14-12.52.24:713][853]LogCommander: Display: BOT: elapsed=4.2s target=CommanderEnemy_2147482372 dist=479 shots=11 hits=10
+[2026.12.14-12.52.24:962][970]LogCommander: Fire: hit StaticMeshActor_0 at V(X=779.55, Y=-407.10, Z=159.75)
+[2026.12.14-12.52.25:212][ 87]LogCommander: Fire: hit StaticMeshActor_32 at V(X=1305.15, Y=800.00, Z=165.94)
+[2026.12.14-12.52.25:462][208]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=268.57, Y=-1492.53, Z=155.56)
+[2026.12.14-12.52.25:462][208]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 76.0
+[2026.12.14-12.52.25:713][330]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=193.31, Y=-1494.63, Z=155.41)
+[2026.12.14-12.52.25:713][330]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 64.0
+[2026.12.14-12.52.25:950][445]LogCommander: Enemy attack: CommanderEnemy_2147482373 hits player for 10
+[2026.12.14-12.52.25:951][445]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 90.0
+[2026.12.14-12.52.25:964][451]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=118.75, Y=-1496.71, Z=155.18)
+[2026.12.14-12.52.25:964][451]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 52.0
+[2026.12.14-12.52.26:212][575]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=113.46, Y=-1496.85, Z=155.60)
+[2026.12.14-12.52.26:212][575]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 40.0
+[2026.12.14-12.52.26:462][698]LogCommander: Enemy diag: CommanderEnemy_2147482373 pos=V(X=151.12, Y=-1495.80, Z=92.15) dist2d=151 vel=V(0) mode=1
+[2026.12.14-12.52.26:462][698]LogCommander: Enemy diag: CommanderEnemy_2147482372 pos=V(X=43.10, Y=-1110.00, Z=92.15) dist2d=392 vel=V(X=-36.98) mode=1
+[2026.12.14-12.52.26:462][698]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=113.48, Y=-1496.85, Z=155.65)
+[2026.12.14-12.52.26:462][698]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 28.0
+[2026.12.14-12.52.26:712][824]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=113.48, Y=-1496.85, Z=155.65)
+[2026.12.14-12.52.26:712][824]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 16.0
+[2026.12.14-12.52.26:713][824]LogCommander: Display: BOT: elapsed=6.2s target=CommanderEnemy_2147482373 dist=151 shots=19 hits=16
+[2026.12.14-12.52.26:951][941]LogCommander: Enemy attack: CommanderEnemy_2147482373 hits player for 10
+[2026.12.14-12.52.26:951][941]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 80.0
+[2026.12.14-12.52.26:962][947]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=113.48, Y=-1496.85, Z=155.65)
+[2026.12.14-12.52.26:962][947]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 4.0
+[2026.12.14-12.52.27:212][ 74]LogCommander: Fire: hit CommanderEnemy_2147482373 at V(X=113.48, Y=-1496.85, Z=155.65)
+[2026.12.14-12.52.27:212][ 74]LogCommander: Health: CommanderEnemy_2147482373 took 12.0 -> 0.0
+[2026.12.14-12.52.27:213][ 74]LogCommander: Health: CommanderEnemy_2147482373 DIED
+[2026.12.14-12.52.27:213][ 74]LogCommander: Enemy death: CommanderEnemy_2147482373 type=0 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.27:213][ 74]LogCommander: Kill: CommanderEnemy_2147482373 (total 2, alive in wave 1)
+[2026.12.14-12.52.27:462][197]LogCommander: Fire: hit StaticMeshActor_21 at V(X=1975.00, Y=-1445.11, Z=180.29)
+[2026.12.14-12.52.27:462][197]LogCommander: Display: BOT SHOT: elapsed=7.0s target=CommanderEnemy_2147482372 dist=390 count=2
+[2026.12.14-12.52.27:478][198]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.27:544][202]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00001.png
+[2026.12.14-12.52.27:561][202]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.27:715][225]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=17.41, Y=-1147.51, Z=155.96)
+[2026.12.14-12.52.27:715][225]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 40.0
+[2026.12.14-12.52.27:962][268]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=14.32, Y=-1147.52, Z=155.96)
+[2026.12.14-12.52.27:962][268]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 28.0
+[2026.12.14-12.52.28:212][384]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=11.87, Y=-1147.53, Z=155.96)
+[2026.12.14-12.52.28:213][384]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 16.0
+[2026.12.14-12.52.28:462][496]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=9.83, Y=-1147.53, Z=155.96)
+[2026.12.14-12.52.28:462][496]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 4.0
+[2026.12.14-12.52.28:464][497]LogCommander: Enemy diag: CommanderEnemy_2147482372 pos=V(X=9.01, Y=-1110.00, Z=92.15) dist2d=390 vel=V(X=-6.71) mode=1
+[2026.12.14-12.52.28:712][609]LogCommander: Fire: hit CommanderEnemy_2147482372 at V(X=8.15, Y=-1147.53, Z=155.96)
+[2026.12.14-12.52.28:712][609]LogCommander: Health: CommanderEnemy_2147482372 took 12.0 -> 0.0
+[2026.12.14-12.52.28:712][609]LogCommander: Health: CommanderEnemy_2147482372 DIED
+[2026.12.14-12.52.28:712][609]LogCommander: Enemy death: CommanderEnemy_2147482372 type=0 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.28:713][609]LogCommander: Kill: CommanderEnemy_2147482372 (total 3, alive in wave 0)
+[2026.12.14-12.52.28:713][609]LogCommander: Display: BOT: elapsed=8.2s target=CommanderEnemy_2147482372 dist=390 shots=27 hits=23
+[2026.12.14-12.52.30:712][561]LogCommander: Display: BOT: elapsed=10.2s target=none dist=-1 shots=27 hits=23
+[2026.12.14-12.52.30:713][562]LogCommander: Enemy spawn: CommanderEnemy_2147482369 type=0 hp=100
+[2026.12.14-12.52.30:715][562]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482369 at V(X=1197.86, Y=-1571.63, Z=240.15) type=0
+[2026.12.14-12.52.30:715][562]LogCommander: Enemy spawn: CommanderEnemy_2147482368 type=0 hp=100
+[2026.12.14-12.52.30:715][562]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482368 at V(X=744.61, Y=-558.95, Z=240.15) type=1
+[2026.12.14-12.52.30:715][562]LogCommander: Enemy spawn: CommanderEnemy_2147482366 type=0 hp=100
+[2026.12.14-12.52.30:715][562]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482366 at V(X=-83.15, Y=-302.87, Z=240.15) type=1
+[2026.12.14-12.52.30:715][562]LogCommander: Enemy spawn: CommanderEnemy_2147482364 type=0 hp=100
+[2026.12.14-12.52.30:715][562]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482364 at V(X=-828.73, Y=-632.10, Z=240.15) type=2
+[2026.12.14-12.52.30:715][562]LogCommander: Enemy spawn: CommanderEnemy_2147482362 type=0 hp=100
+[2026.12.14-12.52.30:715][562]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482362 at V(X=-1196.52, Y=-1408.55, Z=240.15) type=4
+[2026.12.14-12.52.30:715][562]LogCommander: Wave 2: spawned 5 enemies
+[2026.12.14-12.52.30:961][674]LogCommander: Fire: hit StaticMeshActor_23 at V(X=25.02, Y=-197.54, Z=160.83)
+[2026.12.14-12.52.30:964][675]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.31:211][795]LogCommander: Enemy diag: CommanderEnemy_2147482369 pos=V(X=1179.72, Y=-1570.54, Z=117.63) dist2d=1182 vel=V(X=-63.41, Y=3.79, Z=-490.03) mode=3
+[2026.12.14-12.52.31:211][795]LogCommander: Enemy diag: CommanderEnemy_2147482368 pos=V(X=719.56, Y=-590.61, Z=182.15) dist2d=1160 vel=V(X=-220.52, Y=-278.69) mode=1
+[2026.12.14-12.52.31:211][795]LogCommander: Enemy diag: CommanderEnemy_2147482366 pos=V(X=-81.89, Y=-320.99, Z=117.63) dist2d=1182 vel=V(X=4.40, Y=-63.37, Z=-490.03) mode=3
+[2026.12.14-12.52.31:211][795]LogCommander: Enemy diag: CommanderEnemy_2147482364 pos=V(X=-806.64, Y=-655.23, Z=171.49) dist2d=1168 vel=V(X=202.54, Y=-212.11) mode=1
+[2026.12.14-12.52.31:211][795]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-1178.41, Y=-1409.94, Z=117.63) dist2d=1182 vel=V(X=63.33, Y=-4.84, Z=-490.03) mode=3
+[2026.12.14-12.52.31:212][795]LogCommander: Fire: hit StaticMeshActor_22 at V(X=-1975.00, Y=-1349.07, Z=352.15)
+[2026.12.14-12.52.31:464][914]LogCommander: Fire: hit CommanderEnemy_2147482368 at V(X=629.87, Y=-703.96, Z=234.68)
+[2026.12.14-12.52.31:464][914]LogCommander: Health: CommanderEnemy_2147482368 took 12.0 -> 48.0
+[2026.12.14-12.52.31:464][914]LogCommander: Display: BOT SHOT: elapsed=11.0s target=CommanderEnemy_2147482368 dist=1052 count=3
+[2026.12.14-12.52.31:480][915]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.31:554][919]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00002.png
+[2026.12.14-12.52.31:569][919]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.31:716][940]LogCommander: Fire: hit CommanderEnemy_2147482368 at V(X=559.96, Y=-792.31, Z=233.34)
+[2026.12.14-12.52.31:716][940]LogCommander: Health: CommanderEnemy_2147482368 took 12.0 -> 36.0
+[2026.12.14-12.52.32:213][100]LogCommander: Fire: hit StaticMeshActor_45 at V(X=1223.27, Y=45.97, Z=275.01)
+[2026.12.14-12.52.32:463][214]LogCommander: Fire: hit CommanderEnemy_2147482368 at V(X=354.13, Y=-1052.44, Z=147.73)
+[2026.12.14-12.52.32:463][214]LogCommander: Health: CommanderEnemy_2147482368 took 12.0 -> 24.0
+[2026.12.14-12.52.32:712][330]LogCommander: Fire: hit CommanderEnemy_2147482368 at V(X=286.08, Y=-1138.44, Z=147.99)
+[2026.12.14-12.52.32:712][330]LogCommander: Health: CommanderEnemy_2147482368 took 12.0 -> 12.0
+[2026.12.14-12.52.32:712][330]LogCommander: Display: BOT: elapsed=12.2s target=CommanderEnemy_2147482368 dist=489 shots=35 hits=27
+[2026.12.14-12.52.32:963][444]LogCommander: Fire: hit StaticMeshActor_45 at V(X=920.00, Y=-331.40, Z=129.80)
+[2026.12.14-12.52.33:212][558]LogCommander: Enemy diag: CommanderEnemy_2147482369 pos=V(X=605.87, Y=-1536.22, Z=92.15) dist2d=607 vel=V(X=-299.46, Y=17.91) mode=1
+[2026.12.14-12.52.33:212][558]LogCommander: Enemy diag: CommanderEnemy_2147482368 pos=V(X=164.68, Y=-1116.00, Z=82.15) dist2d=418 vel=V(X=-234.84) mode=1
+[2026.12.14-12.52.33:212][558]LogCommander: Enemy diag: CommanderEnemy_2147482366 pos=V(X=-24.14, Y=-1116.00, Z=82.15) dist2d=385 vel=V(X=24.69) mode=1
+[2026.12.14-12.52.33:212][558]LogCommander: Enemy diag: CommanderEnemy_2147482364 pos=V(X=-346.00, Y=-1157.99, Z=72.15) dist2d=486 vel=V(Y=-254.49) mode=1
+[2026.12.14-12.52.33:212][558]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-963.00, Y=-1437.00, Z=16.77) dist2d=965 vel=V(0) mode=1
+[2026.12.14-12.52.33:212][558]LogCommander: Fire: hit StaticMeshActor_32 at V(X=1388.22, Y=800.00, Z=106.23)
+[2026.12.14-12.52.33:461][669]LogCommander: Fire: hit CommanderEnemy_2147482366 at V(X=-22.36, Y=-1144.29, Z=146.74)
+[2026.12.14-12.52.33:462][669]LogCommander: Health: CommanderEnemy_2147482366 took 12.0 -> 48.0
+[2026.12.14-12.52.33:714][783]LogCommander: Fire: hit CommanderEnemy_2147482366 at V(X=-17.82, Y=-1144.38, Z=146.74)
+[2026.12.14-12.52.33:714][783]LogCommander: Health: CommanderEnemy_2147482366 took 12.0 -> 36.0
+[2026.12.14-12.52.33:963][894]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-220.53, Y=-1361.50, Z=141.04)
+[2026.12.14-12.52.33:963][894]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 68.0
+[2026.12.14-12.52.34:212][  6]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-153.78, Y=-1404.56, Z=142.10)
+[2026.12.14-12.52.34:212][  6]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 56.0
+[2026.12.14-12.52.34:232][ 15]LogCommander: Enemy attack: CommanderEnemy_2147482364 hits player for 12
+[2026.12.14-12.52.34:232][ 15]LogCommander: Health: CommanderCharacter_2147482376 took 12.0 -> 68.0
+[2026.12.14-12.52.34:463][119]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-127.21, Y=-1421.11, Z=139.44)
+[2026.12.14-12.52.34:463][119]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 44.0
+[2026.12.14-12.52.34:702][229]LogCommander: Enemy attack: CommanderEnemy_2147482369 hits player for 10
+[2026.12.14-12.52.34:702][229]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 58.0
+[2026.12.14-12.52.34:712][233]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-124.57, Y=-1422.75, Z=138.19)
+[2026.12.14-12.52.34:712][233]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 32.0
+[2026.12.14-12.52.34:712][233]LogCommander: Display: BOT: elapsed=14.2s target=CommanderEnemy_2147482369 dist=158 shots=43 hits=33
+[2026.12.14-12.52.34:963][351]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.35, Y=-1506.76, Z=155.59)
+[2026.12.14-12.52.34:963][351]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 88.0
+[2026.12.14-12.52.34:964][351]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.35:213][475]LogCommander: Enemy diag: CommanderEnemy_2147482369 pos=V(X=150.96, Y=-1509.01, Z=92.15) dist2d=151 vel=V(0) mode=1
+[2026.12.14-12.52.35:213][475]LogCommander: Enemy diag: CommanderEnemy_2147482368 pos=V(X=56.54, Y=-1116.00, Z=82.15) dist2d=388 vel=V(0) mode=1
+[2026.12.14-12.52.35:213][475]LogCommander: Enemy diag: CommanderEnemy_2147482366 pos=V(X=-11.46, Y=-1116.00, Z=82.15) dist2d=384 vel=V(0) mode=1
+[2026.12.14-12.52.35:214][475]LogCommander: Enemy diag: CommanderEnemy_2147482364 pos=V(X=-140.44, Y=-1412.90, Z=72.15) dist2d=165 vel=V(0) mode=1
+[2026.12.14-12.52.35:214][475]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-963.00, Y=-1437.00, Z=16.77) dist2d=965 vel=V(0) mode=1
+[2026.12.14-12.52.35:214][475]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.35:214][475]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 76.0
+[2026.12.14-12.52.35:432][582]LogCommander: Enemy attack: CommanderEnemy_2147482364 hits player for 12
+[2026.12.14-12.52.35:432][582]LogCommander: Health: CommanderCharacter_2147482376 took 12.0 -> 46.0
+[2026.12.14-12.52.35:462][597]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.35:462][597]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 64.0
+[2026.12.14-12.52.35:462][597]LogCommander: Display: BOT SHOT: elapsed=15.0s target=CommanderEnemy_2147482369 dist=151 count=4
+[2026.12.14-12.52.35:479][598]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.35:552][602]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00003.png
+[2026.12.14-12.52.35:568][602]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.35:702][622]LogCommander: Enemy attack: CommanderEnemy_2147482369 hits player for 10
+[2026.12.14-12.52.35:703][622]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 36.0
+[2026.12.14-12.52.35:715][624]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.35:715][624]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 52.0
+[2026.12.14-12.52.35:964][667]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.35:964][667]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 40.0
+[2026.12.14-12.52.36:213][786]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.36:214][786]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 28.0
+[2026.12.14-12.52.36:464][905]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.36:464][905]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 16.0
+[2026.12.14-12.52.36:635][985]LogCommander: Enemy attack: CommanderEnemy_2147482364 hits player for 12
+[2026.12.14-12.52.36:635][985]LogCommander: Health: CommanderCharacter_2147482376 took 12.0 -> 24.0
+[2026.12.14-12.52.36:704][ 18]LogCommander: Enemy attack: CommanderEnemy_2147482369 hits player for 10
+[2026.12.14-12.52.36:704][ 18]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 14.0
+[2026.12.14-12.52.36:714][ 23]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.36:714][ 23]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 4.0
+[2026.12.14-12.52.36:714][ 23]LogCommander: Display: BOT: elapsed=16.2s target=CommanderEnemy_2147482369 dist=151 shots=51 hits=41
+[2026.12.14-12.52.36:962][141]LogCommander: Fire: hit CommanderEnemy_2147482369 at V(X=113.37, Y=-1506.76, Z=155.65)
+[2026.12.14-12.52.36:962][141]LogCommander: Health: CommanderEnemy_2147482369 took 12.0 -> 0.0
+[2026.12.14-12.52.36:962][141]LogCommander: Health: CommanderEnemy_2147482369 DIED
+[2026.12.14-12.52.36:962][141]LogCommander: Enemy death: CommanderEnemy_2147482369 type=0 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.36:962][141]LogCommander: Kill: CommanderEnemy_2147482369 (total 4, alive in wave 4)
+[2026.12.14-12.52.37:212][262]LogCommander: Fire: hit StaticMeshActor_21 at V(X=1975.00, Y=-1618.21, Z=180.31)
+[2026.12.14-12.52.37:214][263]LogCommander: Enemy diag: CommanderEnemy_2147482368 pos=V(X=56.54, Y=-1116.00, Z=82.15) dist2d=388 vel=V(0) mode=1
+[2026.12.14-12.52.37:214][263]LogCommander: Enemy diag: CommanderEnemy_2147482366 pos=V(X=-11.46, Y=-1116.00, Z=82.15) dist2d=384 vel=V(0) mode=1
+[2026.12.14-12.52.37:214][263]LogCommander: Enemy diag: CommanderEnemy_2147482364 pos=V(X=-140.44, Y=-1412.90, Z=72.15) dist2d=165 vel=V(0) mode=1
+[2026.12.14-12.52.37:214][263]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-963.00, Y=-1437.00, Z=16.77) dist2d=965 vel=V(0) mode=1
+[2026.12.14-12.52.37:462][376]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-124.56, Y=-1422.75, Z=138.19)
+[2026.12.14-12.52.37:462][376]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 20.0
+[2026.12.14-12.52.37:712][491]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-124.56, Y=-1422.75, Z=138.19)
+[2026.12.14-12.52.37:712][491]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 8.0
+[2026.12.14-12.52.37:835][547]LogCommander: Enemy attack: CommanderEnemy_2147482364 hits player for 12
+[2026.12.14-12.52.37:835][547]LogCommander: Health: CommanderCharacter_2147482376 took 12.0 -> 2.0
+[2026.12.14-12.52.37:962][607]LogCommander: Fire: hit CommanderEnemy_2147482364 at V(X=-124.56, Y=-1422.75, Z=138.19)
+[2026.12.14-12.52.37:962][607]LogCommander: Health: CommanderEnemy_2147482364 took 12.0 -> 0.0
+[2026.12.14-12.52.37:962][607]LogCommander: Health: CommanderEnemy_2147482364 DIED
+[2026.12.14-12.52.37:962][607]LogCommander: Enemy death: CommanderEnemy_2147482364 type=2 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.37:962][607]LogCommander: Kill: CommanderEnemy_2147482364 (total 5, alive in wave 3)
+[2026.12.14-12.52.38:213][725]LogCommander: Fire: hit StaticMeshActor_39 at V(X=-1202.60, Y=-754.32)
+[2026.12.14-12.52.38:462][839]LogCommander: Fire: hit CommanderEnemy_2147482366 at V(X=-10.61, Y=-1144.45, Z=146.74)
+[2026.12.14-12.52.38:462][839]LogCommander: Health: CommanderEnemy_2147482366 took 12.0 -> 24.0
+[2026.12.14-12.52.38:712][954]LogCommander: Fire: hit CommanderEnemy_2147482366 at V(X=-10.61, Y=-1144.45, Z=146.74)
+[2026.12.14-12.52.38:712][954]LogCommander: Health: CommanderEnemy_2147482366 took 12.0 -> 12.0
+[2026.12.14-12.52.38:712][954]LogCommander: Display: BOT: elapsed=18.2s target=CommanderEnemy_2147482366 dist=384 shots=59 hits=47
+[2026.12.14-12.52.38:962][ 70]LogCommander: Fire: hit CommanderEnemy_2147482366 at V(X=-10.60, Y=-1144.45, Z=146.74)
+[2026.12.14-12.52.38:962][ 70]LogCommander: Health: CommanderEnemy_2147482366 took 12.0 -> 0.0
+[2026.12.14-12.52.38:963][ 70]LogCommander: Health: CommanderEnemy_2147482366 DIED
+[2026.12.14-12.52.38:963][ 70]LogCommander: Enemy death: CommanderEnemy_2147482366 type=1 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.38:963][ 70]LogCommander: Kill: CommanderEnemy_2147482366 (total 6, alive in wave 2)
+[2026.12.14-12.52.38:965][ 71]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.39:212][188]LogCommander: Fire: hit StaticMeshActor_23 at V(X=-38.92, Y=-196.17, Z=126.99)
+[2026.12.14-12.52.39:214][189]LogCommander: Enemy diag: CommanderEnemy_2147482368 pos=V(X=50.86, Y=-1116.00, Z=82.15) dist2d=387 vel=V(X=-33.88) mode=1
+[2026.12.14-12.52.39:214][189]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-963.00, Y=-1437.00, Z=16.77) dist2d=965 vel=V(0) mode=1
+[2026.12.14-12.52.39:462][306]LogCommander: Fire: hit CommanderEnemy_2147482368 at V(X=47.23, Y=-1144.02, Z=146.73)
+[2026.12.14-12.52.39:462][306]LogCommander: Health: CommanderEnemy_2147482368 took 12.0 -> 0.0
+[2026.12.14-12.52.39:462][306]LogCommander: Health: CommanderEnemy_2147482368 DIED
+[2026.12.14-12.52.39:462][306]LogCommander: Enemy death: CommanderEnemy_2147482368 type=1 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.39:462][307]LogCommander: Kill: CommanderEnemy_2147482368 (total 7, alive in wave 1)
+[2026.12.14-12.52.39:462][307]LogCommander: Display: BOT SHOT: elapsed=19.0s target=CommanderEnemy_2147482368 dist=386 count=5
+[2026.12.14-12.52.39:479][307]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.39:546][311]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00004.png
+[2026.12.14-12.52.39:560][311]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.39:717][334]LogCommander: Fire: hit StaticMeshActor_23 at V(X=150.44, Y=-130.44, Z=125.62)
+[2026.12.14-12.52.39:962][378]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.39:963][378]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 88.0
+[2026.12.14-12.52.40:214][500]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.40:214][500]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 76.0
+[2026.12.14-12.52.40:462][618]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.40:462][618]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 64.0
+[2026.12.14-12.52.40:713][740]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.40:713][740]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 52.0
+[2026.12.14-12.52.40:713][740]LogCommander: Display: BOT: elapsed=20.2s target=CommanderEnemy_2147482362 dist=968 shots=67 hits=53
+[2026.12.14-12.52.40:962][859]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.40:962][859]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 40.0
+[2026.12.14-12.52.41:212][980]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.41:212][980]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 28.0
+[2026.12.14-12.52.41:215][981]LogCommander: Enemy diag: CommanderEnemy_2147482362 pos=V(X=-963.00, Y=-1437.00, Z=16.77) dist2d=965 vel=V(0) mode=1
+[2026.12.14-12.52.41:464][ 99]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.41:464][ 99]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 16.0
+[2026.12.14-12.52.41:712][220]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.41:713][220]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 4.0
+[2026.12.14-12.52.41:963][340]LogCommander: Fire: hit CommanderEnemy_2147482362 at V(X=-928.89, Y=-1439.23, Z=83.37)
+[2026.12.14-12.52.41:963][340]LogCommander: Health: CommanderEnemy_2147482362 took 12.0 -> 0.0
+[2026.12.14-12.52.41:963][340]LogCommander: Health: CommanderEnemy_2147482362 DIED
+[2026.12.14-12.52.41:963][340]LogCommander: Enemy death: CommanderEnemy_2147482362 type=4 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.41:963][340]LogCommander: Kill: CommanderEnemy_2147482362 (total 8, alive in wave 0)
+[2026.12.14-12.52.42:712][699]LogCommander: Display: BOT: elapsed=22.2s target=none dist=-1 shots=72 hits=58
+[2026.12.14-12.52.42:966][819]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.43:964][313]LogCommander: Enemy spawn: CommanderEnemy_2147482360 type=0 hp=100
+[2026.12.14-12.52.43:964][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482360 at V(X=1199.68, Y=-1527.02, Z=240.15) type=0
+[2026.12.14-12.52.43:964][313]LogCommander: Enemy spawn: CommanderEnemy_2147482359 type=0 hp=100
+[2026.12.14-12.52.43:964][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482359 at V(X=894.56, Y=-700.16, Z=240.15) type=1
+[2026.12.14-12.52.43:964][313]LogCommander: Enemy spawn: CommanderEnemy_2147482357 type=0 hp=100
+[2026.12.14-12.52.43:964][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482357 at V(X=-132.80, Y=-307.36, Z=240.15) type=2
+[2026.12.14-12.52.43:965][313]LogCommander: Enemy spawn: CommanderEnemy_2147482355 type=0 hp=100
+[2026.12.14-12.52.43:965][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482355 at V(X=-880.43, Y=-684.60, Z=240.15) type=3
+[2026.12.14-12.52.43:966][313]LogCommander: Enemy spawn: CommanderEnemy_2147482353 type=0 hp=100
+[2026.12.14-12.52.43:966][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482353 at V(X=-1195.23, Y=-1607.01, Z=240.15) type=3
+[2026.12.14-12.52.43:966][313]LogCommander: Enemy spawn: CommanderEnemy_2147482351 type=0 hp=100
+[2026.12.14-12.52.43:966][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482351 at V(X=-770.87, Y=-2419.66, Z=240.15) type=4
+[2026.12.14-12.52.43:967][313]LogCommander: Enemy spawn: CommanderEnemy_2147482349 type=0 hp=100
+[2026.12.14-12.52.43:967][313]LogCommander: SpawnEnemyAt: CommanderEnemy_2147482349 at V(X=100.63, Y=-2695.76, Z=240.15) type=4
+[2026.12.14-12.52.43:967][313]LogCommander: Wave 3: spawned 7 enemies
+[2026.12.14-12.52.44:212][431]LogCommander: Fire: hit StaticMeshActor_22 at V(X=-1975.00, Y=-1370.83, Z=3.65)
+[2026.12.14-12.52.44:212][431]LogCommander: Display: BOT SHOT: elapsed=23.8s target=CommanderEnemy_2147482351 dist=1200 count=6
+[2026.12.14-12.52.44:230][432]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.44:312][436]LogClient: High resolution screenshot saved as C:/Users/steph/AppData/Local/Temp/TheCommander_Pkg/Win64/TheCommander/Saved/Screenshots/Windows/HighresScreenshot00005.png
+[2026.12.14-12.52.44:329][436]LogFSR: Successfully initialized FSR Upscaling provider using version '4.1.2 *'
+[2026.12.14-12.52.44:463][456]LogCommander: Enemy diag: CommanderEnemy_2147482360 pos=V(X=1181.44, Y=-1526.61, Z=117.35) dist2d=1182 vel=V(X=-63.64, Y=1.43, Z=-490.60) mode=3
+[2026.12.14-12.52.44:463][456]LogCommander: Enemy diag: CommanderEnemy_2147482359 pos=V(X=880.96, Y=-712.32, Z=117.35) dist2d=1182 vel=V(X=-47.46, Y=-42.43, Z=-490.60) mode=3
+[2026.12.14-12.52.44:463][456]LogCommander: Enemy diag: CommanderEnemy_2147482357 pos=V(X=-130.78, Y=-325.49, Z=117.35) dist2d=1182 vel=V(X=7.04, Y=-63.27, Z=-490.60) mode=3
+[2026.12.14-12.52.44:464][456]LogCommander: Enemy diag: CommanderEnemy_2147482355 pos=V(X=-867.04, Y=-697.00, Z=117.35) dist2d=1182 vel=V(X=46.71, Y=-43.26, Z=-490.60) mode=3
+[2026.12.14-12.52.44:464][456]LogCommander: Enemy diag: CommanderEnemy_2147482353 pos=V(X=-1177.06, Y=-1605.38, Z=117.35) dist2d=1182 vel=V(X=63.41, Y=5.68, Z=-490.60) mode=3
+[2026.12.14-12.52.44:464][456]LogCommander: Enemy diag: CommanderEnemy_2147482351 pos=V(X=-759.14, Y=-2405.67, Z=117.35) dist2d=1182 vel=V(X=40.89, Y=48.79, Z=-490.60) mode=3
+[2026.12.14-12.52.44:464][456]LogCommander: Enemy diag: CommanderEnemy_2147482349 pos=V(X=99.10, Y=-2677.58, Z=117.35) dist2d=1182 vel=V(X=-5.34, Y=63.44, Z=-490.60) mode=3
+[2026.12.14-12.52.44:464][456]LogCommander: Fire: hit StaticMeshActor_20 at V(X=-398.16, Y=-1975.00, Z=216.06)
+[2026.12.14-12.52.44:713][500]LogCommander: Fire: hit StaticMeshActor_20 at V(X=-398.16, Y=-1975.00, Z=168.42)
+[2026.12.14-12.52.44:714][500]LogCommander: Display: BOT: elapsed=24.2s target=CommanderEnemy_2147482359 dist=1130 shots=75 hits=58
+[2026.12.14-12.52.44:964][612]LogCommander: Fire: hit CommanderEnemy_2147482359 at V(X=737.41, Y=-840.66, Z=147.15)
+[2026.12.14-12.52.44:964][612]LogCommander: Health: CommanderEnemy_2147482359 took 12.0 -> 48.0
+[2026.12.14-12.52.45:213][727]LogCommander: Fire: hit CommanderEnemy_2147482359 at V(X=653.75, Y=-915.46, Z=147.25)
+[2026.12.14-12.52.45:213][727]LogCommander: Health: CommanderEnemy_2147482359 took 12.0 -> 36.0
+[2026.12.14-12.52.45:462][838]LogCommander: Fire: hit CommanderEnemy_2147482359 at V(X=570.51, Y=-989.88, Z=147.39)
+[2026.12.14-12.52.45:462][838]LogCommander: Health: CommanderEnemy_2147482359 took 12.0 -> 24.0
+[2026.12.14-12.52.45:714][952]LogCommander: Fire: hit CommanderEnemy_2147482359 at V(X=486.06, Y=-1065.39, Z=147.58)
+[2026.12.14-12.52.45:714][952]LogCommander: Health: CommanderEnemy_2147482359 took 12.0 -> 12.0
+[2026.12.14-12.52.45:964][ 63]LogCommander: Fire: hit CommanderEnemy_2147482359 at V(X=402.21, Y=-1140.36, Z=147.80)
+[2026.12.14-12.52.45:964][ 63]LogCommander: Health: CommanderEnemy_2147482359 took 12.0 -> 0.0
+[2026.12.14-12.52.45:965][ 63]LogCommander: Health: CommanderEnemy_2147482359 DIED
+[2026.12.14-12.52.45:965][ 63]LogCommander: Enemy death: CommanderEnemy_2147482359 type=1 killer=CommanderCharacter_2147482376
+[2026.12.14-12.52.45:965][ 63]LogCommander: Kill: CommanderEnemy_2147482359 (total 9, alive in wave 6)
+[2026.12.14-12.52.46:213][176]LogCommander: Fire: hit StaticMeshActor_45 at V(X=1244.55, Y=-387.24, Z=130.61)
+[2026.12.14-12.52.46:462][285]LogCommander: Fire: hit CommanderEnemy_2147482357 at V(X=-56.27, Y=-994.76, Z=139.20)
+[2026.12.14-12.52.46:462][285]LogCommander: Health: CommanderEnemy_2147482357 took 12.0 -> 68.0
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482360 pos=V(X=605.55, Y=-1513.64, Z=92.15) dist2d=606 vel=V(X=-299.92, Y=6.76) mode=1
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482357 pos=V(X=-57.97, Y=-979.46, Z=72.15) dist2d=524 vel=V(X=38.73, Y=-347.85) mode=1
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482355 pos=V(X=-592.95, Y=-973.45, Z=102.15) dist2d=793 vel=V(X=149.55, Y=-132.80) mode=1
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482353 pos=V(X=-786.66, Y=-1570.43, Z=102.15) dist2d=790 vel=V(X=199.20, Y=17.84) mode=1
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482351 pos=V(X=-545.48, Y=-2150.76, Z=-2828.39) dist2d=849 vel=V(X=172.58, Y=205.89, Z=-2452.42) mode=3
+[2026.12.14-12.52.46:465][286]LogCommander: Enemy diag: CommanderEnemy_2147482349 pos=V(X=71.20, Y=-2346.13, Z=-2828.39) dist2d=849 vel=V(X=-22.53, Y=267.70, Z=-2452.42) mode=3
+[2026.12.14-12.52.46:714][397]LogCommander: Fire: hit CommanderEnemy_2147482357 at V(X=-46.69, Y=-1080.70, Z=139.67)
+[2026.12.14-12.52.46:714][397]LogCommander: Health: CommanderEnemy_2147482357 took 12.0 -> 56.0
+[2026.12.14-12.52.46:714][397]LogCommander: Display: BOT: elapsed=26.2s target=CommanderEnemy_2147482357 dist=437 shots=83 hits=65
+[2026.12.14-12.52.46:964][507]LogCommander: Fire: hit CommanderEnemy_2147482357 at V(X=-42.11, Y=-1121.78, Z=138.47)
+[2026.12.14-12.52.46:964][507]LogCommander: Health: CommanderEnemy_2147482357 took 12.0 -> 44.0
+[2026.12.14-12.52.46:964][507]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.47:212][620]LogCommander: Fire: hit CommanderEnemy_2147482357 at V(X=-37.07, Y=-1124.35, Z=137.08)
+[2026.12.14-12.52.47:212][620]LogCommander: Health: CommanderEnemy_2147482357 took 12.0 -> 32.0
+[2026.12.14-12.52.47:462][736]LogCommander: Fire: hit CommanderEnemy_2147482360 at V(X=268.81, Y=-1506.05, Z=155.56)
+[2026.12.14-12.52.47:462][736]LogCommander: Health: CommanderEnemy_2147482360 took 12.0 -> 88.0
+[2026.12.14-12.52.47:713][854]LogCommander: Fire: hit CommanderEnemy_2147482360 at V(X=193.58, Y=-1504.36, Z=155.41)
+[2026.12.14-12.52.47:713][854]LogCommander: Health: CommanderEnemy_2147482360 took 12.0 -> 76.0
+[2026.12.14-12.52.47:952][966]LogCommander: Enemy attack: CommanderEnemy_2147482360 hits player for 10
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderCharacter_2147482376 took 10.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderCharacter_2147482376 DIED
+[2026.12.14-12.52.47:952][966]LogCommander: PLAYER DIED (instigator=CommanderEnemy_2147482360)
+[2026.12.14-12.52.47:952][966]LogCommander: PLAYER DOWN - run lost after 9 kills
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482360 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482360 DIED
+[2026.12.14-12.52.47:952][966]LogCommander: Enemy death: CommanderEnemy_2147482360 type=0 killer=None
+[2026.12.14-12.52.47:952][966]LogCommander: Kill: CommanderEnemy_2147482360 (total 10, alive in wave 5)
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482357 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482357 DIED
+[2026.12.14-12.52.47:952][966]LogCommander: Enemy death: CommanderEnemy_2147482357 type=2 killer=None
+[2026.12.14-12.52.47:952][966]LogCommander: Kill: CommanderEnemy_2147482357 (total 11, alive in wave 4)
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482355 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482355 DIED
+[2026.12.14-12.52.47:952][966]LogCommander: Enemy death: CommanderEnemy_2147482355 type=3 killer=None
+[2026.12.14-12.52.47:952][966]LogCommander: Kill: CommanderEnemy_2147482355 (total 12, alive in wave 3)
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482353 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482353 DIED
+[2026.12.14-12.52.47:952][966]LogCommander: Enemy death: CommanderEnemy_2147482353 type=3 killer=None
+[2026.12.14-12.52.47:952][966]LogCommander: Kill: CommanderEnemy_2147482353 (total 13, alive in wave 2)
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482351 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:952][966]LogCommander: Health: CommanderEnemy_2147482351 DIED
+[2026.12.14-12.52.47:953][966]LogCommander: Enemy death: CommanderEnemy_2147482351 type=4 killer=None
+[2026.12.14-12.52.47:953][966]LogCommander: Kill: CommanderEnemy_2147482351 (total 14, alive in wave 1)
+[2026.12.14-12.52.47:953][966]LogCommander: Health: CommanderEnemy_2147482349 took 99999.0 -> 0.0
+[2026.12.14-12.52.47:953][967]LogCommander: Health: CommanderEnemy_2147482349 DIED
+[2026.12.14-12.52.47:953][967]LogCommander: Enemy death: CommanderEnemy_2147482349 type=4 killer=None
+[2026.12.14-12.52.47:953][967]LogCommander: Kill: CommanderEnemy_2147482349 (total 15, alive in wave 0)
+[2026.12.14-12.52.47:953][967]LogCommander: YOU ARE DOWN - RUN LOST. Press Esc / type 'exit' to quit.
+[2026.12.14-12.52.47:963][972]LogCommander: Display: BOT SUMMARY: elapsed=27.5 shots=87 hits=69 kills=15 wave=2 health=0 won=0 lost=1
+[2026.12.14-12.52.47:963][972]LogCommander: Display: === BOT PLAYTEST COMPLETE ===
+[2026.12.14-12.52.47:963][972]LogCommander: Display: === COMMANDER GRACEFUL EXIT: ProjectSavedDir=../../../TheCommander/Saved/ ===
+[2026.12.14-12.52.47:963][972]LogCommander: Display: === COMMANDER GRACEFUL EXIT: RequestExit(false) ===
+[2026.12.14-12.52.47:963][972]LogGenericPlatformMisc: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2026.12.14-12.52.47:963][972]LogCore: Engine exit requested (reason: GenericPlatform RequestExit)
+[2026.12.14-12.52.47:965][973]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.14-12.52.47:969][973]LogInit: Display: PreExit Game.
+[2026.12.14-12.52.47:969][973]LogWorld: BeginTearingDown for /Game/Maps/M_Blockout01
+[2026.12.14-12.52.47:970][973]LogWorld: UWorld::CleanupWorld for M_Blockout01, bSessionEnded=true, bCleanupResources=true
+[2026.12.14-12.52.47:971][973]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.14-12.52.47:972][973]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.14-12.52.48:252][973]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerWasapi)...
+[2026.12.14-12.52.48:252][973]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2026.12.14-12.52.48:252][973]LogAudio: Display: Audio Device unregistered from world 'M_Blockout01'.
+[2026.12.14-12.52.48:253][973]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2026.12.14-12.52.48:292][973]LogAudioMixer: Display: FAudioMixerWasapi::StopAudioStream() InstanceID=1, StreamState=4
+[2026.12.14-12.52.48:293][973]LogAudioMixerWasapi: Display: FWasapiServiceWatcher stopped.
+[2026.12.14-12.52.48:297][973]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2026.12.14-12.52.48:297][973]LogAudio: Display: Audio Device Manager Shutdown
+[2026.12.14-12.52.48:297][973]LogSlate: Request Window '' being destroyed
+[2026.12.14-12.52.48:299][973]LogSlate: Request Window 'TheCommander (64-bit Development PCD3D_SM6) ' being destroyed
+[2026.12.14-12.52.48:299][973]LogSlate: Window 'TheCommander (64-bit Development PCD3D_SM6) ' being destroyed
+[2026.12.14-12.52.48:302][973]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.14-12.52.48:304][973]LogExit: Preparing to exit.
+[2026.12.14-12.52.48:304][973]LogMoviePlayer: Shutting down movie player
+[2026.12.14-12.52.48:310][973]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.14-12.52.48:311][973]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.14-12.52.48:314][973]LogExit: Game engine shut down
+[2026.12.14-12.52.48:315][973]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.14-12.52.48:341][973]LogExit: Object subsystem successfully closed.
+[2026.12.14-12.52.48:352][973]LogShaderLibrary: Display: Closing logical shader library 'Global' with 1 components
+[2026.12.14-12.52.48:364][973]LogShaderLibrary: Display: Closing logical shader library 'TheCommander' with 1 components
+[2026.12.14-12.52.48:364][973]LogStreamline: FStreamlineCoreModule::ShutdownModule Enter
+[2026.12.14-12.52.48:364][973]LogStreamline: UnregisterStreamlineReflexHooks Enter
+[2026.12.14-12.52.48:364][973]LogStreamline: UnregisterStreamlineReflexHooks Leave
+[2026.12.14-12.52.48:364][973]LogStreamline: FStreamlineCoreModule::ShutdownModule Leave
+[2026.12.14-12.52.48:364][973]LogNIS: FNISCoreModule::ShutdownModule Enter
+[2026.12.14-12.52.48:364][973]LogNIS: FNISCoreModule::ShutdownModule Leave
+[2026.12.14-12.52.48:364][973]LogDLSSNGXRHI: FNGXRHIModule::ShutdownModule Enter
+[2026.12.14-12.52.48:364][973]LogDLSSNGXRHI: FNGXRHIModule::ShutdownModule Leave
+[2026.12.14-12.52.48:364][973]LogDLSS: FDLSSModule::ShutdownModule Enter
+[2026.12.14-12.52.48:364][973]LogDLSS: FDLSSModule::ShutdownModule Leave
+[2026.12.14-12.52.48:365][973]LogCommanderLevelFix: CommanderLevelFix module shut down
+[2026.12.14-12.52.48:365][973]LogCommander: TheCommanderGame module shut down
+[2026.12.14-12.52.48:370][973]LogStreamlineRHI: FStreamlineRHIModule::ShutdownModule Enter
+[2026.12.14-12.52.48:370][973]LogStreamlineD3D12RHI: FStreamlineD3D12RHI::~FStreamlineD3D12RHI Enter
+[2026.12.14-12.52.48:370][973]LogStreamlineD3D12RHI: FStreamlineD3D12RHI::~FStreamlineD3D12RHI Leave
+[2026.12.14-12.52.48:370][973]LogStreamlineRHI: FStreamlineRHI::~FStreamlineRHI Enter
+[2026.12.14-12.52.48:370][973]LogStreamlineRHI: FStreamlineRHI::~FStreamlineRHI Leave
+[2026.12.14-12.52.48:371][973]LogStreamlineRHI: FStreamlineRHIModule::ShutdownModule Leave
+[2026.12.14-12.52.48:371][973]LogStreamlineD3D12RHI: FStreamlineD3D12RHIModule::ShutdownModule Enter
+[2026.12.14-12.52.48:371][973]LogStreamlineD3D12RHI: FStreamlineD3D12RHIModule::ShutdownModule Leave
+[2026.12.14-12.52.48:371][973]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.14-12.52.48:371][973]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.14-12.52.48:371][973]RenderDocPlugin: plugin has been unloaded.
+[2026.12.14-12.52.48:371][973]LogFFXFI: FFX Frame Interpolation Module Shutdown
+[2026.12.14-12.52.48:371][973]LogFSR: FSR Temporal Upscaling Module Shutdown
+[2026.12.14-12.52.48:372][973]LogDLSSNGXVulkanRHIPreInit: FNGXVulkanRHIPreInitModule::ShutdownModule Enter
+[2026.12.14-12.52.48:372][973]LogDLSSNGXVulkanRHIPreInit: FNGXVulkanRHIPreInitModule::ShutdownModule Leave
+[2026.12.14-12.52.48:377][973]LogPakFile: Destroying PakPlatformFile
+[2026.12.14-12.52.48:446][973]LogD3D12RHI: ~FD3D12DynamicRHI
+[2026.12.14-12.52.48:458][973]LogExit: Exiting.
+[2026.12.14-12.52.48:470][973]Log file closed, 12/14/26 07:52:48
