@@ -53,3 +53,7 @@ CommandCenter/serve_outputs.log
 
 # Scratch commandlet project descriptor, created per run and deleted after use
 TheCommanderParity.uproject
+
+# Downloaded CC0 asset staging (Poly Haven / ambientCG packs - never committed,
+# re-acquirable via Tools/assets/fetch_polyhaven.py)
+Tools/assets/staging/

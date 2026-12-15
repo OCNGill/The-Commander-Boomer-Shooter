@@ -97,6 +97,37 @@ time the game was ever SEEN from inside. The Ebert zero-trust passes on
 - **Compile-drift lesson:** the editor target can pass while the GAME target fails —
   ADirectionalLight::GetComponent() is WITH_EDITOR-only. Gate now builds the GAME target.
 
+## COMMANDER DIRECTIVE — 2026-12-14 NIGHT (OVERRIDES PRIOR LOOKS PLAN)
+
+Commander viewed rounds 007-010 shots. Verdict: "bushleague at best... an embarassment
+realistically." New standing direction:
+
+1. **NO MORE GREYBOX.** "Everything is simple blocks... looks straight out of 1992 with
+   some AA strapped on." Realistic PBR textures EVERYWHERE — UE5 free textures, use them.
+   "I wanted realistic mostly."
+2. **QUALITY BAR:** Turbo Overkill graphics+gameplay x H1Z1 open structure, our own ideas.
+   NOT waves-of-enemies arena defense. "Built on top of a realistic map of Plymouth - not
+   'an arena'."
+3. **FREE ASSETS FOR ENVIRONMENT:** "Don't make stuff you don't need. Grab free assets.
+   Textures, trees, roads, buildings - I don't care." Research + plan acquisition THIS RUN;
+   downloads into working folders NOW (Tools/assets/staging/, gitignored).
+4. **CHARACTER MODELS GET OUR EFFORT:** reference = Commander's Cyberpunk_Armored_Operative_
+   Showcase.png (modular layered armor, segmented helmet + red HUD visor, trench coat w/ red
+   stripe, rusted pauldron, yellow backpack module, canisters/antenna, wet reflective ground,
+   neon rim light, PBR edge wear/chipping/grime, 7.5-8 head proportions). Master prompt:
+   WRAITH-07 // ARC-XCOM (attachment truncated at Phase 2 — phases 1-2 as written; standard
+   AAA continuation after: blockout -> sculpt/detail -> hard-surface -> PBR -> bake -> rig).
+5. **COMPUTE:** HTPC Blender 4.2.23 LTS (12c, RAM tight ~1.5GB free — light headless jobs,
+   Cycles CPU modest samples) + Deck available. Main = Commander's (gaming + session
+   inference) — NO heavy Main compute while he games (board rule).
+6. **AUTONOMY:** "set yourself in motion to work on the game all night... Don't stop."
+   Continuous execution authorized; hand off via NOTES when context ends.
+
+Job board: A) WRAITH-07 program (Blender/HTPC) B) asset acquisition (Poly Haven CC0 API
+no-key + ambientCG CC0 + Fab anonymous free downloads; Quixel/Megascans needs Commander
+Epic account — browser channel when needed) C) texture pass plan D) Plymouth map design doc
+E) gameplay direction doc.
+
 ## HANDOFF — STATE AT SESSION END (2026-12-14, lane b16104)
 
 **Verified live (packaged build, pkg14 PASS, round 010, 0 errors):**
