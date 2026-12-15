@@ -86,7 +86,8 @@ def _finish(obj, name, material, bevel=0.008, loc=(0, 0, 0), rot=(0, 0, 0), scal
     obj.data.name = name + "_mesh"
     obj.location = loc
     obj.rotation_euler = rot
-    obj.scale = scale
+    if scale is not None:
+        obj.scale = scale
     if material:
         obj.data.materials.clear()
         obj.data.materials.append(MATS[material])
@@ -101,12 +102,9 @@ def _finish(obj, name, material, bevel=0.008, loc=(0, 0, 0), rot=(0, 0, 0), scal
 def box(name, size, loc, material="armor_dark", rot=(0, 0, 0), bevel=0.008, scale=None):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     o = bpy.context.active_object
-    o.scale = (size[0], size[1], size[2]) if not scale else scale
-    if scale:
-        bpy.ops.object.transform_apply(scale=True)
-    else:
-        o.scale = (size[0], size[1], size[2])
-    return _finish(o, name, material, bevel, loc=loc, rot=rot)
+    final = tuple(scale) if scale else tuple(size)
+    o.scale = final
+    return _finish(o, name, material, bevel, loc=loc, rot=rot, scale=final)
 
 
 def plate(name, w, h, d, loc, material="armor_dark", rot=(0, 0, 0), bevel=0.006):
