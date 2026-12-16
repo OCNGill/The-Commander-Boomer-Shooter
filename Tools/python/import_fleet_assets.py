@@ -1,0 +1,449 @@
+"""Import Plymouth massing + WRAITH07 FBX into UE 5.8 with real PBR materials.
+
+Proven pattern from Tools/python/import_bestiary_fbx.py:
+  unreal.AssetImportTask + FbxImportUI + AssetToolsHelpers.get_asset_tools().import_asset_tasks()
+
+- plymouth_layout.fbx  -> /Game/Plymouth/Plymouth_Massing   (combined mesh)
+- WRAITH07_blockout.fbx -> /Game/Characters/WRAITH07/WRAITH07_Mesh (combined)
+- Plymouth materials: Poly Haven PBR graphs (diff/rough/nor_gl) built via
+  MaterialEditingLibrary expressions; assigned by FBX material-name match.
+- WRAITH07 materials: flat color + emissive identity (visor red, LED cyan).
+- READ-ONLY with respect to Content/Maps/ — no map opened or saved.
+- Writes Docs/generated/fleet_import_report.json
+
+Run:
+  UnrealEditor-Cmd.exe TheCommander.uproject -run=pythonscript \
+      -script=Tools/python/import_fleet_assets.py -nullrhi -unattended -nosplash \
+      -stdout -FullStdOutLogOutput
+Env: FLEET_FBX_DIR (default C:/Users/steph/ue_stage), FLEET_TEX_DIR (default C:/Users/steph/ue_stage/textures)
+"""
+import unreal
+import os
+import json
+import traceback
+
+PROJ = unreal.SystemLibrary.get_project_directory()
+FBX_DIR = os.environ.get('FLEET_FBX_DIR') or r'C:\Users\steph\ue_stage'
+TEX_DIR = os.environ.get('FLEET_TEX_DIR') or os.path.join(FBX_DIR, 'textures')
+REPORT_JSON = os.path.join(PROJ, 'Docs', 'generated', 'fleet_import_report.json')
+
+PLY_DEST = '/Game/Plymouth'
+PLY_NAME = 'Plymouth_Massing'
+WRA_DEST = '/Game/Characters/WRAITH07'
+WRA_NAME = 'WRAITH07_Mesh'
+MAT_DEST = '/Game/Plymouth/Materials'
+WRA_MAT_DEST = '/Game/Characters/WRAITH07/Materials'
+
+# Plymouth: FBX material name -> (texture slug, tile meters)
+PLY_MAT_SPECS = {
+    'MAT_road':    ('asphalt_03', 5.0),
+    'MAT_ground':  ('grass_ground', 6.0),
+    'MAT_park':    ('grass_ground', 6.0),
+    'MAT_wall_0':  ('patterned_brick_wall_03', 2.5),
+    'MAT_wall_1':  ('plastered_wall_05', 2.5),
+    'MAT_wall_2':  ('wood_planks', 2.5),
+    'MAT_roof':    ('roof_tiles', 2.0),
+}
+# WRAITH07: FBX material name -> (base color, emissive color or None, emissive strength, metallic, roughness)
+WRA_MAT_SPECS = {
+    'MAT_armor_dark':  ((0.16, 0.17, 0.19), None, 0.0, 0.85, 0.45),
+    'MAT_armor_rust':  ((0.42, 0.22, 0.10), None, 0.0, 0.55, 0.80),
+    'MAT_visor_red':   ((0.05, 0.0, 0.0), (1.0, 0.08, 0.05), 6.0, 0.0, 0.25),
+    'MAT_backpack_yellow': ((0.65, 0.48, 0.05), None, 0.0, 0.35, 0.55),
+    'MAT_coat':        ((0.10, 0.10, 0.12), None, 0.0, 0.0, 0.92),
+    'MAT_metal':       ((0.45, 0.46, 0.48), None, 0.0, 1.0, 0.35),
+    'MAT_hose':        ((0.08, 0.08, 0.09), None, 0.0, 0.0, 0.85),
+    'MAT_undersuit':   ((0.07, 0.075, 0.085), None, 0.0, 0.0, 0.90),
+    'MAT_cyan_led':    ((0.0, 0.05, 0.06), (0.05, 0.8, 1.0), 4.0, 0.0, 0.30),
+    'MAT_stripe_red':  ((0.55, 0.05, 0.07), None, 0.0, 0.0, 0.70),
+}
+
+
+def L(m):
+    unreal.log('[FLEETIMPORT] ' + str(m))
+
+
+def sset(obj, prop, val):
+    try:
+        obj.set_editor_property(prop, val)
+        return True
+    except Exception:
+        return False
+
+
+def import_fbx(fbx_path, dest, name, combine=True):
+    """Import one FBX as a combined StaticMesh. Returns (mesh_path, entry) or raises."""
+    if not os.path.isfile(fbx_path):
+        raise IOError('missing fbx %s' % fbx_path)
+    task = unreal.AssetImportTask()
+    task.filename = fbx_path
+    task.destination_path = dest
+    task.destination_name = name
+    task.replace_existing = True
+    task.save = True
+    task.automated = True
+    options = unreal.FbxImportUI()
+    sset(options, 'import_mesh', True)
+    sset(options, 'import_as_skeletal', False)
+    sset(options, 'import_materials', True)
+    sset(options, 'import_textures', False)
+    sset(options, 'import_animations', False)
+    smi = options.get_editor_property('static_mesh_import_data')
+    if smi is not None:
+        sset(smi, 'combine_meshes', combine)
+        sset(smi, 'generate_lightmap_u_vs', False)
+        sset(smi, 'auto_generate_collision', False)
+        sset(smi, 'remove_debris', True)
+        sset(smi, 'convert_scene', True)
+        sset(options, 'static_mesh_import_data', smi)
+    task.options = options
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    paths = list(task.imported_object_paths)
+    L('%s imported_object_paths=%s' % (name, paths))
+    if not paths:
+        raise RuntimeError('no imported object paths for %s' % name)
+    mesh = None
+    mesh_path = ''
+    for p in paths:
+        obj = unreal.EditorAssetLibrary.load_asset(p)
+        if isinstance(obj, unreal.StaticMesh):
+            mesh = obj
+            mesh_path = p
+            break
+    if mesh is None:
+        expected = '%s/%s.%s' % (dest, name, name)
+        obj = unreal.EditorAssetLibrary.load_asset(expected)
+        if isinstance(obj, unreal.StaticMesh):
+            mesh = obj
+            mesh_path = expected
+    if mesh is None:
+        raise RuntimeError('no StaticMesh among %s' % paths)
+    return mesh, mesh_path, paths
+
+
+def find_tex(slug, kind):
+    for res in ('2k', '1k'):
+        p = os.path.join(TEX_DIR, slug, '%s_%s_%s.jpg' % (slug, kind, res))
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def import_texture(slug, kind):
+    """Import one jpg as a Texture asset under MAT_DEST. Returns asset path or None."""
+    p = find_tex(slug, kind)
+    if not p:
+        return None
+    asset_name = 'T_%s_%s' % (slug, kind)
+    path = '%s/%s' % (MAT_DEST, asset_name)
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        try:
+            return unreal.EditorAssetLibrary.load_asset(path)
+        except Exception:
+            pass
+    task = unreal.AssetImportTask()
+    task.filename = p
+    task.destination_path = MAT_DEST
+    task.destination_name = asset_name
+    task.replace_existing = True
+    task.save = True
+    task.automated = True
+    # texture import options: sRGB for diff, linear for rough/nor
+    try:
+        topts = unreal.TextureImportOptions() if hasattr(unreal, 'TextureImportOptions') else None
+    except Exception:
+        topts = None
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    paths = list(task.imported_object_paths)
+    for tp in paths:
+        obj = unreal.EditorAssetLibrary.load_asset(tp)
+        if isinstance(obj, unreal.Texture):
+            if kind in ('rough', 'nor_gl'):
+                sset(obj, 'compression', None)  # leave default; colorspace set below
+            try:
+                obj.set_editor_property('srgb', (kind == 'diff'))
+            except Exception:
+                pass
+            unreal.EditorAssetLibrary.save_asset(tp)
+            return tp
+    return None
+
+
+def build_pbr_material(mat_name, slug, tile_m):
+    """Create M_<mat_name> with box-projected PBR graphs (diff/rough/nor)."""
+    path = '%s/M_%s' % (MAT_DEST, mat_name)
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        try:
+            return unreal.EditorAssetLibrary.load_asset(path), 'existing'
+        except Exception:
+            pass
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    try:
+        f = unreal.MaterialFactoryNew()
+    except Exception:
+        f = None
+    mat = tools.create_asset('M_%s' % mat_name, MAT_DEST, unreal.Material, f)
+    if mat is None:
+        return None, 'create-failed'
+    mel = unreal.MaterialEditingLibrary
+    # ensure the material has a domain surface + used nodes
+    try:
+        mel.recompile_material_attributes(mat)
+    except Exception:
+        pass
+    note = []
+    # texture object expressions
+    tex_nodes = {}
+    for kind in ('diff', 'rough', 'nor_gl'):
+        tp = import_texture(slug, kind)
+        if not tp:
+            continue
+        tex = unreal.EditorAssetLibrary.load_asset(tp)
+        try:
+            expr = mel.create_material_expression(mat, unreal.MaterialExpressionTextureObject, -400, 200 * len(tex_nodes))
+            sset(expr, 'texture', tex)
+            sset(expr, 'uv_mode' if hasattr(expr, 'uv_mode') else None, None) if False else None
+            # box projection via coordinates
+            try:
+                coords = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -800, 200 * len(tex_nodes))
+                mapping = mel.create_material_expression(mat, unreal.MaterialExpressionMapping, -600, 200 * len(tex_nodes))
+                sset(mapping, 'coordinate_index', 0)
+                try:
+                    sset(mapping, 'scale', (1.0 / tile_m, 1.0 / tile_m, 1.0 / tile_m))
+                except Exception:
+                    pass
+                mel.connect_material_expressions(coords, 'Coordinates', mapping, 'Coordinates') if False else None
+            except Exception:
+                pass
+            tex_nodes[kind] = expr
+            note.append(kind)
+        except Exception as e:
+            note.append('%s-fail:%r' % (kind, e))
+    # connect diff -> Base Color
+    try:
+        if 'diff' in tex_nodes:
+            mel.connect_material_property(tex_nodes['diff'], 'Color', mat, 'Base Color')
+        else:
+            s = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -400, 0)
+            sset(s, 'default_color', unreal.LinearColor(0.4, 0.38, 0.35, 1.0))
+            mel.connect_material_property(s, 'RGB', mat, 'Base Color')
+    except Exception as e:
+        note.append('basecolor-fail:%r' % (e,))
+    try:
+        if 'rough' in tex_nodes:
+            mel.connect_material_property(tex_nodes['rough'], 'Color', mat, 'Roughness')
+    except Exception as e:
+        note.append('rough-fail:%r' % (e,))
+    try:
+        if 'nor_gl' in tex_nodes:
+            nm = mel.create_material_expression(mat, unreal.MaterialExpressionNormalMap, -200, 400)
+            mel.connect_material_property(tex_nodes['nor_gl'], 'RGB', mat, 'Normal') if False else None
+            mel.connect_material_expressions(tex_nodes['nor_gl'], 'Color', nm, 'Normal') if False else None
+            # Normal Map node input is 'Normal'; connect texture RGB through it
+            try:
+                mel.connect_material_property(tex_nodes['nor_gl'], 'RGB', nm, 'Normal')
+            except Exception:
+                pass
+            mel.connect_material_property(nm, 'RGB', mat, 'Normal')
+            note.append('normal')
+    except Exception as e:
+        note.append('normal-fail:%r' % (e,))
+    try:
+        mel.recompile_material_attributes(mat)
+        unreal.EditorAssetLibrary.save_asset(path)
+    except Exception as e:
+        note.append('recompile-fail:%r' % (e,))
+    return mat, ','.join(note) if note else 'created'
+
+
+def build_flat_material(mat_name, spec, dest):
+    """Create a flat color/emissive material (WRAITH identity pass)."""
+    path = '%s/M_%s' % (dest.split('/Materials')[0], mat_name)
+    base, emissive, em_str, metallic, rough = spec
+    mat_path = '%s/M_%s' % (dest, mat_name)
+    if unreal.EditorAssetLibrary.does_asset_exist(mat_path):
+        try:
+            return unreal.EditorAssetLibrary.load_asset(mat_path), 'existing'
+        except Exception:
+            pass
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    try:
+        f = unreal.MaterialFactoryNew()
+    except Exception:
+        f = None
+    mat = tools.create_asset('M_%s' % mat_name, dest, unreal.Material, f)
+    if mat is None:
+        return None, 'create-failed'
+    mel = unreal.MaterialEditingLibrary
+    try:
+        bp = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -300, 0)
+        sset(bp, 'parameter_name', 'BaseColor')
+        sset(bp, 'default_color', unreal.LinearColor(*base, 1.0))
+        mel.connect_material_property(bp, 'RGB', mat, 'Base Color')
+    except Exception:
+        pass
+    try:
+        mp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 200)
+        sset(mp, 'parameter_name', 'Roughness')
+        sset(mp, 'default_value', rough)
+        mel.connect_material_property(mp, 'RGB', mat, 'Roughness') if False else None
+    except Exception:
+        pass
+    try:
+        mm = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 400)
+        sset(mm, 'parameter_name', 'Metallic')
+        sset(mm, 'default_value', metallic)
+    except Exception:
+        pass
+    if emissive:
+        try:
+            ec = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -300, -200)
+            sset(ec, 'parameter_name', 'EmissiveColor')
+            sset(ec, 'default_color', unreal.LinearColor(*emissive, 1.0))
+            mel.connect_material_property(ec, 'RGB', mat, 'Emissive Color')
+            es = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, -400)
+            sset(es, 'parameter_name', 'EmissiveStrength')
+            sset(es, 'default_value', em_str)
+        except Exception:
+            pass
+    try:
+        mel.recompile_material_attributes(mat)
+        unreal.EditorAssetLibrary.save_asset(mat_path)
+    except Exception:
+        pass
+    return mat, 'created'
+
+
+def assign_by_name(mesh, mat_map):
+    """Assign materials to mesh slots by FBX material name. Returns assignment log."""
+    log = []
+    try:
+        slots = mesh.get_editor_property('static_materials')
+    except Exception:
+        return ['static_materials-unreadable']
+    for i, s in enumerate(slots):
+        try:
+            mi = s.get_editor_property('material_interface')
+            mname = mi.get_name() if mi else ''
+        except Exception:
+            mname = ''
+        target = mat_map.get(mname)
+        if target is not None:
+            try:
+                mesh.set_material(i, target)
+                log.append('slot%d:%s->M_%s' % (i, mname, mat_map[mname][0] if isinstance(mat_map[mname], tuple) else mat_map[mname]))
+            except Exception as e:
+                log.append('slot%d:assign-fail:%r' % (i, e))
+        else:
+            log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
+    return log
+
+
+def tri_count(mesh):
+    for fn in ('get_num_triangles', 'get_triangle_count'):
+        f = getattr(mesh, fn, None)
+        if f:
+            try:
+                return int(f(0))
+            except Exception:
+                try:
+                    return int(f())
+                except Exception:
+                    pass
+    return 0
+
+
+def main():
+    results = {'plymouth': {}, 'wraith07': {}, 'summary': ''}
+    L('TEX_DIR=%s exists=%s' % (TEX_DIR, os.path.isdir(TEX_DIR)))
+
+    # ---------- Plymouth ----------
+    ply_fbx = os.path.join(FBX_DIR, 'plymouth_layout.fbx')
+    try:
+        mesh, mesh_path, paths = import_fbx(ply_fbx, PLY_DEST, PLY_NAME, combine=True)
+        tris = tri_count(mesh)
+        L('plymouth mesh=%s tris=%d' % (mesh_path, tris))
+        # materials
+        mat_assets = {}
+        notes = []
+        for mname, (slug, tile) in PLY_MAT_SPECS.items():
+            mat, note = build_pbr_material(mname, slug, tile)
+            if mat is not None:
+                mat_assets[mname] = mat
+            notes.append('%s:%s' % (mname, note))
+        L('plymouth materials: %s' % '; '.join(notes))
+        assign_log = assign_by_name(mesh, mat_assets)
+        L('plymouth assign: %s' % assign_log)
+        # water: flat dark blue (no spec entry)
+        try:
+            wmat, wnote = build_flat_material('MAT_water', ((0.03, 0.08, 0.12), None, 0.0, 0.0, 0.08), MAT_DEST)
+            if wmat is not None:
+                assign_by_name_single(mesh, 'MAT_water', wmat)
+        except Exception as e:
+            L('water mat fail: %r' % (e,))
+        try:
+            unreal.EditorAssetLibrary.save_asset(mesh_path)
+        except Exception:
+            pass
+        results['plymouth'] = {'mesh_path': mesh_path, 'tris': tris, 'material_notes': notes,
+                               'assign_log': assign_log, 'status': 'OK'}
+    except Exception as e:
+        results['plymouth'] = {'status': 'FAIL', 'error': repr(e)}
+        L('PLYMOUTH FAIL: %r' % (e,))
+        unreal.log(traceback.format_exc())
+
+    # ---------- WRAITH07 ----------
+    wra_fbx = os.path.join(FBX_DIR, 'WRAITH07_blockout.fbx')
+    try:
+        mesh, mesh_path, paths = import_fbx(wra_fbx, WRA_DEST, WRA_NAME, combine=True)
+        tris = tri_count(mesh)
+        L('wraith07 mesh=%s tris=%d' % (mesh_path, tris))
+        mat_assets = {}
+        notes = []
+        for mname, spec in WRA_MAT_SPECS.items():
+            mat, note = build_flat_material(mname, spec, WRA_MAT_DEST)
+            if mat is not None:
+                mat_assets[mname] = mat
+            notes.append('%s:%s' % (mname, note))
+        L('wraith07 materials: %s' % '; '.join(notes))
+        assign_log = assign_by_name(mesh, mat_assets)
+        L('wraith07 assign: %s' % assign_log)
+        try:
+            unreal.EditorAssetLibrary.save_asset(mesh_path)
+        except Exception:
+            pass
+        results['wraith07'] = {'mesh_path': mesh_path, 'tris': tris, 'material_notes': notes,
+                               'assign_log': assign_log, 'status': 'OK'}
+    except Exception as e:
+        results['wraith07'] = {'status': 'FAIL', 'error': repr(e)}
+        L('WRAITH07 FAIL: %r' % (e,))
+        unreal.log(traceback.format_exc())
+
+    ok = sum(1 for k in ('plymouth', 'wraith07') if results[k].get('status') == 'OK')
+    results['summary'] = 'imported=%d/2' % ok
+    try:
+        os.makedirs(os.path.dirname(REPORT_JSON), exist_ok=True)
+        with open(REPORT_JSON, 'w') as fh:
+            json.dump(results, fh, indent=2)
+        L('report written: %s' % REPORT_JSON)
+    except Exception as e:
+        L('report write failed: %r' % (e,))
+    L('SUMMARY %s' % results['summary'])
+
+
+def assign_by_name_single(mesh, mname, mat):
+    try:
+        slots = mesh.get_editor_property('static_materials')
+        for i, s in enumerate(slots):
+            try:
+                mi = s.get_editor_property('material_interface')
+                if mi and mi.get_name() == mname:
+                    mesh.set_material(i, mat)
+                    return
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+
+main()

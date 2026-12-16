@@ -125,6 +125,40 @@ wn.links.new(noise.outputs["Fac"], bump.inputs["Height"])
 wn.links.new(bump.outputs["Normal"], wb.inputs["Normal"])
 
 
+def bm_box_uv(bm, tile):
+    """Box-projected UVs: dominant-axis planar projection, tile meters per UV unit.
+    REQUIRED so UE textures sample correctly (massing meshes ship without UVs)."""
+    uv_layer = bm.loops.layers.uv.new("UVBox")
+    for f in bm.faces:
+        n = f.normal
+        if abs(n.x) >= abs(n.y) and abs(n.x) >= abs(n.z):
+            ax = 0
+        elif abs(n.y) >= abs(n.z):
+            ax = 1
+        else:
+            ax = 2
+        for l in f.loops:
+            v = l.vert.co
+            if ax == 2:
+                u, w = v.x, v.y
+            elif ax == 1:
+                u, w = v.x, v.z
+            else:
+                u, w = v.y, v.z
+            l[uv_layer].uv = (u / tile, w / tile)
+
+
+def mesh_box_uv(mesh, tile):
+    if mesh.uv_layers:
+        for uv in list(mesh.uv_layers):
+            mesh.uv_layers.remove(uv)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm_box_uv(bm, tile)
+    bm.to_mesh(mesh)
+    bm.free()
+
+
 def poly_face(name, pts, z, material):
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
@@ -135,6 +169,7 @@ def poly_face(name, pts, z, material):
         bm.free()
         mesh.free()
         return None
+    bm_box_uv(bm, 6.0)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -161,6 +196,7 @@ def extruded_building(name, pts, levels, wall_idx):
     for f in bm.faces:
         if f.normal.z > 0.9:
             f.material_index = 1
+    bm_box_uv(bm, 2.5)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -196,6 +232,7 @@ def ribbon(name, pts, width, z=0.02):
             bm.faces.new((lv[i], lv[i + 1], rv[i + 1], rv[i]))
         except ValueError:
             pass
+    bm_box_uv(bm, 5.0)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -238,6 +275,7 @@ bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -0.12))
 g = bpy.context.active_object
 g.name = "GROUND"
 g.data.materials.append(M_GROUND)
+mesh_box_uv(g.data, 6.0)
 
 # ---------------------------------------------------------------- bounds
 xs = [p[0] for r in roads for p in r["pts"]] + [p[0] for b in buildings for p in b["pts"]]
@@ -329,4 +367,18 @@ if best:
     print("STREET done", flush=True)
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "plymouth_textured.blend"))
+
+# ---- FBX export (UV'd + material names intact) for UE import
+bpy.ops.object.select_all(action='DESELECT')
+n_export = 0
+for obj in COLL.objects:
+    if obj.type == 'MESH':
+        obj.select_set(True)
+        n_export += 1
+bpy.context.view_layer.objects.active = COLL.objects[0] if COLL.objects else None
+if n_export:
+    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, "plymouth_layout.fbx"),
+                             use_selection=True, apply_scale_options='FBX_SCALE_ALL',
+                             path_mode='AUTO', embed_textures=False)
+    print(f"FBX exported: {n_export} objects -> plymouth_layout.fbx", flush=True)
 print(f"PLYMOUTH TEXTURED COMPLETE: {n_b} buildings, {n_r} roads -> {OUT}", flush=True)

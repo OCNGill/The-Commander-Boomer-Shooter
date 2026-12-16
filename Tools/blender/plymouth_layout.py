@@ -65,6 +65,40 @@ M_WATER = mat("MAT_water", (0.05, 0.10, 0.16), rough=0.15, metal=0.0)
 M_PARK = mat("MAT_park", (0.12, 0.22, 0.10), rough=0.95)
 
 
+def bm_box_uv(bm, tile):
+    """Box-projected UVs: dominant-axis planar projection, tile meters per UV unit.
+    REQUIRED so UE textures sample correctly (massing meshes ship without UVs)."""
+    uv_layer = bm.loops.layers.uv.new("UVBox")
+    for f in bm.faces:
+        n = f.normal
+        if abs(n.x) >= abs(n.y) and abs(n.x) >= abs(n.z):
+            ax = 0
+        elif abs(n.y) >= abs(n.z):
+            ax = 1
+        else:
+            ax = 2
+        for l in f.loops:
+            v = l.vert.co
+            if ax == 2:
+                u, w = v.x, v.y
+            elif ax == 1:
+                u, w = v.x, v.z
+            else:
+                u, w = v.y, v.z
+            l[uv_layer].uv = (u / tile, w / tile)
+
+
+def mesh_box_uv(mesh, tile):
+    if mesh.uv_layers:
+        for uv in list(mesh.uv_layers):
+            mesh.uv_layers.remove(uv)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm_box_uv(bm, tile)
+    bm.to_mesh(mesh)
+    bm.free()
+
+
 def poly_face(name, pts, z, material):
     """Flat polygon from [(x,y),...] at height z."""
     mesh = bpy.data.meshes.new(name)
@@ -76,6 +110,7 @@ def poly_face(name, pts, z, material):
         bm.free()
         mesh.free()
         return None
+    bm_box_uv(bm, 6.0)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -136,6 +171,7 @@ def ribbon(name, pts, width, z=0.02):
             bm.faces.new((lv[i], lv[i + 1], rv[i + 1], rv[i]))
         except ValueError:
             pass
+    bm_box_uv(bm, 5.0)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -181,6 +217,7 @@ bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -0.12))
 g = bpy.context.active_object
 g.name = "GROUND"
 g.data.materials.append(M_GROUND)
+mesh_box_uv(g.data, 6.0)
 
 # ---- bounds + cameras
 xs = [p[0] for r in roads for p in r["pts"]] + [p[0] for b in buildings for p in b["pts"]]
