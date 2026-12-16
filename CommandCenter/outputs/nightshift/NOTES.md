@@ -229,6 +229,22 @@ next-3-steps plans pending. Execute their plan sequentially, then repeat (Comman
 **UPDATE:** both children finished (delegate list count=0) but results NEVER delivered —
 presumed lost. Crew sync RETRY planned after the material cycle lands, with fresh evidence.
 Zero-trust rule applied: unverified child output = no plan.
+**RETRY FAILED IDENTICALLY (deleg_191a1532, Ebert sa-0-f7dcb271 + Theo sa-1-a961e09f):**
+both finished, count=0, results never delivered — second occurrence. DECISION: no third
+dispatch (token burn for silence violates EFFICIENCY). Lane proceeds SOLO with an
+evidence-based merged plan; if crew results ever land, merge them.
+
+**SOLO NEXT-3-STEPS PLAN (Commander order: plan with 2 crew → execute sequentially → repeat):**
+1. [IN FLIGHT] Colored in-engine WRAITH07 + textured Plymouth: micfix run-4
+   (set_material PRIMARY — struct-array iface/writeback proven no-op; forced save for
+   dirty-mark) → BP6 VERIFIED slots = MIC_W07_* → pkg19 → bot19 → shots. Acceptance:
+   colored figure (rust pauldron / yellow backpack / red visor) + city textures packaged.
+2. WRAITH-07 rigging (master-prompt phase 5): script Armature (hips/spine/chest/neck/head/
+   arms/legs/weapon), per-part RIGID bone binding (correct for hard-surface, not
+   auto-weights), skeletal import, idle pose. Acceptance: SkeletalMesh in UE + posed render.
+3. Plymouth playable conversion phase 1: massing collision (complex-as-simple), PlayerStart
+   into a city street, bot mobility round. Acceptance: packaged bot navigates city, no
+   fall-through, skyline framing shots.
 
 **MATERIAL WHITE-OUT DIAGNOSIS (rounds 011-013, 2026-12-16):**
 - Round 011/012 packaged shots: NO colored WRAITH07, NO city. "Tall white blocky robot
