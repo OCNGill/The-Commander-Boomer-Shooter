@@ -399,6 +399,22 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - De-wave (THEO-3): gameplay-code refactor unattended = build-loop risk;
   RECOMMENDATION for Commander, not auto-executed.
 
+### ROUND-023 + BP8 (post-batch-2 diagnostics):
+- **BP8 GROUND TRUTH: mesh slots on disk = rawfb v2 EXACTLY** (slot0/1 Bulwark
+  CHITIN, slot2 PLATE_DARK, slot3/5 ACCENT_EMISSIVE, slot4 PLATE, slot6 yellow
+  backpack MIC, slot7/9 PLATE_OXBLOOD, slot8 PLATE_DARK). Assignments PERSIST.
+- Round-023 (single 3x mega at angle 0): reviewer saw TWO distant white mechs
+  on left/right platforms + a SMALL figure center — framing failed (mega likely
+  behind camera) OR the white mechs are existing entities again. Inconclusive.
+- **SPAWN v5 (8440ac5): ring of SIX 3x (~6m) megas at 10m radius** — unmissable
+  in spawn frame regardless of facing. Chain: spawn10 -> pkg28 -> bot28.
+  Verdict logic: colored megas = materials render, earlier white figures were
+  EXISTING arena entities; white megas = material problem REAL -> next cycle =
+  cook/DDC diagnosis (flush DDC for the mesh+materials, inspect cook log).
+- THEO-3 de-wave (WAVE 1/3 HUD): gameplay refactor unattended = build-loop
+  risk — RECOMMENDATION for Commander, NOT auto-executed. Confirmed still in
+  round-023 HUD.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
