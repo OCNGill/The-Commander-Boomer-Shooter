@@ -84,7 +84,7 @@ def main():
                     lbl = a.get_actor_label()
                 except Exception:
                     continue
-                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING', 'WRAITH07_MEGA') or lbl.startswith('WRAITH07_RING_') or lbl == 'WRAITH07_CENTER':
+                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING') or lbl.startswith('WRAITH07_RING_') or lbl.startswith('WRAITH07_MEGA') or lbl == 'WRAITH07_CENTER':
                     unreal.EditorLevelLibrary.destroy_actor(a)
                     L('cleaned old %s' % lbl)
         except Exception as e:
@@ -99,25 +99,24 @@ def main():
         # frames face ONE unknown direction; the ring guarantees 1-2 figures in
         # frame at readable distance (round-017: spawn-side instance likely
         # behind camera; bot combat frames miss the center instance).
+        # V5 DIAGNOSTIC: ring of SIX 3x-scale (~6m) instances at 10m radius —
+        # guarantees an unmissable figure in the spawn frame REGARDLESS of
+        # camera facing (round-023: single mega may have been behind camera).
+        # BP8 proved slots = rawfb v2 Bulwark set on disk; if these render
+        # white the material problem is REAL, if brown/gray/red/yellow the
+        # earlier 'white figures' were EXISTING arena entities.
         import math as _m
         for k in range(6):
             ang = _m.radians(k * 60)
-            rx = ps_loc.x + 500.0 * _m.cos(ang)
-            ry = ps_loc.y + 500.0 * _m.sin(ang)
-            spawn_mesh_actor(WRA_MESH, (rx, ry, 100.0), 'WRAITH07_RING_%d' % k)
-            results['spawned'].append({'name': 'WRAITH07_RING_%d' % k,
-                                       'loc': (round(rx, 1), round(ry, 1), 100.0)})
-        # DIAGNOSTIC MEGA: 3x scale (~6m tall) 10m out at angle 0 — unmissable
-        # in the spawn frame, settles the white-figure question for good:
-        # colored mega = our MIC materials render (white figures = existing
-        # entities); white mega = material problem is real, diagnose cook.
-        mega_loc = (ps_loc.x + 1000.0, ps_loc.y, 100.0)
-        mega = spawn_mesh_actor(WRA_MESH, mega_loc, 'WRAITH07_MEGA')
-        try:
-            mega.set_actor_scale_3d(unreal.Vector(3.0, 3.0, 3.0))
-            results['spawned'].append({'name': 'WRAITH07_MEGA', 'loc': mega_loc, 'scale': 3.0})
-        except Exception as e:
-            L('mega scale failed: %r' % (e,))
+            rx = ps_loc.x + 1000.0 * _m.cos(ang)
+            ry = ps_loc.y + 1000.0 * _m.sin(ang)
+            mega = spawn_mesh_actor(WRA_MESH, (rx, ry, 100.0), 'WRAITH07_MEGA_%d' % k)
+            try:
+                mega.set_actor_scale_3d(unreal.Vector(3.0, 3.0, 3.0))
+            except Exception as e:
+                L('mega scale failed: %r' % (e,))
+            results['spawned'].append({'name': 'WRAITH07_MEGA_%d' % k,
+                                       'loc': (round(rx, 1), round(ry, 1), 100.0), 'scale': 3.0})
 
         # Plymouth massing 1.5 km north
         spawn_mesh_actor(PLY_MESH, PLY_LOC, 'PLYMOUTH_MASSING')
