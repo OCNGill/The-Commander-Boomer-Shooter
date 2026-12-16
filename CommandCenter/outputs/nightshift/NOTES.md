@@ -354,6 +354,51 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - **Morning priority per BOTH crew members: WRAITH-07 geometry rebuild (bevels/panel lines/baked textures/asymmetric silhouette) on HTPC — widest gap, Commander's effort concentration. Then hero-street lighting fix. In-engine re-shoot after each.**
 - Note: tonight's ring/figure confusion (existing white mechs) means the NEXT in-engine capture must isolate WRAITH07 frames first.
 
+## CREW BATCH 2 (deleg_191a1532, delivered post-wrap — sharper in-engine verdicts)
+
+### EBERT batch 2 — IN-ENGINE scoring (the admissible surface):
+- **Character 2.4/7 FAIL** — in-engine axis 2/7: "spawn shot reads as white
+  featureless mannequin; MIC identity NOT verified visible; combat shot dark/
+  unlit." Categorical-risk: in-engine axis near 1.0. Blender beauty 3/7 (weathering
+  "dirt on a toy", off-vibe wood-grain shoulder). Geometry 2/7 = hard ceiling.
+- **Environment 2.5/7 FAIL** — in-engine 2/7: ridge placement WORKS but skyline
+  is "faint low-contrast smudge, not a legible city"; arena greybox w/ low-res
+  line 'brick'; no PBR/atmosphere. Blender street 3/7. Massing structurally
+  correct, visually placeholder.
+- Verdict: "Commander's 'embarrassment' call is CORROBORATED. Do not present
+  until character in-engine >=5 and skyline legible."
+- His 3 steps: (1) HTPC detail+battle-damage pass (heavy rust/scuff/greebles,
+  fix wood-grain shoulder); (2) Main MIC identity verification + lighting fix;
+  (3) Main skyline legibility (contrast, fog cut, emissive windows, PBR facades).
+
+### THEO batch 2 — strategic plan + NEW FINDING:
+- **THE HUD READS "WAVE 1 / 3" IN EVERY PACKAGED SHOT** — a visible violation
+  of the H1Z1 no-waves directive feeding the embarrassment read. NOT yet fixed.
+  Fix = wave spawner -> encounter spawner reskin (gameplay_direction.md §3),
+  objective ticker HUD. Defer-or-fix decision for Commander.
+- His 3 steps: (1) Main Plymouth PLAYABLE conversion (harbor-district slice at
+  true scale around PlayerStart: collision, Poly Haven via MIC-parent route,
+  HDRI+SkyAtmosphere+height fog, street clutter; gated 15-min cycles; cap 1-2
+  blocks); (2) HTPC scoped hard-surface density pass (helmet/chest/pauldrons/
+  weapon only, <30k tris, partial pass acceptable — NOT full sculpt);
+  (3) de-wave encounter lattice (laptop authoring -> Main test in gaps).
+- Verdict: "One night is enough to flip the presentation verdict, not enough
+  to ship the vision. Best case: lit textured Plymouth slice + colored denser
+  WRAITH-07 + open-encounter combat log = 'no longer an embarrassment'."
+- ESV: Proverbs 16:3 — "Commit to the LORD whatever you do, and your plans
+  will succeed."
+
+### THIS LANE'S RESPONSE (post-batch-2):
+- THEO-1 acceptance REQUIRES a colored-character verification first — and the
+  white-figure identity was still unresolved (existing entity vs our materials).
+  Spawn v4 (4bd9207): diagnostic MEGA instance — 3x scale (~6m), 10m out,
+  unmissable in spawn frame. Colored mega = materials render, white figures are
+  existing entities; white mega = material problem real -> diagnose cook.
+  Chain: spawn9 -> pkg27 -> bot27 -> round-023 shots. Mesh carries rawfb v2
+  Bulwark proven materials + yellow backpack MIC.
+- De-wave (THEO-3): gameplay-code refactor unattended = build-loop risk;
+  RECOMMENDATION for Commander, not auto-executed.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
