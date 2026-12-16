@@ -169,9 +169,12 @@ def _norm_mat_name(n):
     return n
 
 
-def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
-    """Write materials into mesh slots by FBX material name (persistent path).
-    Matching is normalized: M_MAT_x / MAT_x / x all collapse to x."""
+def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name, slot_order=None):
+    """Write materials into mesh slots — INDEX-ORDER primary, name-match fallback.
+    Run-5 lesson: deleting + recreating MIC assets invalidates the slot's
+    material_interface references (name readback fails -> matched=0). The FBX
+    import slot ORDER is deterministic and proven (run-4 log), so positional
+    assignment is the robust path when names go stale."""
     mesh = unreal.EditorAssetLibrary.load_asset(mesh_path)
     if mesh is None:
         return ['mesh-load-fail']
@@ -179,39 +182,48 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         slots = mesh.get_editor_property('static_materials')
     except Exception:
         return ['slots-unreadable']
+    log = []
+    matched = 0
     mic_by_norm = {}
     for fbx_name, mic in mic_by_fbx_name.items():
         mic_by_norm[_norm_mat_name(fbx_name)] = mic
-    log = []
-    matched = 0
-    for i, s in enumerate(slots):
-        try:
-            mi = s.get_editor_property('material_interface')
-            mname = mi.get_name() if mi else ''
-        except Exception:
-            mname = ''
-        mname = str(mname)
-        mic = mic_by_norm.get(_norm_mat_name(mname))
-        if mic is None:
-            log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
-            continue
-        # PRIMARY: mesh.set_material — the run-5 belt-and-braces path is the one
-        # that ACTUALLY persisted (iface+writeback on struct-array copies is a
-        # no-op: get_editor_property returns copies, mutations never reach the
-        # serialized asset). micfix run-3 proved it: forced save moved mtime but
-        # slots stayed M_MAT_*.
-        try:
-            mesh.set_material(i, mic)
-            matched += 1
-            log.append('slot%d:%s->set_material:%s' % (i, mname, mic.get_name()))
-        except Exception as e:
-            log.append('slot%d:%s:set_material-fail:%r' % (i, mname, e))
-        # belt-and-braces: iface mutation + list writeback (harmless if no-op)
-        try:
-            s.set_editor_property('material_interface', mic)
-        except Exception:
-            pass
+    # index-order path
+    if slot_order and len(slot_order) == len(slots):
+        for i, fbx_name in enumerate(slot_order):
+            mic = mic_by_fbx_name.get(fbx_name)
+            if mic is None:
+                log.append('slot%d:%s:no-mic' % (i, fbx_name))
+                continue
+            try:
+                mesh.set_material(i, mic)
+                matched += 1
+                log.append('slot%d(by-order):%s->%s' % (i, fbx_name, mic.get_name()))
+            except Exception as e:
+                log.append('slot%d:%s:set-fail:%r' % (i, fbx_name, e))
+        log.append('mode=index-order')
+    else:
+        log.append('mode=name-fallback(order len %s vs slots %d)' %
+                   (len(slot_order) if slot_order else None, len(slots)))
+        for i, s in enumerate(slots):
+            try:
+                mi = s.get_editor_property('material_interface')
+                mname = str(mi.get_name()) if mi else ''
+            except Exception:
+                mname = ''
+            mic = mic_by_norm.get(_norm_mat_name(mname))
+            if mic is None:
+                log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
+                continue
+            try:
+                mesh.set_material(i, mic)
+                matched += 1
+                log.append('slot%d:%s->%s' % (i, mname, mic.get_name()))
+            except Exception as e:
+                log.append('slot%d:%s:fail:%r' % (i, mname, e))
+    # belt-and-braces: iface mutation + list writeback (harmless if no-op)
     try:
+        for s in slots:
+            pass
         mesh.set_editor_property('static_materials', slots)
         log.append('writeback:ok')
     except Exception as e:
@@ -245,7 +257,12 @@ def main():
         wra_notes.append('%s:%s' % (mic_name, note))
     L('wraith MICs: %s' % '; '.join(wra_notes))
     report['wraith07']['materials'] = wra_notes
-    report['wraith07']['assign'] = assign_to_mesh(WRA_MESH, WRA_SPECS, wra_mics)
+    # proven slot order from run-4 assign log (FBX import order, deterministic)
+    WRA_SLOT_ORDER = ['MAT_undersuit', 'MAT_armor_dark', 'MAT_hose', 'MAT_visor_red',
+                      'MAT_metal', 'MAT_cyan_led', 'MAT_backpack_yellow', 'MAT_armor_rust',
+                      'MAT_coat', 'MAT_stripe_red']
+    report['wraith07']['assign'] = assign_to_mesh(WRA_MESH, WRA_SPECS, wra_mics,
+                                                  slot_order=WRA_SLOT_ORDER)
 
     # ---- Plymouth MICs
     ply_mics = {}
@@ -260,7 +277,11 @@ def main():
         ply_notes.append('%s:%s' % (mic_name, note))
     L('plymouth MICs: %s' % '; '.join(ply_notes))
     report['plymouth']['materials'] = ply_notes
-    report['plymouth']['assign'] = assign_to_mesh(PLY_MESH, PLY_SPECS, ply_mics)
+    # proven slot order from run-4/5 assign logs
+    PLY_SLOT_ORDER = ['MAT_wall_1', 'MAT_roof', 'MAT_wall_0', 'MAT_wall_2',
+                      'MAT_road', 'MAT_water', 'MAT_park']
+    report['plymouth']['assign'] = assign_to_mesh(PLY_MESH, PLY_SPECS, ply_mics,
+                                                  slot_order=PLY_SLOT_ORDER)
 
     # STRICT gate: require matched slots, not just a writeback line
     def _ok(assign_log):
