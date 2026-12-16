@@ -204,6 +204,26 @@ C:\Users\steph\ue_stage\probe_result.txt + probe_run.log. STRATA stays up (serve
 lane; -nullrhi probe needs no GPU). nvidia-smi NOT on Main PATH (NVSMI dir absent too) —
 VRAM headroom unmeasured; CPU-only UE work is safe regardless.
 
+**UE lane — ASSETS IN ENGINE (2026-12-16 ~10:15):**
+- FBX relay HTPC->laptop->Main; textures (7 slugs, 19 files) on Main ue_stage.
+- import_fleet_assets.py run 4: **imported=2/2** — Plymouth_Massing (41,700 tris,
+  box-UV'd) + WRAITH07_Mesh (13,756 tris) at /Game/Plymouth + /Game/Characters/WRAITH07.
+  ALL materials connected: 7/7 Plymouth PBR (Poly Haven diff+rough; normals skipped —
+  5.8 Python has NO MaterialExpressionNormalMap class), 10/10 WRAITH identity
+  (visor red + cyan LED emissive OK).
+- **5.8 material API ground truth** (probe_matapi): connect_material_property takes a
+  MaterialProperty ENUM (MP_BASE_COLOR...); connect_material_expressions is expr->expr
+  ONLY; get_material_expression_output_names gives real pin names; recompile_material
+  exists. imported_object_paths can return OBJECT refs (Texture2D nativize-fails
+  LoadAsset) — use deterministic expected paths.
+- spawn_showcase_actors.py: WRAITH07 @ PlayerStart+(250,0,0), Plymouth @ (0,150000,0)
+  in M_Blockout01; spawn_actor_from_class+set_static_mesh (spawn_actor_from_object =
+  NULL trap); idempotent label cleanup; Vector unpack fix.
+- verify_spawn_mesh.py: **status OK — both meshes persisted** (read via
+  get_editor_property('static_mesh'); the spawn readback's <none> was a reader bug).
+- pkg15 IN FLIGHT: gate_package.bat (build+cook+package+smoke) -> bot round 90s ->
+  retrieve_shots. First in-engine screenshots of textured Plymouth + WRAITH07.
+
 **Crew sync:** EBERT (sa-0-7460a33f) + THEO (sa-1-3a5c75ad) dispatched with evidence —
 next-3-steps plans pending. Execute their plan sequentially, then repeat (Commander order).
 
