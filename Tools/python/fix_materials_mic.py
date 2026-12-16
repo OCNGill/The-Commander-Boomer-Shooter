@@ -28,18 +28,18 @@ PLY_MESH = '/Game/Plymouth/Plymouth_Massing.Plymouth_Massing'
 WRA_MAT_DEST = '/Game/Characters/WRAITH07/Materials'
 PLY_MAT_DEST = '/Game/Plymouth/Materials'
 
-# slot FBX-name -> (MIC name, parent kind, tint OR texture-slug)
+# slot FBX-name -> (MIC name, parent kind, tint, solid BMP name)
 WRA_SPECS = {
-    'MAT_undersuit':      ('MIC_W07_undersuit', 'armor', (0.07, 0.075, 0.085), None),
-    'MAT_armor_dark':     ('MIC_W07_armor_dark', 'armor', (0.16, 0.17, 0.19), None),
-    'MAT_hose':           ('MIC_W07_hose', 'armor', (0.08, 0.08, 0.09), None),
-    'MAT_visor_red':      ('MIC_W07_visor_red', 'emis', (1.0, 0.08, 0.05), None),
-    'MAT_metal':          ('MIC_W07_metal', 'armor', (0.45, 0.46, 0.48), None),
-    'MAT_cyan_led':       ('MIC_W07_cyan_led', 'emis', (0.05, 0.8, 1.0), None),
-    'MAT_backpack_yellow': ('MIC_W07_backpack_yellow', 'armor', (0.65, 0.48, 0.05), None),
-    'MAT_armor_rust':     ('MIC_W07_armor_rust', 'armor', (0.42, 0.22, 0.10), None),
-    'MAT_coat':           ('MIC_W07_coat', 'armor', (0.10, 0.10, 0.12), None),
-    'MAT_stripe_red':     ('MIC_W07_stripe_red', 'armor', (0.55, 0.05, 0.07), None),
+    'MAT_undersuit':      ('MIC_W07_undersuit', 'armor', (0.07, 0.075, 0.085), 'solid_undersuit'),
+    'MAT_armor_dark':     ('MIC_W07_armor_dark', 'armor', (0.16, 0.17, 0.19), 'solid_armor_dark'),
+    'MAT_hose':           ('MIC_W07_hose', 'armor', (0.08, 0.08, 0.09), 'solid_hose'),
+    'MAT_visor_red':      ('MIC_W07_visor_red', 'emis', (1.0, 0.08, 0.05), 'solid_visor_red'),
+    'MAT_metal':          ('MIC_W07_metal', 'armor', (0.45, 0.46, 0.48), 'solid_metal'),
+    'MAT_cyan_led':       ('MIC_W07_cyan_led', 'emis', (0.05, 0.8, 1.0), 'solid_cyan_led'),
+    'MAT_backpack_yellow': ('MIC_W07_backpack_yellow', 'armor', (0.65, 0.48, 0.05), 'solid_backpack_yellow'),
+    'MAT_armor_rust':     ('MIC_W07_armor_rust', 'armor', (0.42, 0.22, 0.10), 'solid_armor_rust'),
+    'MAT_coat':           ('MIC_W07_coat', 'armor', (0.10, 0.10, 0.12), 'solid_coat'),
+    'MAT_stripe_red':     ('MIC_W07_stripe_red', 'armor', (0.55, 0.05, 0.07), 'solid_stripe_red'),
 }
 PLY_SPECS = {
     'MAT_wall_0':  ('MIC_PLY_brick', 'patterned_brick_wall_03'),
@@ -66,8 +66,39 @@ def sset(obj, prop, val):
         return False
 
 
-def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
-    """Create MIC on proven parent; set DiffuseColor tint and/or DiffuseColorMap."""
+SOLID_BMP_DIR = r'C:\Users\steph\ue_stage\solid_colors'
+
+
+def import_solid_bmp(bmp_name, dest):
+    """Import solid_<x>.bmp as T_solid_<x> under dest. Returns asset path or None."""
+    obj_path = '%s/T_%s' % (dest, bmp_name)
+    if not unreal.EditorAssetLibrary.does_asset_exist(obj_path):
+        p = os.path.join(SOLID_BMP_DIR, bmp_name + '.bmp')
+        if not os.path.exists(p):
+            return None
+        task = unreal.AssetImportTask()
+        task.filename = p
+        task.destination_path = dest
+        task.destination_name = 'T_%s' % bmp_name
+        task.replace_existing = True
+        task.save = True
+        task.automated = True
+        try:
+            unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+        except Exception:
+            return None
+    if not unreal.EditorAssetLibrary.does_asset_exist(obj_path):
+        return None
+    return obj_path
+
+
+def make_mic(name, dest, parent_path, tint=None, tex_slug=None, solid_bmp=None):
+    """Create MIC on proven parent; DiffuseColor tint + optional texture + specular kill.
+    v7: probe_func ground truth — Base Color <- MF_PhongToMetalRoughness(Ambient,
+    Diffuse, Specular, Shininess). Round-018 ring verdict: tints read back exact
+    but figures render WHITE -> specular washout suspect (bright sun + white
+    SpecularColor + high Shininess blows dark tints to white). Kill specular AND
+    plug solid BMP into DiffuseColorMap (second lever; map*x tint stays in family)."""
     mic_path = '%s/%s' % (dest, name)
     if unreal.EditorAssetLibrary.does_asset_exist(mic_path):
         try:
@@ -131,6 +162,31 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
                 notes.append('tex-fail:%r' % (e,))
         else:
             notes.append('tex-missing:%s' % tex_path)
+    # v7 SPECULAR KILL: MF_PhongToMetalRoughness consumes SpecularColor+Shininess;
+    # bright sun + white specular + high shininess washes dark tints to WHITE
+    # (round-018 ring verdict). Black specular + low shininess for every MIC.
+    try:
+        mel.set_material_instance_vector_parameter_value(
+            mic, 'SpecularColor', unreal.LinearColor(0, 0, 0, 1.0))
+        mel.set_material_instance_scalar_parameter_value(mic, 'Shininess', 0.05)
+        notes.append('spec_kill')
+    except Exception as e:
+        notes.append('spec-fail:%r' % (e,))
+    # v7 second lever: solid identity BMP into DiffuseColorMap (weight 1.0).
+    # If the base multiplies map*tint the result stays in-family; if the map
+    # replaces the tint, the solid color still carries identity.
+    if solid_bmp:
+        tp = import_solid_bmp(solid_bmp, dest)
+        if tp:
+            try:
+                tex = unreal.EditorAssetLibrary.load_asset(tp)
+                mel.set_material_instance_texture_parameter_value(mic, 'DiffuseColorMap', tex)
+                mel.set_material_instance_scalar_parameter_value(mic, 'DiffuseColorMapWeight', 1.0)
+                notes.append('bmp:%s' % solid_bmp)
+            except Exception as e:
+                notes.append('bmp-fail:%r' % (e,))
+        else:
+            notes.append('bmp-missing:%s' % solid_bmp)
     if 'emis' in str(parent_path).lower() or (tint and name.endswith(('visor_red', 'cyan_led'))):
         try:
             mel.set_material_instance_vector_parameter_value(
@@ -249,9 +305,9 @@ def main():
     # ---- WRAITH07 MICs
     wra_mics = {}
     wra_notes = []
-    for fbx_name, (mic_name, kind, tint, _slug) in WRA_SPECS.items():
+    for fbx_name, (mic_name, kind, tint, solid_bmp) in WRA_SPECS.items():
         parent = ARMOR_PARENT if kind == 'armor' else EMIS_PARENT
-        mic, note = make_mic(mic_name, WRA_MAT_DEST, parent, tint=tint)
+        mic, note = make_mic(mic_name, WRA_MAT_DEST, parent, tint=tint, solid_bmp=solid_bmp)
         if mic is not None:
             wra_mics[fbx_name] = mic
         wra_notes.append('%s:%s' % (mic_name, note))
