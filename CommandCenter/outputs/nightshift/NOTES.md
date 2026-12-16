@@ -226,6 +226,29 @@ VRAM headroom unmeasured; CPU-only UE work is safe regardless.
 
 **Crew sync:** EBERT (sa-0-7460a33f) + THEO (sa-1-3a5c75ad) dispatched with evidence —
 next-3-steps plans pending. Execute their plan sequentially, then repeat (Commander order).
+**UPDATE:** both children finished (delegate list count=0) but results NEVER delivered —
+presumed lost. Crew sync RETRY planned after the material cycle lands, with fresh evidence.
+Zero-trust rule applied: unverified child output = no plan.
+
+**MATERIAL WHITE-OUT DIAGNOSIS (rounds 011-013, 2026-12-16):**
+- Round 011/012 packaged shots: NO colored WRAITH07, NO city. "Tall white blocky robot
+  holding a blocky weapon" = WRAITH07 silhouette rendering WHITE.
+- pkg16 cook log root cause: `Failed to compile Material for platform PCD3D_SM5/SM6,
+  Default Material will be used in game` — ALL Python-built M_MAT_* graphs fail cook
+  shader compile. Compiler healthy (21 workers, autogen OK, bestiary mats render).
+- probe_matfix: proven XCOM bestiary materials are **MICs** with full params
+  (DiffuseColorMap/DiffuseColor/EmissiveColor/tiling) — MIC route: proven parent +
+  Poly Haven diffs into DiffuseColorMap + identity tints. fix_materials_mic.py:
+  10 WRAITH MICs (visor/LED on ACCENT_EMISSIVE parent) + 8 Plymouth MICs.
+- **micfix run-1 bug**: slot lookup keyed on FBX names (MAT_x), slots carried ASSIGNED
+  names (M_MAT_x) -> all unmatched, MICs never assigned; weak gate masked it.
+  bounds_probe3: slots still M_MAT_*. Round-013: figure STILL white — consistent.
+- **run-2 fix (e33cfe3)**: normalized name matching + strict matched=N>0 gate.
+  Chain in flight: micfix2 -> spawn ridge (Plymouth 150m N, +40m harbor ridge — 6.4m
+  low-rise at 250m sat 1.5 deg above horizon, wall-occluded) -> pkg18 -> bot18 -> shots.
+- LESSON: UE 5.8 Python create_material_expression graphs DON'T survive cook shader
+  compile reliably — build MICs on proven parents. Verify assignment with a FRESH-LOAD
+  probe; gate on matched counts, never on "operation returned ok".
 
 **Commits this session:** bc8c2c4 (blockout V3 + OSM fix), 8e1d2c7 (massing + detail +
 beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
