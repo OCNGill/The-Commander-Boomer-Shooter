@@ -17,18 +17,23 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'raw_fallback_report.json')
 WRA_MESH = '/Game/Characters/WRAITH07/WRAITH07_Mesh.WRAITH07_Mesh'
 B = '/Game/Enemies/BESTIARY/'
 
-# index-order slot map (proven FBX order) -> raw proven material
+# index-order slot map (proven FBX order) -> PROVEN per-creature MICs
+# (probe_creature_mats: the rendering bestiary creatures carry BESTIARY_<name>_*
+# MICs — NOT the legacy XCOM_* assets, one of which renders WHITE).
+# Bulwark set FULLY confirmed in probe output (PLATE/CHITIN/PLATE_OXBLOOD/
+# PLATE_DARK/ACCENT_EMISSIVE) — using it for every slot to avoid unverified paths.
+B_BUL = B + 'BESTIARY_Bulwark_'
 SLOT_MATERIALS = [
-    ('MAT_undersuit', B + 'XCOM_Chitin_Dark.XCOM_Chitin_Dark'),
-    ('MAT_armor_dark', B + 'XCOM_Chitin_Dark.XCOM_Chitin_Dark'),
-    ('MAT_hose', B + 'XCOM_Chitin_Mid.XCOM_Chitin_Mid'),
-    ('MAT_visor_red', B + 'XCOM_Chryssalid_ACCENT_EMISSIVE.XCOM_Chryssalid_ACCENT_EMISSIVE'),
-    ('MAT_metal', B + 'XCOM_Armor_Plate.XCOM_Armor_Plate'),
-    ('MAT_cyan_led', B + 'XCOM_Chryssalid_ACCENT_EMISSIVE.XCOM_Chryssalid_ACCENT_EMISSIVE'),
+    ('MAT_undersuit', B_BUL + 'CHITIN.BESTIARY_Bulwark_CHITIN'),                    # brown chitin
+    ('MAT_armor_dark', B_BUL + 'CHITIN.BESTIARY_Bulwark_CHITIN'),                   # brown chitin
+    ('MAT_hose', B_BUL + 'PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK'),                 # dark gray
+    ('MAT_visor_red', B_BUL + 'ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE'),  # glow
+    ('MAT_metal', B_BUL + 'PLATE.BESTIARY_Bulwark_PLATE'),                          # gray plate
+    ('MAT_cyan_led', B_BUL + 'ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE'),   # glow
     ('MAT_backpack_yellow', None),  # KEEP the working yellow MIC
-    ('MAT_armor_rust', B + 'XCOM_Armor_Accent.XCOM_Armor_Accent'),
-    ('MAT_coat', B + 'XCOM_Chitin_Dark.XCOM_Chitin_Dark'),
-    ('MAT_stripe_red', B + 'XCOM_Armor_Accent.XCOM_Armor_Accent'),
+    ('MAT_armor_rust', B_BUL + 'PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD'),     # dark red
+    ('MAT_coat', B_BUL + 'PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK'),                 # dark gray coat
+    ('MAT_stripe_red', B_BUL + 'PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD'),     # dark red
 ]
 
 
