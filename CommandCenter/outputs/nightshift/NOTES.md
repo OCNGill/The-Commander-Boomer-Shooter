@@ -290,6 +290,17 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - Remaining ambiguity: bot first-person frames haven't caught a COLORED figure
   yet (spawn+2.5m instance reads 'pale' at distance; center instance missed the
   combat frames). pkg21/bot21/round-017 shots = next verification.
+- **ROUND-018 RING VERDICT (decisive)**: 6-instance ring around spawn → TWO
+  figures in frame, mesh renders in-game ✓, city skyline ✓ — but BOTH WHITE.
+  Tints read back EXACT on the MICs (rb_diffuse per spec), so the vector-tint
+  override is set yet visually dead. probe_func: Base Color ←
+  MF_PhongToMetalRoughness(Ambient/Diffuse/Specular/Shininess).
+- **v7 HYPOTHESIS (in flight)**: specular washout — bright sun + white
+  SpecularColor + high Shininess blows dark tints to white. micfix v7:
+  SpecularColor=black + Shininess=0.05 every MIC + 10 solid-color BMPs into
+  DiffuseColorMap weight 1.0 (second lever). Chain: micfix7 → pkg23 → bot23.
+- Crew delivery failure x2 logged: children finish, results never surface.
+  Solo plan adopted; no third dispatch (EFFICIENCY).
 
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
