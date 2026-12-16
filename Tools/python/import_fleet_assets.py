@@ -140,46 +140,106 @@ def as_path(p):
         return str(p)
 
 
+_PROBE_CACHE = {}
+
+
+def probe_unreal(substr):
+    """Cached list of unreal module attributes containing substr."""
+    if substr not in _PROBE_CACHE:
+        try:
+            _PROBE_CACHE[substr] = [n for n in dir(unreal) if substr in n]
+        except Exception:
+            _PROBE_CACHE[substr] = []
+    return _PROBE_CACHE[substr]
+
+
+def connect_to_prop(mat, expr, prop_name, out_candidates=None):
+    """Connect an expression output to a MATERIAL PROPERTY input.
+    5.8 ground truth (probe_matapi): connect_material_property(from_expr,
+    from_output_name, property_: MaterialProperty ENUM). connect_material_expressions
+    is expression->expression ONLY. Pin names come from the API when available."""
+    mel = unreal.MaterialEditingLibrary
+    prop = None
+    try:
+        prop = getattr(unreal.MaterialProperty, prop_name)
+    except Exception:
+        pass
+    if prop is None:
+        return False
+    outs = []
+    try:
+        outs = list(mel.get_material_expression_output_names(expr))
+    except Exception:
+        pass
+    tried = list(outs) + [c for c in (out_candidates or []) if c not in outs] + ['']
+    for o in tried:
+        try:
+            if mel.connect_material_property(expr, o, prop):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+_MP_MEMBERS = None
+
+
+def mp_members():
+    global _MP_MEMBERS
+    if _MP_MEMBERS is None:
+        try:
+            _MP_MEMBERS = [n for n in dir(unreal.MaterialProperty) if n.startswith('MP_')]
+        except Exception:
+            _MP_MEMBERS = []
+    return _MP_MEMBERS
+
+
 def import_texture(slug, kind):
-    """Import one jpg as a Texture asset under MAT_DEST. Returns asset path or None."""
+    """Import one jpg as a Texture asset under MAT_DEST. Returns asset PATH (str) or None.
+    Uses DETERMINISTIC expected-path construction — imported_object_paths proved
+    unreliable (Texture2D object refs nativize-fail LoadAsset)."""
     p = find_tex(slug, kind)
     if not p:
         return None
     asset_name = 'T_%s_%s' % (slug, kind)
-    path = '%s/%s' % (MAT_DEST, asset_name)
-    if unreal.EditorAssetLibrary.does_asset_exist(path):
+    obj_path = '%s/%s' % (MAT_DEST, asset_name)
+    expected = '%s.%s' % (obj_path, asset_name)
+    if not unreal.EditorAssetLibrary.does_asset_exist(obj_path):
+        task = unreal.AssetImportTask()
+        task.filename = p
+        task.destination_path = MAT_DEST
+        task.destination_name = asset_name
+        task.replace_existing = True
+        task.save = True
+        task.automated = True
         try:
-            return unreal.EditorAssetLibrary.load_asset(path)
-        except Exception:
-            pass
-    task = unreal.AssetImportTask()
-    task.filename = p
-    task.destination_path = MAT_DEST
-    task.destination_name = asset_name
-    task.replace_existing = True
-    task.save = True
-    task.automated = True
-    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    paths = list(task.imported_object_paths)
-    for tp in paths:
-        tp = as_path(tp)
-        obj = unreal.EditorAssetLibrary.load_asset(tp)
+            unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+        except Exception as e:
+            L('tex import task fail %s: %r' % (asset_name, e))
+    if not unreal.EditorAssetLibrary.does_asset_exist(obj_path):
+        return None
+    try:
+        obj = unreal.EditorAssetLibrary.load_asset(obj_path)
         if isinstance(obj, unreal.Texture):
             try:
                 obj.set_editor_property('srgb', (kind == 'diff'))
             except Exception:
                 pass
-            unreal.EditorAssetLibrary.save_asset(tp)
-            return tp
-    return None
+            unreal.EditorAssetLibrary.save_asset(obj_path)
+    except Exception as e:
+        L('tex load fail %s: %r' % (obj_path, e))
+    return obj_path
 
 
 def build_pbr_material(mat_name, slug, tile_m):
-    """Create M_<mat_name> with box-projected PBR graphs (diff/rough/nor)."""
+    """Create M_<mat_name> with PBR graphs (diff/rough + normal when the class exists).
+    Uses connect_defensive (connect_material_property proved 3-arg in 5.8) and
+    deterministic texture paths. EXISTING assets are deleted + rebuilt (run-2
+    created them unconnected; early-return would keep them grey)."""
     path = '%s/M_%s' % (MAT_DEST, mat_name)
     if unreal.EditorAssetLibrary.does_asset_exist(path):
         try:
-            return unreal.EditorAssetLibrary.load_asset(path), 'existing'
+            unreal.EditorAssetLibrary.delete_asset(path)
         except Exception:
             pass
     tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -191,84 +251,72 @@ def build_pbr_material(mat_name, slug, tile_m):
     if mat is None:
         return None, 'create-failed'
     mel = unreal.MaterialEditingLibrary
-    # ensure the material has a domain surface + used nodes
-    try:
-        mel.recompile_material_attributes(mat)
-    except Exception:
-        pass
     note = []
-    # texture object expressions
     tex_nodes = {}
     for kind in ('diff', 'rough', 'nor_gl'):
         tp = import_texture(slug, kind)
         if not tp:
+            note.append('%s:missing' % kind)
             continue
-        tex = unreal.EditorAssetLibrary.load_asset(tp)
         try:
-            expr = mel.create_material_expression(mat, unreal.MaterialExpressionTextureObject, -400, 200 * len(tex_nodes))
-            sset(expr, 'texture', tex)
-            sset(expr, 'uv_mode' if hasattr(expr, 'uv_mode') else None, None) if False else None
-            # box projection via coordinates
-            try:
-                coords = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -800, 200 * len(tex_nodes))
-                mapping = mel.create_material_expression(mat, unreal.MaterialExpressionMapping, -600, 200 * len(tex_nodes))
-                sset(mapping, 'coordinate_index', 0)
-                try:
-                    sset(mapping, 'scale', (1.0 / tile_m, 1.0 / tile_m, 1.0 / tile_m))
-                except Exception:
-                    pass
-                mel.connect_material_expressions(coords, 'Coordinates', mapping, 'Coordinates') if False else None
-            except Exception:
-                pass
+            expr = mel.create_material_expression(mat, unreal.MaterialExpressionTextureObject,
+                                                  -400, 200 * len(tex_nodes))
+            sset(expr, 'texture', unreal.EditorAssetLibrary.load_asset(tp))
             tex_nodes[kind] = expr
             note.append(kind)
         except Exception as e:
-            note.append('%s-fail:%r' % (kind, e))
-    # connect diff -> Base Color
+            note.append('%s-node-fail:%r' % (kind, e))
+    # Base Color
     try:
         if 'diff' in tex_nodes:
-            mel.connect_material_property(tex_nodes['diff'], 'Color', mat, 'Base Color')
+            ok = connect_to_prop(mat, tex_nodes['diff'], 'MP_BASE_COLOR', ('Color', 'RGB'))
+            note.append('basecolor:%s' % ('ok' if ok else 'FAIL'))
         else:
-            s = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -400, 0)
-            sset(s, 'default_color', unreal.LinearColor(0.4, 0.38, 0.35, 1.0))
-            mel.connect_material_property(s, 'RGB', mat, 'Base Color')
+            vp = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -400, 0)
+            sset(vp, 'default_color', unreal.LinearColor(0.4, 0.38, 0.35, 1.0))
+            connect_to_prop(mat, vp, 'MP_BASE_COLOR', ('RGB', 'Color', 'Out'))
+            note.append('basecolor:flat')
     except Exception as e:
         note.append('basecolor-fail:%r' % (e,))
+    # Roughness
     try:
         if 'rough' in tex_nodes:
-            mel.connect_material_property(tex_nodes['rough'], 'Color', mat, 'Roughness')
+            ok = connect_to_prop(mat, tex_nodes['rough'], 'MP_ROUGHNESS', ('Color', 'RGB'))
+            note.append('rough:%s' % ('ok' if ok else 'FAIL'))
     except Exception as e:
         note.append('rough-fail:%r' % (e,))
+    # Normal: 5.8 Python exposes NO MaterialExpressionNormalMap class (probed) —
+    # skip; diff+rough carry the visual pass. Logged, not fatal.
+    if 'nor_gl' in tex_nodes:
+        note.append('normal:skipped-no-class')
+    # recompile via whatever the build exposes
     try:
-        if 'nor_gl' in tex_nodes:
-            nm = mel.create_material_expression(mat, unreal.MaterialExpressionNormalMap, -200, 400)
-            mel.connect_material_property(tex_nodes['nor_gl'], 'RGB', mat, 'Normal') if False else None
-            mel.connect_material_expressions(tex_nodes['nor_gl'], 'Color', nm, 'Normal') if False else None
-            # Normal Map node input is 'Normal'; connect texture RGB through it
-            try:
-                mel.connect_material_property(tex_nodes['nor_gl'], 'RGB', nm, 'Normal')
-            except Exception:
-                pass
-            mel.connect_material_property(nm, 'RGB', mat, 'Normal')
-            note.append('normal')
-    except Exception as e:
-        note.append('normal-fail:%r' % (e,))
+        for fn in ('recompile_material_attributes', 'recompile_material', 'force_recompile_material'):
+            f2 = getattr(mel, fn, None)
+            if f2:
+                try:
+                    f2(mat)
+                    break
+                except Exception:
+                    continue
+    except Exception:
+        pass
     try:
-        mel.recompile_material_attributes(mat)
         unreal.EditorAssetLibrary.save_asset(path)
     except Exception as e:
-        note.append('recompile-fail:%r' % (e,))
+        note.append('save-fail:%r' % (e,))
     return mat, ','.join(note) if note else 'created'
 
 
 def build_flat_material(mat_name, spec, dest):
-    """Create a flat color/emissive material (WRAITH identity pass)."""
-    path = '%s/M_%s' % (dest.split('/Materials')[0], mat_name)
+    """Create a flat color/emissive material (WRAITH identity pass).
+    EXISTING assets are deleted + rebuilt: run-2 created them unconnected
+    (silent except:pass), and an 'existing' early-return would keep them grey."""
     base, emissive, em_str, metallic, rough = spec
     mat_path = '%s/M_%s' % (dest, mat_name)
     if unreal.EditorAssetLibrary.does_asset_exist(mat_path):
         try:
-            return unreal.EditorAssetLibrary.load_asset(mat_path), 'existing'
+            unreal.EditorAssetLibrary.delete_asset(mat_path)
         except Exception:
             pass
     tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -280,43 +328,65 @@ def build_flat_material(mat_name, spec, dest):
     if mat is None:
         return None, 'create-failed'
     mel = unreal.MaterialEditingLibrary
+    note = []
+    L('MaterialProperty members: %s' % mp_members()[:40])
+    # Base color
     try:
         bp = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -300, 0)
         sset(bp, 'parameter_name', 'BaseColor')
         sset(bp, 'default_color', unreal.LinearColor(*base, 1.0))
-        mel.connect_material_property(bp, 'RGB', mat, 'Base Color')
-    except Exception:
-        pass
+        ok = connect_to_prop(mat, bp, 'MP_BASE_COLOR', ('RGB', 'Color', 'Out'))
+        note.append('base:%s' % ('ok' if ok else 'FAIL'))
+    except Exception as e:
+        note.append('base-fail:%r' % (e,))
+    # Roughness
     try:
-        mp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 200)
-        sset(mp, 'parameter_name', 'Roughness')
-        sset(mp, 'default_value', rough)
-        mel.connect_material_property(mp, 'RGB', mat, 'Roughness') if False else None
-    except Exception:
-        pass
+        mrp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 200)
+        sset(mrp, 'parameter_name', 'Roughness')
+        sset(mrp, 'default_value', rough)
+        ok = connect_to_prop(mat, mrp, 'MP_ROUGHNESS', ('RGB', 'Out', 'Value'))
+        note.append('rough:%s' % ('ok' if ok else 'FAIL'))
+    except Exception as e:
+        note.append('rough-fail:%r' % (e,))
+    # Metallic
     try:
-        mm = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 400)
-        sset(mm, 'parameter_name', 'Metallic')
-        sset(mm, 'default_value', metallic)
-    except Exception:
-        pass
+        mmp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 400)
+        sset(mmp, 'parameter_name', 'Metallic')
+        sset(mmp, 'default_value', metallic)
+        ok = connect_to_prop(mat, mmp, 'MP_METALLIC', ('RGB', 'Out', 'Value'))
+        note.append('metal:%s' % ('ok' if ok else 'FAIL'))
+    except Exception as e:
+        note.append('metal-fail:%r' % (e,))
+    # Emissive
     if emissive:
         try:
             ec = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -300, -200)
             sset(ec, 'parameter_name', 'EmissiveColor')
             sset(ec, 'default_color', unreal.LinearColor(*emissive, 1.0))
-            mel.connect_material_property(ec, 'RGB', mat, 'Emissive Color')
+            ok = connect_to_prop(mat, ec, 'MP_EMISSIVE_COLOR', ('RGB', 'Color', 'Out'))
+            note.append('emis:%s' % ('ok' if ok else 'FAIL'))
             es = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, -400)
             sset(es, 'parameter_name', 'EmissiveStrength')
             sset(es, 'default_value', em_str)
-        except Exception:
-            pass
+            connect_to_prop(mat, es, 'MP_EMISSIVE_STRENGTH', ('RGB', 'Out', 'Value'))
+        except Exception as e:
+            note.append('emis-fail:%r' % (e,))
     try:
-        mel.recompile_material_attributes(mat)
-        unreal.EditorAssetLibrary.save_asset(mat_path)
+        for fn in ('recompile_material_attributes', 'recompile_material', 'force_recompile_material'):
+            f2 = getattr(mel, fn, None)
+            if f2:
+                try:
+                    f2(mat)
+                    break
+                except Exception:
+                    continue
     except Exception:
         pass
-    return mat, 'created'
+    try:
+        unreal.EditorAssetLibrary.save_asset(mat_path)
+    except Exception as e:
+        note.append('save-fail:%r' % (e,))
+    return mat, ','.join(note)
 
 
 def assign_by_name(mesh, mat_map):
