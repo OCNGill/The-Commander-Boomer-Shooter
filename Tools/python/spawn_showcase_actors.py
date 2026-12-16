@@ -84,7 +84,7 @@ def main():
                     lbl = a.get_actor_label()
                 except Exception:
                     continue
-                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING', 'WRAITH07_CENTER'):
+                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING') or lbl.startswith('WRAITH07_RING_') or lbl == 'WRAITH07_CENTER':
                     unreal.EditorLevelLibrary.destroy_actor(a)
                     L('cleaned old %s' % lbl)
         except Exception as e:
@@ -95,11 +95,18 @@ def main():
         spawn_mesh_actor(WRA_MESH, wra_loc, 'WRAITH07_SHOWCASE')
         results['spawned'].append({'name': 'WRAITH07_SHOWCASE', 'loc': wra_loc})
 
-        # V2: second instance at arena center — the bot fights around the central
-        # landmark, so a figure THERE lands in combat frames (round-015 verdict:
-        # spawn-side instance out of frame; city skyline confirmed rendering).
-        spawn_mesh_actor(WRA_MESH, (0.0, 0.0, 100.0), 'WRAITH07_CENTER')
-        results['spawned'].append({'name': 'WRAITH07_CENTER', 'loc': (0.0, 0.0, 100.0)})
+        # V3: RING of 6 instances around the spawn (radius 5m) — round-start
+        # frames face ONE unknown direction; the ring guarantees 1-2 figures in
+        # frame at readable distance (round-017: spawn-side instance likely
+        # behind camera; bot combat frames miss the center instance).
+        import math as _m
+        for k in range(6):
+            ang = _m.radians(k * 60)
+            rx = ps_loc.x + 500.0 * _m.cos(ang)
+            ry = ps_loc.y + 500.0 * _m.sin(ang)
+            spawn_mesh_actor(WRA_MESH, (rx, ry, 100.0), 'WRAITH07_RING_%d' % k)
+            results['spawned'].append({'name': 'WRAITH07_RING_%d' % k,
+                                       'loc': (round(rx, 1), round(ry, 1), 100.0)})
 
         # Plymouth massing 1.5 km north
         spawn_mesh_actor(PLY_MESH, PLY_LOC, 'PLYMOUTH_MASSING')
@@ -112,7 +119,7 @@ def main():
         # ---- READ BACK: reload and verify the actors persisted (5.8 lesson) ----
         unreal.EditorLevelLibrary.load_level(MAP_PATH)
         actors = unreal.EditorLevelLibrary.get_all_level_actors()
-        found = {'WRAITH07_SHOWCASE': None, 'PLYMOUTH_MASSING': None, 'WRAITH07_CENTER': None}
+        found = {'WRAITH07_SHOWCASE': None, 'PLYMOUTH_MASSING': None}
         mesh_actors = 0
         for a in actors:
             label = a.get_actor_label()
