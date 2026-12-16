@@ -74,6 +74,19 @@ def main():
         except Exception as e:
             L('player start scan failed: %r — using origin+100' % (e,))
 
+        # idempotent: destroy prior showcase actors (re-runs would otherwise duplicate)
+        try:
+            for a in unreal.EditorLevelLibrary.get_all_level_actors():
+                try:
+                    lbl = a.get_actor_label()
+                except Exception:
+                    continue
+                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING'):
+                    unreal.EditorLevelLibrary.destroy_actor(a)
+                    L('cleaned old %s' % lbl)
+        except Exception as e:
+            L('cleanup scan failed: %r' % (e,))
+
         # WRAITH07 beside the player start
         wra_loc = (ps_loc.x + WRA_OFFSET[0], ps_loc.y + WRA_OFFSET[1], ps_loc.z)
         spawn_mesh_actor(WRA_MESH, wra_loc, 'WRAITH07_SHOWCASE')
@@ -101,7 +114,8 @@ def main():
                     sm = comp.get_static_mesh()
                 except Exception:
                     pass
-                found[label] = {'loc': tuple(a.get_actor_location()),
+                loc = a.get_actor_location()   # Vector: unpack fields, NOT tuple()
+                found[label] = {'loc': (round(loc.x, 1), round(loc.y, 1), round(loc.z, 1)),
                                 'mesh': sm.get_name() if sm else '<none>'}
             if isinstance(a, unreal.StaticMeshActor):
                 mesh_actors += 1
