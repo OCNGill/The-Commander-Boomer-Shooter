@@ -162,12 +162,22 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         if mic is None:
             log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
             continue
+        # PRIMARY: mesh.set_material — the run-5 belt-and-braces path is the one
+        # that ACTUALLY persisted (iface+writeback on struct-array copies is a
+        # no-op: get_editor_property returns copies, mutations never reach the
+        # serialized asset). micfix run-3 proved it: forced save moved mtime but
+        # slots stayed M_MAT_*.
+        try:
+            mesh.set_material(i, mic)
+            matched += 1
+            log.append('slot%d:%s->set_material:%s' % (i, mname, mic.get_name()))
+        except Exception as e:
+            log.append('slot%d:%s:set_material-fail:%r' % (i, mname, e))
+        # belt-and-braces: iface mutation + list writeback (harmless if no-op)
         try:
             s.set_editor_property('material_interface', mic)
-            matched += 1
-            log.append('slot%d:%s->%s' % (i, mname, mic.get_name()))
-        except Exception as e:
-            log.append('slot%d:%s:fail:%r' % (i, mname, e))
+        except Exception:
+            pass
     try:
         mesh.set_editor_property('static_materials', slots)
         log.append('writeback:ok')
