@@ -172,6 +172,16 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None, solid_bmp=None):
         notes.append('spec_kill')
     except Exception as e:
         notes.append('spec-fail:%r' % (e,))
+    # v8 AMBIENT KILL: round-019 verdict — dark tints (undersuit/armor_dark BMPs)
+    # render LIGHT GREY while saturated yellow survives. Pattern = white
+    # AmbientColor (a MF_PhongToMetalRoughness input) adding to the output and
+    # swamping dark diffuse. Black it on every MIC.
+    try:
+        mel.set_material_instance_vector_parameter_value(
+            mic, 'AmbientColor', unreal.LinearColor(0, 0, 0, 1.0))
+        notes.append('amb_kill')
+    except Exception as e:
+        notes.append('amb-fail:%r' % (e,))
     # v7 second lever: solid identity BMP into DiffuseColorMap (weight 1.0).
     # If the base multiplies map*tint the result stays in-family; if the map
     # replaces the tint, the solid color still carries identity.
