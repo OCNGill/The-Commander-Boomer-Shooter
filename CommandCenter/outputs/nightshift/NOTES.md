@@ -312,8 +312,47 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   accepted for tonight — identity-accurate materials need editor-GUI authoring
   (Commander session or later headless breakthrough). Chain: rawfb -> pkg25 ->
   bot25 -> round-021 shots.
+- **ROUND-021/022 VERDICT — THE WHITE FIGURES ARE NOT OURS (or not only).**
+  rawfb v1: pink/salmon accents + yellow backpack rendered (assignment WORKS)
+  but body white — legacy XCOM_Chitin_Dark asset is broken/unused. probe_
+  creature_mats: rendering creatures carry per-creature BESTIARY_<name>_* MICs.
+  rawfb v2 (Bulwark set, proven renderers, 9 slots save=OK, pkg26 PASS):
+  figures STILL white + yellow backpack. ROUND-022 shot 00003 shows a tall
+  white mech HOLDING A RIFLE on a rounded base — NOT the WRAITH07 blockout
+  (no rifle, no base) = an EXISTING arena entity. White mannequin figures
+  appear since round 008 — BEFORE WRAITH07 existed. The ring figures may be
+  the 'small beige figure near the pillar' sightings. MATERIAL PIPELINE IS
+  FINE (pink/yellow/oxblood assignments all rendered); the SCORING TARGET has
+  been ambiguous — existing white mechs dominate the frames.
+- NEXT (morning): (1) identify/label existing entities — destroy-or-label pass
+  so WRAITH07 frames are unambiguous; (2) re-shoot with ring figures isolated;
+  (3) city collision/playability pass; (4) Ebert formal score on clean frames.
 - Crew delivery failure x2 logged: children finish, results never surface.
   Solo plan adopted; no third dispatch (EFFICIENCY).
+
+## CREW SYNC RESULTS (delivered async — children had finished hours before; delivery lag was the "failure")
+
+### EBERT (zero-trust visual critic) — weighted 1-7 Likert, bar 6.2:
+- **WRAITH-07 character: 3.9/7 — ITERATE.** Per-axis: Visual Craft 3.0 (all cubes/prisms, no bevels/panel lines, flat slab chest, T-pose), Truthfulness 4.0 (spec parts exist in code but DON'T READ — coat invisible as fabric, backpack merges into torso), Clarity 5.0, Technical 4.0 (weathering pass NOT visible on screen — claims unevidenced), Interaction 3.5, Brand 4.5, First-Impression 3.0 (toy/LEGO CONFIRMED). **The 7/10 self-score was inflated ~3 points.**
+- **Plymouth environment: 3.6/7 — ITERATE.** Street: repetitive instanced brick, white decal windows, flat asphalt, NO cast shadows + no corner AO (lighting/setup failure — "buildings appear pasted"). Aerial: bare massing, parks not rendered (14 extracted), no roof articulation. "Grey-box massing with textures applied, not a city." 4/10 self-score roughly honest.
+- **His 3 steps**: (1) HTPC character rebuild — bevel/chamfer every edge, panel lines, layered chest plates, coat as solidified draped panels, baked 2K texture sets (not procedural), asymmetric silhouette; acceptance = stranger calls it a worn operative, Commander >=6.2 VC. (2) HTPC hero-street block — LIGHTING FIX FIRST (shadows/AO), recessed window geometry, 3-4 material variants, street props, tiling jitter; acceptance = lived-in coastal town, >=5.5. (3) Main in-engine evidence — rubric requires GAME screenshots; Blender renders INADMISSIBLE for the 6.2 gate.
+
+### THEO (strategist) — honest read:
+- **One night will NOT produce Turbo Overkill quality.** Realistic best case: textured lit in-engine Plymouth corridor + WRAITH07 (~5/10 in-engine), character stays at geometry ceiling ("toy/LEGO persists — scripted detail hit its limit; real hard-surface/sculpt is a MULTI-NIGHT artisanal job"). Rigging/animation DEFERRED until geometry clears the ceiling (rigging now bakes in the ceiling).
+- **His 3 steps**: (1) Main UE contact + asset landing (registry-dump verified); (2) Main in-engine textured Plymouth level (M_Plymouth.umap, instanced, HDRI+sun, prop pass, harbor corridor density over extent); (3) WRAITH07 in Plymouth + beauty set + honest packet. Rationale: Commander judges by in-engine screenshots; only lever that answers the "embarrassment" rejection.
+- Verse: Colossians 3:23 — "work at it with all your heart, as working for the Lord."
+
+### RECONCILIATION — crew plans vs what solo execution already landed tonight:
+| Crew step | Status tonight |
+|---|---|
+| THEO-1 UE contact + asset landing | ✅ DONE (imports + registry-verified reports + BP7) |
+| THEO-2 in-engine textured Plymouth | ✅ PARTIAL (massing + MIC textures + skyline confirmed; no prop pass/satellite ground/HDRI level) |
+| THEO-3 WRAITH07 in scene + honest packet | ✅ PARTIAL (ring placed, shots captured, NOTES/LEDGER honest) |
+| EBERT-3 in-engine evidence | ✅ DONE (rounds 015-022, in-game shots, honest scores logged) |
+| EBERT-1 character geometry rebuild | ❌ NOT DONE — the big gap (3.9/7). HTPC multi-night artisanal. |
+| EBERT-2 hero-street block + lighting fix | ❌ NOT DONE. HTPC. |
+- **Morning priority per BOTH crew members: WRAITH-07 geometry rebuild (bevels/panel lines/baked textures/asymmetric silhouette) on HTPC — widest gap, Commander's effort concentration. Then hero-street lighting fix. In-engine re-shoot after each.**
+- Note: tonight's ring/figure confusion (existing white mechs) means the NEXT in-engine capture must isolate WRAITH07 frames first.
 
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
