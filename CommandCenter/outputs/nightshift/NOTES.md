@@ -299,6 +299,19 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   SpecularColor + high Shininess blows dark tints to white. micfix v7:
   SpecularColor=black + Shininess=0.05 every MIC + 10 solid-color BMPs into
   DiffuseColorMap weight 1.0 (second lever). Chain: micfix7 → pkg23 → bot23.
+- **v8 AMBIENT-KILL VERDICT (round-020): STILL WHITE.** Tint + solid-BMP +
+  spec-kill + ambient-kill ALL dead except the yellow backpack slot. The
+  MF_PhongToMetalRoughness parameter path is un-cooperative headless; every
+  readback verifies EXACT yet renders white. STOP parameter debugging.
+- **DECISION: raw proven-material fallback (assign_raw_fallback.py, bbcf58e).**
+  Direct slot assignment of the XCOM bestiary materials that render in-game
+  TODAY (chitin dark/mid brown, armor plate gray, accent, chryssalid emissive):
+  undersuit/armor_dark/coat -> XCOM_Chitin_Dark; hose -> Chitin_Mid; metal ->
+  Armor_Plate; armor_rust/stripe_red -> Armor_Accent; visor_red/cyan_led ->
+  ACCENT_EMISSIVE; backpack KEEPS its working yellow MIC. Identity compromise
+  accepted for tonight — identity-accurate materials need editor-GUI authoring
+  (Commander session or later headless breakthrough). Chain: rawfb -> pkg25 ->
+  bot25 -> round-021 shots.
 - Crew delivery failure x2 logged: children finish, results never surface.
   Solo plan adopted; no third dispatch (EFFICIENCY).
 
