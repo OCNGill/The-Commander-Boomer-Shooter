@@ -129,6 +129,17 @@ def find_tex(slug, kind):
     return None
 
 
+def as_path(p):
+    """imported_object_paths can contain path strings OR object references
+    (Texture2D nativization fails LoadAsset) — normalize to an object path."""
+    if isinstance(p, str):
+        return p
+    try:
+        return unreal.SystemLibrary.get_object_path_name(p)
+    except Exception:
+        return str(p)
+
+
 def import_texture(slug, kind):
     """Import one jpg as a Texture asset under MAT_DEST. Returns asset path or None."""
     p = find_tex(slug, kind)
@@ -148,18 +159,12 @@ def import_texture(slug, kind):
     task.replace_existing = True
     task.save = True
     task.automated = True
-    # texture import options: sRGB for diff, linear for rough/nor
-    try:
-        topts = unreal.TextureImportOptions() if hasattr(unreal, 'TextureImportOptions') else None
-    except Exception:
-        topts = None
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     paths = list(task.imported_object_paths)
     for tp in paths:
+        tp = as_path(tp)
         obj = unreal.EditorAssetLibrary.load_asset(tp)
         if isinstance(obj, unreal.Texture):
-            if kind in ('rough', 'nor_gl'):
-                sset(obj, 'compression', None)  # leave default; colorspace set below
             try:
                 obj.set_editor_property('srgb', (kind == 'diff'))
             except Exception:
@@ -363,11 +368,15 @@ def main():
         mesh, mesh_path, paths = import_fbx(ply_fbx, PLY_DEST, PLY_NAME, combine=True)
         tris = tri_count(mesh)
         L('plymouth mesh=%s tris=%d' % (mesh_path, tris))
-        # materials
+        # materials — per-material try/except so one failure never kills the entry
         mat_assets = {}
         notes = []
         for mname, (slug, tile) in PLY_MAT_SPECS.items():
-            mat, note = build_pbr_material(mname, slug, tile)
+            try:
+                mat, note = build_pbr_material(mname, slug, tile)
+            except Exception as e:
+                mat, note = None, 'fail:%r' % (e,)
+                unreal.log(traceback.format_exc())
             if mat is not None:
                 mat_assets[mname] = mat
             notes.append('%s:%s' % (mname, note))
@@ -401,7 +410,11 @@ def main():
         mat_assets = {}
         notes = []
         for mname, spec in WRA_MAT_SPECS.items():
-            mat, note = build_flat_material(mname, spec, WRA_MAT_DEST)
+            try:
+                mat, note = build_flat_material(mname, spec, WRA_MAT_DEST)
+            except Exception as e:
+                mat, note = None, 'fail:%r' % (e,)
+                unreal.log(traceback.format_exc())
             if mat is not None:
                 mat_assets[mname] = mat
             notes.append('%s:%s' % (mname, note))
