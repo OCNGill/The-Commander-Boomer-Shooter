@@ -84,7 +84,7 @@ def main():
                     lbl = a.get_actor_label()
                 except Exception:
                     continue
-                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING'):
+                if lbl in ('WRAITH07_SHOWCASE', 'PLYMOUTH_MASSING', 'WRAITH07_CENTER'):
                     unreal.EditorLevelLibrary.destroy_actor(a)
                     L('cleaned old %s' % lbl)
         except Exception as e:
@@ -94,6 +94,12 @@ def main():
         wra_loc = (ps_loc.x + WRA_OFFSET[0], ps_loc.y + WRA_OFFSET[1], ps_loc.z)
         spawn_mesh_actor(WRA_MESH, wra_loc, 'WRAITH07_SHOWCASE')
         results['spawned'].append({'name': 'WRAITH07_SHOWCASE', 'loc': wra_loc})
+
+        # V2: second instance at arena center — the bot fights around the central
+        # landmark, so a figure THERE lands in combat frames (round-015 verdict:
+        # spawn-side instance out of frame; city skyline confirmed rendering).
+        spawn_mesh_actor(WRA_MESH, (0.0, 0.0, 100.0), 'WRAITH07_CENTER')
+        results['spawned'].append({'name': 'WRAITH07_CENTER', 'loc': (0.0, 0.0, 100.0)})
 
         # Plymouth massing 1.5 km north
         spawn_mesh_actor(PLY_MESH, PLY_LOC, 'PLYMOUTH_MASSING')
@@ -106,7 +112,7 @@ def main():
         # ---- READ BACK: reload and verify the actors persisted (5.8 lesson) ----
         unreal.EditorLevelLibrary.load_level(MAP_PATH)
         actors = unreal.EditorLevelLibrary.get_all_level_actors()
-        found = {'WRAITH07_SHOWCASE': None, 'PLYMOUTH_MASSING': None}
+        found = {'WRAITH07_SHOWCASE': None, 'PLYMOUTH_MASSING': None, 'WRAITH07_CENTER': None}
         mesh_actors = 0
         for a in actors:
             label = a.get_actor_label()
