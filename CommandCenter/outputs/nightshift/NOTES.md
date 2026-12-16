@@ -269,6 +269,28 @@ evidence-based merged plan; if crew results ever land, merge them.
 **Commits this session:** bc8c2c4 (blockout V3 + OSM fix), 8e1d2c7 (massing + detail +
 beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 
+**MATERIAL PIPELINE — FULLY VERIFIED (2026-12-16 ~14:00, micfix run-6):**
+- Bug lineage (4 stacked silent failures, each found by fresh-load probes):
+  (1) Python graph materials fail cook shader compile -> DefaultMaterial white;
+  (2) micfix run-1 slot-name mismatch (M_MAT_ vs MAT_ keys) -> matched=0 masked
+  by weak gate; (3) iface+writeback on struct-array COPIES is a no-op — only
+  mesh.set_material() persists; (4) save_asset() silently skips NON-DIRTY
+  packages — struct mutation never dirties -> forced save only_if_is_dirty=False;
+  (5) deleting+recreating MIC assets invalidates slot refs -> name readback
+  fails -> INDEX-ORDER assignment (proven FBX slot order) is the robust path.
+- Final state: 10 WRAITH MICs + 8 Plymouth MICs on FBXLegacyPhongSurfaceMaterial
+  parents (probe_parent ground truth), explicit set_material_instance_parent,
+  tints + Poly Haven textures + emissives ALL read back exact, BP7 fresh-load
+  slots = MIC_W07_*/MIC_PLY_*, pkg21 cooking clean (zero compile failures).
+- RIG COMPLETE: WRAITH07_skeletal.fbx — 20-bone armature, rigid per-part vertex
+  groups (weight 1.0, hard-surface correct), 2804 verts joined, proof turntable
+  clean (no bind distortion). CommandCenter/outputs/wraith07_rig/.
+- City skyline CONFIRMED rendering in-engine (round-015/016: distinct dark mass
+  on horizon, 8/10 skyline read) — ridge placement (150m N, +40m) works.
+- Remaining ambiguity: bot first-person frames haven't caught a COLORED figure
+  yet (spawn+2.5m instance reads 'pale' at distance; center instance missed the
+  combat frames). pkg21/bot21/round-017 shots = next verification.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
