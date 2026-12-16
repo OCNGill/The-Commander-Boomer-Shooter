@@ -390,12 +390,16 @@ def build_flat_material(mat_name, spec, dest):
 
 
 def assign_by_name(mesh, mat_map):
-    """Assign materials to mesh slots by FBX material name. Returns assignment log."""
+    """Assign materials to mesh slots by FBX material name — PERSISTENT path.
+    Run-4 lesson: mesh.set_material(i, mat) logged success but did NOT persist
+    (bounds_probe read all slots <none> on a fresh load). Primary mutation is
+    the static_materials list + material_interface editor property writeback."""
     log = []
     try:
         slots = mesh.get_editor_property('static_materials')
     except Exception:
         return ['static_materials-unreadable']
+    resolved = []
     for i, s in enumerate(slots):
         try:
             mi = s.get_editor_property('material_interface')
@@ -403,14 +407,31 @@ def assign_by_name(mesh, mat_map):
         except Exception:
             mname = ''
         target = mat_map.get(mname)
-        if target is not None:
-            try:
-                mesh.set_material(i, target)
-                log.append('slot%d:%s->M_%s' % (i, mname, mat_map[mname][0] if isinstance(mat_map[mname], tuple) else mat_map[mname]))
-            except Exception as e:
-                log.append('slot%d:assign-fail:%r' % (i, e))
-        else:
+        if target is None:
             log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
+            resolved.append(None)
+            continue
+        try:
+            s.set_editor_property('material_interface', target)
+            resolved.append(target)
+            log.append('slot%d:%s->set_iface' % (i, mname))
+        except Exception as e:
+            resolved.append(None)
+            log.append('slot%d:%s:iface-fail:%r' % (i, mname, e))
+    # write the mutated list back (bestiary-proven persistence shape)
+    try:
+        mesh.set_editor_property('static_materials', slots)
+        log.append('slots-writeback:ok')
+    except Exception as e:
+        log.append('slots-writeback-fail:%r' % (e,))
+    # belt-and-braces: also try the direct setter where we resolved a target
+    for i, target in enumerate(resolved):
+        if target is None:
+            continue
+        try:
+            mesh.set_material(i, target)
+        except Exception:
+            pass
     return log
 
 

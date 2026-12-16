@@ -26,7 +26,7 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'showcase_spawn_report.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
 PLY_MESH = '/Game/Plymouth/Plymouth_Massing.Plymouth_Massing'
 WRA_MESH = '/Game/Characters/WRAITH07/WRAITH07_Mesh.WRAITH07_Mesh'
-PLY_LOC = (0.0, 150000.0, 0.0)      # 1.5 km north, district center on ground
+PLY_LOC = (0.0, 25000.0, 0.0)       # 250 m north — skyline visible over arena walls
 WRA_OFFSET = (250.0, 0.0, 0.0)      # beside player start
 
 
