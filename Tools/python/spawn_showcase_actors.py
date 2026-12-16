@@ -26,7 +26,10 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'showcase_spawn_report.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
 PLY_MESH = '/Game/Plymouth/Plymouth_Massing.Plymouth_Massing'
 WRA_MESH = '/Game/Characters/WRAITH07/WRAITH07_Mesh.WRAITH07_Mesh'
-PLY_LOC = (0.0, 25000.0, 0.0)       # 250 m north — skyline visible over arena walls
+PLY_LOC = (0.0, 15000.0, 4000.0)    # 150 m north on a +40 m "harbor ridge" —
+                                     # 6.4 m low-rise at 250 m sat ~1.5 deg above
+                                     # horizon, fully occluded by arena walls;
+                                     # ridge placement lifts the skyline to ~16 deg
 WRA_OFFSET = (250.0, 0.0, 0.0)      # beside player start
 
 
