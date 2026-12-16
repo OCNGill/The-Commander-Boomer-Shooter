@@ -85,6 +85,27 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
         return None, 'create-failed'
     mel = unreal.MaterialEditingLibrary
     notes = []
+    # EXPLICIT parent set — the factory initial_parent may silently no-op
+    # (white-render suspect). set_material_instance_parent is the proper API.
+    parent_ok = False
+    try:
+        mel.set_material_instance_parent(mic, parent)
+        parent_ok = True
+    except Exception as e:
+        notes.append('set-parent-fail:%r' % (e,))
+    if not parent_ok:
+        try:
+            mic.set_editor_property('parent', parent)
+            parent_ok = True
+            notes.append('parent-via-editor-prop')
+        except Exception:
+            pass
+    # verify parent took
+    try:
+        p_now = mic.get_editor_property('parent')
+        notes.append('parent=%s' % ('ok' if p_now is not None else 'NONE'))
+    except Exception:
+        notes.append('parent-read-fail')
     if tint is not None:
         try:
             mel.set_material_instance_vector_parameter_value(
@@ -122,6 +143,18 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
         unreal.EditorAssetLibrary.save_asset(mic_path, only_if_is_dirty=False)
     except Exception as e:
         notes.append('save-fail:%r' % (e,))
+    # SELF-VERIFY readback: did the parameter overrides stick?
+    try:
+        if tint is not None:
+            v = mel.get_material_instance_vector_parameter_value(mic, 'DiffuseColor')
+            notes.append('rb_diffuse=(%.2f,%.2f,%.2f)' % (v.r, v.g, v.b))
+        if tex_slug:
+            tp = mel.get_material_instance_texture_parameter_value(mic, 'DiffuseColorMap')
+            notes.append('rb_tex=%s' % ('set' if tp else 'NONE'))
+            w = mel.get_material_instance_scalar_parameter_value(mic, 'DiffuseColorMapWeight')
+            notes.append('rb_w=%.1f' % w)
+    except Exception as e:
+        notes.append('readback-fail:%r' % (e,))
     return mic, ','.join(notes) if notes else 'created'
 
 
