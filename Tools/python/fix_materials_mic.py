@@ -125,8 +125,20 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
     return mic, ','.join(notes) if notes else 'created'
 
 
+def _norm_mat_name(n):
+    """'M_MAT_armor_dark' / 'MAT_armor_dark' / 'armor_dark' -> 'armor_dark'.
+    micfix run-1 bug: slots carried the ASSIGNED material name (M_MAT_*), not the
+    FBX name (MAT_*), so the lookup missed every slot."""
+    n = str(n)
+    for pre in ('M_MAT_', 'MAT_'):
+        if n.startswith(pre):
+            return n[len(pre):]
+    return n
+
+
 def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
-    """Write materials into mesh slots by FBX material name (persistent path)."""
+    """Write materials into mesh slots by FBX material name (persistent path).
+    Matching is normalized: M_MAT_x / MAT_x / x all collapse to x."""
     mesh = unreal.EditorAssetLibrary.load_asset(mesh_path)
     if mesh is None:
         return ['mesh-load-fail']
@@ -134,7 +146,11 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         slots = mesh.get_editor_property('static_materials')
     except Exception:
         return ['slots-unreadable']
+    mic_by_norm = {}
+    for fbx_name, mic in mic_by_fbx_name.items():
+        mic_by_norm[_norm_mat_name(fbx_name)] = mic
     log = []
+    matched = 0
     for i, s in enumerate(slots):
         try:
             mi = s.get_editor_property('material_interface')
@@ -142,12 +158,13 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         except Exception:
             mname = ''
         mname = str(mname)
-        mic = mic_by_fbx_name.get(mname)
+        mic = mic_by_norm.get(_norm_mat_name(mname))
         if mic is None:
             log.append('slot%d:%s:unmatched' % (i, mname or '<none>'))
             continue
         try:
             s.set_editor_property('material_interface', mic)
+            matched += 1
             log.append('slot%d:%s->%s' % (i, mname, mic.get_name()))
         except Exception as e:
             log.append('slot%d:%s:fail:%r' % (i, mname, e))
@@ -161,6 +178,7 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         log.append('mesh-saved')
     except Exception as e:
         log.append('mesh-save-fail:%r' % (e,))
+    log.append('matched=%d/%d' % (matched, len(slots)))
     return log
 
 
@@ -194,8 +212,13 @@ def main():
     report['plymouth']['materials'] = ply_notes
     report['plymouth']['assign'] = assign_to_mesh(PLY_MESH, PLY_SPECS, ply_mics)
 
-    ok_w = 'writeback:ok' in str(report['wraith07']['assign'])
-    ok_p = 'writeback:ok' in str(report['plymouth']['assign'])
+    # STRICT gate: require matched slots, not just a writeback line
+    def _ok(assign_log):
+        return any(str(x).startswith('matched=') and not str(x).startswith('matched=0')
+                   for x in assign_log)
+
+    ok_w = _ok(report['wraith07']['assign'])
+    ok_p = _ok(report['plymouth']['assign'])
     report['summary'] = 'wraith=%s plymouth=%s' % ('OK' if ok_w else 'FAIL', 'OK' if ok_p else 'FAIL')
     L('SUMMARY %s' % report['summary'])
     try:
