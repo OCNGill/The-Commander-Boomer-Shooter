@@ -119,7 +119,7 @@ def make_mic(name, dest, parent_path, tint=None, tex_slug=None):
         except Exception as e:
             notes.append('emis-fail:%r' % (e,))
     try:
-        unreal.EditorAssetLibrary.save_asset(mic_path)
+        unreal.EditorAssetLibrary.save_asset(mic_path, only_if_is_dirty=False)
     except Exception as e:
         notes.append('save-fail:%r' % (e,))
     return mic, ','.join(notes) if notes else 'created'
@@ -173,9 +173,16 @@ def assign_to_mesh(mesh_path, specs_by_fbx_name, mic_by_fbx_name):
         log.append('writeback:ok')
     except Exception as e:
         log.append('writeback-fail:%r' % (e,))
+    # FORCE the save: mutating a struct-array editor property on a CLEANLY-LOADED
+    # asset does NOT mark the package dirty, and save_asset() then silently skips
+    # the write (micfix run-2: 'mesh-saved' logged but mtime never moved).
     try:
-        unreal.EditorAssetLibrary.save_asset(mesh_path)
-        log.append('mesh-saved')
+        try:
+            mesh.modify()  # explicit dirty mark where available
+        except Exception:
+            pass
+        res = unreal.EditorAssetLibrary.save_asset(mesh_path, only_if_is_dirty=False)
+        log.append('mesh-save-forced:%s' % res)
     except Exception as e:
         log.append('mesh-save-fail:%r' % (e,))
     log.append('matched=%d/%d' % (matched, len(slots)))
