@@ -164,6 +164,52 @@ E) gameplay direction doc.
 Model policy: Main/HTPC local only — no OpenRouter free. MAIN is Commander's gaming box —
 night lane self-skips when he games. Laptop = control plane, no batch.
 
+## Session status 2026-12-16 — ALL-NIGHT FLEET LANE (Commander asleep, working tomorrow)
+**Directive:** "fleet and all nodes yours... make up plan for next 3 steps [with 2 crew].
+Then do it up. execute sequentially, then repeat." HTPC usable (slow); Main switched in;
+entire fleet granted. Main is FREE tonight (gaming done) = UE build window.
+
+**WRAITH-07 character lane** (scripts: Tools/blender/wraith07_{blockout,detail,weather}.py;
+artifacts HTPC ~/wraith07/ + CommandCenter/outputs/wraith07{,_detail,_weather}/):
+- Blockout v1 4/5 → v2 7/6 → **v3 PRODUCTION-VIABLE (pass / side 8/10, 99 parts)**.
+  V3 fix: weapon barrel matrix-aligned to receiver frame (the "floating cylinder" was
+  radians(66)+WROT[0] instead of WROT[0]+90deg) + muzzle brake, waist taper, deltoids,
+  helmet collar, pauldron overlap, ankles, narrower backpack.
+- Detail pass: 18 boolean panel grooves + 12 corner bolts. First Cycles beauty 6/10.
+- Weathering pass: pointiness edge-wear + grime + rust streaks + coat bump + 12 greebles
+  (vents, chest box/knob, 2 cable runs, shoulder piston, shin tendons). Beauty **7/10**.
+- **Ebert standing verdict: "still reads as a toy/LEGO figure" — the ceiling is now
+  GEOMETRY (primitives), not texture. Path past it: real hard-surface density or sculpt.**
+
+**Plymouth real-map lane** (Docs/plymouth_map_design.md):
+- OSM extraction LIVE (Tools/assets/fetch_osm_plymouth.py; Overpass relation 135061
+  verified; UA header required; kumi mirror fallback): **183 roads / 29.2km, 1410
+  buildings, 5 water, 14 parks** -> Tools/assets/staging/osm_plymouth/plymouth_district.json.
+- Massing built (Tools/blender/plymouth_layout.py; fixes: sun rotation on OBJECT not
+  datablock; camera clip_end must be km-scale or render = world background).
+- Textured Cycles pass (Tools/blender/plymouth_layout_textured.py; Poly Haven box-
+  projected PBR + roof-tile tops + urban_street_02 HDRI world). Street view **4/10**:
+  brick pattern visible, but junction noise band, sterile asphalt, no veg/props.
+- **Verdict: massing = layout tool; real-town conversion happens IN UE with real assets.**
+
+**Asset lane:** Poly Haven 268MB / 15 slugs staged (gitignored, MANIFEST.json md5s).
+ambientCG v3 API probed (/api/v3/assets + /categories live; `search` param does NOT
+filter as expected; download flow deferred). Fab/Quixel Megascans = needs Commander's
+Epic account (browser channel) — **PENDING COMMANDER ACTION**, logged not blocking.
+
+**UE lane (IN FLIGHT):** FBX staged on Main C:\Users\steph\ue_stage\ (plymouth_layout.fbx
+3.5MB, WRAITH07_blockout.fbx 491KB). probe_ue.py (UE 5.8 Python import-API probe,
+-nullrhi headless) running via UnrealEditor-Cmd on TheCommander.uproject; results ->
+C:\Users\steph\ue_stage\probe_result.txt + probe_run.log. STRATA stays up (serves this
+lane; -nullrhi probe needs no GPU). nvidia-smi NOT on Main PATH (NVSMI dir absent too) —
+VRAM headroom unmeasured; CPU-only UE work is safe regardless.
+
+**Crew sync:** EBERT (sa-0-7460a33f) + THEO (sa-1-3a5c75ad) dispatched with evidence —
+next-3-steps plans pending. Execute their plan sequentially, then repeat (Commander order).
+
+**Commits this session:** bc8c2c4 (blockout V3 + OSM fix), 8e1d2c7 (massing + detail +
+beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
+
 ## Round Log (appended by nightshift_run.py)
 | Round | When | Evidence | Verdict |
 |---|---|---|---|
