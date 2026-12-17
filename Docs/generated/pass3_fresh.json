@@ -1,0 +1,24 @@
+{
+  "swaps": [
+    {
+      "mesh": "Plane_PlyFloor",
+      "want": "M_MAT_road",
+      "slot0": "M_MAT_road",
+      "state": "ok"
+    },
+    {
+      "mesh": "Cube_PlyCover",
+      "want": "M_MAT_wall_1",
+      "slot0": "M_MAT_wall_1",
+      "state": "ok"
+    },
+    {
+      "mesh": "Cube_PlyWall",
+      "want": "M_MAT_wall_0",
+      "slot0": "M_MAT_wall_0",
+      "state": "ok"
+    }
+  ],
+  "megas": [],
+  "status": "PARTIAL"
+}

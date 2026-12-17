@@ -1,0 +1,37 @@
+{
+  "status": "OK",
+  "swaps": [
+    {
+      "mesh": "Plane_PlyFloor",
+      "want": "M_MAT_road",
+      "before": "M_Ply_Road",
+      "after": "M_MAT_road",
+      "state": "ok"
+    },
+    {
+      "mesh": "Cube_PlyCover",
+      "want": "M_MAT_wall_1",
+      "before": "M_Ply_Sidewalk",
+      "after": "M_MAT_wall_1",
+      "state": "ok"
+    },
+    {
+      "mesh": "Cube_PlyWall",
+      "want": "M_MAT_wall_0",
+      "before": "M_Ply_Brick",
+      "after": "M_MAT_wall_0",
+      "state": "ok"
+    }
+  ],
+  "megas": [],
+  "steps": [
+    "mega-move-fail:WRAITH07_MEGA_0:AttributeError(\"'Vector' object has no attribute 'X'\")",
+    "mega-move-fail:WRAITH07_MEGA_1:AttributeError(\"'Vector' object has no attribute 'X'\")",
+    "mega-move-fail:WRAITH07_MEGA_2:AttributeError(\"'Vector' object has no attribute 'X'\")",
+    "mega-move-fail:WRAITH07_MEGA_3:AttributeError(\"'Vector' object has no attribute 'X'\")",
+    "mega-move-fail:WRAITH07_MEGA_4:AttributeError(\"'Vector' object has no attribute 'X'\")",
+    "mega-move-fail:WRAITH07_MEGA_5:AttributeError(\"'Vector' object has no attribute 'X'\")"
+  ],
+  "mega_moved": 6,
+  "save": "True"
+}

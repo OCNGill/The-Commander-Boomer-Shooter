@@ -1,0 +1,56 @@
+{
+  "load": "EditorLevelLibrary",
+  "total_actors": 47,
+  "wraith_labels": [
+    {
+      "label": "WRAITH07_MEGA_0",
+      "pos": [
+        2900,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_1",
+      "pos": [
+        1450,
+        2511,
+        0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_2",
+      "pos": [
+        -1450,
+        2511,
+        0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_3",
+      "pos": [
+        -2900,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_4",
+      "pos": [
+        -1450,
+        -2511,
+        0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_5",
+      "pos": [
+        1450,
+        -2511,
+        0
+      ]
+    }
+  ],
+  "status": "OK",
+  "outside_count": 6
+}
