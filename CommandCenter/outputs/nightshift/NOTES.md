@@ -510,3 +510,19 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   Docs/UE_58_PYTHON_CHEATSHEET.md.
 - Combat: 43/35/8, died 14.5s; wave-2 trio logged killer=None (transition
   cleanup, kills reconcile to 8). WIN still never exercised — FUN job open.
+
+## ROUND 027 — RATLINE CONFIRMED; WHITE FIGURE = WRAITH07-PROFILE (2026-12-17, pkg31)
+
+- **Ratline colored in-package ✅** (shot_00 live type-1 target @8m, zero
+  white figures in frame). Harrower-MIC swap held through cook.
+- **White figure persists** (shot_01 left, shot_02 center): tight-zoom =
+  sleek ~2m, asymmetric pauldron, layered chest, rifle w/ magazine, base
+  platform, yellow head patch = **WRAITH07 profile, NOT a bestiary enemy**.
+- **Map dump (48 actors) CLEAN** — no stray humanoids; showcase+6 megas all
+  density+Bulwark mat0 visible. Corpses tip prone. Enemies all logged.
+- **Prime suspect: WRAITH07_SHOWCASE** (2.5m from spawn, z=100 float =
+  "base platform" read, dominates close frames). Action: removed via
+  remove_showcase.py (megas remain the showcase; round-028 = diagnostic).
+- **FUN job — bot kiting**: won=0 every round ever; bot stood and traded
+  (9+ attacks, ~15s). KiteRange 600uu retreat-while-firing (speed 600 >
+  max enemy 450). Round-028 = first win-state attempt.

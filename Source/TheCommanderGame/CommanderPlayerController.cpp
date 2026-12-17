@@ -245,16 +245,34 @@ void ACommanderPlayerController::BotTick()
         }
     }
 
+    // Kiting (FUN job, rounds 024-027): won=0 in EVERY round ever run — the
+    // bot stands and trades, eating 9+ attacks before dying at ~15s. Retreat
+    // from the nearest LIVE enemy inside KiteRange while aiming+firing: player
+    // speed (600) beats every bestiary move speed (max 450), so distance =
+    // survival and the WIN state finally gets exercised. Random strafe below
+    // stays as the fallback when nothing is close.
+    const float KiteRange = 600.0f;
+    bool bKiting = false;
+    if (Nearest != nullptr && MyPawn != nullptr && BestDistSq < KiteRange * KiteRange)
+    {
+        const FVector Away = (Me - Nearest->GetActorLocation()).GetSafeNormal();
+        if (!Away.IsNearlyZero())
+        {
+            MyPawn->AddMovementInput(Away, 1.0f);
+            bKiting = true;
+        }
+    }
+
     // Strafe periodically (every ~4s for 0.5s) - movement while firing.
     BotStrafeCooldown -= 0.25f;
-    if (BotStrafeCooldown <= 0.0f && BotStrafeTimeLeft <= 0.0f && MyPawn != nullptr)
+    if (!bKiting && BotStrafeCooldown <= 0.0f && BotStrafeTimeLeft <= 0.0f && MyPawn != nullptr)
     {
         const float Yaw = FMath::FRandRange(0.0f, 2.0f) * PI;
         BotStrafeDir = FVector(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0f);
         BotStrafeTimeLeft = 0.5f;
         BotStrafeCooldown = 4.0f;
     }
-    if (BotStrafeTimeLeft > 0.0f && MyPawn != nullptr)
+    if (!bKiting && BotStrafeTimeLeft > 0.0f && MyPawn != nullptr)
     {
         MyPawn->AddMovementInput(BotStrafeDir, 1.0f);
         BotStrafeTimeLeft -= 0.25f;

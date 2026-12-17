@@ -1,0 +1,841 @@
+{
+  "actors": [
+    {
+      "label": "BO_PlayerStart",
+      "class": "PlayerStart",
+      "loc": [
+        0,
+        -1500,
+        100
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "BO_Sun",
+      "class": "DirectionalLight",
+      "loc": [
+        0,
+        0,
+        3000
+      ],
+      "scale": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "label": "PU_Health_Pit",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1150,
+        -1150,
+        -100
+      ],
+      "scale": [
+        1.33,
+        1.33,
+        1.33
+      ],
+      "mesh": "P_HealthCross",
+      "num_mats": 1,
+      "mat0": "M_HealthRed",
+      "visible": true
+    },
+    {
+      "label": "PU_Armor_Platform",
+      "class": "StaticMeshActor",
+      "loc": [
+        1300,
+        1300,
+        520
+      ],
+      "scale": [
+        1.14,
+        1.14,
+        1.14
+      ],
+      "mesh": "P_ArmorShard",
+      "num_mats": 1,
+      "mat0": "M_ArmorBlue",
+      "visible": true
+    },
+    {
+      "label": "PU_Ammo_01",
+      "class": "StaticMeshActor",
+      "loc": [
+        500,
+        100,
+        30
+      ],
+      "scale": [
+        1.86,
+        1.86,
+        1.86
+      ],
+      "mesh": "P_AmmoBox",
+      "num_mats": 1,
+      "mat0": "M_AmmoYellow",
+      "visible": true
+    },
+    {
+      "label": "PU_Ammo_02",
+      "class": "StaticMeshActor",
+      "loc": [
+        -500,
+        -100,
+        30
+      ],
+      "scale": [
+        1.86,
+        1.86,
+        1.86
+      ],
+      "mesh": "P_AmmoBox",
+      "num_mats": 1,
+      "mat0": "M_AmmoYellow",
+      "visible": true
+    },
+    {
+      "label": "LGT_PitRed",
+      "class": "PointLight",
+      "loc": [
+        -1200,
+        -1200,
+        220
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "LGT_KeyGreen",
+      "class": "PointLight",
+      "loc": [
+        0,
+        0,
+        750
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "LGT_BossCold",
+      "class": "PointLight",
+      "loc": [
+        0,
+        1600,
+        260
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "LGT_SpawnWarm",
+      "class": "PointLight",
+      "loc": [
+        0,
+        -1450,
+        220
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "LGT_Fog",
+      "class": "ExponentialHeightFog",
+      "loc": [
+        0,
+        0,
+        100
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "BO_Wall_N",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        2000,
+        200
+      ],
+      "scale": [
+        40.0,
+        0.5,
+        4.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Wall_S",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        -2000,
+        200
+      ],
+      "scale": [
+        40.0,
+        0.5,
+        4.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Wall_E",
+      "class": "StaticMeshActor",
+      "loc": [
+        2000,
+        0,
+        200
+      ],
+      "scale": [
+        0.5,
+        40.0,
+        4.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Wall_W",
+      "class": "StaticMeshActor",
+      "loc": [
+        -2000,
+        0,
+        200
+      ],
+      "scale": [
+        0.5,
+        40.0,
+        4.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Pillar_Center",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        0,
+        300
+      ],
+      "scale": [
+        4.0,
+        4.0,
+        6.0
+      ],
+      "mesh": "Cylinder",
+      "num_mats": 1,
+      "mat0": "DefaultMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_00",
+      "class": "StaticMeshActor",
+      "loc": [
+        600,
+        600,
+        50
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_01",
+      "class": "StaticMeshActor",
+      "loc": [
+        -600,
+        600,
+        50
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_02",
+      "class": "StaticMeshActor",
+      "loc": [
+        600,
+        -600,
+        50
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_03",
+      "class": "StaticMeshActor",
+      "loc": [
+        -600,
+        -600,
+        50
+      ],
+      "scale": [
+        4.0,
+        2.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_04",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        1200,
+        50
+      ],
+      "scale": [
+        6.0,
+        1.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_05",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        -1200,
+        50
+      ],
+      "scale": [
+        6.0,
+        1.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_06",
+      "class": "StaticMeshActor",
+      "loc": [
+        1400,
+        0,
+        50
+      ],
+      "scale": [
+        1.0,
+        6.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Cover_07",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1400,
+        0,
+        50
+      ],
+      "scale": [
+        1.0,
+        6.0,
+        1.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Platform_NE",
+      "class": "StaticMeshActor",
+      "loc": [
+        1200,
+        1200,
+        250
+      ],
+      "scale": [
+        8.0,
+        8.0,
+        5.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitFloor",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1200,
+        -1200,
+        -125
+      ],
+      "scale": [
+        10.0,
+        10.0,
+        0.5
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitRim_W",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1500,
+        -1300,
+        0
+      ],
+      "scale": [
+        0.5,
+        4.5,
+        2.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitRim_N",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1200,
+        -1100,
+        0
+      ],
+      "scale": [
+        5.5,
+        0.5,
+        2.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitRim_S",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1200,
+        -1500,
+        0
+      ],
+      "scale": [
+        5.5,
+        0.5,
+        2.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Floor_N",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        462,
+        0
+      ],
+      "scale": [
+        40.0,
+        30.75,
+        1.0
+      ],
+      "mesh": "Plane",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Floor_S",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        -1762,
+        0
+      ],
+      "scale": [
+        40.0,
+        4.75,
+        1.0
+      ],
+      "mesh": "Plane",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Floor_E",
+      "class": "StaticMeshActor",
+      "loc": [
+        562,
+        -1300,
+        0
+      ],
+      "scale": [
+        28.75,
+        4.5,
+        1.0
+      ],
+      "mesh": "Plane",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Floor_W",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1762,
+        -1300,
+        0
+      ],
+      "scale": [
+        4.75,
+        4.5,
+        1.0
+      ],
+      "mesh": "Plane",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitRim_E1",
+      "class": "StaticMeshActor",
+      "loc": [
+        -900,
+        -1462,
+        0
+      ],
+      "scale": [
+        0.5,
+        1.25,
+        2.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PitRim_E2",
+      "class": "StaticMeshActor",
+      "loc": [
+        -900,
+        -1138,
+        0
+      ],
+      "scale": [
+        0.5,
+        1.25,
+        2.0
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Ramp_NE",
+      "class": "StaticMeshActor",
+      "loc": [
+        1120,
+        50,
+        250
+      ],
+      "scale": [
+        4.0,
+        15.81,
+        0.5
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_Ramp_Pit",
+      "class": "StaticMeshActor",
+      "loc": [
+        -965,
+        -1300,
+        -50
+      ],
+      "scale": [
+        2.0,
+        2.06,
+        0.5
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PillarStep_1",
+      "class": "StaticMeshActor",
+      "loc": [
+        234,
+        135,
+        185
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        0.3
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PillarStep_2",
+      "class": "StaticMeshActor",
+      "loc": [
+        -234,
+        135,
+        375
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        0.3
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "BO_PillarStep_3",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        -270,
+        565
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        0.3
+      ],
+      "mesh": "Cube",
+      "num_mats": 1,
+      "mat0": "WorldGridMaterial",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_SHOWCASE",
+      "class": "StaticMeshActor",
+      "loc": [
+        250,
+        -1500,
+        100
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_0",
+      "class": "StaticMeshActor",
+      "loc": [
+        1000,
+        -1500,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_1",
+      "class": "StaticMeshActor",
+      "loc": [
+        500,
+        -634,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_2",
+      "class": "StaticMeshActor",
+      "loc": [
+        -500,
+        -634,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_3",
+      "class": "StaticMeshActor",
+      "loc": [
+        -1000,
+        -1500,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_4",
+      "class": "StaticMeshActor",
+      "loc": [
+        -500,
+        -2366,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "WRAITH07_MEGA_5",
+      "class": "StaticMeshActor",
+      "loc": [
+        500,
+        -2366,
+        100
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mesh": "WRAITH07_Density",
+      "num_mats": 12,
+      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "visible": true
+    },
+    {
+      "label": "PLYMOUTH_MASSING",
+      "class": "StaticMeshActor",
+      "loc": [
+        0,
+        15000,
+        4000
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mesh": "Plymouth_Massing",
+      "num_mats": 7,
+      "mat0": "MIC_PLY_plaster",
+      "visible": true
+    }
+  ],
+  "count": 48
+}
