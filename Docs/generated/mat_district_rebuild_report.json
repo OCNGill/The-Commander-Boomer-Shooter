@@ -1,0 +1,75 @@
+{
+  "materials": {
+    "M_MAT_road": {
+      "slug": "asphalt_03",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_wall_0": {
+      "slug": "patterned_brick_wall_03",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_wall_1": {
+      "slug": "plastered_wall_05",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_wall_2": {
+      "slug": "wood_planks",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_ground": {
+      "slug": "grass_ground",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_park": {
+      "slug": "grass_ground",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    },
+    "M_MAT_roof": {
+      "slug": "roof_tiles",
+      "diff": "ok",
+      "rough": "ok",
+      "normal": "skipped-no-class",
+      "recompile": "recompile_material",
+      "saved": true,
+      "notes": "diff:ok(RGB);rough:ok(RGB)",
+      "status": "OK"
+    }
+  },
+  "summary": "rebuilt 7/7"
+}

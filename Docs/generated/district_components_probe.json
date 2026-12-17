@@ -1,0 +1,69 @@
+{
+  "actors": [
+    {
+      "label": "BO_Wall_N",
+      "mesh": "Cube_PlyWall",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_wall_0",
+      "mesh_slot0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_Wall_S",
+      "mesh": "Cube_PlyWall",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_wall_0",
+      "mesh_slot0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_Pillar_Center",
+      "mesh": "Cylinder",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "DefaultMaterial",
+      "mesh_slot0": "DefaultMaterial"
+    },
+    {
+      "label": "BO_Cover_00",
+      "mesh": "Cube_PlyCover",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_wall_1",
+      "mesh_slot0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_05",
+      "mesh": "Cube_PlyCover",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_wall_1",
+      "mesh_slot0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Platform_NE",
+      "mesh": "Cube_PlyCover",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_wall_1",
+      "mesh_slot0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Floor_N",
+      "mesh": "Plane_PlyFloor",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_road",
+      "mesh_slot0": "M_MAT_road"
+    },
+    {
+      "label": "BO_Floor_S",
+      "mesh": "Plane_PlyFloor",
+      "override_count": 0,
+      "overrides": [],
+      "slot0_get_material": "M_MAT_road",
+      "mesh_slot0": "M_MAT_road"
+    }
+  ],
+  "status": "OK"
+}
