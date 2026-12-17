@@ -59,6 +59,19 @@ a material set with proven in-package render (readback: packaged shot).
 - Destroy: `unreal.EditorLevelLibrary.destroy_actor(a)`.
 - Reports: write JSON to `Docs/generated/` with a `status` gate (OK/PARTIAL/FAIL) computed from READBACK, never from call success.
 
+## C++ movement scars (rounds 028-033)
+
+| Call | Verdict | Ground truth |
+|---|---|---|
+| `APawn::AddMovementInput(dir, scale)` | ≡ AddInputVector | `Pawn.cpp:820`: pure passthrough to `MovementComponent->AddInputVector` — NOT a separate path |
+| `MC->AddInputVector` on a TIMER (0.25s/0.05s) | CRAWL ~7uu/s | `PerformMovement` CONSUMES `PendingInputVector` EVERY frame — burst input decays between ticks; braking finishes it |
+| `MC->AddInputVector` EVERY FRAME (Tick/PlayerTick) | FULL SPEED ✅ | the enemy chase pattern; enemies move 300-450uu/s this way |
+| Bearing-flip orbit tangent | OSCILLATES | flip fires whenever enemy bearing crosses tangent — bot jitters ±50uu, net orbit zero (round-030) |
+| Pure CCW orbit, every frame | WORKS ✅ | kiting v5 (PlayerTick, gated on bBotPlaytest); chord drift spirals inward ~450uu/60s |
+
+**Rule: movement input must be added EVERY FRAME** — any timer-burst pattern
+crawls. Human WASD is unaffected by bot code (flag-gated).
+
 ## BOT PLAYTEST LOOP (the night lane)
 
 1. `Tools/ue/package_and_smoke_win64.bat` (build→cook→stage→package→smoke×2; `RESULT: PASS` / `PASS_BUT_MISSES_REMAIN` / `FAIL`; FATAL guards exit 5 with `_build.log`).
