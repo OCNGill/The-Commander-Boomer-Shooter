@@ -418,7 +418,14 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					// Round-008 evidence: skylight at full default doubled the ambient
 					// on already-blown walls. Half-strength fill keeps the sky tint
 					// without washing the arena out.
-					LC->SetIntensity(0.55f);
+					// ROUND-041 EBERT REBALANCE (3.45/7 FAIL): Ebert's pixel analysis
+					// measured 50-64% crushed-black pixels (<40 luma) AND up to 27.2%
+					// blown (>=200) in the SAME frames — one harsh sun, ambient too weak
+					// to lift shadows. The old 0.55 fill was tuned against WHITE graybox
+					// walls; the district now carries DARK textured surfaces (asphalt/
+					// brick), so ambient can rise without re-blowing. Target (Ebert):
+					// no frame >25% crushed AND >15% blown. 1.2 lifts the shadow floor.
+					LC->SetIntensity(1.2f);
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky light added (real-time capture)"));
@@ -473,7 +480,14 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 			if (UDirectionalLightComponent* DC = Dir->FindComponentByClass<UDirectionalLightComponent>())
 			{
 				const float Old = DC->Intensity;
-				DC->SetIntensity(Old * 0.7f);
+				// ROUND-041 EBERT REBALANCE: 0.7x left the sun at 7.0 blowing 27.2%
+				// of shot_07's pixels (>=200 luma). Cut to 0.5x (10->5) to pull the
+				// highlight ceiling under Ebert's 15% target while the raised skylight
+				// (1.2) lifts the crushed-shadow floor — balance, not flat.
+				DC->SetIntensity(Old * 0.5f);
+				// Soften the shadow edge a touch (default ~0.535 deg = razor sun);
+				// 1.0 deg keeps definition but kills the harshest contact shadows.
+				DC->SetSourceAngle(1.0f);
 				Dir->Rename(*FString::Printf(TEXT("%s_CmdrDimmed"), *DirName), nullptr, REN_DontCreateRedirectors);
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log,
