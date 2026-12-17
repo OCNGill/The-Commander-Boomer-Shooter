@@ -70,9 +70,8 @@ void ACommanderPlayerController::BeginPlay()
         BotDuration = FMath::Clamp(static_cast<float>(BotSeconds), 10.0f, 600.0f);
         UE_LOG(LogCommander, Display, TEXT("=== BOT PLAYTEST ARMED: duration=%.0fs ==="), BotDuration);
         GetWorldTimerManager().SetTimer(BotTimerHandle, this, &ACommanderPlayerController::BotTick, 0.25f, true);
-        // Round-031: movement input on its own 0.05s timer — the 0.25s logic
-        // timer's AddInputVector bursts decayed between ticks (~7uu/s crawl).
-        GetWorldTimerManager().SetTimer(BotMoveTimerHandle, this, &ACommanderPlayerController::BotMoveTick, 0.05f, true);
+        // Round-033: movement input lives in PlayerTick (every frame) — timer
+        // bursts crawl because PerformMovement consumes input every frame.
     }
 }
 
@@ -277,16 +276,22 @@ void ACommanderPlayerController::BotTick()
     }
 }
 
-void ACommanderPlayerController::BotMoveTick()
+void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
 {
-    // Pure CCW orbit (kiting v3) on a 0.05s timer. Round-031: the 0.25s
-    // logic timer's AddInputVector bursts decayed between ticks — the bot
-    // crawled at ~7uu/s (pos 0 -> +101 over 14s, vel=0 at every sample)
-    // while enemies (every-frame Tick) closed at full speed. Movement input
-    // must be continuous. Enemies (max 450) never catch a 600-speed orbiter;
-    // chord drift spirals inward ~450uu/60s — clear of the center pillar
-    // (200uu) and the pit (1700uu). AddInputVector is the proven path
-    // (APawn::AddMovementInput controller routing is a no-op in this build).
+    Super::PlayerTick(DeltaSeconds);
+
+    // Pure CCW orbit, EVERY FRAME (round-033 scar: timer-burst movement
+    // input crawled at ~7uu/s because PerformMovement consumes
+    // PendingInputVector every frame; the enemy chase — input added per
+    // Tick — moves at full speed, and that is the pattern proven here).
+    // Enemies (max 450) never catch a 600-speed orbiter; chord drift
+    // spirals inward ~450uu/60s — clear of the center pillar (200uu) and
+    // the pit (1700uu). AddInputVector is the proven path (engine source:
+    // APawn::AddMovementInput is a pure passthrough to the same call).
+    if (!bBotPlaytest)
+    {
+        return;
+    }
     APawn* MyPawn = GetPawn();
     if (MyPawn == nullptr)
     {
@@ -313,7 +318,7 @@ void ACommanderPlayerController::BotMoveTick()
 void ACommanderPlayerController::BotComplete()
 {
     GetWorldTimerManager().ClearTimer(BotTimerHandle);
-    GetWorldTimerManager().ClearTimer(BotMoveTimerHandle);
+    bBotPlaytest = false;  // stop the PlayerTick orbit the moment the run ends
 
     APawn* MyPawn = GetPawn();
     ACommanderCharacter* MyChar = MyPawn ? Cast<ACommanderCharacter>(MyPawn) : nullptr;
