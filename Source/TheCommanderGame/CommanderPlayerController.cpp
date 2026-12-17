@@ -312,8 +312,8 @@ void ACommanderPlayerController::BotTick()
                 *MyChar->GetActorLocation().ToCompactString(),
                 *MyChar->GetVelocity().ToCompactString(),
                 MC ? (int32)MC->MovementMode : -1,
-                GetController() != nullptr ? 1 : 0,
-                (GetController() != nullptr && GetController()->IsLocallyControlled()) ? 1 : 0,
+                MyChar->GetController() != nullptr ? 1 : 0,
+                (MyChar->GetController() != nullptr && MyChar->GetController()->IsLocallyControlled()) ? 1 : 0,
                 bKiting ? 1 : 0,
                 MC ? (int32)(MC->MovementMode == MOVE_Walking ? (MC->IsMovingOnGround() ? 1 : 0) : -1) : -1);
         }
