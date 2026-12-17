@@ -83,6 +83,8 @@ crawls. Human WASD is unaffected by bot code (flag-gated).
 | FireOnce traces CAMERA forward | `CommanderCamera->GetForwardVector()`, camera `bUsePawnControlRotation=true` → camera follows full 3D control rotation. Trace Start = camera component location. |
 | Impact forensics beat guesswork | Log every `Fire: hit <actor> at <pos>`; cluster impacts by Z + radius to identify the blocking surface; identify actors by screenshot when internal names (StaticMeshActor_NN) don't match labels. |
 | python Vector accessor = `.x` lowercase | `loc.X` raises AttributeError → swallowed probes report `<no-pos>` and look like actor corruption. It was the probe. |
+| `SetActorLocation` 5.8 signature | `(FVector, bool bSweep, FHitResult* OutHit, ETeleportType Teleport)` — arg 3 is a POINTER, arg 4 is the ENUM. `(loc, false, true)` = C2664. Teleport: `(loc, false, nullptr, ETeleportType::TeleportPhysics)`. |
+| **Void enemies lock the aim forever** | An enemy that falls out of the world stays "alive" at -284,684uu; nearest-live-enemy aim locks onto it, dot=1.000 at the void, and 92% of rays hit the floor at the bot's feet (round-036). Fix: Z-clamp (>-300uu → teleport home) + aim skip (<-200uu). |
 
 ## BOT PLAYTEST LOOP (the night lane)
 
