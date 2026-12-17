@@ -9,6 +9,7 @@
 #include "GameFramework/Controller.h"
 #include "Math/RotationMatrix.h"
 #include "CommanderEnemy.h"
+#include "EngineUtils.h"
 #include "CommanderGameMode.h"
 #include "TheCommanderGame.h"
 #include "UObject/ConstructorHelpers.h"
@@ -199,12 +200,58 @@ void ACommanderCharacter::FireOnce()
     FireCooldown = 1.0f / 12.0f;
     ++ShotsFired;
 
-    const FVector Start = CommanderCamera ? CommanderCamera->GetComponentLocation() : GetActorLocation();
-    // Round-002 evidence: the trace followed the ACTOR forward (yaw-only -
-    // bUseControllerRotationPitch is false), so pitch never changed the shot
-    // and every trace flew horizontal at Z~154. An FPS hitscan must follow the
-    // CAMERA forward - where the crosshair actually points.
-    const FVector Dir = CommanderCamera ? CommanderCamera->GetForwardVector() : GetActorForwardVector();
+    // AIM DIAG (round-035 scar: the MOVING bot misses 91% while STATIONARY
+    // rounds hit 80% — movement breaks the aim, staleness never did). Every
+    // other shot: dot(camera forward, nearest-enemy bearing). 1.0 = aim
+    // perfect (misses are occlusion/geometry); <1.0 = the camera/trace does
+    // not follow the control rotation — and ctrlRot vs actorRot vs camDir
+    // says WHICH link broke.
+    if ((ShotsFired & 1) == 0 && World != nullptr)
+    {
+        ACommanderEnemy* DiagNearest = nullptr;
+        float DiagBestSq = TNumericLimits<float>::Max();
+        const FVector DiagMe = GetActorLocation();
+        for (TActorIterator<ACommanderEnemy> It(World); It; ++It)
+        {
+            ACommanderEnemy* E = *It;
+            if (E == nullptr || E->IsDead())
+            {
+                continue;
+            }
+            const float DistSq = FVector::DistSquared(E->GetActorLocation(), DiagMe);
+            if (DistSq < DiagBestSq)
+            {
+                DiagBestSq = DistSq;
+                DiagNearest = E;
+            }
+        }
+        if (DiagNearest != nullptr)
+        {
+            const FVector CamLoc = CommanderCamera ? CommanderCamera->GetComponentLocation() : DiagMe;
+            const FVector CamDir = CommanderCamera ? CommanderCamera->GetForwardVector().GetSafeNormal() : FVector::ZeroVector;
+            const FVector ToE = (DiagNearest->GetActorLocation() - CamLoc).GetSafeNormal();
+            AController* C = GetController();
+            UE_LOG(LogCommander, Display,
+                TEXT("AIM DIAG: dot=%.3f dist=%.0f camDir=%s toEnemy=%s ctrlRot=%s actorRot=%s"),
+                FVector::DotProduct(CamDir, ToE),
+                FMath::Sqrt(DiagBestSq),
+                *CamDir.ToCompactString(),
+                *ToE.ToCompactString(),
+                C ? *C->GetControlRotation().ToCompactString() : TEXT("<noctrl>"),
+                *GetActorRotation().ToCompactString());
+        }
+    }
+
+    // Round-035 FIX: trace from the pawn's authoritative eye position along
+    // the CONTROL ROTATION direction — bypasses camera-component transform
+    // lag (stationary rounds hit 80%, MOVING rounds 9%: the camera origin
+    // lagged the 600uu/s orbit while the aim was set per-frame). Equivalent
+    // to the camera ray when transforms are fresh (camera = pawn+64, control
+    // rotation, no boom) — round-002's lesson (follow the CAMERA aim, not
+    // yaw-only actor forward) is preserved: control rotation IS the camera
+    // aim, authoritative and set every frame by the bot / by mouse look.
+    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 64.0f);
+    const FVector Dir = GetControlRotation().Vector();
     const FVector End = Start + Dir * 10000.0f;
 
     FHitResult Hit;
