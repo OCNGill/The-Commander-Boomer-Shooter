@@ -1,0 +1,18 @@
+{
+  "status": "OK",
+  "save": "True",
+  "plan": [
+    "slot0:BESTIARY_Ratline_PLATE->BESTIARY_Harrower_PLATE",
+    "slot1:BESTIARY_Ratline_CHITIN->BESTIARY_Harrower_CHITIN",
+    "slot2:BESTIARY_Ratline_PLATE_DARK->BESTIARY_Harrower_PLATE_DARK",
+    "slot3:BESTIARY_Ratline_CHITIN_BONE->BESTIARY_Harrower_CHITIN_BONE",
+    "slot4:BESTIARY_Ratline_ACCENT_EMISSIVE->BESTIARY_Harrower_ACCENT_EMISSIVE",
+    "slot0:set_material-ok",
+    "slot1:set_material-ok",
+    "slot2:set_material-ok",
+    "slot3:set_material-ok",
+    "slot4:set_material-ok"
+  ],
+  "swapped": 5,
+  "set_material_ok": 5
+}

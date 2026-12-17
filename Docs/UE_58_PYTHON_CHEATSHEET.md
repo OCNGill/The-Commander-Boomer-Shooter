@@ -70,7 +70,21 @@ a material set with proven in-package render (readback: packaged shot).
 ## MATERIAL IDENTITY MAP (what renders colored in-package, proven)
 
 - WRAITH07 (Mesh + Density): BESTIARY_Bulwark_{CHITIN, PLATE, PLATE_DARK, PLATE_OXBLOOD, ACCENT_EMISSIVE} + MAT_backpack_yellow — round-024/025 shots.
-- Enemies: per-creature BESTIARY_<Name>_* MIC sets — Ratline/Drifter/Harrower render colored (round-025 shot_02); **Graytide was WHITE in-package** despite healthy editor MICs → swapped to Bulwark set (round-025 fix, pending pkg30 confirmation).
+- Enemies — proven COLORED in-package: Drifter (teal), Harrower (tan), WRAITH07 via Bulwark MICs. **Graytide was WHITE in-package** despite healthy editor MICs → swapped to Bulwark set, CONFIRMED colored round-026. **Ratline was ALSO white** (round-026 zoom: snout+ribs+pistol signature) → swapped to Harrower MIC set 1:1 (round-027 confirmation pending). Bulwark enemy = own MICs (same assets Graytide proves colored).
+- White-set pattern: {Graytide, Ratline} white, {Drifter, Harrower} colored — same rebind origin, cook-side tint break; MIC vector values unreadable via python, so the proven workaround is swapping onto colored MIC sets, not tint archaeology.
 - Player body: `/Engine/BasicShapes/Cylinder` = WHITE — hidden (SetVisibility false) since pkg29.
 - `/Engine/BasicShapes/*` default = white blowout under map lighting — never ship visible BasicShapes geometry.
 - Junk slots on imported meshes happen (density mesh carried MAT_ground + WorldGridMaterial) — probe slots after every import.
+
+## FIGURE IDENTIFICATION PROTOCOL (round-025/026 scars)
+
+- **Corpses persist** ("Corpse v1: stop moving, drop collision, tip over") —
+  a standing white figure can be a CORPSE killed seconds ago. Kill-timeline
+  reconstruction must account for corpses, not just living counts (round-025
+  misattributed the white figure to the live Graytide; it was the standing
+  Ratline corpse).
+- **Zoom + geometry signatures beat timeline-only inference**: Ratline =
+  boxy skull + SNOUT + rib plates + rod/sphere-knob pistol; Graytide = round
+  cranium + crown emissive + slender limbs; Bulwark = rifle (body+barrel+
+  coil sphere); Drifter = legless manta + cyan core; Harrower = insectoid +
+  scythes. Crop the figure at full res and match signatures.

@@ -489,3 +489,24 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - Combat: 57/45/8 waves 1-2, died 18.0s. WIN still never exercised — FUN job
   open. Density mesh junk slots (MAT_ground #10, WorldGrid #11) noted for
   cleanup before the character's formal Ebert score.
+
+## ROUND 026 — GRAYTAIDE FIX CONFIRMED; RATLINE EXPOSED (2026-12-17, pkg30)
+
+- **Graytide colored in-package ✅** (shot_01 type-0 target @1.5m: dark
+  olive chitin + oxblood back + yellow-green emissive). The Bulwark-MIC swap
+  held through package+cook. shot_00: zero white figures.
+- **Ratline ALSO white ❌** — round-025's "white figure = Graytide" was WRONG:
+  zoom-identified geometry (boxy skull+SNOUT, rib plates, rod+sphere-knob
+  pistol) = RATLINE, and it was the standing CORPSE of type-1 ...371 (killed
+  3.7s pre-shot; corpses persist). The white set was {Graytide, Ratline};
+  Drifter (teal) + Harrower (tan) render colored.
+- **Fix**: Ratline 5 slots -> Harrower MIC set 1:1 (identical slot names;
+  proven colored). Same persistence pattern (resolved targets + set_material +
+  forced save); fresh-process probe reads Harrower paths off disk.
+- **Lessons**: (1) corpse persistence fooled identification — kill-timeline
+  reconstruction must account for corpses, not just living counts; (2) vision
+  GEOMETRY signatures (snout/ribs/pistol) beat timeline-only inference —
+  zoom+signature-match is the figure-ID protocol. Both baked into
+  Docs/UE_58_PYTHON_CHEATSHEET.md.
+- Combat: 43/35/8, died 14.5s; wave-2 trio logged killer=None (transition
+  cleanup, kills reconcile to 8). WIN still never exercised — FUN job open.

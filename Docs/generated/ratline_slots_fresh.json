@@ -1,0 +1,30 @@
+{
+  "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline.BESTIARY_Ratline",
+  "slots": [
+    {
+      "i": 0,
+      "mat": "BESTIARY_Harrower_PLATE",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE.BESTIARY_Harrower_PLATE"
+    },
+    {
+      "i": 1,
+      "mat": "BESTIARY_Harrower_CHITIN",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN.BESTIARY_Harrower_CHITIN"
+    },
+    {
+      "i": 2,
+      "mat": "BESTIARY_Harrower_PLATE_DARK",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE_DARK.BESTIARY_Harrower_PLATE_DARK"
+    },
+    {
+      "i": 3,
+      "mat": "BESTIARY_Harrower_CHITIN_BONE",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN_BONE.BESTIARY_Harrower_CHITIN_BONE"
+    },
+    {
+      "i": 4,
+      "mat": "BESTIARY_Harrower_ACCENT_EMISSIVE",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_ACCENT_EMISSIVE.BESTIARY_Harrower_ACCENT_EMISSIVE"
+    }
+  ]
+}
