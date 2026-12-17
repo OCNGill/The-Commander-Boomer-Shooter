@@ -107,13 +107,17 @@ void ACommanderHUD::DrawHUD()
     }
 
     // ------------------------------------------------------------------
-    // Wave / kills, top-left.
+    // Hostiles / kills, top-left. (Reskin 2026-12-17, Theo batch-2 finding:
+    // the literal "WAVE 1 / 3" read in every packaged shot violated the
+    // no-waves / H1Z1-open-structure directive. The internal spawner is still
+    // wave-shaped until the Commander greenlights the encounter-lattice
+    // refactor; the HUD no longer advertises it.)
     // ------------------------------------------------------------------
     if (ACommanderGameMode* Mode = Cast<ACommanderGameMode>(PC->GetWorld()->GetAuthGameMode()))
     {
         Canvas->K2_DrawText(HudFont,
-            FString::Printf(TEXT("WAVE %d / 3    KILLS %d"),
-                FMath::Min(Mode->CurrentWave + 1, 3), Mode->TotalKills),
+            FString::Printf(TEXT("HOSTILES %d    KILLS %d"),
+                Mode->AliveInWave, Mode->TotalKills),
             FVector2D(24.0f, 20.0f), FVector2D(1.3f, 1.3f),
             FLinearColor(1.0f, 0.85f, 0.4f, 1.0f),
             0.0f, FLinearColor(0.0f, 0.0f, 0.0f, 0.8f), FVector2D(1.0f, 1.0f));
@@ -127,7 +131,7 @@ void ACommanderHUD::DrawHUD()
                 ? FLinearColor(0.3f, 1.0f, 0.45f, 1.0f)
                 : FLinearColor(1.0f, 0.2f, 0.15f, 1.0f);
             Canvas->K2_DrawText(HudFont,
-                Mode->bWon ? TEXT("ARENA CLEARED") : TEXT("YOU DIED"),
+                Mode->bWon ? TEXT("DISTRICT SECURED") : TEXT("YOU DIED"),
                 FVector2D(ViewW * 0.5f, ViewH * 0.42f),
                 FVector2D(3.2f, 3.2f), BannerColor,
                 0.0f, FLinearColor(0.0f, 0.0f, 0.0f, 0.8f), FVector2D(2.0f, 2.0f),

@@ -52,6 +52,14 @@ ACommanderCharacter::ACommanderCharacter()
         {
             CommanderBody->SetStaticMesh(BodyMesh.Object);
         }
+        // Round-024 forensics (source-confirmed): this default WHITE engine
+        // cylinder sat at z=8 under the first-person camera at z=64 and put a
+        // white dome/slab in the lower foreground of EVERY frame since round
+        // 008 — the 'persistent white figure' that haunted the Ebert reads.
+        // The project has no player skeletal mesh yet; until one lands, the
+        // body is hidden so frames score the world, not the placeholder.
+        CommanderBody->SetVisibility(false);
+        CommanderBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     }
 
     CommanderCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("CommanderCamera"));

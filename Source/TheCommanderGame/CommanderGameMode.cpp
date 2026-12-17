@@ -235,8 +235,9 @@ void ACommanderGameMode::DrawHud() const
         }
     }
 
-    // Wave / kill line.
-    const FString WaveText = FString::Printf(TEXT("WAVE %d / 3   KILLS %d   ALIVE %d"),
-        FMath::Min(CurrentWave + 1, 3), TotalKills, AliveInWave);
+    // Hostiles / kill line. (Reskin 2026-12-17: no "WAVE" wording — Theo
+    // batch-2 violation finding; matches the canvas HUD reskin.)
+    const FString WaveText = FString::Printf(TEXT("HOSTILES LEFT %d   KILLS %d"),
+        AliveInWave, TotalKills);
     GEngine->AddOnScreenDebugMessage(9002, 1.0f, FColor::Cyan, WaveText);
 }
