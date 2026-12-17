@@ -526,3 +526,20 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - **FUN job — bot kiting**: won=0 every round ever; bot stood and traded
   (9+ attacks, ~15s). KiteRange 600uu retreat-while-firing (speed 600 >
   max enemy 450). Round-028 = first win-state attempt.
+
+## ROUND 028 — KITING v1 NO-OP EXPOSED; ROOT CAUSE = AddMovementInput ROUTING (2026-12-17, pkg32)
+
+- Kiting v1 COMPILED (build log: [1/3] CommanderPlayerController.cpp), fired
+  (dist<600 from t≈4s), moved NOTHING — heartbeat distance profiles identical
+  to the no-kiting baseline (closing at enemy speed ~244/s).
+- **Root cause documented in our own code**: enemy chase uses
+  `MC->AddInputVector(Dir)` because "APawn::AddMovementInput controller
+  routing is not [unambiguous]". The original bot strafe was ALSO a no-op
+  every round it existed. Fix: kiting v2 (31552c8) — orbit tangent via
+  AddInputVector, biased away from nearest enemy bearing (pure retreat pins
+  the bot 5m from the south wall); strafe on the same proven path.
+- **Round-028 shots LOST**: pkg33 restaging wiped Saved\Screenshots 5 min
+  after the round. NEW SEQUENCE RULE: bot round → retrieve shots → parse →
+  THEN package. Lesson + rule baked into cheat sheet.
+- Showcase diagnostic deferred to round-029 frames (white figure gone =
+  showcase; persists = triangulate).

@@ -88,3 +88,21 @@ a material set with proven in-package render (readback: packaged shot).
   cranium + crown emissive + slender limbs; Bulwark = rifle (body+barrel+
   coil sphere); Drifter = legless manta + cyan core; Harrower = insectoid +
   scythes. Crop the figure at full res and match signatures.
+
+## MOVEMENT + EVIDENCE TIMING (round-028 scars)
+
+- **`APawn::AddMovementInput` is a NO-OP in this build** — controller routing
+  is documented-broken in the enemy chase code ("AddInputVector is
+  unambiguous; the controller routing is not") and empirically confirmed:
+  kiting v1 compiled, fired, moved nothing (distance profiles identical to
+  baseline). Drive `GetCharacterMovement()->AddInputVector(dir, scale)`
+  instead — the enemy-proven path. This also means the ORIGINAL bot strafe
+  was a no-op every round it existed.
+- **Bot orbit kiting**: pure retreat pins the bot against the wall it spawns
+  near (spawn is 5m from the south wall). Orbit tangentially around arena
+  center, biased away from the nearest enemy's bearing; bot speed 600 > max
+  enemy 450 => chasers never connect. WIN state = orbit + sustained fire.
+- **RETRIEVE SHOTS IMMEDIATELY AFTER A BOT ROUND** — `package_and_smoke`
+  restages `TheCommander_Pkg\Win64` and WIPES `Saved\Screenshots`. Round-028
+  lost 3 fired markers to a package started 5 min after the round. Sequence:
+  bot round → retrieve shots → parse → THEN package.
