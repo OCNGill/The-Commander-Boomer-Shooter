@@ -87,9 +87,9 @@ def try_set(mat, param, color):
     try:
         ok = unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(
             mat, param, unreal.LinearColor(color[0], color[1], color[2], 1.0))
-        return bool(ok)
-    except Exception:
-        return False
+        return (bool(ok), None)
+    except Exception as e:
+        return (False, repr(e)[:200])
 
 
 def type_of(name):
@@ -141,11 +141,13 @@ def main():
                     role, param, col = "contrast-skip", None, None
                 entry["role"] = role
                 if param:
-                    if try_set(mat, param, col):
+                    ok, err = try_set(mat, param, col)
+                    if ok:
                         entry["set"].append(param)
                         report["set_ok"] += 1
                     else:
                         report["set_fail"] += 1
+                        entry["err"] = err
                 try:
                     unreal.EditorAssetLibrary.save_asset(str(a.package_name) + "." + name)
                 except Exception:
