@@ -72,6 +72,16 @@ a material set with proven in-package render (readback: packaged shot).
 **Rule: movement input must be added EVERY FRAME** — any timer-burst pattern
 crawls. Human WASD is unaffected by bot code (flag-gated).
 
+## C++ LIGHT / COMPONENT API scars (round-042, practical lights)
+
+| Call | Verdict | Ground truth |
+|---|---|---|
+| `APointLight::GetLightComponent()` | returns the **BASE** `ULightComponent*` | NOT `UPointLightComponent*` — binding it to a derived pointer = C2440. |
+| `SetAttenuationRadius` | lives on **`ULocalLightComponent`** | NOT on base `ULightComponent` (C2039). Hierarchy: `ULightComponent` → `ULocalLightComponent` (attenuation radius + setter) → `UPointLightComponent`. |
+| practical-light bind pattern | `Cast<ULocalLightComponent>(PL->GetLightComponent())` | then SetMobility / SetAttenuationRadius / SetIntensity / SetLightColor all resolve (the latter three inherited from `ULightComponent`). |
+| `UDirectionalLightComponent::SetSourceAngle` | **does NOT exist in 5.8** | C2039 — dropped the shadow-softening line (round-041, d073380). No such-named softening API. |
+| `FActorSpawnParameters` + `World.SpawnActor<T>` | proven for runtime practicals | `Params.Name = FName(Tag)` for idempotent re-spawn guards (`FindByName(World, Tag)` skip-if-exists). |
+
 ## Material + hitscan scars (rounds 033-034)
 
 | Law | Ground truth |
