@@ -70,6 +70,9 @@ void ACommanderPlayerController::BeginPlay()
         BotDuration = FMath::Clamp(static_cast<float>(BotSeconds), 10.0f, 600.0f);
         UE_LOG(LogCommander, Display, TEXT("=== BOT PLAYTEST ARMED: duration=%.0fs ==="), BotDuration);
         GetWorldTimerManager().SetTimer(BotTimerHandle, this, &ACommanderPlayerController::BotTick, 0.25f, true);
+        // Round-031: movement input on its own 0.05s timer — the 0.25s logic
+        // timer's AddInputVector bursts decayed between ticks (~7uu/s crawl).
+        GetWorldTimerManager().SetTimer(BotMoveTimerHandle, this, &ACommanderPlayerController::BotMoveTick, 0.05f, true);
     }
 }
 
@@ -246,49 +249,11 @@ void ACommanderPlayerController::BotTick()
         }
     }
 
-    // Kiting v3 (round-030 scar): v2's bearing-flip OSCILLATES — the diag
-    // showed pos X jittering -0.1 -> +50 -> +25 -> -0.2 around spawn (net
-    // orbit zero; enemies still closed at their own speed; died 14.8s).
-    // v3: PURE CCW orbit, no flip. Consistent direction; enemies (max 450)
-    // never catch the 600-speed orbiter. Chord drift spirals inward ~450uu
-    // per 60s — stays clear of the center pillar and the pit. AddInputVector
-    // is the proven path (AddMovementInput controller routing is a no-op).
-    bool bKiting = false;
-    if (Nearest != nullptr && MyChar != nullptr)
-    {
-        if (UCharacterMovementComponent* MC = MyChar->GetCharacterMovement())
-        {
-            const FVector Radial = FVector(Me.X, Me.Y, 0.0f).GetSafeNormal2D();
-            FVector Tangent = Radial.IsNearlyZero()
-                ? FVector(1.0f, 0.0f, 0.0f)
-                : FVector(-Radial.Y, Radial.X, 0.0f);
-            MC->AddInputVector(Tangent, 1.0f);
-            bKiting = true;
-        }
-    }
+    // Movement lives in BotMoveTick (0.05s fast timer — round-031 scar:
+    // 0.25s AddInputVector bursts crawled at ~7uu/s; movement input must be
+    // continuous like the enemy chase). BotTick keeps aim/fire/shots/heartbeat.
 
-    // Strafe periodically (every ~4s for 0.5s) - movement while firing.
-    // Same AddInputVector path as kiting (AddMovementInput is a no-op here).
-    BotStrafeCooldown -= 0.25f;
-    if (!bKiting && BotStrafeCooldown <= 0.0f && BotStrafeTimeLeft <= 0.0f && MyPawn != nullptr)
-    {
-        const float Yaw = FMath::FRandRange(0.0f, 2.0f) * PI;
-        BotStrafeDir = FVector(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0f);
-        BotStrafeTimeLeft = 0.5f;
-        BotStrafeCooldown = 4.0f;
-    }
-    if (!bKiting && BotStrafeTimeLeft > 0.0f && MyChar != nullptr)
-    {
-        if (UCharacterMovementComponent* MC = MyChar->GetCharacterMovement())
-        {
-            MC->AddInputVector(BotStrafeDir, 1.0f);
-        }
-        BotStrafeTimeLeft -= 0.25f;
-    }
-
-    // Throttled heartbeat (2s) + movement diag (round-029 scar: the bot never
-    // moves — AddMovementInput AND MC->AddInputVector both no-op while enemies
-    // chase fine. Log vel/mode/controller/kiting to settle it in one cycle.)
+    // Throttled heartbeat (2s) + movement diag.
     BotLogCooldown -= 0.25f;
     if (BotLogCooldown <= 0.0f)
     {
@@ -303,21 +268,52 @@ void ACommanderPlayerController::BotTick()
         {
             UCharacterMovementComponent* MC = MyChar->GetCharacterMovement();
             UE_LOG(LogCommander, Display,
-                TEXT("BOT MOVE: pos=%s vel=%s mode=%d ctrl=%d local=%d kite=%d grounded=%d"),
+                TEXT("BOT MOVE: pos=%s vel=%s mode=%d grounded=%d"),
                 *MyChar->GetActorLocation().ToCompactString(),
                 *MyChar->GetVelocity().ToCompactString(),
                 MC ? (int32)MC->MovementMode : -1,
-                MyChar->GetController() != nullptr ? 1 : 0,
-                MyChar->IsLocallyControlled() ? 1 : 0,
-                bKiting ? 1 : 0,
                 MC ? (int32)(MC->MovementMode == MOVE_Walking ? (MC->IsMovingOnGround() ? 1 : 0) : -1) : -1);
         }
     }
 }
 
+void ACommanderPlayerController::BotMoveTick()
+{
+    // Pure CCW orbit (kiting v3) on a 0.05s timer. Round-031: the 0.25s
+    // logic timer's AddInputVector bursts decayed between ticks — the bot
+    // crawled at ~7uu/s (pos 0 -> +101 over 14s, vel=0 at every sample)
+    // while enemies (every-frame Tick) closed at full speed. Movement input
+    // must be continuous. Enemies (max 450) never catch a 600-speed orbiter;
+    // chord drift spirals inward ~450uu/60s — clear of the center pillar
+    // (200uu) and the pit (1700uu). AddInputVector is the proven path
+    // (APawn::AddMovementInput controller routing is a no-op in this build).
+    APawn* MyPawn = GetPawn();
+    if (MyPawn == nullptr)
+    {
+        return;
+    }
+    ACommanderCharacter* MyChar = Cast<ACommanderCharacter>(MyPawn);
+    if (MyChar == nullptr)
+    {
+        return;
+    }
+    UCharacterMovementComponent* MC = MyChar->GetCharacterMovement();
+    if (MC == nullptr)
+    {
+        return;
+    }
+    const FVector Me = MyPawn->GetActorLocation();
+    const FVector Radial = FVector(Me.X, Me.Y, 0.0f).GetSafeNormal2D();
+    const FVector Tangent = Radial.IsNearlyZero()
+        ? FVector(1.0f, 0.0f, 0.0f)
+        : FVector(-Radial.Y, Radial.X, 0.0f);
+    MC->AddInputVector(Tangent, 1.0f);
+}
+
 void ACommanderPlayerController::BotComplete()
 {
     GetWorldTimerManager().ClearTimer(BotTimerHandle);
+    GetWorldTimerManager().ClearTimer(BotMoveTimerHandle);
 
     APawn* MyPawn = GetPawn();
     ACommanderCharacter* MyChar = MyPawn ? Cast<ACommanderCharacter>(MyPawn) : nullptr;

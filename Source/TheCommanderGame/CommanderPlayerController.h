@@ -58,6 +58,15 @@ public:
      */
     void BotTick();
 
+    /**
+     * Fast movement input (0.05s timer).
+     *
+     * Round-031 scar: movement input on the 0.25s logic timer crawled at
+     * ~7uu/s (bursts decayed between ticks). Movement input must be
+     * continuous, like the enemy chase tick. Pure CCW orbit lives here.
+     */
+    void BotMoveTick();
+
     /** Bot playtest end: log the BOT SUMMARY line, then graceful exit. */
     void BotComplete();
 
@@ -87,6 +96,8 @@ protected:
     float BotDuration = 90.0f;
     float BotElapsed = 0.0f;
     FTimerHandle BotTimerHandle;
+    /** Fast movement timer handle (0.05s) — round-031. */
+    FTimerHandle BotMoveTimerHandle;
     float BotLogCooldown = 0.0f;
     FVector BotStrafeDir = FVector::ZeroVector;
     float BotStrafeTimeLeft = 0.0f;
