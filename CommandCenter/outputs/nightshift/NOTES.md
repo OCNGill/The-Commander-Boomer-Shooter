@@ -632,3 +632,20 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   link in the same cycle.
 - Floor STILL flat gray (M_MAT_road/asphalt swap not visibly rendering) —
   UV-stretch or cook-skip suspect; registry check queued for pkg40.
+
+## ROUND 036 — THE 284-KM VOID ENEMY (2026-12-17)
+
+- AIM DIAG: dot>0.9 on ALL 292 samples — aim was NEVER broken. Trace fix
+  changed nothing (correctly).
+- **CORRELATION CRACKED IT**: 269 geometry-hit pairs aimed at a "nearest
+  enemy" **284,684uu = 284 KM below the map** — an enemy that fell out of
+  the world and kept falling. Bot aimed at the void (dot=1.000), shot the
+  floor at its feet. Wave never cleared: void enemy = alive + unkillable.
+- **THE 80%→9% COLLAPSE EXPLAINED**: enemies started falling (thin-plane
+  floor repoint era / pit / wall pass-through — root cause = follow-up);
+  once one fell, aim locked onto it forever.
+- **FIX (ffeff2d)**: enemy Z-clamp (>-300uu → teleport (0,-800,300) + stop +
+  log) + bot aim skip (<-200uu) + DIAG mirror. pkg41 → round-037 = WIN
+  attempt #5.
+- Bonus: enemy impacts at Z=147-295 = enemies standing ON cover/steps
+  (vertical combat real; clamp target is open floor).
