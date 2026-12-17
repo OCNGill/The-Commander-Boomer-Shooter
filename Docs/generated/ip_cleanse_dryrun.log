@@ -1,0 +1,32 @@
+[2026.11.12-10.22.09:430][  0]LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\TheCommander.uproject -run=pythonscript -script=C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\python\ip_cleanse_uassets.py -ScriptArg=dry -unattended -nullrhi""
+[2026.11.12-10.22.09:965][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.11.12-10.22.09:978][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.11.12-10.22.09:992][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.11.12-10.22.10:005][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.11.12-10.22.10:006][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.11.12-10.22.10:020][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.11.12-10.22.10:020][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.11.12-10.22.10:020][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.11.12-10.22.10:020][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.11.12-10.22.10:020][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.11.12-10.22.14:105][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.11.12-10.22.14:825][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.11.12-10.22.15:254][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... started...
+[2026.11.12-10.22.15:261][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... took 7.362 ms
+[2026.11.12-10.22.15:261][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.11.12-10.22.15:264][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 2.355 ms (total: 9.717 ms)
+[2026.11.12-10.22.15:264][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.11.12-10.22.15:283][  0]LogPython: Display: Running start-up script F:/Unreal_engine/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 19.276 ms (total: 28.994 ms)
+[2026.11.12-10.22.15:283][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\python\ip_cleanse_uassets.py
+[2026.11.12-10.22.15:311][  0]LogPython: Error: Traceback (most recent call last):
+[2026.11.12-10.22.15:311][  0]LogPython: Error:   File "C:/Users/steph/source/repos/OCNGill/The_Commander_Boomer_Shooter/Tools/python/ip_cleanse_uassets.py", line 68, in <module>
+[2026.11.12-10.22.15:311][  0]LogPython: Error:     refs = registry.get_referencers(old, include_unreachable=False)
+[2026.11.12-10.22.15:311][  0]LogPython: Error:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026.11.12-10.22.15:311][  0]LogPython: Error: TypeError: get_referencers() required argument 'reference_options' (pos 2) not found
+[2026.11.12-10.22.15:311][  0]LogPythonScriptCommandlet: Error: Python script executed with errors
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPython: Error: Traceback (most recent call last):
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPython: Error:   File "C:/Users/steph/source/repos/OCNGill/The_Commander_Boomer_Shooter/Tools/python/ip_cleanse_uassets.py", line 68, in <module>
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPython: Error:     refs = registry.get_referencers(old, include_unreachable=False)
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPython: Error:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPython: Error: TypeError: get_referencers() required argument 'reference_options' (pos 2) not found
+[2026.11.12-10.22.15:311][  0]LogInit: Display: LogPythonScriptCommandlet: Error: Python script executed with errors

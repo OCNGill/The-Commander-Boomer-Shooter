@@ -1,0 +1,111 @@
+=== edi_build runner === 
+dir check: 
+ Volume in drive C has no label.
+ Volume Serial Number is B028-246D
+
+ Directory of C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\blender
+
+10/28/2026  08:47 AM            30,053 edi_build.py
+               1 File(s)         30,053 bytes
+               0 Dir(s)  122,117,869,568 bytes free
+ 
+=== START Wed 10/28/2026  8:47:43.05 === 
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+[EDI:BLACKICE] look=BLACKICE target_tris=30000 bake=False
+[EDI:BLACKICE] body parts: 25
+[EDI:BLACKICE] hair cards built
+[EDI:BLACKICE] props: 7
+[EDI:BLACKICE] lighting rigged (key/fill/rim/ember)
+[EDI:BLACKICE] evaluated tri census: 27305
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Fra:1 Mem:19.54M (Peak 19.54M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Torso
+Fra:1 Mem:19.54M (Peak 19.54M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Finger_R3
+Fra:1 Mem:19.66M (Peak 19.66M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Palm_L
+Fra:1 Mem:19.66M (Peak 19.66M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Finger_L2
+Fra:1 Mem:19.94M (Peak 19.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Finger_L3
+Fra:1 Mem:20.05M (Peak 20.05M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Thigh_L
+Fra:1 Mem:20.07M (Peak 20.07M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Foot_L
+Fra:1 Mem:20.15M (Peak 20.15M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Smoke
+Fra:1 Mem:20.18M (Peak 20.18M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Hair
+Fra:1 Mem:20.19M (Peak 20.19M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Cigarette
+Fra:1 Mem:20.35M (Peak 20.35M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Ember
+Fra:1 Mem:20.52M (Peak 20.52M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_ZipPull
+Fra:1 Mem:20.69M (Peak 20.69M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Cuff
+Fra:1 Mem:21.15M (Peak 21.15M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Ring_0
+Fra:1 Mem:21.71M (Peak 21.71M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | EDI_Ring_1
+Fra:1 Mem:23.00M (Peak 23.00M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:17.49M (Peak 23.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:17.49M (Peak 23.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:17.49M (Peak 23.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:17.49M (Peak 23.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:17.58M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:18.42M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.08 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.08 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Updating Geometry BVH EDI_Neck 1/2 | Building BVH
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.08 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Updating Geometry BVH EDI_Head 2/2 | Building BVH
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.08 | Mem:0.85M, Peak:0.85M | Scene, ViewLayer | Updating Geometry BVH EDI_Head 2/2 | Building BVH 0%
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.09 | Mem:1.39M, Peak:1.80M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.09 | Mem:1.39M, Peak:1.80M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.09 | Mem:3.94M, Peak:5.11M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:18.75M (Peak 23.00M) | Time:00:00.09 | Mem:3.94M, Peak:5.11M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:3.94M, Peak:5.11M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.86M, Peak:5.86M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.86M, Peak:5.86M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.86M, Peak:5.86M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.86M, Peak:5.86M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.86M, Peak:5.86M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.95M, Peak:5.95M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:20.67M (Peak 23.00M) | Time:00:00.09 | Mem:5.95M, Peak:5.95M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:5.99M, Peak:5.99M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:5.99M, Peak:5.99M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:5.91M, Peak:5.99M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:20.72M (Peak 23.00M) | Time:00:00.09 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Sample 0/56
+Fra:1 Mem:151.28M (Peak 151.28M) | Time:00:00.35 | Remaining:00:14.14 | Mem:136.46M, Peak:136.46M | Scene, ViewLayer | Sample 1/56
+OpenImageDenoise error: out of memory
+Fra:1 Mem:206.21M (Peak 288.61M) | Time:00:14.17 | Mem:136.46M, Peak:136.46M | Scene, ViewLayer | Sample 56/56
+Fra:1 Mem:206.21M (Peak 288.61M) | Time:00:14.17 | Mem:136.46M, Peak:136.46M | Scene, ViewLayer | OpenImageDenoise error: out of memory
+Traceback (most recent call last):
+  File "C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\blender\edi_build.py", line 790, in <module>
+    main()
+  File "C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\blender\edi_build.py", line 744, in main
+    render("CAM_Hero",  f"CRW_EDI_{LOOK}_view-hero_v01.png",      samples=56, res=(1200, 1500))
+  File "C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\blender\edi_build.py", line 661, in render
+    bpy.ops.render.render(write_still=True)
+  File "F:\blender-4.2.23-windows-x64\4.2\scripts\modules\bpy\ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: OpenImageDenoise error: out of memory
+Error: OpenImageDenoise error: out of memory
+
+Error: OpenImageDenoise error: out of memory
+Error: OpenImageDenoise error: out of memory
+
+Blender quit
+=== END rc=1  8:47:57.82 === 
+ Volume in drive C has no label.
+ Volume Serial Number is B028-246D
+
+ Directory of C:\Users\steph\source\repos\OCNGill\The_Commander_Boomer_Shooter\Tools\blender\out_crew_edi
+
+10/28/2026  07:29 AM    <DIR>          .
+10/28/2026  08:21 AM    <DIR>          ..
+10/28/2026  08:38 AM         1,041,772 CRW_EDI_BLACKICE_v01.fbx
+10/28/2026  08:38 AM         2,688,424 CRW_EDI_BLACKICE_view-face_v01.png
+10/28/2026  08:37 AM         1,827,219 CRW_EDI_BLACKICE_view-hero_v01.png
+10/28/2026  08:38 AM         1,779,539 CRW_EDI_BLACKICE_view-smoke_v01.png
+10/28/2026  08:38 AM         1,625,429 CRW_EDI_BLACKICE_view-turnaround_v01.png
+10/28/2026  08:38 AM             1,289 MANIFEST_CRW_EDI_BLACKICE_v01.json
+               6 File(s)      8,963,672 bytes
+               2 Dir(s)  122,121,469,952 bytes free

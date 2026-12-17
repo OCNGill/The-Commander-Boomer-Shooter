@@ -1,0 +1,95 @@
+{
+  "map": "/Game/Maps/M_Blockout01",
+  "spawned": [
+    {
+      "name": "WRAITH07_SHOWCASE",
+      "loc": [
+        250.0,
+        -1500.0,
+        100.0
+      ]
+    },
+    {
+      "name": "WRAITH07_MEGA_0",
+      "loc": [
+        1000.0,
+        -1500.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_1",
+      "loc": [
+        500.0,
+        -634.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_2",
+      "loc": [
+        -500.0,
+        -634.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_3",
+      "loc": [
+        -1000.0,
+        -1500.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_4",
+      "loc": [
+        -500.0,
+        -2366.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_5",
+      "loc": [
+        500.0,
+        -2366.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "PLYMOUTH_MASSING",
+      "loc": [
+        0.0,
+        15000.0,
+        4000.0
+      ]
+    }
+  ],
+  "status": "OK",
+  "readback": {
+    "WRAITH07_SHOWCASE": {
+      "loc": [
+        250.0,
+        -1500.0,
+        100.0
+      ],
+      "mesh": "<none>"
+    },
+    "PLYMOUTH_MASSING": {
+      "loc": [
+        0.0,
+        15000.0,
+        4000.0
+      ],
+      "mesh": "<none>"
+    }
+  },
+  "static_mesh_actors_total": 55
+}

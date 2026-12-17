@@ -1,0 +1,36 @@
+{
+  "BESTIARY_Graytide": [
+    "BESTIARY_Graytide_PLATE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE.BESTIARY_Graytide_PLATE",
+    "BESTIARY_Graytide_CHITIN [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN.BESTIARY_Graytide_CHITIN",
+    "BESTIARY_Graytide_CHITIN_BONE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN_BONE.BESTIARY_Graytide_CHITIN_BONE",
+    "BESTIARY_Graytide_PLATE_DARK [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE_DARK.BESTIARY_Graytide_PLATE_DARK",
+    "BESTIARY_Graytide_ACCENT_EMISSIVE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Graytide_ACCENT_EMISSIVE.BESTIARY_Graytide_ACCENT_EMISSIVE"
+  ],
+  "BESTIARY_Ratline": [
+    "BESTIARY_Ratline_PLATE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE.BESTIARY_Ratline_PLATE",
+    "BESTIARY_Ratline_CHITIN [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN.BESTIARY_Ratline_CHITIN",
+    "BESTIARY_Ratline_PLATE_DARK [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE_DARK.BESTIARY_Ratline_PLATE_DARK",
+    "BESTIARY_Ratline_CHITIN_BONE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN_BONE.BESTIARY_Ratline_CHITIN_BONE",
+    "BESTIARY_Ratline_ACCENT_EMISSIVE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Ratline_ACCENT_EMISSIVE.BESTIARY_Ratline_ACCENT_EMISSIVE"
+  ],
+  "BESTIARY_Drifter": [
+    "BESTIARY_Drifter_CHITIN [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN.BESTIARY_Drifter_CHITIN",
+    "BESTIARY_Drifter_ACCENT_EMISSIVE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Drifter_ACCENT_EMISSIVE.BESTIARY_Drifter_ACCENT_EMISSIVE",
+    "BESTIARY_Drifter_PLATE_DARK [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Drifter_PLATE_DARK.BESTIARY_Drifter_PLATE_DARK",
+    "BESTIARY_Drifter_CHITIN_BONE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN_BONE.BESTIARY_Drifter_CHITIN_BONE"
+  ],
+  "BESTIARY_Bulwark": [
+    "BESTIARY_Bulwark_PLATE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE.BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_CHITIN [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_PLATE_DARK [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE"
+  ],
+  "BESTIARY_Harrower": [
+    "BESTIARY_Harrower_CHITIN [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN.BESTIARY_Harrower_CHITIN",
+    "BESTIARY_Harrower_PLATE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE.BESTIARY_Harrower_PLATE",
+    "BESTIARY_Harrower_CHITIN_BONE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN_BONE.BESTIARY_Harrower_CHITIN_BONE",
+    "BESTIARY_Harrower_PLATE_DARK [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE_DARK.BESTIARY_Harrower_PLATE_DARK",
+    "BESTIARY_Harrower_ACCENT_EMISSIVE [MaterialInstanceConstant] MaterialInstanceConstant /Game/Enemies/BESTIARY/BESTIARY_Harrower_ACCENT_EMISSIVE.BESTIARY_Harrower_ACCENT_EMISSIVE"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "map": "/Game/Maps/M_Blockout01",
+  "destroyed": [
+    "ENC_Drone_01",
+    "ENC_Drone_02",
+    "ENC_Drone_03",
+    "ENC_Zealot_01",
+    "ENC_Zealot_02",
+    "ENC_Phantom_01",
+    "ENC_Brute_Pit",
+    "ENC_Golem_Platform",
+    "ENC_Boss_NorEaster",
+    "PU_KeyGreen_PillarTop",
+    "PU_KeyRed_Pit",
+    "WP_PilgrimPuckle_Spawn",
+    "WP_MayflowerCannon_Mid",
+    "WP_Rocket_Platform",
+    "WRAITH07_SHOWCASE",
+    "WRAITH07_MEGA_0",
+    "WRAITH07_MEGA_1",
+    "WRAITH07_MEGA_2",
+    "WRAITH07_MEGA_3",
+    "WRAITH07_MEGA_4",
+    "WRAITH07_MEGA_5",
+    "PLYMOUTH_MASSING"
+  ],
+  "spawned": [
+    {
+      "name": "WRAITH07_SHOWCASE",
+      "loc": [
+        250.0,
+        -1500.0,
+        100.0
+      ],
+      "scale": 1.0
+    },
+    {
+      "name": "WRAITH07_MEGA_0",
+      "loc": [
+        1000.0,
+        -1500.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_1",
+      "loc": [
+        500.0,
+        -634.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_2",
+      "loc": [
+        -500.0,
+        -634.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_3",
+      "loc": [
+        -1000.0,
+        -1500.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_4",
+      "loc": [
+        -500.0,
+        -2366.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "WRAITH07_MEGA_5",
+      "loc": [
+        500.0,
+        -2366.0,
+        100.0
+      ],
+      "scale": 3.0
+    },
+    {
+      "name": "PLYMOUTH_MASSING",
+      "loc": [
+        0.0,
+        15000.0,
+        4000.0
+      ],
+      "scale": 1.0
+    }
+  ],
+  "status": "PARTIAL",
+  "readback": {
+    "megas": [
+      {
+        "label": "WRAITH07_MEGA_0",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      },
+      {
+        "label": "WRAITH07_MEGA_1",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      },
+      {
+        "label": "WRAITH07_MEGA_2",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      },
+      {
+        "label": "WRAITH07_MEGA_3",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      },
+      {
+        "label": "WRAITH07_MEGA_4",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      },
+      {
+        "label": "WRAITH07_MEGA_5",
+        "error": "AttributeError(\"'StaticMeshComponent' object has no attribute 'get_static_mesh'\")"
+      }
+    ],
+    "contaminant_leftovers": [],
+    "static_mesh_actors_total": 41,
+    "total_actors": 48
+  },
+  "scale_persisted": false,
+  "clean": true
+}

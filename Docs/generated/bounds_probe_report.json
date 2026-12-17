@@ -1,0 +1,47 @@
+{
+  "WRAITH07_Mesh": {
+    "origin": [
+      1.43,
+      16.04,
+      96.82
+    ],
+    "extent_cm": [
+      40.37,
+      43.04,
+      96.87
+    ],
+    "material_slots": [
+      "MIC_W07_undersuit",
+      "MIC_W07_armor_dark",
+      "MIC_W07_hose",
+      "MIC_W07_visor_red",
+      "MIC_W07_metal",
+      "MIC_W07_cyan_led",
+      "MIC_W07_backpack_yellow",
+      "MIC_W07_armor_rust",
+      "MIC_W07_coat",
+      "MIC_W07_stripe_red"
+    ]
+  },
+  "Plymouth_Massing": {
+    "origin": [
+      -14807.78,
+      31158.62,
+      317.51
+    ],
+    "extent_cm": [
+      125520.6,
+      149351.63,
+      322.51
+    ],
+    "material_slots": [
+      "MIC_PLY_plaster",
+      "MIC_PLY_roof",
+      "MIC_PLY_brick",
+      "MIC_PLY_wood",
+      "MIC_PLY_road",
+      "MIC_PLY_water",
+      "MIC_PLY_park"
+    ]
+  }
+}

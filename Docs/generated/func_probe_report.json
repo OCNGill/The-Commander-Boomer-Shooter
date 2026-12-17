@@ -1,0 +1,35 @@
+{
+  "base_loaded": true,
+  "basecolor_node": "MaterialExpressionMaterialFunctionCall",
+  "func_material_function": "MaterialFunction /InterchangeAssets/Functions/MF_PhongToMetalRoughness.MF_PhongToMetalRoughness",
+  "log": [
+    "func(material_function)=MaterialFunction /InterchangeAssets/Functions/MF_PhongToMetalRoughness.MF_PhongToMetalRoughness",
+    "func inputs: ['AmbientColor', 'DiffuseColor', 'SpecularColor', 'Shininess']",
+    "vec param nodes: ['DiffuseColor', 'SpecularColor', 'AmbientColor', 'EmissiveColor']",
+    "tex param nodes: ['DiffuseColorMap', 'AmbientColorMap', 'SpecularColorMap', 'ShininessMap', 'EmissiveColorMap', 'NormalMap', 'AmbientOcclusionMap', 'OpacityMaskMap', 'OpacityMap']"
+  ],
+  "func_inputs": [
+    "AmbientColor",
+    "DiffuseColor",
+    "SpecularColor",
+    "Shininess"
+  ],
+  "func_feeder_err": "TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "base_vec_param_nodes": [
+    "DiffuseColor",
+    "SpecularColor",
+    "AmbientColor",
+    "EmissiveColor"
+  ],
+  "base_tex_param_nodes": [
+    "DiffuseColorMap",
+    "AmbientColorMap",
+    "SpecularColorMap",
+    "ShininessMap",
+    "EmissiveColorMap",
+    "NormalMap",
+    "AmbientOcclusionMap",
+    "OpacityMaskMap",
+    "OpacityMap"
+  ]
+}

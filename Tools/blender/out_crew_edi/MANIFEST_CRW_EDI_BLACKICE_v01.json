@@ -1,0 +1,84 @@
+{
+ "name": "CRW_EDI_BLACKICE",
+ "look": "BLACKICE",
+ "version": "v01",
+ "fbx": "CRW_EDI_BLACKICE_v01.fbx",
+ "fbx_kb": 1017.2,
+ "sha256": "89ad6dbffa002bd992634ceeee147292dd87ce3d51a9eb303666da7e9dc8563b",
+ "tris_evaluated": 27305,
+ "height_m": 1.7,
+ "palette": {
+  "hair": [
+   0.612,
+   0.259,
+   0.129
+  ],
+  "hair_tip": [
+   0.76,
+   0.51,
+   0.31
+  ],
+  "skin": [
+   0.91,
+   0.761,
+   0.651
+  ],
+  "suit": [
+   0.055,
+   0.078,
+   0.149
+  ],
+  "smoke": [
+   0.725,
+   0.761,
+   0.808
+  ],
+  "bg": [
+   0.243,
+   0.361,
+   0.541
+  ],
+  "accent": [
+   0.62,
+   0.106,
+   0.106
+  ],
+  "lip": [
+   0.42,
+   0.16,
+   0.17
+  ],
+  "metal": [
+   0.18,
+   0.19,
+   0.22
+  ],
+  "ember": [
+   1.0,
+   0.32,
+   0.06
+  ]
+ },
+ "spec": "Docs/CHARACTER_EDI_v01.md",
+ "build_seconds": 225.3,
+ "log": [
+  "look=BLACKICE target_tris=30000 bake=False",
+  "body parts: 25",
+  "face feature objects: 21",
+  "face placement gate: matched=19 checked=19 raycast_misses=0",
+  "face placement gate PASSED",
+  "hair cards built",
+  "props: 7",
+  "lighting rigged (key/fill/rim/ember)",
+  "evaluated tri census: 27305",
+  "DENOISER FAILED on CRW_EDI_BLACKICE_view-hero_v01.png (Error: OpenImageDenoise error: out of memory\nError: OpenImageDenoise error: out of memory\n) -> retrying without it",
+  "rendered CRW_EDI_BLACKICE_view-hero_v01.png (42.1s, 128 smp, NO denoise)",
+  "DENOISER FAILED on CRW_EDI_BLACKICE_view-face_v01.png (Error: OpenImageDenoise error: out of memory\nError: OpenImageDenoise error: out of memory\n) -> retrying without it",
+  "rendered CRW_EDI_BLACKICE_view-face_v01.png (117.3s, 128 smp, NO denoise)",
+  "DENOISER FAILED on CRW_EDI_BLACKICE_view-smoke_v01.png (Error: OpenImageDenoise error: out of memory\nError: OpenImageDenoise error: out of memory\n) -> retrying without it",
+  "rendered CRW_EDI_BLACKICE_view-smoke_v01.png (56.5s, 128 smp, NO denoise)",
+  "DENOISER FAILED on CRW_EDI_BLACKICE_view-turnaround_v01.png (Error: OpenImageDenoise error: out of memory\nError: OpenImageDenoise error: out of memory\n) -> retrying without it",
+  "rendered CRW_EDI_BLACKICE_view-turnaround_v01.png (8.9s, 128 smp, NO denoise)",
+  "exported CRW_EDI_BLACKICE_v01.fbx"
+ ]
+}

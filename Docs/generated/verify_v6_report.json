@@ -1,0 +1,553 @@
+{
+ "map": "/Game/Maps/M_Blockout01",
+ "actors": [
+  {
+   "label": "BO_PlayerStart",
+   "class": "PlayerStart",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Sun",
+   "class": "DirectionalLight",
+   "scale": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "PU_Health_Pit",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.33,
+    1.33,
+    1.33
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "PU_Armor_Platform",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.14,
+    1.14,
+    1.14
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "PU_Ammo_01",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.86,
+    1.86,
+    1.86
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "PU_Ammo_02",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.86,
+    1.86,
+    1.86
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "LGT_PitRed",
+   "class": "PointLight",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "LGT_KeyGreen",
+   "class": "PointLight",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "LGT_BossCold",
+   "class": "PointLight",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "LGT_SpawnWarm",
+   "class": "PointLight",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "LGT_Fog",
+   "class": "ExponentialHeightFog",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Wall_N",
+   "class": "StaticMeshActor",
+   "scale": [
+    40.0,
+    0.5,
+    4.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Wall_S",
+   "class": "StaticMeshActor",
+   "scale": [
+    40.0,
+    0.5,
+    4.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Wall_E",
+   "class": "StaticMeshActor",
+   "scale": [
+    0.5,
+    40.0,
+    4.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Wall_W",
+   "class": "StaticMeshActor",
+   "scale": [
+    0.5,
+    40.0,
+    4.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Pillar_Center",
+   "class": "StaticMeshActor",
+   "scale": [
+    4.0,
+    4.0,
+    6.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_00",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_01",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_02",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_03",
+   "class": "StaticMeshActor",
+   "scale": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_04",
+   "class": "StaticMeshActor",
+   "scale": [
+    6.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_05",
+   "class": "StaticMeshActor",
+   "scale": [
+    6.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_06",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.0,
+    6.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Cover_07",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.0,
+    6.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Platform_NE",
+   "class": "StaticMeshActor",
+   "scale": [
+    8.0,
+    8.0,
+    5.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitFloor",
+   "class": "StaticMeshActor",
+   "scale": [
+    10.0,
+    10.0,
+    0.5
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitRim_W",
+   "class": "StaticMeshActor",
+   "scale": [
+    0.5,
+    4.5,
+    2.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitRim_N",
+   "class": "StaticMeshActor",
+   "scale": [
+    5.5,
+    0.5,
+    2.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitRim_S",
+   "class": "StaticMeshActor",
+   "scale": [
+    5.5,
+    0.5,
+    2.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Floor_N",
+   "class": "StaticMeshActor",
+   "scale": [
+    40.0,
+    30.75,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Floor_S",
+   "class": "StaticMeshActor",
+   "scale": [
+    40.0,
+    4.75,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Floor_E",
+   "class": "StaticMeshActor",
+   "scale": [
+    28.75,
+    4.5,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Floor_W",
+   "class": "StaticMeshActor",
+   "scale": [
+    4.75,
+    4.5,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitRim_E1",
+   "class": "StaticMeshActor",
+   "scale": [
+    0.5,
+    1.25,
+    2.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PitRim_E2",
+   "class": "StaticMeshActor",
+   "scale": [
+    0.5,
+    1.25,
+    2.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Ramp_NE",
+   "class": "StaticMeshActor",
+   "scale": [
+    4.0,
+    15.81,
+    0.5
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_Ramp_Pit",
+   "class": "StaticMeshActor",
+   "scale": [
+    2.0,
+    2.06,
+    0.5
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PillarStep_1",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.4,
+    1.4,
+    0.3
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PillarStep_2",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.4,
+    1.4,
+    0.3
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "BO_PillarStep_3",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.4,
+    1.4,
+    0.3
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_SHOWCASE",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_0",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_1",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_2",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_3",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_4",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_5",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "PLYMOUTH_MASSING",
+   "class": "StaticMeshActor",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mesh": ""
+  }
+ ],
+ "status": "PARTIAL",
+ "megas": [
+  {
+   "label": "WRAITH07_MEGA_0",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_1",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_2",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_3",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_4",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  },
+  {
+   "label": "WRAITH07_MEGA_5",
+   "class": "StaticMeshActor",
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "mesh": ""
+  }
+ ],
+ "contaminants": [],
+ "total": 48,
+ "scale_ok": true,
+ "mesh_ok": false,
+ "clean_ok": true
+}

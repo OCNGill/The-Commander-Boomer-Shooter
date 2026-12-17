@@ -1,0 +1,57 @@
+{
+  "plymouth": {
+    "mesh_path": "/Game/Plymouth/Plymouth_Massing.Plymouth_Massing",
+    "tris": 41700,
+    "material_notes": [
+      "MAT_road:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_ground:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_park:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_wall_0:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_wall_1:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_wall_2:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class",
+      "MAT_roof:diff,rough,nor_gl,basecolor:ok,rough:ok,normal:skipped-no-class"
+    ],
+    "assign_log": [
+      "slot0:MAT_wall_1->set_iface",
+      "slot1:MAT_roof->set_iface",
+      "slot2:MAT_wall_0->set_iface",
+      "slot3:MAT_wall_2->set_iface",
+      "slot4:MAT_road->set_iface",
+      "slot5:MAT_water:unmatched",
+      "slot6:MAT_park->set_iface",
+      "slots-writeback:ok"
+    ],
+    "status": "OK"
+  },
+  "wraith07": {
+    "mesh_path": "/Game/Characters/WRAITH07/WRAITH07_Mesh.WRAITH07_Mesh",
+    "tris": 13756,
+    "material_notes": [
+      "MAT_armor_dark:base:ok,rough:ok,metal:ok",
+      "MAT_armor_rust:base:ok,rough:ok,metal:ok",
+      "MAT_visor_red:base:ok,rough:ok,metal:ok,emis:ok",
+      "MAT_backpack_yellow:base:ok,rough:ok,metal:ok",
+      "MAT_coat:base:ok,rough:ok,metal:ok",
+      "MAT_metal:base:ok,rough:ok,metal:ok",
+      "MAT_hose:base:ok,rough:ok,metal:ok",
+      "MAT_undersuit:base:ok,rough:ok,metal:ok",
+      "MAT_cyan_led:base:ok,rough:ok,metal:ok,emis:ok",
+      "MAT_stripe_red:base:ok,rough:ok,metal:ok"
+    ],
+    "assign_log": [
+      "slot0:MAT_undersuit->set_iface",
+      "slot1:MAT_armor_dark->set_iface",
+      "slot2:MAT_hose->set_iface",
+      "slot3:MAT_visor_red->set_iface",
+      "slot4:MAT_metal->set_iface",
+      "slot5:MAT_cyan_led->set_iface",
+      "slot6:MAT_backpack_yellow->set_iface",
+      "slot7:MAT_armor_rust->set_iface",
+      "slot8:MAT_coat->set_iface",
+      "slot9:MAT_stripe_red->set_iface",
+      "slots-writeback:ok"
+    ],
+    "status": "OK"
+  },
+  "summary": "imported=2/2"
+}

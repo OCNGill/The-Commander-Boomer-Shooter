@@ -1,0 +1,58 @@
+{
+  "wraith07": {
+    "materials": [
+      "MIC_W07_undersuit:parent=ok,tint,spec_kill,amb_kill,bmp:solid_undersuit,rb_diffuse=(0.07,0.08,0.09)",
+      "MIC_W07_armor_dark:parent=ok,tint,spec_kill,amb_kill,bmp:solid_armor_dark,rb_diffuse=(0.16,0.17,0.19)",
+      "MIC_W07_hose:parent=ok,tint,spec_kill,amb_kill,bmp:solid_hose,rb_diffuse=(0.08,0.08,0.09)",
+      "MIC_W07_visor_red:parent=ok,tint,spec_kill,amb_kill,bmp:solid_visor_red,emis,rb_diffuse=(1.00,0.08,0.05)",
+      "MIC_W07_metal:parent=ok,tint,spec_kill,amb_kill,bmp:solid_metal,rb_diffuse=(0.45,0.46,0.48)",
+      "MIC_W07_cyan_led:parent=ok,tint,spec_kill,amb_kill,bmp:solid_cyan_led,emis,rb_diffuse=(0.05,0.80,1.00)",
+      "MIC_W07_backpack_yellow:parent=ok,tint,spec_kill,amb_kill,bmp:solid_backpack_yellow,rb_diffuse=(0.65,0.48,0.05)",
+      "MIC_W07_armor_rust:parent=ok,tint,spec_kill,amb_kill,bmp:solid_armor_rust,rb_diffuse=(0.42,0.22,0.10)",
+      "MIC_W07_coat:parent=ok,tint,spec_kill,amb_kill,bmp:solid_coat,rb_diffuse=(0.10,0.10,0.12)",
+      "MIC_W07_stripe_red:parent=ok,tint,spec_kill,amb_kill,bmp:solid_stripe_red,rb_diffuse=(0.55,0.05,0.07)"
+    ],
+    "assign": [
+      "slot0(by-order):MAT_undersuit->MIC_W07_undersuit",
+      "slot1(by-order):MAT_armor_dark->MIC_W07_armor_dark",
+      "slot2(by-order):MAT_hose->MIC_W07_hose",
+      "slot3(by-order):MAT_visor_red->MIC_W07_visor_red",
+      "slot4(by-order):MAT_metal->MIC_W07_metal",
+      "slot5(by-order):MAT_cyan_led->MIC_W07_cyan_led",
+      "slot6(by-order):MAT_backpack_yellow->MIC_W07_backpack_yellow",
+      "slot7(by-order):MAT_armor_rust->MIC_W07_armor_rust",
+      "slot8(by-order):MAT_coat->MIC_W07_coat",
+      "slot9(by-order):MAT_stripe_red->MIC_W07_stripe_red",
+      "mode=index-order",
+      "writeback:ok",
+      "mesh-save-forced:True",
+      "matched=10/10"
+    ]
+  },
+  "plymouth": {
+    "materials": [
+      "MIC_PLY_brick:parent=ok,tint,tex:patterned_brick_wall_03,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_plaster:parent=ok,tint,tex:plastered_wall_05,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_wood:parent=ok,tint,tex:wood_planks,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_roof:parent=ok,tint,tex:roof_tiles,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_road:parent=ok,tint,tex:asphalt_03,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_ground:parent=ok,tint,tex:grass_ground,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_park:parent=ok,tint,tex:grass_ground,spec_kill,amb_kill,rb_diffuse=(1.00,1.00,1.00),rb_tex=set,rb_w=1.0",
+      "MIC_PLY_water:parent=ok,tint,spec_kill,amb_kill,rb_diffuse=(0.03,0.08,0.12)"
+    ],
+    "assign": [
+      "slot0(by-order):MAT_wall_1->MIC_PLY_plaster",
+      "slot1(by-order):MAT_roof->MIC_PLY_roof",
+      "slot2(by-order):MAT_wall_0->MIC_PLY_brick",
+      "slot3(by-order):MAT_wall_2->MIC_PLY_wood",
+      "slot4(by-order):MAT_road->MIC_PLY_road",
+      "slot5(by-order):MAT_water->MIC_PLY_water",
+      "slot6(by-order):MAT_park->MIC_PLY_park",
+      "mode=index-order",
+      "writeback:ok",
+      "mesh-save-forced:True",
+      "matched=7/7"
+    ]
+  },
+  "summary": "wraith=OK plymouth=OK"
+}

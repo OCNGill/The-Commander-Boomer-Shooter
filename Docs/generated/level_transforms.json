@@ -812,6 +812,29 @@
   "source": "map"
  },
  {
+  "name": "StaticMeshActor_35",
+  "label": "WRAITH07_SHOWCASE",
+  "class": "StaticMeshActor",
+  "loc": [
+   250.0,
+   -1500.0,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
   "name": "StaticMeshActor_36",
   "label": "BO_PitRim_W",
   "class": "StaticMeshActor",
@@ -1077,6 +1100,52 @@
   ]
  },
  {
+  "name": "StaticMeshActor_46",
+  "label": "WRAITH07_MEGA_0",
+  "class": "StaticMeshActor",
+  "loc": [
+   1000.0,
+   -1500.0,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
+  "name": "StaticMeshActor_47",
+  "label": "WRAITH07_MEGA_1",
+  "class": "StaticMeshActor",
+  "loc": [
+   500.0,
+   -633.975,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
   "name": "StaticMeshActor_5",
   "label": "ENC_Phantom_01",
   "class": "StaticMeshActor",
@@ -1133,6 +1202,29 @@
     -0.0
    ]
   ]
+ },
+ {
+  "name": "StaticMeshActor_55",
+  "label": "WRAITH07_MEGA_2",
+  "class": "StaticMeshActor",
+  "loc": [
+   -500.0,
+   -633.975,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
  },
  {
   "name": "StaticMeshActor_56",
@@ -1204,6 +1296,29 @@
   "source": "map"
  },
  {
+  "name": "StaticMeshActor_59",
+  "label": "WRAITH07_MEGA_3",
+  "class": "StaticMeshActor",
+  "loc": [
+   -1000.0,
+   -1500.0,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
   "name": "StaticMeshActor_6",
   "label": "ENC_Brute_Pit",
   "class": "StaticMeshActor",
@@ -1224,6 +1339,75 @@
   ],
   "mesh": "",
   "group": "ENC",
+  "source": "map"
+ },
+ {
+  "name": "StaticMeshActor_60",
+  "label": "WRAITH07_MEGA_4",
+  "class": "StaticMeshActor",
+  "loc": [
+   -500.0,
+   -2366.025,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
+  "name": "StaticMeshActor_61",
+  "label": "WRAITH07_MEGA_5",
+  "class": "StaticMeshActor",
+  "loc": [
+   500.0,
+   -2366.025,
+   100.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
+  "source": "map"
+ },
+ {
+  "name": "StaticMeshActor_62",
+  "label": "PLYMOUTH_MASSING",
+  "class": "StaticMeshActor",
+  "loc": [
+   0.0,
+   15000.0,
+   4000.0
+  ],
+  "rot": {
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "roll": 0.0
+  },
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "",
+  "group": "other",
   "source": "map"
  },
  {

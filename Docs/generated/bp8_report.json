@@ -1,0 +1,16 @@
+{
+  "loaded": true,
+  "slot_count": 10,
+  "slots": [
+    "slot0:BESTIARY_Bulwark_CHITIN [MaterialInstanceConstant]",
+    "slot1:BESTIARY_Bulwark_CHITIN [MaterialInstanceConstant]",
+    "slot2:BESTIARY_Bulwark_PLATE_DARK [MaterialInstanceConstant]",
+    "slot3:BESTIARY_Bulwark_ACCENT_EMISSIVE [MaterialInstanceConstant]",
+    "slot4:BESTIARY_Bulwark_PLATE [MaterialInstanceConstant]",
+    "slot5:BESTIARY_Bulwark_ACCENT_EMISSIVE [MaterialInstanceConstant]",
+    "slot6:MIC_W07_backpack_yellow [MaterialInstanceConstant]",
+    "slot7:BESTIARY_Bulwark_PLATE_OXBLOOD [MaterialInstanceConstant]",
+    "slot8:BESTIARY_Bulwark_PLATE_DARK [MaterialInstanceConstant]",
+    "slot9:BESTIARY_Bulwark_PLATE_OXBLOOD [MaterialInstanceConstant]"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "OK",
+  "actors": {
+    "WRAITH07_SHOWCASE": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_0": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_1": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_2": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_3": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_4": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "WRAITH07_MEGA_5": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "PLYMOUTH_MASSING": {
+      "mesh": "Plymouth_Massing",
+      "read_source": "editor_property",
+      "repaired": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "OK",
+  "actors": {
+    "WRAITH07_SHOWCASE": {
+      "mesh": "WRAITH07_Mesh",
+      "read_source": "editor_property",
+      "repaired": false
+    },
+    "PLYMOUTH_MASSING": {
+      "mesh": "Plymouth_Massing",
+      "read_source": "editor_property",
+      "repaired": false
+    }
+  }
+}

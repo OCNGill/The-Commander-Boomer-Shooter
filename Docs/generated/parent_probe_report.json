@@ -1,0 +1,98 @@
+{
+  "mic_class": "MaterialInstanceConstant",
+  "base_class": "Material",
+  "log": [
+    "base = Material /InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "expressions: ['MaterialExpressionMaterialFunctionCall', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionVectorParameter', 'MaterialExpressionScalarParameter', 'MaterialExpressionVectorParameter', 'MaterialExpressionScalarParameter', 'MaterialExpressionScalarParameter', 'MaterialExpressionScalarParameter', 'MaterialExpressionConstant3Vector', 'MaterialExpressionScalarParameter', 'MaterialExpressionVectorParameter', 'MaterialExpressionScalarParameter', 'MaterialExpressionLinearInterpolate', 'MaterialExpressionTextureSampleParameter2D', 'MaterialExpressionTextureSampleParameter2D', 'MaterialExpressionLinearInterpolate']",
+    "MP_BASE_COLOR -> {\"class\": \"MaterialExpressionMaterialFunctionCall\"}",
+    "MP_ROUGHNESS -> {\"class\": \"MaterialExpressionMaterialFunctionCall\"}",
+    "MP_METALLIC -> {\"class\": \"MaterialExpressionMaterialFunctionCall\"}",
+    "MP_SPECULAR -> {\"class\": \"MaterialExpressionMaterialFunctionCall\"}",
+    "MP_EMISSIVE_COLOR -> {\"class\": \"MaterialExpressionLinearInterpolate\"}",
+    "MP_NORMAL -> {\"class\": \"MaterialExpressionLinearInterpolate\"}",
+    "MP_OPACITY -> {\"class\": \"MaterialExpressionLinearInterpolate\"}",
+    "base vec params: ['DiffuseColor', 'SpecularColor', 'AmbientColor', 'EmissiveColor']",
+    "base tex params: ['DiffuseColorMap', 'AmbientColorMap', 'SpecularColorMap', 'ShininessMap', 'EmissiveColorMap', 'NormalMap', 'AmbientOcclusionMap', 'OpacityMaskMap', 'OpacityMap']"
+  ],
+  "expr_count": 85,
+  "expr_types": [
+    "MaterialExpressionMaterialFunctionCall",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionConstant3Vector",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionConstant",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionLinearInterpolate",
+    "MaterialExpressionLinearInterpolate"
+  ],
+  "MP_BASE_COLOR": {
+    "class": "MaterialExpressionMaterialFunctionCall"
+  },
+  "MP_ROUGHNESS": {
+    "class": "MaterialExpressionMaterialFunctionCall"
+  },
+  "MP_METALLIC": {
+    "class": "MaterialExpressionMaterialFunctionCall"
+  },
+  "MP_SPECULAR": {
+    "class": "MaterialExpressionMaterialFunctionCall"
+  },
+  "MP_EMISSIVE_COLOR": {
+    "class": "MaterialExpressionLinearInterpolate"
+  },
+  "MP_NORMAL": {
+    "class": "MaterialExpressionLinearInterpolate"
+  },
+  "MP_OPACITY": {
+    "class": "MaterialExpressionLinearInterpolate"
+  },
+  "base_vec_params": [
+    "DiffuseColor",
+    "SpecularColor",
+    "AmbientColor",
+    "EmissiveColor"
+  ],
+  "base_tex_params": [
+    "DiffuseColorMap",
+    "AmbientColorMap",
+    "SpecularColorMap",
+    "ShininessMap",
+    "EmissiveColorMap",
+    "NormalMap",
+    "AmbientOcclusionMap",
+    "OpacityMaskMap",
+    "OpacityMap"
+  ]
+}

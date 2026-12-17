@@ -1,0 +1,16 @@
+{
+  "assigned": [
+    "slot0:MAT_undersuit->BESTIARY_Bulwark_CHITIN",
+    "slot1:MAT_armor_dark->BESTIARY_Bulwark_CHITIN",
+    "slot2:MAT_hose->BESTIARY_Bulwark_PLATE_DARK",
+    "slot3:MAT_visor_red->BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "slot4:MAT_metal->BESTIARY_Bulwark_PLATE",
+    "slot5:MAT_cyan_led->BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "slot6:MAT_backpack_yellow:KEEP_MIC",
+    "slot7:MAT_armor_rust->BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "slot8:MAT_coat->BESTIARY_Bulwark_PLATE_DARK",
+    "slot9:MAT_stripe_red->BESTIARY_Bulwark_PLATE_OXBLOOD"
+  ],
+  "status": "OK",
+  "save": "True"
+}
