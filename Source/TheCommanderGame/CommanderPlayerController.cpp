@@ -291,7 +291,9 @@ void ACommanderPlayerController::BotTick()
         BotStrafeTimeLeft -= 0.25f;
     }
 
-    // Throttled heartbeat (2s).
+    // Throttled heartbeat (2s) + movement diag (round-029 scar: the bot never
+    // moves — AddMovementInput AND MC->AddInputVector both no-op while enemies
+    // chase fine. Log vel/mode/controller/kiting to settle it in one cycle.)
     BotLogCooldown -= 0.25f;
     if (BotLogCooldown <= 0.0f)
     {
@@ -302,6 +304,19 @@ void ACommanderPlayerController::BotTick()
             Nearest ? FMath::Sqrt(BestDistSq) : -1.0f,
             MyChar ? MyChar->ShotsFired : 0,
             MyChar ? MyChar->HitsLanded : 0);
+        if (MyChar != nullptr)
+        {
+            UCharacterMovementComponent* MC = MyChar->GetCharacterMovement();
+            UE_LOG(LogCommander, Display,
+                TEXT("BOT MOVE: pos=%s vel=%s mode=%d ctrl=%d local=%d kite=%d grounded=%d"),
+                *MyChar->GetActorLocation().ToCompactString(),
+                *MyChar->GetVelocity().ToCompactString(),
+                MC ? (int32)MC->MovementMode : -1,
+                GetController() != nullptr ? 1 : 0,
+                (GetController() != nullptr && GetController()->IsLocallyControlled()) ? 1 : 0,
+                bKiting ? 1 : 0,
+                MC ? (int32)(MC->MovementMode == MOVE_Walking ? (MC->IsMovingOnGround() ? 1 : 0) : -1) : -1);
+        }
     }
 }
 
