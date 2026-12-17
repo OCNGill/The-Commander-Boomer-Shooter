@@ -1,0 +1,23 @@
+{
+  "meshes": [
+    {
+      "mesh": "Plane_PlyFloor",
+      "want": "M_Ply_Road",
+      "slots": -1,
+      "state": "MISMATCH"
+    },
+    {
+      "mesh": "Cube_PlyCover",
+      "want": "M_Ply_Sidewalk",
+      "slots": -1,
+      "state": "MISMATCH"
+    },
+    {
+      "mesh": "Cube_PlyWall",
+      "want": "M_Ply_Brick",
+      "slots": -1,
+      "state": "MISMATCH"
+    }
+  ],
+  "status": "PARTIAL"
+}

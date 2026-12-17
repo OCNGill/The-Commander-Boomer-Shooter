@@ -1,0 +1,16 @@
+{
+  "status": "OK",
+  "steps": [
+    "tex:ok",
+    "mic:ok",
+    "mesh:ok"
+  ],
+  "repointed": [
+    "BO_Wall_N",
+    "BO_Wall_S",
+    "BO_Wall_E",
+    "BO_Wall_W"
+  ],
+  "repoint_count": 4,
+  "save": "True"
+}

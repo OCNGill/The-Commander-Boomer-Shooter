@@ -1,0 +1,149 @@
+{
+ "materials": [
+  {
+   "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Bulwark_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE_DARK",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Harrower_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_ACCENT_EMISSIVE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Harrower_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Harrower_CHITIN_BONE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN_BONE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Harrower_PLATE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Harrower_PLATE_DARK",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE_DARK",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Drifter_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_ACCENT_EMISSIVE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Drifter_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Drifter_CHITIN_BONE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN_BONE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Drifter_PLATE_DARK",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_PLATE_DARK",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Graytide_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_ACCENT_EMISSIVE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Graytide_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Graytide_CHITIN_BONE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN_BONE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Graytide_PLATE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Graytide_PLATE_DARK",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE_DARK",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Ratline_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_ACCENT_EMISSIVE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Ratline_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Ratline_CHITIN_BONE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN_BONE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Ratline_PLATE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  },
+  {
+   "name": "BESTIARY_Ratline_PLATE_DARK",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE_DARK",
+   "class": "MaterialInstanceConstant",
+   "parent": "?"
+  }
+ ],
+ "errors": []
+}

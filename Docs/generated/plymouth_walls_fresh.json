@@ -1,0 +1,26 @@
+{
+  "repointed": [
+    {
+      "label": "BO_Wall_N",
+      "mesh": "Cube_PlyWall"
+    },
+    {
+      "label": "BO_Wall_S",
+      "mesh": "Cube_PlyWall"
+    },
+    {
+      "label": "BO_Wall_E",
+      "mesh": "Cube_PlyWall"
+    },
+    {
+      "label": "BO_Wall_W",
+      "mesh": "Cube_PlyWall"
+    }
+  ],
+  "mic": {
+    "exists": true,
+    "tex": "T_PLY_brick_wall_02_diff",
+    "tex_ok": true
+  },
+  "status": "OK"
+}

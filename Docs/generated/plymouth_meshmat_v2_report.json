@@ -1,0 +1,32 @@
+{
+  "status": "OK",
+  "meshes": [
+    {
+      "mesh": "Plane_PlyFloor",
+      "want": "M_Ply_Road",
+      "before": "M_Ply_Road",
+      "slots": 1,
+      "read_api": "static_materials",
+      "state": "already-ok",
+      "repaired": false
+    },
+    {
+      "mesh": "Cube_PlyCover",
+      "want": "M_Ply_Sidewalk",
+      "before": "M_Ply_Sidewalk",
+      "slots": 1,
+      "read_api": "static_materials",
+      "state": "already-ok",
+      "repaired": false
+    },
+    {
+      "mesh": "Cube_PlyWall",
+      "want": "M_Ply_Brick",
+      "before": "M_Ply_Brick",
+      "slots": 1,
+      "read_api": "static_materials",
+      "state": "already-ok",
+      "repaired": false
+    }
+  ]
+}

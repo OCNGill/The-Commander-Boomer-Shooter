@@ -1,0 +1,11 @@
+{
+ "mat": "/Game/Enemies/BESTIARY/M_BESTIARY_Chitin",
+ "tint": [
+  0.88,
+  0.38,
+  0.12
+ ],
+ "params_set": [],
+ "ok": false,
+ "error": "mat-missing"
+}

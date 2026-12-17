@@ -1,0 +1,343 @@
+{
+ "mics": [
+  {
+   "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D700680) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.045000, g: 0.180000, b: 0.032400, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7006C0) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700740) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.500000, g: 0.620000, b: 0.150000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700500) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.011250, g: 0.045000, b: 0.008100, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700740) {parameter_info: {name: \"Emissive_Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.794000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7006C0) {parameter_info: {name: \"Emissive\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.794000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700680) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.794000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.794000, b: 0.378000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "emissive",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Bulwark_CHITIN",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701FC0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.720000, g: 0.300000, b: 0.070000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F40) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701E80) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701E00) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.011000, g: 0.011750, b: 0.012500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701DC0) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701D40) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D7011C0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.720000, g: 0.300000, b: 0.070000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701880) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701380) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7010C0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.028000, g: 0.029500, b: 0.031500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701040) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701A40) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE_DARK",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701080) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.010000, g: 0.011000, b: 0.013000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701800) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7014C0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002500, g: 0.002750, b: 0.003250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701540) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701480) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701140) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.300000, g: 0.045000, b: 0.035000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701480) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701180) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701800) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.075000, g: 0.011250, b: 0.008750, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701200) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.820000, g: 0.340000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Harrower_ACCENT_EMISSIVE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701680) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.081000, g: 0.180000, b: 0.009000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701300) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701DC0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.100000, g: 1.250000, b: 0.200000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701A80) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.020250, g: 0.045000, b: 0.002250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F80) {parameter_info: {name: \"Emissive_Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.410000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B80) {parameter_info: {name: \"Emissive\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.410000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701D80) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.410000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701CC0) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.410000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "emissive",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Harrower_CHITIN",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.520000, g: 0.580000, b: 0.090000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701800) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701180) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701540) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.017000, g: 0.010500, b: 0.008000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701000) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700040) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Harrower_CHITIN_BONE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701680) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.250000, g: 0.230000, b: 0.180000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701380) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7006C0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701440) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.062500, g: 0.057500, b: 0.045000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B80) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701040) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Harrower_PLATE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.520000, g: 0.580000, b: 0.090000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7014C0) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701580) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701540) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.025000, g: 0.020500, b: 0.017500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700040) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701000) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Harrower_PLATE_DARK",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D7016C0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.010000, g: 0.011000, b: 0.013000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701700) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701A40) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701500) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002500, g: 0.002750, b: 0.003250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F00) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701100) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.600000, g: 0.660000, b: 0.100000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Drifter_ACCENT_EMISSIVE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701940) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.009000, g: 0.144000, b: 0.180000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701080) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701740) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.200000, g: 1.100000, b: 1.300000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002250, g: 0.036000, b: 0.045000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7014C0) {parameter_info: {name: \"Emissive_Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.410000, g: 1.000000, b: 1.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701580) {parameter_info: {name: \"Emissive\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.410000, g: 1.000000, b: 1.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701140) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.410000, g: 1.000000, b: 1.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700040) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.410000, g: 1.000000, b: 1.000000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "emissive",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Drifter_CHITIN",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701240) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.090000, g: 0.460000, b: 0.540000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B80) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7011C0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701040) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.009000, g: 0.012500, b: 0.018000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701100) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Drifter_CHITIN_BONE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701BC0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.200000, g: 0.205000, b: 0.195000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7017C0) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701700) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701400) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.050000, g: 0.051250, b: 0.048750, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701900) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Drifter_PLATE_DARK",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701840) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.010000, g: 0.011000, b: 0.013000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701780) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700680) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7011C0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002500, g: 0.002750, b: 0.003250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701040) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701700) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.100000, g: 0.560000, b: 0.640000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Graytide_ACCENT_EMISSIVE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701300) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.021600, g: 0.180000, b: 0.072000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701200) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7014C0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.400000, g: 0.250000, b: 0.200000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700040) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.005400, g: 0.045000, b: 0.018000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701480) {parameter_info: {name: \"Emissive_Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.474000, b: 0.442000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700080) {parameter_info: {name: \"Emissive\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.474000, b: 0.442000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701600) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.474000, b: 0.442000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7010C0) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 0.474000, b: 0.442000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "emissive",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Graytide_CHITIN",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701440) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.620000, g: 0.110000, b: 0.090000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701D40) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701680) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701AC0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.085000, g: 0.090000, b: 0.100000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7016C0) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Graytide_CHITIN_BONE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701780) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.230000, g: 0.215000, b: 0.175000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701100) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701400) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.057500, g: 0.053750, b: 0.043750, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7016C0) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701840) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Graytide_PLATE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701C80) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.620000, g: 0.110000, b: 0.090000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701580) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7014C0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701140) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.028750, g: 0.031500, b: 0.029500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701D80) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701600) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Graytide_PLATE_DARK",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701CC0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.010000, g: 0.011000, b: 0.013000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701680) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701880) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701BC0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002500, g: 0.002750, b: 0.003250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701940) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.780000, g: 0.140000, b: 0.120000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Ratline_ACCENT_EMISSIVE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D7011C0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.018000, g: 0.180000, b: 0.135000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701940) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701BC0) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.600000, g: 0.850000, b: 0.150000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701480) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.004500, g: 0.045000, b: 0.033750, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701CC0) {parameter_info: {name: \"Emissive_Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7006C0) {parameter_info: {name: \"Emissive\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F40) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.378000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700740) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 1.000000, g: 1.000000, b: 0.378000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "emissive",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Ratline_CHITIN",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701240) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.800000, g: 0.420000, b: 0.070000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701D80) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701940) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701100) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.015500, g: 0.013000, b: 0.009500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D700740) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701800) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Ratline_CHITIN_BONE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D701B40) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.245000, g: 0.225000, b: 0.170000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7016C0) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701400) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D7013C0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.061250, g: 0.056250, b: 0.042500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701680) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701100) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  },
+  {
+   "name": "BESTIARY_Ratline_PLATE",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D7013C0) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.800000, g: 0.420000, b: 0.070000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701B00) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F00) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701840) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.026250, g: 0.023000, b: 0.019500, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701F00) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D701C80) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "body",
+   "err": null
+  },
+  {
+   "name": "BESTIARY_Ratline_PLATE_DARK",
+   "existing_params": [
+    "<Struct 'VectorParameterValue' (0x000001A40D702F40) {parameter_info: {name: \"DiffuseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.010000, g: 0.011000, b: 0.013000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D702FC0) {parameter_info: {name: \"AmbientColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D702F80) {parameter_info: {name: \"EmissiveColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D702EC0) {parameter_info: {name: \"SpecularColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.002500, g: 0.002750, b: 0.003250, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D702DC0) {parameter_info: {name: \"BaseColor\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>",
+    "<Struct 'VectorParameterValue' (0x000001A40D702D80) {parameter_info: {name: \"Color\", association: GlobalParameter, index: -1}, parameter_value: {r: 0.920000, g: 0.500000, b: 0.080000, a: 1.000000}}>"
+   ],
+   "set": [],
+   "role": "contrast-skip"
+  }
+ ],
+ "set_ok": 0,
+ "set_fail": 14,
+ "errors": []
+}

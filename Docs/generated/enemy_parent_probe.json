@@ -1,0 +1,75 @@
+{
+ "samples": [
+  {
+   "name": "BESTIARY_Bulwark_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN",
+   "exists": true,
+   "class": "MaterialInstanceConstant",
+   "parent": {
+    "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "parent_class": "Material",
+    "material_parent": "err:Exception(\"MaterialInstanceConstant: Failed to find property 'material_parent' for attribute 'material_parent' on 'MaterialInstanceConstant'\")"
+   },
+   "parent_expressions": [
+    "<unreadable>"
+   ]
+  },
+  {
+   "name": "BESTIARY_Bulwark_PLATE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE",
+   "exists": true,
+   "class": "MaterialInstanceConstant",
+   "parent": {
+    "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "parent_class": "Material",
+    "material_parent": "err:Exception(\"MaterialInstanceConstant: Failed to find property 'material_parent' for attribute 'material_parent' on 'MaterialInstanceConstant'\")"
+   },
+   "parent_expressions": [
+    "<unreadable>"
+   ]
+  },
+  {
+   "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE",
+   "exists": true,
+   "class": "MaterialInstanceConstant",
+   "parent": {
+    "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "parent_class": "Material",
+    "material_parent": "err:Exception(\"MaterialInstanceConstant: Failed to find property 'material_parent' for attribute 'material_parent' on 'MaterialInstanceConstant'\")"
+   },
+   "parent_expressions": [
+    "<unreadable>"
+   ]
+  },
+  {
+   "name": "BESTIARY_Graytide_CHITIN",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN",
+   "exists": true,
+   "class": "MaterialInstanceConstant",
+   "parent": {
+    "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "parent_class": "Material",
+    "material_parent": "err:Exception(\"MaterialInstanceConstant: Failed to find property 'material_parent' for attribute 'material_parent' on 'MaterialInstanceConstant'\")"
+   },
+   "parent_expressions": [
+    "<unreadable>"
+   ]
+  },
+  {
+   "name": "BESTIARY_Harrower_ACCENT_EMISSIVE",
+   "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_ACCENT_EMISSIVE",
+   "exists": true,
+   "class": "MaterialInstanceConstant",
+   "parent": {
+    "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+    "parent_class": "Material",
+    "material_parent": "err:Exception(\"MaterialInstanceConstant: Failed to find property 'material_parent' for attribute 'material_parent' on 'MaterialInstanceConstant'\")"
+   },
+   "parent_expressions": [
+    "<unreadable>"
+   ]
+  }
+ ],
+ "errors": []
+}

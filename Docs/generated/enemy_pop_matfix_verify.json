@@ -1,0 +1,273 @@
+{
+ "status": "OK",
+ "types": {
+  "Graytide": {
+   "slots": [
+    {
+     "i": 0,
+     "mat": "M_ENEMY_Graytide_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 1,
+     "mat": "M_ENEMY_Graytide_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 2,
+     "mat": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 3,
+     "mat": "BESTIARY_Bulwark_PLATE_DARK",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 4,
+     "mat": "M_ENEMY_Graytide_Glow",
+     "role": "glow(hdr)"
+    }
+   ],
+   "body_vivid_refs": 2,
+   "glow_hdr_refs": 1,
+   "contrast_kept": 2,
+   "other": 0,
+   "pass": true
+  },
+  "Ratline": {
+   "slots": [
+    {
+     "i": 0,
+     "mat": "M_ENEMY_Ratline_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 1,
+     "mat": "M_ENEMY_Ratline_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 2,
+     "mat": "BESTIARY_Harrower_PLATE_DARK",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 3,
+     "mat": "BESTIARY_Harrower_CHITIN_BONE",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 4,
+     "mat": "M_ENEMY_Ratline_Glow",
+     "role": "glow(hdr)"
+    }
+   ],
+   "body_vivid_refs": 2,
+   "glow_hdr_refs": 1,
+   "contrast_kept": 2,
+   "other": 0,
+   "pass": true
+  },
+  "Drifter": {
+   "slots": [
+    {
+     "i": 0,
+     "mat": "M_ENEMY_Drifter_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 1,
+     "mat": "M_ENEMY_Drifter_Glow",
+     "role": "glow(hdr)"
+    },
+    {
+     "i": 2,
+     "mat": "BESTIARY_Drifter_PLATE_DARK",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 3,
+     "mat": "BESTIARY_Drifter_CHITIN_BONE",
+     "role": "contrast(kept)"
+    }
+   ],
+   "body_vivid_refs": 1,
+   "glow_hdr_refs": 1,
+   "contrast_kept": 2,
+   "other": 0,
+   "pass": true
+  },
+  "Bulwark": {
+   "slots": [
+    {
+     "i": 0,
+     "mat": "M_ENEMY_Bulwark_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 1,
+     "mat": "M_ENEMY_Bulwark_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 2,
+     "mat": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 3,
+     "mat": "BESTIARY_Bulwark_PLATE_DARK",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 4,
+     "mat": "M_ENEMY_Bulwark_Glow",
+     "role": "glow(hdr)"
+    }
+   ],
+   "body_vivid_refs": 2,
+   "glow_hdr_refs": 1,
+   "contrast_kept": 2,
+   "other": 0,
+   "pass": true
+  },
+  "Harrower": {
+   "slots": [
+    {
+     "i": 0,
+     "mat": "M_ENEMY_Harrower_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 1,
+     "mat": "M_ENEMY_Harrower_Body",
+     "role": "body(vivid)"
+    },
+    {
+     "i": 2,
+     "mat": "BESTIARY_Harrower_CHITIN_BONE",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 3,
+     "mat": "BESTIARY_Harrower_PLATE_DARK",
+     "role": "contrast(kept)"
+    },
+    {
+     "i": 4,
+     "mat": "M_ENEMY_Harrower_Glow",
+     "role": "glow(hdr)"
+    }
+   ],
+   "body_vivid_refs": 2,
+   "glow_hdr_refs": 1,
+   "contrast_kept": 2,
+   "other": 0,
+   "pass": true
+  }
+ },
+ "materials": {
+  "Graytide": {
+   "Body": {
+    "BaseColor": [
+     1.0,
+     0.26,
+     0.18
+    ],
+    "lum": 0.412,
+    "sat": 0.82,
+    "vivid": true
+   },
+   "Glow": {
+    "EmissiveColor": [
+     2.0,
+     0.35,
+     0.25
+    ],
+    "hdr": true
+   }
+  },
+  "Ratline": {
+   "Body": {
+    "BaseColor": [
+     1.0,
+     0.6,
+     0.12
+    ],
+    "lum": 0.65,
+    "sat": 0.88,
+    "vivid": true
+   },
+   "Glow": {
+    "EmissiveColor": [
+     2.2,
+     1.2,
+     0.2
+    ],
+    "hdr": true
+   }
+  },
+  "Drifter": {
+   "Body": {
+    "BaseColor": [
+     0.14,
+     0.82,
+     0.92
+    ],
+    "lum": 0.683,
+    "sat": 0.848,
+    "vivid": true
+   },
+   "Glow": {
+    "EmissiveColor": [
+     0.3,
+     1.7,
+     2.0
+    ],
+    "hdr": true
+   }
+  },
+  "Bulwark": {
+   "Body": {
+    "BaseColor": [
+     0.95,
+     0.42,
+     0.13
+    ],
+    "lum": 0.512,
+    "sat": 0.863,
+    "vivid": true
+   },
+   "Glow": {
+    "EmissiveColor": [
+     2.1,
+     0.85,
+     0.22
+    ],
+    "hdr": true
+   }
+  },
+  "Harrower": {
+   "Body": {
+    "BaseColor": [
+     0.66,
+     0.85,
+     0.14
+    ],
+    "lum": 0.758,
+    "sat": 0.835,
+    "vivid": true
+   },
+   "Glow": {
+    "EmissiveColor": [
+     1.6,
+     2.0,
+     0.3
+    ],
+    "hdr": true
+   }
+  }
+ },
+ "errors": []
+}
