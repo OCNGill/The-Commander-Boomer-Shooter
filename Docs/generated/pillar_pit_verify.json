@@ -1,0 +1,33 @@
+{
+  "read": [
+    {
+      "label": "BO_Pillar_Center",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_PitFloor",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_W",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_N",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_S",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E1",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E2",
+      "mat0": "M_MAT_road"
+    }
+  ],
+  "status": "OK"
+}
