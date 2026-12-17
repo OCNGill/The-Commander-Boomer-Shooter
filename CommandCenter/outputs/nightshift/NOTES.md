@@ -579,3 +579,21 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   bBotPlaytest) drives the pure CCW orbit via AddInputVector. BotComplete
   clears the flag. Human WASD untouched. pkg37 = first test.
 - **MOVEMENT IS SOLVED ON PAPER — round-033 verifies in-engine.**
+
+## ROUND 033 — MOVEMENT SOLVED (150s survival), STALE AIM EXPOSED, DISTRICT RENDER GAP (2026-12-17)
+
+- **FIRST SURVIVAL**: 150.0s full run, health 82/100, dist swing 525-1758uu =
+  full-speed CCW orbit. Kiting v5 (PlayerTick every-frame input) WORKS.
+  The 028→032 crawl saga CLOSED (engine source: Pawn.cpp:820 passthrough +
+  per-frame input consumption).
+- **8.9% hit rate** = new problem: 0.25s aim staleness (112uu) vs moving
+  bot+enemy. kills=7, wave stuck 1. **Kiting v6 (0e3b28b): aim EVERY FRAME**
+  (search + SetControlRotation in PlayerTick; BotTick keeps fire/shots).
+- **DISTRICT PASS 1 RENDER FAILURE**: cook log proves textures built + map
+  repointed, but game shows flat gray floors + CHECKERBOARD covers = engine
+  default fallback → mesh-dup slot-0 material assignments didn't persist.
+  Pass-1 probe never verified mesh→material slots (gap closed by
+  repair_plymouth_mesh_mats.py + probe_plymouth_mesh_mats.py).
+- **PASS 2 (walls)**: editor-verified OK (4 walls → Cube_PlyWall, tex_ok).
+- Repair chain in flight; result gates pkg38 → round-034 = brick district +
+  per-frame aim + WIN attempt.
