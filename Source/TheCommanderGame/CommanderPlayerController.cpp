@@ -206,19 +206,11 @@ void ACommanderPlayerController::BotTick()
         }
     }
 
-    // Aim + fire. Yaw-only rotation on BOTH control and actor: FireOnce traces
-    // along GetActorForwardVector(), so the actor yaw is what must turn. A
-    // horizontal trace from camera height crosses the enemy capsule (0..~190uu).
+    // Fire only — aim is per-frame in PlayerTick (round-033 scar: 0.25s aim
+    // staleness gave 8.9% hits against orbiting movement). FireOnce traces
+    // the camera forward; the per-frame SetControlRotation keeps it fresh.
     if (Nearest != nullptr && MyChar != nullptr)
     {
-        const FVector ToTarget = Nearest->GetActorLocation() - Me;
-        if (!ToTarget.IsNearlyZero())
-        {
-            // Full 3D aim at the enemy's capsule center: the camera uses pawn
-            // control rotation and FireOnce traces the camera forward, so the
-            // pitch matters now (round 002: horizontal traces flew through).
-            SetControlRotation(ToTarget.Rotation());
-        }
         MyChar->FireOnce();
     }
 
@@ -280,14 +272,6 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
 {
     Super::PlayerTick(DeltaSeconds);
 
-    // Pure CCW orbit, EVERY FRAME (round-033 scar: timer-burst movement
-    // input crawled at ~7uu/s because PerformMovement consumes
-    // PendingInputVector every frame; the enemy chase — input added per
-    // Tick — moves at full speed, and that is the pattern proven here).
-    // Enemies (max 450) never catch a 600-speed orbiter; chord drift
-    // spirals inward ~450uu/60s — clear of the center pillar (200uu) and
-    // the pit (1700uu). AddInputVector is the proven path (engine source:
-    // APawn::AddMovementInput is a pure passthrough to the same call).
     if (!bBotPlaytest)
     {
         return;
@@ -307,7 +291,47 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
     {
         return;
     }
+
+    // Nearest LIVE enemy, EVERY FRAME (round-033 scar: the 0.25s BotTick aim
+    // cadence left the hitscan ray up to 112uu stale against orbiting
+    // movement — 8.9% hit rate, wave stuck at 1, last enemy unkillable.
+    // Aim every frame like the movement; FireOnce rides the fresh yaw.)
+    ACommanderEnemy* Nearest = nullptr;
+    float BestDistSq = TNumericLimits<float>::Max();
     const FVector Me = MyPawn->GetActorLocation();
+    for (TActorIterator<ACommanderEnemy> It(GetWorld()); It; ++It)
+    {
+        ACommanderEnemy* E = *It;
+        if (E == nullptr || E->IsDead())
+        {
+            continue;
+        }
+        const float DistSq = FVector::DistSquared(E->GetActorLocation(), Me);
+        if (DistSq < BestDistSq)
+        {
+            BestDistSq = DistSq;
+            Nearest = E;
+        }
+    }
+    if (Nearest != nullptr)
+    {
+        const FVector ToTarget = Nearest->GetActorLocation() - Me;
+        if (!ToTarget.IsNearlyZero())
+        {
+            // Full 3D aim at the enemy's capsule center (round 002: horizontal
+            // traces flew through; pitch matters).
+            SetControlRotation(ToTarget.Rotation());
+        }
+    }
+
+    // Pure CCW orbit, EVERY FRAME (round-033 scar: timer-burst movement
+    // input crawled at ~7uu/s because PerformMovement consumes
+    // PendingInputVector every frame; the enemy chase — input added per
+    // Tick — moves at full speed, and that is the pattern proven here).
+    // Enemies (max 450) never catch a 600-speed orbiter; chord drift
+    // spirals inward ~450uu/60s — clear of the center pillar (200uu) and
+    // the pit (1700uu). AddInputVector is the proven path (engine source:
+    // APawn::AddMovementInput is a pure passthrough to the same call).
     const FVector Radial = FVector(Me.X, Me.Y, 0.0f).GetSafeNormal2D();
     const FVector Tangent = Radial.IsNearlyZero()
         ? FVector(1.0f, 0.0f, 0.0f)
