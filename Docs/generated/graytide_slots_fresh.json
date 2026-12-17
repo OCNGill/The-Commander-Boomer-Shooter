@@ -1,0 +1,30 @@
+{
+  "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide.BESTIARY_Graytide",
+  "slots": [
+    {
+      "i": 0,
+      "mat": "BESTIARY_Bulwark_PLATE",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE.BESTIARY_Bulwark_PLATE"
+    },
+    {
+      "i": 1,
+      "mat": "BESTIARY_Bulwark_CHITIN",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN"
+    },
+    {
+      "i": 2,
+      "mat": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD"
+    },
+    {
+      "i": 3,
+      "mat": "BESTIARY_Bulwark_PLATE_DARK",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK"
+    },
+    {
+      "i": 4,
+      "mat": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE"
+    }
+  ]
+}
