@@ -666,3 +666,17 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - **FIX: rebuild_mat_district.py — 7/7 M_MAT_* rebuilt in-place with proper
   TextureSample (diff->BaseColor RGB, rough->Roughness RGB), recompiled,
   saved. pkg42 -> round-038 = FIRST TEXTURED DISTRICT.**
+
+## ROUNDS 038-039 — WIN STREAK + WALL TILING + FLOOR PLANE (2026-12-17)
+
+- 038: won=1 (95.8% hit, full clear). 039: won=1 (90.6%, full clear). THREE
+  straight wins — the game is stably winnable.
+- **WALL TILING LANDED (039)**: zoom-verified brick tiles ~10x with mortar
+  lines on the sunlit wall. TextureCoordinate->Multiply->UVs works
+  (pin names: '' out for TexCoord/Multiply/Constant, 'UVs' in for TexSample).
+- **FLOOR STILL FLAT (039)**: PLANE mesh doesn't tile (degenerate UVs) even
+  with M_MAT_road applied+compiled+cooked. Walls (cube) tile, floor (plane)
+  doesn't -> MESH issue. pkg43 cook log: fresh compile, no DefaultMaterial.
+- **FIX (86f0d40)**: floor_cube_fix.py — 4 BO_Floor actors -> thin 2uu CUBE
+  (Cube_PlyFloor, M_MAT_road). Cube UVs = proven tiling. 4/4 repointed,
+  map-saved. pkg44 -> round-040 = first fully textured district.
