@@ -72,6 +72,18 @@ a material set with proven in-package render (readback: packaged shot).
 **Rule: movement input must be added EVERY FRAME** — any timer-burst pattern
 crawls. Human WASD is unaffected by bot code (flag-gated).
 
+## Material + hitscan scars (rounds 033-034)
+
+| Law | Ground truth |
+|---|---|
+| **A MIC parameter is only real if the PARENT graph consumes it** | XCOM_Armor_Plate is TINT-ONLY (uasset FName scan: `DiffuseColorMap => -1`) — MIC texture overrides on it are ORPHANED (render flat white tint). Verify with a uasset string scan before trusting any parameter set. |
+| The project's textured bases = `M_MAT_*` | M_MAT_road/wall_0/wall_1/wall_2/ground/park/roof — hardcoded texture-sample graphs wired to full PBR trios on disk (T_asphalt_03, T_patterned_brick_wall_03, T_plastered_wall_05, T_wood_planks, T_roof_tiles, T_grass_ground). Use these as material sources; don't fight orphaned MICs. |
+| Unreferenced assets are NOT cooked | "SkipOnlyEditorOnly … unsolicited packages will not be cooked unless referenced" — a material swap must create the reference chain (map → mesh → material → texture) or the cook skips it. |
+| Statues in the orbit band eat hitscan | Six 3x WRAITH07 megas (Z=100, ring around spawn) blocked 92% of the bot's rays (impacts at Z=100.00). Moved outside the walls (radius 2900, Z=0). **Keep showcase geometry OUT of play space.** |
+| FireOnce traces CAMERA forward | `CommanderCamera->GetForwardVector()`, camera `bUsePawnControlRotation=true` → camera follows full 3D control rotation. Trace Start = camera component location. |
+| Impact forensics beat guesswork | Log every `Fire: hit <actor> at <pos>`; cluster impacts by Z + radius to identify the blocking surface; identify actors by screenshot when internal names (StaticMeshActor_NN) don't match labels. |
+| python Vector accessor = `.x` lowercase | `loc.X` raises AttributeError → swallowed probes report `<no-pos>` and look like actor corruption. It was the probe. |
+
 ## BOT PLAYTEST LOOP (the night lane)
 
 1. `Tools/ue/package_and_smoke_win64.bat` (build→cook→stage→package→smoke×2; `RESULT: PASS` / `PASS_BUT_MISSES_REMAIN` / `FAIL`; FATAL guards exit 5 with `_build.log`).
