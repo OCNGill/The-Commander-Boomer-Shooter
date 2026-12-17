@@ -460,3 +460,32 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   beveled, 5,118 -> 23,634 tris (<30k budget), layered chest + asymmetric
   pauldron + crest/brow/vents. Blender triage: 2.4 -> 3.0 (marginal gain;
   wood-grain rust pauldron + raw limb bevels flagged -> v2 in flight).
+
+## ROUND 025 — THREE FIXES VERIFIED + THE GRAYTAIDE WHITE FINDING (2026-12-17, pkg29b)
+
+- **HUD de-wave ✅**: all four shots read "HOSTILES n / KILLS n" — zero WAVE
+  text (Theo batch-2 violation cleared at the HUD layer).
+- **Player body hidden ✅**: the white dome that contaminated every frame
+  since round 008 is GONE (shot_00 vision confirms open view). The
+  /Engine/BasicShapes/Cylinder placeholder no longer scores against us.
+- **Density WRAITH07 in-engine ✅**: shot_00 shows beveled/chamfered, layered
+  chest, asymmetric pauldrons, dark chitin + red/yellow accents. The HTPC
+  density pass + Bulwark MIC name-map held through package+cook.
+- **GRAYTAIDE RENDERS WHITE IN THE PACKAGE** (shots 01/02/03). Kill-timeline
+  reconstruction proves the white figure = type 0 (Graytide): shot_01 KILLS 2
+  leaves exactly one type-0 alive; shot_02/03 target type-0 at 1200/151cm.
+  Teal Drifter + tan Ratline/Harrower render COLORED — Graytide is the only
+  white one. Editor assets read healthy (probe); Bulwark's identical-structure
+  MICs render colored in the SAME package → cook-side tint breakage on
+  Graytide's specific MICs (rounds-018-020 failure class: "tint reads back
+  EXACT but renders WHITE").
+- **Fix**: Graytide's 5 slots re-pointed onto the PROVEN Bulwark MIC set
+  (fix_graytide_v2.py). Run-1 FAILED persistence (struct-array writeback
+  no-op — the documented lesson, re-learned the hard way: same-session verify
+  is cache-stale; only fresh-process probes count). Run-2 used the
+  density-import pattern (resolved targets + set_material per slot); fresh
+  probe reads Bulwark paths off disk. Identity cost: Graytide wears Bulwark
+  palette until proper tints are authored (follow-up job).
+- Combat: 57/45/8 waves 1-2, died 18.0s. WIN still never exercised — FUN job
+  open. Density mesh junk slots (MAT_ground #10, WorldGrid #11) noted for
+  cleanup before the character's formal Ebert score.

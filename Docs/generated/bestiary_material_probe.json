@@ -1,0 +1,320 @@
+{
+  "BESTIARY_Graytide": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Graytide_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE.BESTIARY_Graytide_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Graytide_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN.BESTIARY_Graytide_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Graytide_CHITIN_BONE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_CHITIN_BONE.BESTIARY_Graytide_CHITIN_BONE",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Graytide_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_PLATE_DARK.BESTIARY_Graytide_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Graytide_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Graytide_ACCENT_EMISSIVE.BESTIARY_Graytide_ACCENT_EMISSIVE",
+        "placeholder": false
+      }
+    ],
+    "tri": 7308,
+    "exists": true
+  },
+  "BESTIARY_Ratline": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Ratline_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE.BESTIARY_Ratline_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Ratline_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN.BESTIARY_Ratline_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Ratline_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_PLATE_DARK.BESTIARY_Ratline_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Ratline_CHITIN_BONE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_CHITIN_BONE.BESTIARY_Ratline_CHITIN_BONE",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Ratline_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Ratline_ACCENT_EMISSIVE.BESTIARY_Ratline_ACCENT_EMISSIVE",
+        "placeholder": false
+      }
+    ],
+    "tri": 5764,
+    "exists": true
+  },
+  "BESTIARY_Drifter": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Drifter_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN.BESTIARY_Drifter_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Drifter_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_ACCENT_EMISSIVE.BESTIARY_Drifter_ACCENT_EMISSIVE",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Drifter_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_PLATE_DARK.BESTIARY_Drifter_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Drifter_CHITIN_BONE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Drifter_CHITIN_BONE.BESTIARY_Drifter_CHITIN_BONE",
+        "placeholder": false
+      }
+    ],
+    "tri": 2184,
+    "exists": true
+  },
+  "BESTIARY_Bulwark": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Bulwark_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE.BESTIARY_Bulwark_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Bulwark_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "placeholder": false
+      }
+    ],
+    "tri": 5216,
+    "exists": true
+  },
+  "BESTIARY_Harrower": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Harrower_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN.BESTIARY_Harrower_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Harrower_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE.BESTIARY_Harrower_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Harrower_CHITIN_BONE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_CHITIN_BONE.BESTIARY_Harrower_CHITIN_BONE",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Harrower_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_PLATE_DARK.BESTIARY_Harrower_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Harrower_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Harrower_ACCENT_EMISSIVE.BESTIARY_Harrower_ACCENT_EMISSIVE",
+        "placeholder": false
+      }
+    ],
+    "tri": 6252,
+    "exists": true
+  },
+  "WRAITH07_Mesh": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Bulwark_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Bulwark_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE.BESTIARY_Bulwark_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 5,
+        "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "placeholder": false
+      },
+      {
+        "i": 6,
+        "name": "MIC_W07_backpack_yellow",
+        "path": "/Game/Characters/WRAITH07/Materials/MIC_W07_backpack_yellow.MIC_W07_backpack_yellow",
+        "placeholder": false
+      },
+      {
+        "i": 7,
+        "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "placeholder": false
+      },
+      {
+        "i": 8,
+        "name": "BESTIARY_Bulwark_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 9,
+        "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "placeholder": false
+      }
+    ],
+    "tri": 13756,
+    "exists": true
+  },
+  "WRAITH07_Density": {
+    "slots": [
+      {
+        "i": 0,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 1,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 2,
+        "name": "BESTIARY_Bulwark_PLATE_DARK",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_DARK.BESTIARY_Bulwark_PLATE_DARK",
+        "placeholder": false
+      },
+      {
+        "i": 3,
+        "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "placeholder": false
+      },
+      {
+        "i": 4,
+        "name": "BESTIARY_Bulwark_PLATE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE.BESTIARY_Bulwark_PLATE",
+        "placeholder": false
+      },
+      {
+        "i": 5,
+        "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_ACCENT_EMISSIVE.BESTIARY_Bulwark_ACCENT_EMISSIVE",
+        "placeholder": false
+      },
+      {
+        "i": 6,
+        "name": "MAT_backpack_yellow",
+        "path": "/Game/Characters/WRAITH07/MAT_backpack_yellow.MAT_backpack_yellow",
+        "placeholder": false
+      },
+      {
+        "i": 7,
+        "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "placeholder": false
+      },
+      {
+        "i": 8,
+        "name": "BESTIARY_Bulwark_CHITIN",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_CHITIN.BESTIARY_Bulwark_CHITIN",
+        "placeholder": false
+      },
+      {
+        "i": 9,
+        "name": "BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "path": "/Game/Enemies/BESTIARY/BESTIARY_Bulwark_PLATE_OXBLOOD.BESTIARY_Bulwark_PLATE_OXBLOOD",
+        "placeholder": false
+      },
+      {
+        "i": 10,
+        "name": "MAT_ground",
+        "path": "/Game/Characters/WRAITH07/MAT_ground.MAT_ground",
+        "placeholder": false
+      },
+      {
+        "i": 11,
+        "name": "WorldGridMaterial",
+        "path": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+        "placeholder": false
+      }
+    ],
+    "tri": 38489,
+    "exists": true
+  }
+}

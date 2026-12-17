@@ -1,0 +1,929 @@
+{
+  "status": "OK",
+  "diagnosis": {
+    "Graytide": {
+      "slots": [
+        {
+          "i": 0,
+          "name": "BESTIARY_Graytide_PLATE"
+        },
+        {
+          "i": 1,
+          "name": "BESTIARY_Graytide_CHITIN"
+        },
+        {
+          "i": 2,
+          "name": "BESTIARY_Graytide_CHITIN_BONE"
+        },
+        {
+          "i": 3,
+          "name": "BESTIARY_Graytide_PLATE_DARK"
+        },
+        {
+          "i": 4,
+          "name": "BESTIARY_Graytide_ACCENT_EMISSIVE"
+        }
+      ],
+      "mics": {
+        "BESTIARY_Graytide_PLATE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.115000, g: 0.126000, b: 0.11800"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BB9245AA0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.028750, g: 0.031500, b: 0.02950"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "49.0"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Graytide_CHITIN": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.340000, g: 0.360000, b: 0.40000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.085000, g: 0.090000, b: 0.10000"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "27.040000915527344"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Graytide_CHITIN_BONE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.230000, g: 0.215000, b: 0.17500"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.057500, g: 0.053750, b: 0.04375"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "17.64000129699707"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Graytide_PLATE_DARK": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.010000, g: 0.011000, b: 0.01300"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002500, g: 0.002750, b: 0.00325"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "9.000000953674316"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Graytide_ACCENT_EMISSIVE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.021600, g: 0.180000, b: 0.07200"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.300000, g: 2.500000, b: 1.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.005400, g: 0.045000, b: 0.01800"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "60.84000015258789"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        }
+      }
+    },
+    "Ratline": {
+      "slots": [
+        {
+          "i": 0,
+          "name": "BESTIARY_Ratline_PLATE"
+        },
+        {
+          "i": 1,
+          "name": "BESTIARY_Ratline_CHITIN"
+        },
+        {
+          "i": 2,
+          "name": "BESTIARY_Ratline_PLATE_DARK"
+        },
+        {
+          "i": 3,
+          "name": "BESTIARY_Ratline_CHITIN_BONE"
+        },
+        {
+          "i": 4,
+          "name": "BESTIARY_Ratline_ACCENT_EMISSIVE"
+        }
+      ],
+      "mics": {
+        "BESTIARY_Ratline_PLATE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.105000, g: 0.092000, b: 0.07800"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.026250, g: 0.023000, b: 0.01950"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "49.0"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Ratline_CHITIN": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.062000, g: 0.052000, b: 0.03800"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.015500, g: 0.013000, b: 0.00950"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "27.040000915527344"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Ratline_PLATE_DARK": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.010000, g: 0.011000, b: 0.01300"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002500, g: 0.002750, b: 0.00325"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "9.000000953674316"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Ratline_CHITIN_BONE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.245000, g: 0.225000, b: 0.17000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.061250, g: 0.056250, b: 0.04250"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "17.64000129699707"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Ratline_ACCENT_EMISSIVE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.018000, g: 0.180000, b: 0.13500"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.240000, g: 2.400000, b: 1.80000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.004500, g: 0.045000, b: 0.03375"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "60.84000015258789"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        }
+      }
+    },
+    "Drifter": {
+      "slots": [
+        {
+          "i": 0,
+          "name": "BESTIARY_Drifter_CHITIN"
+        },
+        {
+          "i": 1,
+          "name": "BESTIARY_Drifter_ACCENT_EMISSIVE"
+        },
+        {
+          "i": 2,
+          "name": "BESTIARY_Drifter_PLATE_DARK"
+        },
+        {
+          "i": 3,
+          "name": "BESTIARY_Drifter_CHITIN_BONE"
+        }
+      ],
+      "mics": {
+        "BESTIARY_Drifter_CHITIN": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.036000, g: 0.050000, b: 0.07200"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.009000, g: 0.012500, b: 0.01800"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "27.040000915527344"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Drifter_ACCENT_EMISSIVE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.009000, g: 0.144000, b: 0.18000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.130000, g: 2.080000, b: 2.60000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002250, g: 0.036000, b: 0.04500"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "60.84000015258789"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Drifter_PLATE_DARK": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.010000, g: 0.011000, b: 0.01300"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002500, g: 0.002750, b: 0.00325"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "9.000000953674316"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Drifter_CHITIN_BONE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.200000, g: 0.205000, b: 0.19500"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.050000, g: 0.051250, b: 0.04875"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "17.64000129699707"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        }
+      }
+    },
+    "Bulwark": {
+      "slots": [
+        {
+          "i": 0,
+          "name": "BESTIARY_Bulwark_PLATE"
+        },
+        {
+          "i": 1,
+          "name": "BESTIARY_Bulwark_CHITIN"
+        },
+        {
+          "i": 2,
+          "name": "BESTIARY_Bulwark_PLATE_OXBLOOD"
+        },
+        {
+          "i": 3,
+          "name": "BESTIARY_Bulwark_PLATE_DARK"
+        },
+        {
+          "i": 4,
+          "name": "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+        }
+      ],
+      "mics": {
+        "BESTIARY_Bulwark_PLATE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.112000, g: 0.118000, b: 0.12600"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.028000, g: 0.029500, b: 0.03150"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "49.0"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Bulwark_CHITIN": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.044000, g: 0.047000, b: 0.05000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.011000, g: 0.011750, b: 0.01250"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "27.040000915527344"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Bulwark_PLATE_OXBLOOD": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.300000, g: 0.045000, b: 0.03500"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.075000, g: 0.011250, b: 0.00875"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "36.0"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Bulwark_PLATE_DARK": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.010000, g: 0.011000, b: 0.01300"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002500, g: 0.002750, b: 0.00325"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "9.000000953674316"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Bulwark_ACCENT_EMISSIVE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.045000, g: 0.180000, b: 0.03240"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.600000, g: 2.400000, b: 0.43200"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.011250, g: 0.045000, b: 0.00810"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "60.84000015258789"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        }
+      }
+    },
+    "Harrower": {
+      "slots": [
+        {
+          "i": 0,
+          "name": "BESTIARY_Harrower_CHITIN"
+        },
+        {
+          "i": 1,
+          "name": "BESTIARY_Harrower_PLATE"
+        },
+        {
+          "i": 2,
+          "name": "BESTIARY_Harrower_CHITIN_BONE"
+        },
+        {
+          "i": 3,
+          "name": "BESTIARY_Harrower_PLATE_DARK"
+        },
+        {
+          "i": 4,
+          "name": "BESTIARY_Harrower_ACCENT_EMISSIVE"
+        }
+      ],
+      "mics": {
+        "BESTIARY_Harrower_CHITIN": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.068000, g: 0.042000, b: 0.03200"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.017000, g: 0.010500, b: 0.00800"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "27.040000915527344"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Harrower_PLATE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.100000, g: 0.082000, b: 0.07000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.025000, g: 0.020500, b: 0.01750"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "49.0"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Harrower_CHITIN_BONE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.250000, g: 0.230000, b: 0.18000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.062500, g: 0.057500, b: 0.04500"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "17.64000129699707"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Harrower_PLATE_DARK": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.010000, g: 0.011000, b: 0.01300"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023B828499A0) {r: 0.002500, g: 0.002750, b: 0.00325"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "9.000000953674316"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        },
+        "BESTIARY_Harrower_ACCENT_EMISSIVE": {
+          "methods": [
+            "get_parameter_info:err:TypeError(\"get_parameter_info() required argument 'association' (pos 1) not found\")",
+            "vector_parameter_values:count=4",
+            "scalar_parameter_values:count=1"
+          ],
+          "vectors": [
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.081000, g: 0.180000, b: 0.00900"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.000000, g: 0.000000, b: 0.00000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE78E0) {r: 0.900000, g: 2.000000, b: 0.10000"
+            },
+            {
+              "name": null,
+              "value": "<Struct 'LinearColor' (0x0000023BDFCE7C20) {r: 0.020250, g: 0.045000, b: 0.00225"
+            }
+          ],
+          "scalars": [
+            {
+              "name": null,
+              "value": "60.84000015258789"
+            }
+          ],
+          "parent": "/InterchangeAssets/Materials/FBXLegacyPhongSurfaceMaterial.FBXLegacyPhongSurfaceMaterial",
+          "parent_ok": true
+        }
+      }
+    }
+  },
+  "fix": null,
+  "verify": null,
+  "anomaly": {
+    "bad_slots": [],
+    "empty_mics": []
+  }
+}
