@@ -1,0 +1,47 @@
+{
+  "nodes": {
+    "TextureCoordinate": {
+      "outputs": [
+        ""
+      ],
+      "inputs": [],
+      "class": "MaterialExpressionTextureCoordinate"
+    },
+    "Multiply": {
+      "outputs": [
+        ""
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "class": "MaterialExpressionMultiply"
+    },
+    "Constant": {
+      "outputs": [
+        ""
+      ],
+      "inputs": [],
+      "class": "MaterialExpressionConstant"
+    },
+    "TextureSample": {
+      "outputs": [
+        "RGB",
+        "R",
+        "G",
+        "B",
+        "A",
+        "RGBA"
+      ],
+      "inputs": [
+        "UVs",
+        "Tex",
+        "Apply View MipBias"
+      ],
+      "class": "MaterialExpressionTextureSample"
+    }
+  },
+  "attempts": [],
+  "note": "probe-only; no persistent wiring",
+  "status": "OK"
+}

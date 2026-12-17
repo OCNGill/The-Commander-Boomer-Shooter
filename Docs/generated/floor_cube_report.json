@@ -1,0 +1,13 @@
+{
+  "steps": [
+    "dup:exists",
+    "slot0:ok",
+    "BO_Floor_N:repointed",
+    "BO_Floor_S:repointed",
+    "BO_Floor_E:repointed",
+    "BO_Floor_W:repointed",
+    "map-saved:True"
+  ],
+  "repointed": 4,
+  "status": "OK"
+}
