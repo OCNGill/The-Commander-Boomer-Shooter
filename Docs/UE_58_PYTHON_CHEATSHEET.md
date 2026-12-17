@@ -50,6 +50,20 @@ names you cannot enumerate. When a material renders white in a package but
 reads healthy in the editor, DO NOT chase tints — swap the mesh's slots onto
 a material set with proven in-package render (readback: packaged shot).
 
+**MIC param-setter False return = ENGINE BUG, not a lock (source-verified,
+enemy-pop round-041):** `SetMaterialInstanceVectorParameterValue` (UE 5.8
+`MaterialEditingLibrary.cpp:1573-1582`) does `bool bResult=false;
+SetVectorParameterValueEditorOnly(...); return bResult;` — `bResult` is NEVER
+set true, so the False return is unconditional. The writes DO happen and persist
+(a fresh getter reads them back), BUT per-instance overrides on
+GlobalParameter-associated params are not render-reliable: the persisted
+overrides still rendered charcoal in packaged rounds (040/041). The reliable
+enemy-coloring path is the graph-bake: a fresh Material with the color baked
+in (VectorParameter `BaseColor`->MP_BASE_COLOR, HDR EmissiveColor->MP_EMISSIVE_COLOR)
++ mesh-slot reassign + `set_material`/`modify()`/forced save + fresh-process
+verify. DO NOT fight the MIC setter. (`MP_EMISSIVE_STRENGTH` does not exist in
+the 5.8 MaterialProperty enum; HDR emissive colors 1.6-2.2 glow on their own.)
+
 ## SPAWN / LEVEL SCRIPT PATTERNS (proven)
 
 - Read actors: `unreal.EditorLevelLibrary.get_all_level_actors()`; label via `a.get_actor_label()`.
