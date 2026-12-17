@@ -697,3 +697,10 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   evidence for the authoritative score + ranked weakness roadmap; will fix his TOP
   weakness next, then re-score.
 - Clamp XY-position diagnostic committed (root-cause the deterministic enemy fall).
+
+## ROUND 041 (lighting-fix verification) — 2026-12-17
+- **5th consecutive WIN** (037-041): 38.8s, 115/124 = 92.7% hit, 15/15 clear, health 70. Gameplay solid through the lighting change.
+- **Lighting fix (#1) verified**: SkyLight 0.55->1.2, sun 0.7x->0.5x (10->5). shot_04 crush 63.7%->~35%; shadow detail recoverable; lit wall mid-gray; sky controlled. Still >25% target — AND the raised ambient FLATTENED contrast (enemies blend more). Balance needed, not just more ambient.
+- **Clamp XY diagnostic named the fall root cause**: 4 falls all at MAP EDGES (north Y~2044-2243, east X~2299-2493) — enemies get PAST/THROUGH the perimeter walls and drop out. NOT floor clipping. Wall collision not blocking pawns = real defect (clamp mitigates).
+- **Enemy pop (#2) recon**: 24 bestiary MICs; bodies near-black (CHITIN DiffuseColor ~0.04); ACCENT_EMISSIVE already glows (EmissiveColor 2.0+). BUT DiffuseColor/EmissiveColor params are `association: GlobalParameter` — per-instance setter returns False (no exception). Need mesh-slot reassignment to fresh vivid MICs OR parent-graph edit. HELD for Ebert round-041 re-score.
+- **Ebert round-040: 3.45/7 FAIL** (VC 2.5, FI 2.5; capstone = harsh sun + zero ambient). Roadmap: lighting (#1 FIXED) -> enemy pop (#2) -> material detail (#3) -> dark frames (#4) -> Plymouth identity (#5). Round-041 re-score dispatched (deleg_8bdb57c3).
