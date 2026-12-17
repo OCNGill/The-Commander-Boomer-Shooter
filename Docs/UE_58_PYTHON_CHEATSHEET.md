@@ -1,0 +1,76 @@
+# UE 5.8 Python API Cheat Sheet — The Commander Boomer Shooter
+
+**Purpose:** the "engine guide" that steers future sessions/subagents (research
+finding: docs steer model output like a model update). Every entry is a
+battle-scar verified fact from this repo's night lanes, not theory.
+
+**Run pattern:** `UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script=<abs path> -nullrhi -unattended -nosplash -NoSound -stdout -FullStdOutLogOutput -abslog=<abs log>` — ONE editor instance per project at a time; check `tasklist | findstr UnrealEditor` first.
+
+---
+
+## DEAD / NON-EXISTENT (calling these raises AttributeError)
+
+| DEAD | LIVE replacement | Scar |
+|---|---|---|
+| `spawn_actor_from_object(...)` | `spawn_actor_from_class(StaticMeshActor, ...)` + `comp.set_static_mesh(mesh)` | Returns NULL for every input — silent total build failure |
+| `actor.set_actor_scale_3d(v)` | `actor.set_actor_scale3d(v)` | v5 "megas" saved at scale 1.0 because the dead name was caught+logged and the report still claimed 3.0 |
+| `comp.get_static_mesh()` | `comp.get_editor_property('static_mesh')` | Density-import readback |
+| `actor.mark_package_dirty()` | nothing — `set_static_mesh` / level save dirties it | Not an actor method in 5.8 |
+| `World.get_levels()` / `World.get_current_level()` | `EditorActorSubsystem.get_all_level_actors()` or `EditorLevelLibrary.get_all_level_actors()` | Entity-dump strategies C/D |
+| `mesh.get_num_triangles` with no arg | `mesh.get_num_triangles(0)` (LOD index) | — |
+
+## READ-ONLY / QUIRK
+
+- `BoxSphereBounds.box_extent` — HALF extent; multiply ×2 for full size.
+- `fog_density` — read-only on the volume.
+- `UnrealEditor-Cmd` often exits 1 BENIGNLY on success — trust log markers (`*_DONE status=...`), never the exit code.
+- `save_asset(path, only_if_is_dirty=False)` — forced save; struct mutations do NOT dirty an asset.
+- `.bat` files MUST be true CRLF; `.sh` true LF.
+- SSH `cmd /c` chains: no unix pipes (`head`/`tail` → "not recognized") — use `findstr`. Nested quotes in `git commit -m "..."` get mangled by the sshd wrapper — use `git commit -F <msgfile>` via a .bat.
+
+## MATERIAL ASSIGNMENT — THE PERSISTENCE LAW (learned twice)
+
+`set_editor_property('material_interface', target)` on entries of the
+`static_materials` struct array, followed by writeback of the array, is a
+**NO-OP ON DISK**. The only proven persistent path:
+
+1. Load every target asset FIRST into a list (`resolved`).
+2. `mesh.set_material(i, resolved[i])` per slot index.
+3. `mesh.modify()` + `save_asset(..., only_if_is_dirty=False)`.
+4. **Verify with a FRESH-PROCESS probe** — same-session `load_asset` after
+   save is cache-stale and lies (graytide run-1 "verified" a fix that never
+   hit disk; the fresh probe read the old names back).
+
+Slot read: `mesh.get_editor_property('static_materials')` → entry →
+`get_editor_property('material_interface')` → `get_name()` / `get_path_name()`.
+
+MIC tint forensics are UNRELIABLE: parameter array attrs (`parameter_name`)
+are unreadable via python; `get_vector_parameter_value(name)` needs exact
+names you cannot enumerate. When a material renders white in a package but
+reads healthy in the editor, DO NOT chase tints — swap the mesh's slots onto
+a material set with proven in-package render (readback: packaged shot).
+
+## SPAWN / LEVEL SCRIPT PATTERNS (proven)
+
+- Read actors: `unreal.EditorLevelLibrary.get_all_level_actors()`; label via `a.get_actor_label()`.
+- Component: `a.get_component_by_class(unreal.StaticMeshComponent)` (fallback `a.static_mesh_component`).
+- Load map: `EditorLevelLibrary.load_level(path)`; save: `save_current_level()`.
+- Scale readback: `a.get_actor_scale3d()` → `.x/.y/.z` (floats; round before compare).
+- Destroy: `unreal.EditorLevelLibrary.destroy_actor(a)`.
+- Reports: write JSON to `Docs/generated/` with a `status` gate (OK/PARTIAL/FAIL) computed from READBACK, never from call success.
+
+## BOT PLAYTEST LOOP (the night lane)
+
+1. `Tools/ue/package_and_smoke_win64.bat` (build→cook→stage→package→smoke×2; `RESULT: PASS` / `PASS_BUT_MISSES_REMAIN` / `FAIL`; FATAL guards exit 5 with `_build.log`).
+2. `Tools/ue/bot_playtest.ps1 -Seconds N -TimeoutSec M` → `_bot_run.log` (scp back as `round_NNN_log.txt`).
+3. `Tools/ue/retrieve_shots.ps1 -SinceMinutes N` → lists `Saved/Screenshots/Windows/HighresScreenshot*.png`; scp into `CommandCenter/outputs/nightshift/round_NNN_shots/`.
+4. Parse `BOT SUMMARY: elapsed= shots= hits= kills= wave= health= won= lost=` + `SpawnEnemyAt ... type=N` + `Enemy death ... type=N` lines — the type timeline reconstructs WHAT was on screen in each shot (this is how the round-025 Graytide-white figure was proven).
+5. Ebert zero-trust gate: `Agents/Ebert/designs/zero_trust_likert_rubric.md` — ≥6.2 weighted, no rounding, ≥5 screenshots + console audit; Blender renders are inadmissible for the gate (in-engine frames only).
+
+## MATERIAL IDENTITY MAP (what renders colored in-package, proven)
+
+- WRAITH07 (Mesh + Density): BESTIARY_Bulwark_{CHITIN, PLATE, PLATE_DARK, PLATE_OXBLOOD, ACCENT_EMISSIVE} + MAT_backpack_yellow — round-024/025 shots.
+- Enemies: per-creature BESTIARY_<Name>_* MIC sets — Ratline/Drifter/Harrower render colored (round-025 shot_02); **Graytide was WHITE in-package** despite healthy editor MICs → swapped to Bulwark set (round-025 fix, pending pkg30 confirmation).
+- Player body: `/Engine/BasicShapes/Cylinder` = WHITE — hidden (SetVisibility false) since pkg29.
+- `/Engine/BasicShapes/*` default = white blowout under map lighting — never ship visible BasicShapes geometry.
+- Junk slots on imported meshes happen (density mesh carried MAT_ground + WorldGridMaterial) — probe slots after every import.
