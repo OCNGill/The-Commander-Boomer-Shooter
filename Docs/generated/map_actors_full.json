@@ -183,9 +183,9 @@
         0.5,
         4.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyWall",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_0",
       "visible": true
     },
     {
@@ -201,9 +201,9 @@
         0.5,
         4.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyWall",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_0",
       "visible": true
     },
     {
@@ -219,9 +219,9 @@
         40.0,
         4.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyWall",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_0",
       "visible": true
     },
     {
@@ -237,9 +237,9 @@
         40.0,
         4.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyWall",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_0",
       "visible": true
     },
     {
@@ -273,9 +273,9 @@
         3.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -291,9 +291,9 @@
         3.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -309,9 +309,9 @@
         3.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -327,9 +327,9 @@
         2.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -345,9 +345,9 @@
         1.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -363,9 +363,9 @@
         1.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -381,9 +381,9 @@
         6.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -399,9 +399,9 @@
         6.0,
         1.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -417,9 +417,9 @@
         8.0,
         5.0
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -505,11 +505,11 @@
       "scale": [
         40.0,
         30.75,
-        1.0
+        0.02
       ],
-      "mesh": "Plane",
+      "mesh": "Cube_PlyFloor",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_road",
       "visible": true
     },
     {
@@ -523,11 +523,11 @@
       "scale": [
         40.0,
         4.75,
-        1.0
+        0.02
       ],
-      "mesh": "Plane",
+      "mesh": "Cube_PlyFloor",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_road",
       "visible": true
     },
     {
@@ -541,11 +541,11 @@
       "scale": [
         28.75,
         4.5,
-        1.0
+        0.02
       ],
-      "mesh": "Plane",
+      "mesh": "Cube_PlyFloor",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_road",
       "visible": true
     },
     {
@@ -559,11 +559,11 @@
       "scale": [
         4.75,
         4.5,
-        1.0
+        0.02
       ],
-      "mesh": "Plane",
+      "mesh": "Cube_PlyFloor",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_road",
       "visible": true
     },
     {
@@ -615,9 +615,9 @@
         15.81,
         0.5
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -633,9 +633,9 @@
         2.06,
         0.5
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -651,9 +651,9 @@
         1.4,
         0.3
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -669,9 +669,9 @@
         1.4,
         0.3
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
@@ -687,36 +687,18 @@
         1.4,
         0.3
       ],
-      "mesh": "Cube",
+      "mesh": "Cube_PlyCover",
       "num_mats": 1,
-      "mat0": "WorldGridMaterial",
-      "visible": true
-    },
-    {
-      "label": "WRAITH07_SHOWCASE",
-      "class": "StaticMeshActor",
-      "loc": [
-        250,
-        -1500,
-        100
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "mesh": "WRAITH07_Density",
-      "num_mats": 12,
-      "mat0": "BESTIARY_Bulwark_CHITIN",
+      "mat0": "M_MAT_wall_1",
       "visible": true
     },
     {
       "label": "WRAITH07_MEGA_0",
       "class": "StaticMeshActor",
       "loc": [
-        1000,
-        -1500,
-        100
+        2900,
+        0,
+        0
       ],
       "scale": [
         3.0,
@@ -732,9 +714,9 @@
       "label": "WRAITH07_MEGA_1",
       "class": "StaticMeshActor",
       "loc": [
-        500,
-        -634,
-        100
+        1450,
+        2511,
+        0
       ],
       "scale": [
         3.0,
@@ -750,9 +732,9 @@
       "label": "WRAITH07_MEGA_2",
       "class": "StaticMeshActor",
       "loc": [
-        -500,
-        -634,
-        100
+        -1450,
+        2511,
+        0
       ],
       "scale": [
         3.0,
@@ -768,9 +750,9 @@
       "label": "WRAITH07_MEGA_3",
       "class": "StaticMeshActor",
       "loc": [
-        -1000,
-        -1500,
-        100
+        -2900,
+        0,
+        0
       ],
       "scale": [
         3.0,
@@ -786,9 +768,9 @@
       "label": "WRAITH07_MEGA_4",
       "class": "StaticMeshActor",
       "loc": [
-        -500,
-        -2366,
-        100
+        -1450,
+        -2511,
+        0
       ],
       "scale": [
         3.0,
@@ -804,9 +786,9 @@
       "label": "WRAITH07_MEGA_5",
       "class": "StaticMeshActor",
       "loc": [
-        500,
-        -2366,
-        100
+        1450,
+        -2511,
+        0
       ],
       "scale": [
         3.0,
@@ -837,5 +819,5 @@
       "visible": true
     }
   ],
-  "count": 48
+  "count": 47
 }

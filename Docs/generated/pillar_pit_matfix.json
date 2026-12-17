@@ -1,0 +1,35 @@
+{
+  "fixed": [
+    {
+      "label": "BO_Pillar_Center",
+      "mat": "/Game/Plymouth/Materials/M_MAT_wall_0"
+    },
+    {
+      "label": "BO_PitFloor",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_W",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_N",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_S",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E1",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E2",
+      "mat": "/Game/Plymouth/Materials/M_MAT_road"
+    }
+  ],
+  "failed": [],
+  "saved": true,
+  "status": "OK"
+}
