@@ -204,13 +204,18 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
     // anything past -300 teleports back over open floor and drops.
     if (GetActorLocation().Z < -300.0f)
     {
+        // Round-038: log the fall's XY — the deterministic fall (same 3 enemy
+        // ids every run) means a specific bad spot; the XY cluster names it
+        // (pit? floor seam? map edge? knockback corridor?).
+        const FVector FallPos = GetActorLocation();
         SetActorLocation(FVector(0.0f, -800.0f, 300.0f), false, nullptr, ETeleportType::TeleportPhysics);
         if (UCharacterMovementComponent* EMC = GetCharacterMovement())
         {
             EMC->StopMovementImmediately();
         }
         UE_LOG(LogCommander, Warning,
-            TEXT("Enemy %s fell out of the world - clamped back to arena"), *GetName());
+            TEXT("Enemy %s fell out of the world at XY=(%.0f,%.0f) Z=%.0f - clamped back to arena"),
+            *GetName(), FallPos.X, FallPos.Y, FallPos.Z);
     }
 
     // Refresh the player target (one cheap find per tick per enemy; wave sizes

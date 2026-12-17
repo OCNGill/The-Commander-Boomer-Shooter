@@ -680,3 +680,20 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - **FIX (86f0d40)**: floor_cube_fix.py — 4 BO_Floor actors -> thin 2uu CUBE
   (Cube_PlyFloor, M_MAT_road). Cube UVs = proven tiling. 4/4 repointed,
   map-saved. pkg44 -> round-040 = first fully textured district.
+
+## ROUND 040 — floor-cube landed, district still 3/10, EBERT DISPATCHED (2026-12-17)
+
+- won=1 (4th straight: 42.2s, 83.3% hit, full 15/15 clear, health 55). Gameplay SOLID.
+- Floor-cube fix landed (gray -> sandy-tan; M_MAT_road applied) but renders FLAT
+  (no asphalt grain/tiling visible). Walls weakly brick. Enemies dark-gray blobs
+  (distant/shadowed under harsh sun — colored in rounds 034/038, not a mat bug).
+- **Material pipeline now correct end-to-end** (TextureSample compiles, tiling
+  connects, floor on tiling cube, textures cooked) — yet reads 3/10. The gap is
+  NOT graph plumbing; it's flat low-contrast textures + harsh tuned lighting +
+  blocky geometry. More material-graph cycles won't close 3->6.2.
+- Lighting rig (CommanderLevelFixSubsystem) is ALREADY tuned (half skylight,
+  thin fog, sun dimmed 30% — rounds 006-008 anti-blowout balance). Not a quick win.
+- **DECISION: stopped guessing, dispatched EBERT** (zero-trust likert) on round-040
+  evidence for the authoritative score + ranked weakness roadmap; will fix his TOP
+  weakness next, then re-score.
+- Clamp XY-position diagnostic committed (root-cause the deterministic enemy fall).
