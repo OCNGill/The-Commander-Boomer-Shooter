@@ -8,6 +8,7 @@
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Components/LocalLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/ActorComponent.h"
@@ -474,10 +475,11 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					APointLight::StaticClass(), P.Loc, FRotator::ZeroRotator, Params);
 				if (PL)
 				{
-					// APointLight::GetLightComponent() returns the BASE ULightComponent*
-					// in 5.8 (not UPointLightComponent*) — all four setters below live on
-					// ULightComponent, so bind the base type (C2440 fix).
-					if (ULightComponent* PC = PL->GetLightComponent())
+					// SetAttenuationRadius lives on ULocalLightComponent (NOT the base
+					// ULightComponent that GetLightComponent() returns) — C2039. Cast to
+					// ULocalLightComponent; SetIntensity/SetLightColor/SetMobility are
+					// inherited, SetAttenuationRadius is local-light-specific.
+					if (ULocalLightComponent* PC = Cast<ULocalLightComponent>(PL->GetLightComponent()))
 					{
 						PC->SetMobility(EComponentMobility::Movable);
 						PC->SetAttenuationRadius(P.Radius);
