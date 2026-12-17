@@ -36,8 +36,9 @@ Ebert names four elements. Here is the honest state of each — what we have, wh
 
 ### #1 — Whole-district PBR material coverage
 - **Have:** 10 ground texture sets staged on MAIN (`asphalt_01-04`, `aerial_asphalt_01`, `aerial_beach_01-03`, `aerial_sand`, `anti_slip_concrete`) — each with **full PBR trios** (Diffuse/AO/rough/normal_dx/normal_gl/displacement @2k). Wall textures staged (`ph_textures_walls`). Material-graph wiring is **proven** (enemy-pop baked-graph recipe, `connect_material_property`).
-- **Missing:** no building/facade/structure textures; the floor currently wires diffuse+roughness ONLY (no normal map = flat). Round-040 warning stands: texture swaps alone won't close 2.66.
-- **Effort:** MEDIUM-HIGH. Real work, bounded, but won't single-handedly reach 6.2.
+- **CONFIRMED HARD LIMIT (repo-probed):** **normal maps are BLOCKED via UE 5.8 Python** — `import_fleet_assets.py:288` logs *"5.8 Python exposes NO MaterialExpressionNormalMap class (probed) — skip; diff+rough carry the visual pass."* The district materials (`M_MAT_road`/`M_MAT_wall_0`) already carry **diffuse+roughness only** (Python's ceiling). Surface RELIEF (the normal map that kills the "flat" look) **requires C++ or the editor GUI — outside the headless commandlet workflow.** This is why the floor reads flat even though a real asphalt diffuse is wired.
+- **Missing:** no building/facade/structure textures; normals unreachable via Python. Round-040 warning stands: texture swaps alone won't close 2.66, and normals (the big relief lever) need a non-Python path.
+- **Effort:** MEDIUM-HIGH, and **#1 is partially BLOCKED** — diff+rough is done; normals need C++/editor (a decision for you: pursue C++ material editing, or accept the diff+rough ceiling).
 
 ### #2 — Geometry cleanup (floating monoliths / artifacts)
 - **Have:** actor-level truth (`map_actors_full.json`, 47 actors). Floating elevated geometry identified: `BO_Platform_NE` (Z=250), `BO_PillarStep_1/2/3` (Z=185-565), `PU_Armor_Platform` (Z=520, the blown "hex shard" in shot_05).
@@ -71,6 +72,7 @@ Ebert names four elements. Here is the honest state of each — what we have, wh
 2. **Priority call:** Ebert says all four elements as one coordinated pass. If we phase it, what order? My honest recommendation: **#3 exposure (safe, bounded, immediate) → #1 materials (on-hand textures) → #2 geometry (needs your gameplay call) → #4 identity (needs your assets).**
 3. **Time allocation:** how many sessions/hours for the comprehensive pass?
 4. **Bar confirmation:** is **6.2 the hard gate** (Ebert's rubric says yes — *"he will not consider anything a valid output that does not reach 6.2"*), or is "good order" (stable + winnable + progressing) an acceptable interim while the art pass runs?
+5. **Normal-map decision (#1 relief):** UE 5.8 Python **cannot wire normal maps** (class absent — repo-probed). Surface relief needs C++/editor. Do you want me to (a) pursue a C++/editor material path for normals, (b) accept the diff+rough ceiling and push identity/geometry instead, or (c) source pre-built PBR materials that already include baked normals?
 
 ---
 
