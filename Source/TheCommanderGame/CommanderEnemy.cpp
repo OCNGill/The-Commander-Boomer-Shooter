@@ -204,7 +204,7 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
     // anything past -300 teleports back over open floor and drops.
     if (GetActorLocation().Z < -300.0f)
     {
-        SetActorLocation(FVector(0.0f, -800.0f, 300.0f), false, true);
+        SetActorLocation(FVector(0.0f, -800.0f, 300.0f), false, nullptr, ETeleportType::TeleportPhysics);
         if (UCharacterMovementComponent* EMC = GetCharacterMovement())
         {
             EMC->StopMovementImmediately();
