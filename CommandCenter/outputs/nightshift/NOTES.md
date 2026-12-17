@@ -597,3 +597,22 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 - **PASS 2 (walls)**: editor-verified OK (4 walls → Cube_PlyWall, tex_ok).
 - Repair chain in flight; result gates pkg38 → round-034 = brick district +
   per-frame aim + WIN attempt.
+
+## ROUND 034 — THE MEGAS WERE EATING THE LINE OF FIRE (2026-12-17)
+
+- Kiting v6 (per-frame aim): hit rate UNCHANGED (8.9% -> 7.9%). Staleness
+  was never the cause.
+- **Impact forensics**: 544/585 shots hit StaticMeshActor_53/48/33/50 at
+  exactly Z=100.00, arcs following the orbit band (radius 1150-1470).
+- **Screenshot verdict**: a 6m BLACK statue (3x WRAITH07 mega, dark Bulwark
+  mat) fills the crosshair; enemies beside it. The six floating megas (Z=100,
+  ring around spawn) sit IN the orbit path — undersides eat every ray.
+- **FIX (pass 3, 4a937dc)**: megas -> radius-2900 ring OUTSIDE the walls,
+  grounded Z=0 (skyline monuments, out of play space).
+- **District material root cause**: M_Ply_* MICs ORPHANED — XCOM_Armor_Plate
+  parent is tint-only (uasset scan: DiffuseColorMap => -1). Project's OWN
+  textured bases exist: M_MAT_road/wall_0/wall_1/wall_2/ground/park/roof
+  (hardcoded texture graphs + full PBR trios on disk). Pass 3 swaps dup
+  slot-0 onto M_MAT_road/wall_1/wall_0.
+- **RULE**: a MIC parameter is only real if the PARENT graph consumes it —
+  verify with uasset FName scan before trusting any parameter set.
