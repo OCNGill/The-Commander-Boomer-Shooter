@@ -1,0 +1,101 @@
+{
+  "fbx": "C:\\Users\\steph\\ue_stage\\WRAITH07_density.fbx",
+  "status": "OK",
+  "fbx_bytes": 1383276,
+  "mesh_path": "/Game/Characters/WRAITH07/WRAITH07_Density.WRAITH07_Density",
+  "tris": 38489,
+  "assign_log": [
+    "slot0:BESTIARY_Bulwark_CHITIN:already-correct",
+    "slot1:BESTIARY_Bulwark_CHITIN:already-correct",
+    "slot2:BESTIARY_Bulwark_PLATE_DARK:already-correct",
+    "slot3:BESTIARY_Bulwark_ACCENT_EMISSIVE:already-correct",
+    "slot4:BESTIARY_Bulwark_PLATE:already-correct",
+    "slot5:BESTIARY_Bulwark_ACCENT_EMISSIVE:already-correct",
+    "slot6:MAT_backpack_yellow:KEEP",
+    "slot7:BESTIARY_Bulwark_PLATE_OXBLOOD:already-correct",
+    "slot8:BESTIARY_Bulwark_CHITIN:already-correct",
+    "slot9:BESTIARY_Bulwark_PLATE_OXBLOOD:already-correct",
+    "slot10:MAT_ground:unmatched",
+    "slot11:WorldGridMaterial:unmatched",
+    "slots-writeback:ok"
+  ],
+  "matched": 10,
+  "mesh_save": "True",
+  "swapped": [
+    "WRAITH07_SHOWCASE",
+    "WRAITH07_MEGA_0",
+    "WRAITH07_MEGA_1",
+    "WRAITH07_MEGA_2",
+    "WRAITH07_MEGA_3",
+    "WRAITH07_MEGA_4",
+    "WRAITH07_MEGA_5"
+  ],
+  "verify": [
+    {
+      "label": "WRAITH07_SHOWCASE",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_0",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_1",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_2",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_3",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_4",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "label": "WRAITH07_MEGA_5",
+      "mesh": "WRAITH07_Density",
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "mesh_ok": true,
+  "scale_ok": true,
+  "count_ok": true
+}
