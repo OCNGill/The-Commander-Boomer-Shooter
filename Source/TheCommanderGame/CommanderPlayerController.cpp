@@ -7,6 +7,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/InputSettings.h"
 #include "GameFramework/Pawn.h"
@@ -245,25 +246,34 @@ void ACommanderPlayerController::BotTick()
         }
     }
 
-    // Kiting (FUN job, rounds 024-027): won=0 in EVERY round ever run — the
-    // bot stands and trades, eating 9+ attacks before dying at ~15s. Retreat
-    // from the nearest LIVE enemy inside KiteRange while aiming+firing: player
-    // speed (600) beats every bestiary move speed (max 450), so distance =
-    // survival and the WIN state finally gets exercised. Random strafe below
-    // stays as the fallback when nothing is close.
-    const float KiteRange = 600.0f;
+    // Kiting v2 (round-028 scar): APawn::AddMovementInput's controller routing
+    // is a NO-OP in this build — the enemy chase code documents the same scar
+    // and drives the movement component directly (MC->AddInputVector).
+    // Round-028 proved it: kiting via AddMovementInput compiled, ran, and
+    // moved nothing (distance profiles identical to the no-kiting baseline).
+    // v2: ORBIT the arena tangentially, biased away from the nearest enemy's
+    // bearing — pure retreat pins the bot against the wall it spawns near
+    // (5m from the south wall); orbiting keeps every chaser at a speed
+    // disadvantage (bot 600 > max enemy 450) and finally exercises WIN.
     bool bKiting = false;
-    if (Nearest != nullptr && MyPawn != nullptr && BestDistSq < KiteRange * KiteRange)
+    if (Nearest != nullptr && MyChar != nullptr)
     {
-        const FVector Away = (Me - Nearest->GetActorLocation()).GetSafeNormal();
-        if (!Away.IsNearlyZero())
+        if (UCharacterMovementComponent* MC = MyChar->GetCharacterMovement())
         {
-            MyPawn->AddMovementInput(Away, 1.0f);
+            const FVector Radial = FVector(Me.X, Me.Y, 0.0f).GetSafeNormal2D();
+            FVector Tangent = FVector(-Radial.Y, Radial.X, 0.0f);
+            const FVector ToE = (Nearest->GetActorLocation() - Me).GetSafeNormal2D();
+            if (FVector::DotProduct(Tangent, ToE) > 0.0f)
+            {
+                Tangent = -Tangent;  // run along away from the enemy's bearing
+            }
+            MC->AddInputVector(Tangent, 1.0f);
             bKiting = true;
         }
     }
 
     // Strafe periodically (every ~4s for 0.5s) - movement while firing.
+    // Same AddInputVector path as kiting (AddMovementInput is a no-op here).
     BotStrafeCooldown -= 0.25f;
     if (!bKiting && BotStrafeCooldown <= 0.0f && BotStrafeTimeLeft <= 0.0f && MyPawn != nullptr)
     {
@@ -272,9 +282,12 @@ void ACommanderPlayerController::BotTick()
         BotStrafeTimeLeft = 0.5f;
         BotStrafeCooldown = 4.0f;
     }
-    if (!bKiting && BotStrafeTimeLeft > 0.0f && MyPawn != nullptr)
+    if (!bKiting && BotStrafeTimeLeft > 0.0f && MyChar != nullptr)
     {
-        MyPawn->AddMovementInput(BotStrafeDir, 1.0f);
+        if (UCharacterMovementComponent* MC = MyChar->GetCharacterMovement())
+        {
+            MC->AddInputVector(BotStrafeDir, 1.0f);
+        }
         BotStrafeTimeLeft -= 0.25f;
     }
 
