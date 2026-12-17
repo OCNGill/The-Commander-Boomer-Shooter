@@ -485,9 +485,6 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				// highlight ceiling under Ebert's 15% target while the raised skylight
 				// (1.2) lifts the crushed-shadow floor — balance, not flat.
 				DC->SetIntensity(Old * 0.5f);
-				// Soften the shadow edge a touch (default ~0.535 deg = razor sun);
-				// 1.0 deg keeps definition but kills the harshest contact shadows.
-				DC->SetSourceAngle(1.0f);
 				Dir->Rename(*FString::Printf(TEXT("%s_CmdrDimmed"), *DirName), nullptr, REN_DontCreateRedirectors);
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log,
