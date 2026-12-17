@@ -153,8 +153,11 @@ def ensure_material(mat_name):
         if asset is None:
             return None, 'create-asset-returned-none'
         # give it a distinct tint if the parent exposes a Color/BaseColor param
-        for pname, val in (('BaseColor', unreal.LinearColor(0.35, 0.42, 0.18, 1.0)),
-                           ('Color', unreal.LinearColor(0.35, 0.42, 0.18, 1.0))):
+        # ROUND-042 EBERT fix #2 (enemy pop): dark olive (0.35,0.42,0.18) read as
+        # a "dark-gray blob" against the drab district (6/8 frames black-dominant).
+        # Vivid saturated orange-red lifts enemy albedo above the environment band.
+        for pname, val in (('BaseColor', unreal.LinearColor(0.88, 0.38, 0.12, 1.0)),
+                           ('Color', unreal.LinearColor(0.88, 0.38, 0.12, 1.0))):
             try:
                 unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(
                     asset, pname, val)
