@@ -1,0 +1,103 @@
+{
+  "materials": {
+    "M_MAT_road": {
+      "slug": "asphalt_03",
+      "tile_n": 16,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_wall_0": {
+      "slug": "patterned_brick_wall_03",
+      "tile_n": 10,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_wall_1": {
+      "slug": "plastered_wall_05",
+      "tile_n": 8,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_wall_2": {
+      "slug": "wood_planks",
+      "tile_n": 10,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_ground": {
+      "slug": "grass_ground",
+      "tile_n": 16,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_park": {
+      "slug": "grass_ground",
+      "tile_n": 16,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    },
+    "M_MAT_roof": {
+      "slug": "roof_tiles",
+      "tile_n": 12,
+      "saved": true,
+      "links": [
+        "tc->mul:->A",
+        "const->mul:->B",
+        "mul->dsUV:->UVs",
+        "ds->basecolor:True(RGB)",
+        "mul->rsUV:->UVs",
+        "rs->roughness:True(RGB)"
+      ],
+      "status": "OK"
+    }
+  },
+  "summary": "tiled 7/7"
+}
