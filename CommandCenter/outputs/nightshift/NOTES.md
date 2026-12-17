@@ -428,3 +428,35 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
 | 008 | 2026-12-14 07:52 | shots=87 hits=69 kills=15 wave=2 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 2, 27.5s survived |
 | 009 | 2026-12-14 08:02 | shots=56 hits=44 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 17.8s survived |
 | 010 | 2026-12-14 08:10 | shots=42 hits=35 kills=8 wave=1 | FIRE->KILL PROVEN, BOT DIED - pacing/difficulty data: wave 1, 14.2s survived |
+
+## ROUND 024 — THE WHITE-FIGURE SAGA IS SETTLED (2026-12-17, pkg28, clean v6 map)
+
+- **Root cause of the inconclusive v5 diagnostic**: spawn v5 used
+  `set_actor_scale_3d()` — that method does NOT exist in UE 5.8 python.
+  The call raised, was caught+logged, and the report still CLAIMED scale 3.0.
+  The six 'megas' were saved at scale 1.0. The proven API is
+  `set_actor_scale3d()` (populate_encounters pattern; ENC-era scales persisted
+  and read back fine). clean_and_spawn_v6.py uses the right API; readback
+  verified 6/6 megas at scale [3.0, 3.0, 3.0] + meshes on every actor.
+- **Contamination destroyed**: 14 legacy October proxies (ENC_ x9 incl. the
+  Golem on the NE platform, WP_ x3, PU_Key x2) + stale showcase actors.
+  clean=True (zero leftovers verified). The round-022 'white rifle mech on
+  rounded base' was legacy-proxy contamination and/or player-body misreads.
+- **MEGAS RENDER COLORED IN-ENGINE** (shot_00/01/02/03 vision reads): dark
+  chitin bodies + red/orange shoulder accents + yellow backpack + red visor +
+  green-olive emissive reads. The rawfb v2 Bulwark MIC pipeline WORKS in the
+  packaged build. The rounds 011-023 'white body' problem was FRAME
+  CONTAMINATION, not material failure. MATERIAL VERDICT: GREEN.
+- **The persistent white dome/slab in the lower foreground of EVERY frame
+  since round 008 = THE PLAYER BODY**: CommanderCharacter.cpp:50 uses
+  /Engine/BasicShapes/Cylinder.Cylinder (default white engine primitive),
+  scale (0.8,0.8,0.9) at z=8; first-person camera at z=64 looks down onto its
+  own white cylinder. Source-confirmed. CommanderLevelFixSubsystem also
+  spawns white BasicShapes at runtime (pit rims). FIX QUEUED pkg29: hide or
+  darken CommanderBody + HUD reskin (WAVE violation, Theo batch 2).
+- Combat unchanged: 46 shots / 37 hits / 8 kills, wave 1, died 15.2s
+  (9 attacks). WIN state still never exercised — FUN job open.
+- Density pass landed on HTPC (same night): wraith07_density.py, 124 parts
+  beveled, 5,118 -> 23,634 tris (<30k budget), layered chest + asymmetric
+  pauldron + crest/brow/vents. Blender triage: 2.4 -> 3.0 (marginal gain;
+  wood-grain rust pauldron + raw limb bevels flagged -> v2 in flight).
