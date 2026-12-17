@@ -73,3 +73,56 @@ FOUNDATIONAL craft (greybox district, floating geometry, dark frames) was never
 targeted. Reaching 6.2 requires a CRAFT PASS (material/texture detail + geometry
 cleanup + Plymouth identity), not more single-defect patches. This is the
 big-work item for the remaining night window.
+
+---
+
+## ADDENDUM (late full-verdict delivery — corrects the record above)
+
+The complete Ebert verdict arrived after this doc was committed. Two corrections,
+recorded for honesty + to keep the next craft lever aimed correctly:
+
+**1. The shadow-floor fix's practical lights were INVISIBLE, not merely localized.**
+My line above ("practical lights are LOCALIZED — dark framings outside their reach
+didn't lift") UNDERSTATES the finding. Ebert's actual words: **"NO shot shows any
+of the 5 new practical lights (3 streetlamps, 2 harbor floods) — vision passes
+across all 8 frames report ZERO visible fixtures or glow. The harbor-identity half
+of the fix has no evidence in this set; the lights are either out of frame, not
+firing, or too dim to register."** And the capstone: **"A fix that produces zero
+visible evidence in the evidence set is not a fix."** The lights were spawned
+(confirmed in-log) but produced no visible evidence — so the localized-fill AND
+harbor-identity halves of that fix both landed on the floor.
+
+**2. Ebert's RANKED roadmap (his actual order — my ranking above mis-ordered it).**
+I put GREYBOX CRAFT at #1; Ebert's #1 was the dark frames + invisible practicals:
+- **#1 Crushed dark frames + invisible practicals** — 4/8 >25% crushed (shot_01
+  46.6%, shot_02 44.4%), aggregate crushed UNCHANGED at 24.2% despite the dedicated
+  fix, AND the 5 point lights appear in NONE of the 8 shots. His fix directive:
+  **"Re-shoot with the streetlamps/harbor floods actually inside camera frustum,
+  and lift shadow-floor response (ambient/skylight floor or per-light attenuation)
+  until no frame exceeds ~20% crushed."** — i.e. the lever is light VISIBILITY +
+  placement (get them in frustum, make them register), NOT a blind ambient bump.
+- **#2 Floating disconnected monoliths/platforms overhead** — "every shot carries
+  unsupported floating slabs, cubes, spires, or overhang masses that read as
+  pure-black voids (shot_01's slab swallows a large share of frame; shot_05's
+  glowing hex-prism floats unattached; shot_04's isolated dark cube). Anchor or
+  remove them — they are now the SINGLE MOST FRAME-DAMAGING craft defect."
+- **#3 Material detail / greybox placeholder cleanup** — untextured flat walls,
+  single tiling textures, plain ground planes, low-poly blob enemy meshes (vivid
+  now but shapeless; "enemy silhouettes need real bestiary forms, not recolored
+  capsules").
+- **#4 Plymouth harbor identity** — nothing reads as Plymouth harbor; once #1's
+  lights are in frame, extend identity into set dressing (dock geometry, signage,
+  harbor silhouettes).
+
+**Net:** the score (3.6) and the enemy-pop/shadow-floor verdicts stand, but the
+#1 lever is light visibility + placement and floating-geometry anchoring/removal —
+NOT the greybox-craft material pass I had ranked first. Round-043 (pillar/pit
+material fix) addressed a #3-class defect; the #1/#2 items remain untouched.
+
+Verse: Matthew 5:15 (ESV) — "Neither do people light a lamp and put it under a
+bowl. Instead they put it on its stand, and it gives light to everyone in the
+house." Chosen because this addendum corrects the record on five lamps that were
+lit but hidden under a bowl (out of frustum / too dim / zero visible evidence):
+the way forward is to set them on their stand — inside the camera frame, bright
+enough to register — so they actually give light to the crushed frames instead of
+producing a fix with no evidence.
