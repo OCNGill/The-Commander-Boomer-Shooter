@@ -7,12 +7,14 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/ActorComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/SkyLight.h"
+#include "Engine/PointLight.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -425,10 +427,63 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					// walls; the district now carries DARK textured surfaces (asphalt/
 					// brick), so ambient can rise without re-blowing. Target (Ebert):
 					// no frame >25% crushed AND >15% blown. 1.2 lifts the shadow floor.
-					LC->SetIntensity(1.2f);
+					// ROUND-041b EBERT RE-SCORE (3.575, +0.125): SkyLight 1.2 was
+					// UNDER-TUNED for shadow-dominated framings — aggregate crushed stayed
+					// flat (24.5->24.6%), shot_01 54.1% / shot_04 63.8% still voids, and
+					// shot_07 REGRESSED into dual-clip (28.3 crushed + 18.9 blown). Ebert:
+					// "raise shadow floor further (SkyLight ~2.0-2.5) ... paired with
+					// practical lights." -> 2.0 global lift HERE + practicals below carry
+					// the localized shadow fill (so ambient alone doesn't re-blow the
+					// lit frames). Iterate from Ebert's re-measure.
+					LC->SetIntensity(2.0f);
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky light added (real-time capture)"));
+			}
+		}
+		// ------------------------------------------------------------------
+		// 6b. PRACTICAL LIGHTS — Ebert round-041 re-score fix #2.
+		//
+		// Ebert: "shadow-floor completion with PRACTICALS not just higher sky
+		// value — r41 proved SkyLight alone under-fixes shadow-dominated
+		// framings." Target: zero frames >25% crushed, shot_07 dual-clip gone.
+		// These warm point lights carry localized shadow fill AND read as
+		// Plymouth harbor/street atmosphere (fix #4 identity: harbor floods +
+		// streetlamps). 3 streetlamps (mid-height ring) + 2 harbor floods (high,
+		// +Y waterfront). Intensity/radius are a first pass — iterate from
+		// Ebert's re-measure, exactly like the sun/skylight numbers.
+		// ------------------------------------------------------------------
+		{
+			struct FPractical { FVector Loc; float Radius; float Intensity; FLinearColor Color; const TCHAR* Tag; };
+			const FPractical Practicals[] = {
+				// streetlamps — warm amber, mid-height, ring around the play space
+				{ FVector( 1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampE") },
+				{ FVector(-1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampW") },
+				{ FVector(    0.0f, -1400.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampS") },
+				// harbor floods — high + broad, warm white, +Y (waterfront) side
+				{ FVector(  900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNE") },
+				{ FVector( -900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNW") },
+			};
+			for (const FPractical& P : Practicals)
+			{
+				if (FindByName(World, P.Tag)) { continue; }
+				FActorSpawnParameters Params;
+				Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+				Params.Name = FName(P.Tag);
+				APointLight* PL = World.SpawnActor<APointLight>(
+					APointLight::StaticClass(), P.Loc, FRotator::ZeroRotator, Params);
+				if (PL)
+				{
+					if (UPointLightComponent* PC = PL->GetLightComponent())
+					{
+						PC->SetMobility(EComponentMobility::Movable);
+						PC->SetAttenuationRadius(P.Radius);
+						PC->SetIntensity(P.Intensity);
+						PC->SetLightColor(P.Color);
+					}
+					++Fixed;
+					UE_LOG(LogCommanderLevelFix, Log, TEXT("Practical light added: %s"), P.Tag);
+				}
 			}
 		}
 		if (!FindByName(World, TEXT("CommanderHeightFog")))

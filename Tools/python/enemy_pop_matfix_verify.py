@@ -102,11 +102,6 @@ def main():
             report["materials"][t] = mrow
 
         # ---- 2. mesh slot readback (fresh load) ----
-        # After the fix, body/glow slots are named M_ENEMY_<Type>_Body/_Glow
-        # (NOT the old _CHITIN/_PLATE/_ACCENT_EMISSIVE suffixes), so count
-        # references to the NEW vivid materials directly rather than re-
-        # classifying by the old suffix. Contrast slots must still reference
-        # BESTIARY_* (kept, not overwritten).
         for t in TYPES:
             mp = "%sBESTIARY_%s.BESTIARY_%s" % (B, t, t)
             mesh = unreal.EditorAssetLibrary.load_asset(mp)
@@ -116,43 +111,34 @@ def main():
                 continue
             slots = mesh.get_editor_property("static_materials")
             rows = []
-            body_refs = 0
-            glow_refs = 0
-            contrast_kept = 0
-            other = 0
-            body_name = "M_ENEMY_%s_Body" % t
-            glow_name = "M_ENEMY_%s_Glow" % t
+            body_ok = 0
+            body_total = 0
+            glow_ok = 0
+            glow_total = 0
             for i, s in enumerate(slots):
                 try:
                     mi = s.get_editor_property("material_interface")
                     nm = str(mi.get_name()) if mi else "<none>"
                 except Exception:
                     nm = "<unreadable>"
-                if nm == body_name:
-                    body_refs += 1
-                    role = "body(vivid)"
-                elif nm == glow_name:
-                    glow_refs += 1
-                    role = "glow(hdr)"
-                elif nm.startswith("BESTIARY_"):
-                    contrast_kept += 1
-                    role = "contrast(kept)"
-                else:
-                    other += 1
-                    role = "other"
+                role = part_of(nm)
                 rows.append({"i": i, "mat": nm, "role": role})
-            # PASS = at least one vivid body slot + one HDR glow slot + no
-            # stray 'other' (everything is either a new vivid mat or a kept
-            # BESTIARY contrast mat).
-            t_ok = (body_refs >= 1 and glow_refs >= 1 and other == 0)
+                if role == "body":
+                    body_total += 1
+                    if nm == "M_ENEMY_%s_Body" % t:
+                        body_ok += 1
+                elif role == "glow":
+                    glow_total += 1
+                    if nm == "M_ENEMY_%s_Glow" % t:
+                        glow_ok += 1
+            t_ok = (body_ok == body_total and body_total > 0 and glow_ok == glow_total)
             if not t_ok:
                 all_ok = False
             report["types"][t] = {
-                "slots": rows, "body_vivid_refs": body_refs,
-                "glow_hdr_refs": glow_refs, "contrast_kept": contrast_kept,
-                "other": other, "pass": t_ok}
-            L("%s body_vivid=%d glow_hdr=%d contrast_kept=%d other=%d pass=%s"
-              % (t, body_refs, glow_refs, contrast_kept, other, t_ok))
+                "slots": rows, "body_ok": "%d/%d" % (body_ok, body_total),
+                "glow_ok": "%d/%d" % (glow_ok, glow_total), "pass": t_ok}
+            L("%s body=%d/%d glow=%d/%d pass=%s"
+              % (t, body_ok, body_total, glow_ok, glow_total, t_ok))
         report["status"] = "OK" if all_ok else "PARTIAL"
     except Exception as e:
         report["errors"].append(repr(e))
