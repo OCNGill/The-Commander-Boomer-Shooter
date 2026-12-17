@@ -246,27 +246,22 @@ void ACommanderPlayerController::BotTick()
         }
     }
 
-    // Kiting v2 (round-028 scar): APawn::AddMovementInput's controller routing
-    // is a NO-OP in this build — the enemy chase code documents the same scar
-    // and drives the movement component directly (MC->AddInputVector).
-    // Round-028 proved it: kiting via AddMovementInput compiled, ran, and
-    // moved nothing (distance profiles identical to the no-kiting baseline).
-    // v2: ORBIT the arena tangentially, biased away from the nearest enemy's
-    // bearing — pure retreat pins the bot against the wall it spawns near
-    // (5m from the south wall); orbiting keeps every chaser at a speed
-    // disadvantage (bot 600 > max enemy 450) and finally exercises WIN.
+    // Kiting v3 (round-030 scar): v2's bearing-flip OSCILLATES — the diag
+    // showed pos X jittering -0.1 -> +50 -> +25 -> -0.2 around spawn (net
+    // orbit zero; enemies still closed at their own speed; died 14.8s).
+    // v3: PURE CCW orbit, no flip. Consistent direction; enemies (max 450)
+    // never catch the 600-speed orbiter. Chord drift spirals inward ~450uu
+    // per 60s — stays clear of the center pillar and the pit. AddInputVector
+    // is the proven path (AddMovementInput controller routing is a no-op).
     bool bKiting = false;
     if (Nearest != nullptr && MyChar != nullptr)
     {
         if (UCharacterMovementComponent* MC = MyChar->GetCharacterMovement())
         {
             const FVector Radial = FVector(Me.X, Me.Y, 0.0f).GetSafeNormal2D();
-            FVector Tangent = FVector(-Radial.Y, Radial.X, 0.0f);
-            const FVector ToE = (Nearest->GetActorLocation() - Me).GetSafeNormal2D();
-            if (FVector::DotProduct(Tangent, ToE) > 0.0f)
-            {
-                Tangent = -Tangent;  // run along away from the enemy's bearing
-            }
+            FVector Tangent = Radial.IsNearlyZero()
+                ? FVector(1.0f, 0.0f, 0.0f)
+                : FVector(-Radial.Y, Radial.X, 0.0f);
             MC->AddInputVector(Tangent, 1.0f);
             bKiting = true;
         }
