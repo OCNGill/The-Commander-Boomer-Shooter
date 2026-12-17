@@ -649,3 +649,20 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   attempt #5.
 - Bonus: enemy impacts at Z=147-295 = enemies standing ON cover/steps
   (vertical combat real; clamp target is open floor).
+
+## ROUND 037 — 🏆 FIRST WIN IN GAME HISTORY + GRAY-DISTRICT ROOT CAUSE (2026-12-17)
+
+- **won=1**: elapsed=39.2s, shots=126, hits=115 (91.3%!), kills=15 (full
+  clear 3+5+7), wave=3, health=70. The win condition fired for the FIRST
+  time ever (001-036 all won=0).
+- Z-clamp fired 3x mid-run — enemies still fall out of the world (root cause
+  = follow-up), but they come back and die. Winnable.
+- **GRAY DISTRICT ROOT CAUSE FOUND**: M_MAT_* graphs built with
+  MaterialExpressionTextureObject (no color output) instead of
+  MaterialExpressionTextureSample -> BaseColor unconnected -> shader compile
+  FAILED at cook -> "Default Material will be used in game" -> gray.
+  (fix_materials_mic.py:4 documented this since pkg16; import_fleet_assets.py
+  :262 is the bug site.)
+- **FIX: rebuild_mat_district.py — 7/7 M_MAT_* rebuilt in-place with proper
+  TextureSample (diff->BaseColor RGB, rough->Roughness RGB), recompiled,
+  saved. pkg42 -> round-038 = FIRST TEXTURED DISTRICT.**
