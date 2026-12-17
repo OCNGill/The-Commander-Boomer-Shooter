@@ -35,9 +35,14 @@ matches walls), pit floor/rim -> `M_MAT_road` (asphalt, matches floor). Saved ma
   hang overhead (Ebert #2 — not addressed this pass). Enemies vivid (yellow-green
   humanoid readable).
 
-## Ebert re-score: DISPATCHED (deleg_72b0bcf5)
-Zero-trust re-score of the 8 round-043 shots vs rubric, delta vs round-042 (3.6).
-Verdict pending (EBERT_ROUND043_VERDICT.md).
+## Ebert re-score: 3.54/7 FAIL (net −0.06) — verdict committed 9b98fac
+Visual Craft +0.25 (pillar fix REAL+visible, shot_04 textured) but OFFSET by
+Technical −0.5 (exposure regression: worst-blown 12.5→26.6%, shot_01 black-
+triangle artifact, shot_03 lower-third pure white) + Clarity −0.25 (new blown
+regions). Ebert: **"the targeted-fix loop has hit its ceiling again... Reaching
+6.2 demands a comprehensive craft pass (materials + geometry + exposure +
+identity as ONE coordinated effort), not isolated patches."** Gap to 6.2 = 2.66.
+Next: comprehensive craft pass, not single-actor patches.
 
 ## Honest read
 This was a small, safe craft step — two visible gray/checkered defects removed
