@@ -307,15 +307,13 @@ void ACommanderPlayerController::BotTick()
         if (MyChar != nullptr)
         {
             UCharacterMovementComponent* MC = MyChar->GetCharacterMovement();
-            APlayerController* PC = MyChar->GetController()
-                ? Cast<APlayerController>(MyChar->GetController()) : nullptr;
             UE_LOG(LogCommander, Display,
                 TEXT("BOT MOVE: pos=%s vel=%s mode=%d ctrl=%d local=%d kite=%d grounded=%d"),
                 *MyChar->GetActorLocation().ToCompactString(),
                 *MyChar->GetVelocity().ToCompactString(),
                 MC ? (int32)MC->MovementMode : -1,
-                PC != nullptr ? 1 : 0,
-                (PC != nullptr && PC->IsLocallyControlled()) ? 1 : 0,
+                MyChar->GetController() != nullptr ? 1 : 0,
+                MyChar->IsLocallyControlled() ? 1 : 0,
                 bKiting ? 1 : 0,
                 MC ? (int32)(MC->MovementMode == MOVE_Walking ? (MC->IsMovingOnGround() ? 1 : 0) : -1) : -1);
         }
