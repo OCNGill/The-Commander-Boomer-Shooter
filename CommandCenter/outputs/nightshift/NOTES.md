@@ -543,3 +543,24 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   THEN package. Lesson + rule baked into cheat sheet.
 - Showcase diagnostic deferred to round-029 frames (white figure gone =
   showcase; persists = triangulate).
+
+## ROUND 030 — MOVEMENT PROVEN, ORBIT OSCILLATION FOUND, SHOWCASE SAGA CLOSED (2026-12-17, pkg34d)
+
+- **BOT MOVE diag**: mode=1 Walking, ctrl=1, local=1, grounded=1, kite=1 —
+  possession healthy; `MC->AddInputVector` MOVES the bot (pos changes).
+  vel=0 at 2s samples = bursty 0.25s-timer input, not frozen.
+- **v2 orbit OSCILLATES**: bearing-flip rule fires whenever the enemy bearing
+  crosses the tangent — pos X jitters ±50uu around spawn, net orbit zero,
+  died 14.8s. **v3 (134c188): pure CCW orbit, no flip** — pkg35/round-031.
+- **SHOWCASE DIAGNOSTIC CLOSED**: shot_00 = zero white figures; the 008→027
+  white-figure saga was WRAITH07_SHOWCASE all along (2m, z=100 float, 2.5m
+  from spawn). Removed; 6 megas remain the showcase.
+- **FLEET TOOLING SCAR — UNC paths hang the disk-cleanup plugin**: its
+  pre_tool_call hook .exists()-probes path tokens from terminal commands;
+  `//server/share` tokens block on SMB timeouts (2-9 min each) and the
+  plugin serializes ALL tool calls. SIX hangs tonight, every one traced to
+  a UNC probe. RULE: scp for node transfers; NEVER put UNC tokens in agent
+  tool args. (Plugin itself is fine — it's an upstream hook quirk worth
+  reporting to the Commander.)
+- Plymouth texture haul staged on Main: ue_stage/plymouth_assets/ (10 PBR
+  texture sets + 5 models, 234M). District pass = next LOOKS job.
