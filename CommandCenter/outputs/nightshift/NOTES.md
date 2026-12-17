@@ -616,3 +616,19 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   slot-0 onto M_MAT_road/wall_1/wall_0.
 - **RULE**: a MIC parameter is only real if the PARENT graph consumes it —
   verify with uasset FName scan before trusting any parameter set.
+
+## ROUND 035 — MOVEMENT BREAKS THE AIM (2026-12-17)
+
+- Megas removed (pass 3) → Z=100 statue impacts GONE, but hit rate flat
+  (8.9% -> 9.1%); 480/585 impacts now at Z=0 (floor).
+- **THE PATTERN**: stationary bot rounds 024-027 = 80% hits; moving bot
+  rounds 033-035 = 9%. MOVEMENT breaks the aim — not staleness.
+- Screenshot: crosshair systematically OFF the enemy (same height, offset).
+  Prime suspect: camera-COMPONENT transform lag vs per-frame SetControlRotation
+  at 600uu/s orbit.
+- **FIX (ae12e0f)**: trace from pawn eye (GetActorLocation()+64) along
+  GetControlRotation().Vector() — authoritative, bypasses camera lag.
+  AIM DIAG logs dot(camDir,toEnemy) + ctrlRot/actorRot — names the broken
+  link in the same cycle.
+- Floor STILL flat gray (M_MAT_road/asphalt swap not visibly rendering) —
+  UV-stretch or cook-skip suspect; registry check queued for pkg40.
