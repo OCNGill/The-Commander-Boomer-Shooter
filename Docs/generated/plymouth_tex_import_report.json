@@ -1,0 +1,35 @@
+{
+  "status": "OK",
+  "steps": [
+    "tex:asphalt_01:ok",
+    "tex:anti_slip_concrete:ok",
+    "tex:aerial_sand:ok",
+    "mic:M_Ply_Road:ok",
+    "mic:M_Ply_Sidewalk:ok",
+    "mic:M_Ply_Sand:ok",
+    "mesh:Plane_PlyFloor:ok",
+    "mesh:Cube_PlyCover:ok"
+  ],
+  "repointed": [
+    "BO_Cover_00",
+    "BO_Cover_01",
+    "BO_Cover_02",
+    "BO_Cover_03",
+    "BO_Cover_04",
+    "BO_Cover_05",
+    "BO_Cover_06",
+    "BO_Cover_07",
+    "BO_Platform_NE",
+    "BO_Floor_N",
+    "BO_Floor_S",
+    "BO_Floor_E",
+    "BO_Floor_W",
+    "BO_Ramp_NE",
+    "BO_Ramp_Pit",
+    "BO_PillarStep_1",
+    "BO_PillarStep_2",
+    "BO_PillarStep_3"
+  ],
+  "repoint_count": 18,
+  "save": "True"
+}

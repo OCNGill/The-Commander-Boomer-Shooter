@@ -1,0 +1,100 @@
+{
+  "repointed": [
+    {
+      "label": "BO_Cover_00",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_01",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_02",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_03",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_04",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_05",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_06",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Cover_07",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Platform_NE",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Floor_N",
+      "mesh": "Plane_PlyFloor"
+    },
+    {
+      "label": "BO_Floor_S",
+      "mesh": "Plane_PlyFloor"
+    },
+    {
+      "label": "BO_Floor_E",
+      "mesh": "Plane_PlyFloor"
+    },
+    {
+      "label": "BO_Floor_W",
+      "mesh": "Plane_PlyFloor"
+    },
+    {
+      "label": "BO_Ramp_NE",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_Ramp_Pit",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_PillarStep_1",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_PillarStep_2",
+      "mesh": "Cube_PlyCover"
+    },
+    {
+      "label": "BO_PillarStep_3",
+      "mesh": "Cube_PlyCover"
+    }
+  ],
+  "mics": {
+    "M_Ply_Road": {
+      "exists": true,
+      "parent": "XCOM_Armor_Plate",
+      "tex": "T_PLY_asphalt_01_diff",
+      "tex_expected": "T_PLY_asphalt_01_diff",
+      "tex_ok": true
+    },
+    "M_Ply_Sidewalk": {
+      "exists": true,
+      "parent": "XCOM_Armor_Plate",
+      "tex": "T_PLY_anti_slip_concrete_diff",
+      "tex_expected": "T_PLY_anti_slip_concrete_diff",
+      "tex_ok": true
+    },
+    "M_Ply_Sand": {
+      "exists": true,
+      "parent": "XCOM_Armor_Plate",
+      "tex": "T_PLY_aerial_sand_diff",
+      "tex_expected": "T_PLY_aerial_sand_diff",
+      "tex_ok": true
+    }
+  },
+  "status": "OK"
+}
