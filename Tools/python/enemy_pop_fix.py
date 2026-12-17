@@ -96,14 +96,19 @@ def main():
     report = {"mics": [], "set_ok": 0, "set_fail": 0, "errors": []}
     try:
         ar = unreal.AssetRegistryHelpers.get_asset_registry()
-        assets = ar.get_assets_by_path(DEST, recursive=True)
+        assets = ar.get_assets_by_path("/Game", recursive=True)
         for a in assets:
             try:
                 name = str(a.asset_name)
                 if "BESTIARY" not in name.upper():
                     continue
-                cls = str(a.asset_class)
-                if "MaterialInstance" not in cls:
+                try:
+                    cls = str(a.asset_class_path.asset_name)
+                except Exception:
+                    cls = str(a.asset_class)
+                if "MaterialInstance" not in cls and "Material" not in cls:
+                    continue
+                if "Material" not in cls:
                     continue
                 mat = a.get_asset()
                 if mat is None:
