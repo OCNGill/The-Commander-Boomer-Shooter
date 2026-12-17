@@ -36,18 +36,25 @@ PROJ = "C:/Users/steph/source/repos/OCNGill/The_Commander_Boomer_Shooter"
 REPORT = os.path.join(PROJ, "Docs", "generated", "enemy_pop_fix_report.json")
 DEST = "/Game/Enemies/BESTIARY"
 
-# Per-type vivid identity (saturated, above-district luminance, hostile reads).
+# Per-type vivid IDENTITY for the main body (CHITIN + PLATE). The FBX authored
+# these near-black (DiffuseColor ~0.04-0.12 = charcoal) — that IS the "dark-gray
+# blob". Saturated, above-district-luminance hues so the body reads at 20m.
 TYPE_COLORS = {
-    "Graytide": (0.78, 0.14, 0.12),   # crimson carapace
-    "Ratline":  (0.92, 0.50, 0.08),   # amber swarm
-    "Drifter":  (0.10, 0.56, 0.64),   # teal floater
-    "Bulwark":  (0.82, 0.34, 0.08),   # rust-heavy
-    "Harrower": (0.60, 0.66, 0.10),   # sickly yellow-green
+    "Graytide": (0.62, 0.11, 0.09),   # crimson carapace
+    "Ratline":  (0.80, 0.42, 0.07),   # amber swarm
+    "Drifter":  (0.09, 0.46, 0.54),   # teal floater
+    "Bulwark":  (0.72, 0.30, 0.07),   # rust-heavy
+    "Harrower": (0.52, 0.58, 0.09),   # sickly yellow-green
 }
-# ACCENT_EMISSIVE glows: bright hot version of the type hue.
-def glow_for(rgb):
-    r, g, b = rgb
-    return (min(1.0, r * 1.6 + 0.25), min(1.0, g * 1.6 + 0.25), min(1.0, b * 1.6 + 0.25))
+# ACCENT_EMISSIVE glow, type-hued, HDR (>1.0 = bloom). Accents already glow
+# green; re-hue them to the type so threats are identifiable by colour too.
+TYPE_GLOW = {
+    "Graytide": (1.40, 0.25, 0.20),
+    "Ratline":  (1.60, 0.85, 0.15),
+    "Drifter":  (0.20, 1.10, 1.30),
+    "Bulwark":  (1.50, 0.62, 0.15),
+    "Harrower": (1.10, 1.25, 0.20),
+}
 
 
 def log(m):
@@ -116,18 +123,29 @@ def main():
                 entry = {"name": name, "existing_params": read_vector_params(mat),
                          "set": []}
                 t = type_of(name)
-                is_emissive = "EMISSIVE" in name.upper()
-                if t:
-                    col = glow_for(TYPE_COLORS[t]) if is_emissive else TYPE_COLORS[t]
-                    # body parts: BaseColor/Color; emissive parts: Emissive_* + BaseColor
-                    params = (["Emissive_Color", "Emissive", "BaseColor", "Color"]
-                              if is_emissive else ["BaseColor", "Color"])
-                    for p in params:
-                        if try_set(mat, p, col):
-                            entry["set"].append(p)
-                            report["set_ok"] += 1
-                        else:
-                            report["set_fail"] += 1
+                if not t:
+                    entry["role"] = "no-type"
+                    report["mics"].append(entry)
+                    continue
+                up = name.upper()
+                # Part role -> which knob. The FBX MICs expose DiffuseColor (body)
+                # + EmissiveColor (glow) — NOT BaseColor/Color. CHITIN+PLATE are the
+                # near-black main body (the "blob"); ACCENT_EMISSIVE already glows.
+                # PLATE_DARK / CHITIN_BONE / PLATE_OXBLOOD are intentional contrast
+                # details — left untouched so the vivid body still has structure.
+                if "ACCENT_EMISSIVE" in up:
+                    role, param, col = "emissive", "EmissiveColor", TYPE_GLOW[t]
+                elif up.endswith("_CHITIN") or up.endswith("_PLATE"):
+                    role, param, col = "body", "DiffuseColor", TYPE_COLORS[t]
+                else:
+                    role, param, col = "contrast-skip", None, None
+                entry["role"] = role
+                if param:
+                    if try_set(mat, param, col):
+                        entry["set"].append(param)
+                        report["set_ok"] += 1
+                    else:
+                        report["set_fail"] += 1
                 try:
                     unreal.EditorAssetLibrary.save_asset(str(a.package_name) + "." + name)
                 except Exception:
