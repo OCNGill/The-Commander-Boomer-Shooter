@@ -474,7 +474,10 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					APointLight::StaticClass(), P.Loc, FRotator::ZeroRotator, Params);
 				if (PL)
 				{
-					if (UPointLightComponent* PC = PL->GetLightComponent())
+					// APointLight::GetLightComponent() returns the BASE ULightComponent*
+					// in 5.8 (not UPointLightComponent*) — all four setters below live on
+					// ULightComponent, so bind the base type (C2440 fix).
+					if (ULightComponent* PC = PL->GetLightComponent())
 					{
 						PC->SetMobility(EComponentMobility::Movable);
 						PC->SetAttenuationRadius(P.Radius);
