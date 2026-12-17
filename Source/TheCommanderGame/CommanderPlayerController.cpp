@@ -306,6 +306,13 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         {
             continue;
         }
+        // Round-036: never aim at an enemy that fell out of the world (the
+        // Z-clamp brings it back; until then it is unkillable void and the
+        // ray hits the floor at the bot's feet).
+        if (E->GetActorLocation().Z < -200.0f)
+        {
+            continue;
+        }
         const float DistSq = FVector::DistSquared(E->GetActorLocation(), Me);
         if (DistSq < BestDistSq)
         {

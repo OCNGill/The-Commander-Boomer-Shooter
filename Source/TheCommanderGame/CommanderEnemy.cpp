@@ -197,6 +197,22 @@ void ACommanderEnemy::Tick(float DeltaSeconds)
         return;
     }
 
+    // Round-036 scar: enemies fall out of the world and keep falling — the
+    // bot's nearest-live-enemy aim found one at -284,684uu (284 KM below the
+    // map) and shot the floor at its feet for 92% of a round; the wave never
+    // cleared because the void enemy was "alive" and unkillable. Clamp:
+    // anything past -300 teleports back over open floor and drops.
+    if (GetActorLocation().Z < -300.0f)
+    {
+        SetActorLocation(FVector(0.0f, -800.0f, 300.0f), false, true);
+        if (UCharacterMovementComponent* EMC = GetCharacterMovement())
+        {
+            EMC->StopMovementImmediately();
+        }
+        UE_LOG(LogCommander, Warning,
+            TEXT("Enemy %s fell out of the world - clamped back to arena"), *GetName());
+    }
+
     // Refresh the player target (one cheap find per tick per enemy; wave sizes
     // are single digits, this is fine).
     CachedPlayer = UGameplayStatics::GetPlayerPawn(this, 0);

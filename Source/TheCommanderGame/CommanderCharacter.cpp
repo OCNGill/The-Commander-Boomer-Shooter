@@ -218,6 +218,12 @@ void ACommanderCharacter::FireOnce()
             {
                 continue;
             }
+            // Round-036: mirror the aim skip — DIAG must report what the aim
+            // sees, not the void enemies the aim ignores.
+            if (E->GetActorLocation().Z < -200.0f)
+            {
+                continue;
+            }
             const float DistSq = FVector::DistSquared(E->GetActorLocation(), DiagMe);
             if (DistSq < DiagBestSq)
             {
