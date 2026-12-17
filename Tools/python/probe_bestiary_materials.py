@@ -1,59 +1,105 @@
-"""probe_bestiary_materials.py — list material slots for the 5 BESTIARY meshes
-+ WRAITH07 meshes. Flag placeholder/default materials (white renders).
-Round-025 forensics: a white blocky rifle-carrying figure appears in shots.
 """
-import unreal, json, os
+probe_bestiary_materials.py — UE 5.8. READ-ONLY probe.
 
-PROJ = unreal.SystemLibrary.get_project_directory()
-REPORT = os.path.join(PROJ, 'Docs', 'generated', 'bestiary_material_probe.json')
-MESHES = [
-    '/Game/Enemies/BESTIARY/BESTIARY_Graytide',
-    '/Game/Enemies/BESTIARY/BESTIARY_Ratline',
-    '/Game/Enemies/BESTIARY/BESTIARY_Drifter',
-    '/Game/Enemies/BESTIARY/BESTIARY_Bulwark',
-    '/Game/Enemies/BESTIARY/BESTIARY_Harrower',
-    '/Game/Characters/WRAITH07/WRAITH07_Mesh',
-    '/Game/Characters/WRAITH07/WRAITH07_Density',
-]
+Ebert fix #2 (enemy pop): enemies render as dark charcoal blobs with "no
+emissive glow". The FBX carries authored material sets (PLATE/CHITIN/
+CHITIN_BONE/PLATE_DARK/ACCENT_EMISSIVE per type). Before any surgery, find
+out what those assets ACTUALLY are in UE: Material vs MaterialInstanceConstant,
+parent, and which vector/scalar params they expose (so a vivid tint or an
+emissive lift can be applied via parameters if possible).
 
-def L(m):
-    unreal.log('[BESTPROBE] ' + str(m))
+Writes Docs/generated/bestiary_materials_probe.json
+"""
 
-out = {}
-for path in MESHES:
-    entry = {'slots': [], 'tri': None, 'exists': False}
+import os
+import sys
+import json
+import traceback
+
+try:
+    sys.argv += ["%s-cmd" % os.path.basename(sys.executable),
+                 "-Run=PythonScript"]
+except Exception:
+    pass
+
+import unreal
+
+PROJ = "C:/Users/steph/source/repos/OCNGill/The_Commander_Boomer_Shooter"
+REPORT = os.path.join(PROJ, "Docs", "generated", "bestiary_materials_probe.json")
+
+
+def log(m):
+    unreal.log("[BESTMAT] " + str(m))
+
+
+def main():
+    report = {"materials": [], "errors": []}
     try:
-        asset = unreal.EditorAssetLibrary.load_asset(path)
-    except Exception:
-        asset = None
-    if asset is None:
-        out[path.split('/')[-1]] = entry
-        L('%s: MISSING' % path)
-        continue
-    entry['exists'] = True
-    if isinstance(asset, unreal.StaticMesh):
-        try:
-            entry['tri'] = asset.get_num_triangles(0)
-        except Exception:
-            pass
-        try:
-            smats = asset.get_editor_property('static_materials')
-            for i, s in enumerate(smats):
-                mi = s.get_editor_property('material_interface')
-                nm = mi.get_name() if mi else '<none>'
-                pk = ''
+        ar = unreal.AssetRegistryHelpers.get_asset_registry()
+        # scan everything, filter BESTIARY materials
+        assets = ar.get_assets_by_path("/Game", recursive=True)
+        for a in assets:
+            try:
+                name = str(a.asset_name)
+                path = str(a.package_name)
+                if "BESTIARY" not in name.upper():
+                    continue
+                cls = str(a.asset_class_path.asset_name if hasattr(a.asset_class_path, 'asset_name') else a.asset_class)
+                if "Material" not in cls:
+                    continue
+                entry = {"name": name, "path": path, "class": cls}
                 try:
-                    pk = unreal.EditorAssetLibrary.get_path_name(mi) if mi else ''
-                except Exception:
-                    pass
-                placeholder = ('DefaultMaterial' in nm) or (nm in ('Material', 'None')) or (not pk)
-                entry['slots'].append({'i': i, 'name': nm, 'path': pk, 'placeholder': placeholder})
-        except Exception as e:
-            entry['slots'] = ['unreadable: %r' % (e,)]
-    out[path.split('/')[-1]] = entry
-    L('%s tris=%s slots=%d' % (path.split('/')[-1], entry['tri'], len(entry['slots'])))
+                    asset = a.get_asset()
+                    if asset is None:
+                        entry["load"] = "none"
+                        report["materials"].append(entry)
+                        continue
+                    # parent
+                    try:
+                        parent = asset.get_editor_property("parent") if "Instance" in cls else None
+                        if parent is not None:
+                            entry["parent"] = str(get_editor_path(parent))
+                    except Exception:
+                        pass
+                    # editable params (MIC): vector + scalar
+                    try:
+                        vecs = list(asset.get_editor_property("vector_parameter_values"))
+                        entry["vector_params"] = [str(v.name) for v in vecs]
+                    except Exception:
+                        pass
+                    try:
+                        scalars = list(asset.get_editor_property("scalar_parameter_values"))
+                        entry["scalar_params"] = [str(v.name) for v in scalars]
+                    except Exception:
+                        pass
+                except Exception as e:
+                    entry["load_err"] = repr(e)
+                report["materials"].append(entry)
+            except Exception:
+                report["errors"].append(traceback.format_exc(limit=1))
+    except Exception:
+        report["errors"].append(traceback.format_exc(limit=3))
+    _write(report)
 
-with open(REPORT, 'w') as f:
-    json.dump(out, f, indent=2)
-L('report %s' % REPORT)
-L('BESTPROBE_DONE')
+
+def get_editor_path(obj):
+    try:
+        return unreal.PathObjectPath(obj.get_outermost()) if hasattr(obj, 'get_outermost') else str(obj)
+    except Exception:
+        try:
+            return str(obj.path_name)
+        except Exception:
+            return "?"
+
+
+def _write(report):
+    try:
+        os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+        with open(REPORT, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=1)
+    except Exception:
+        pass
+    log("REPORT %s — %d materials" % (REPORT, len(report["materials"])))
+
+
+main()
