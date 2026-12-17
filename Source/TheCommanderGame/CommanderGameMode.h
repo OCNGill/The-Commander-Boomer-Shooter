@@ -38,15 +38,15 @@ public:
     int32 CurrentWave = -1;
     /** Kills this session. */
     int32 TotalKills = 0;
+    /** Enemies spawned in the current wave that are still alive. Public for
+     *  the canvas HUD hostiles counter (pkg29 de-wave reskin, round-024). */
+    int32 AliveInWave = 0;
     bool bWon = false;
     bool bLost = false;
 
 protected:
     /** Waves: per-wave count of each enemy type (order = EEnemyType order). */
     static const int32 WaveTypeCounts[3][(int32)EEnemyType::Count];
-
-    /** Enemies spawned in the current wave that are still alive. */
-    int32 AliveInWave = 0;
 
     /** Handle for the delayed first wave. */
     FTimerHandle FirstWaveTimerHandle;
