@@ -564,3 +564,18 @@ beauty 6/10), 3f5dd16 (textured pass + street 4/10). All pushed.
   reporting to the Commander.)
 - Plymouth texture haul staged on Main: ue_stage/plymouth_assets/ (10 PBR
   texture sets + 5 models, 234M). District pass = next LOOKS job.
+
+## ROUNDS 031-032 — THE MOVEMENT ROOT CAUSE, FOUND IN ENGINE SOURCE (2026-12-17)
+
+- BOTH rounds: ~7uu/s crawl (pos 0->+101/14s, 0->+84/12s), vel=0 at every
+  sample, mode=Walking, grounded=1, ctrl/local=1 — kiting v3 (0.25s timer)
+  AND v4 (0.05s timer) both failed identically.
+- **ENGINE GROUND TRUTH (Pawn.cpp:820)**: `APawn::AddMovementInput` is a
+  PURE PASSTHROUGH to `MC->AddInputVector` — v1 and v2-v4 were calling the
+  same thing. `PerformMovement` CONSUMES PendingInputVector EVERY FRAME →
+  timer bursts decay to ~7uu/s. Enemies move full speed because their Tick
+  adds input EVERY FRAME. Four "failed" kiting versions = one bug.
+- **FIX (kiting v5, 7d7cb96)**: `PlayerTick` override (every frame, gated on
+  bBotPlaytest) drives the pure CCW orbit via AddInputVector. BotComplete
+  clears the flag. Human WASD untouched. pkg37 = first test.
+- **MOVEMENT IS SOLVED ON PAPER — round-033 verifies in-engine.**
