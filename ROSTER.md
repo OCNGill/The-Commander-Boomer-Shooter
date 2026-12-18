@@ -23,6 +23,6 @@
 ---
 
 ## Cross-Reference
-- **Portfolio ROSTER**: `../Gillsystems_games/ROSTER.md`
+- **Portfolio ROSTER**: `../Gillsystems_Deadwood/ROSTER.md`
 - **Master ROSTER**: `../Agents/ROSTER.md`
 - **MASTER_CHARTER**: `../Gillsystems-Commanders-Hermes/MASTER_CHARTER.md`

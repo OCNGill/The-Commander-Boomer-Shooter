@@ -4,6 +4,19 @@
 
 ---
 
+## [2026-12-17] — History attribution purge + portfolio path fix
+
+### Changed
+- **Purged external-AI co-author trailers from repository history.** Two 2026-10-21 commits (boss audio bank; FSR upscaler profile) carried `Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>` trailers — false attribution written by a routed subagent model self-identifying, not actual Claude Code involvement. All file content in those commits is Gillsystems' own work. History rewritten message-only: trees byte-identical (`3308e499`), all 246 commits and 2 merges preserved. Commander directive 2026-12-17: "that shit is ours." Pre-purge history kept at `refs/backup/preclaudepurge-20261217` + local backup bundle.
+- **Portfolio ROSTER path updated** for the sibling repo rename Gillsystems_games → Gillsystems_Deadwood.
+
+### Verse
+> "If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness." — 1 John 1:9 (ESV)
+>
+> Chosen because this purge is a cleansing of the record: false credit that was never earned is removed, and the work stands under its own name.
+
+---
+
 ## [2026-10-19c] — Encounter layout + horror lighting in M_Blockout01
 
 ### Added
