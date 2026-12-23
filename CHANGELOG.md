@@ -4,6 +4,29 @@
 
 ---
 
+## [2026-12-23] — Exposure fixtures (Lane 2) + EDI hand bind (Lane 3)
+
+### Added
+- **Runtime practical fixtures** in `CommanderLevelFixSubsystem`: 5 practicals (3 streetlamps + 2 harbor floods) spawn pole/head geometry + real `SpotLight`s anchored to the map's existing lamp posts, giving the exposure pass physical sources instead of flat key lights. Spawning is idempotent (`FindByName` guards).
+- **Editor verification hook** (flag-gated, `-CommanderLevelFixEditor`): `Initialize` applies fixes synchronously for editor worlds (production trigger remains `OnWorldBeginPlay`); `ShouldCreateSubsystem` extended to editor only under the flag. Normal editor sessions untouched.
+- **Verification tooling**: `Tools/python/verify_fixtures.py` + `Tools/ue/verify_fixtures_run.py` (asserts on `LogCommanderLevelFix` evidence, since the Python script blocks the main thread and the world cannot tick during it), `Tools/blender/edi_hand_bind.py`, `Tools/blender/fbx_skin_check.py`.
+
+### Changed
+- **EDI v04 hand bind** (`CRW_EDI_BLACKICE_v04_handbind.blend/.fbx`): `EDI_Hand_R_New` (4,012 verts) skinned to wrist + metacarpal/finger1–2 chains via pose-bone-matrix segment binding in armature space; curl test 0 bad verts; FBX round-trip verified (9 groups, ARMATURE modifier). Root-cause fix: `Bone.head_local`/`head` are parent-relative in this rig — binding must use `pose.bones[].matrix` (armature space) and transform verts through `arm.matrix_world.inverted()`.
+- **EDI v03 hair pass** (`CRW_EDI_BLACKICE_v03_hairpass`) committed as the v04 parent.
+
+### Known gaps (honest)
+- Right-hand fingers 3–5 have **no geometry** in either mesh (verified: 0 verts within 1.5u of their segments) — a sculpt task, not a bind task. Bind covers wrist + fingers 1–2 only.
+- Next-tick retry in the editor hook is best-effort; `UnrealEditor-Cmd` may exit ~2s after the Python script returns before any world tick. Fixture spawning itself is deterministically verified; anchor-dependent fixes (pit rim, pillar ledges) verified once at 31 changes via the deferred path.
+- Live packaged-game capture of the fixtures is still the round-044 gate (MAIN-dependent).
+
+### Verse
+> "And whatever you do, work heartily, as for the Lord and not for men." — Colossians 3:23 (ESV)
+
+> Chosen because tonight's work was invisible verification plumbing — hooks and harnesses nobody will ever see — done heartily anyway, because a fix you cannot prove is a fix you cannot trust.
+
+---
+
 ## [2026-12-17] — History attribution purge + portfolio path fix
 
 ### Changed

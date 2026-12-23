@@ -40,6 +40,7 @@ public:
 	UCommanderLevelFixSubsystem(const FObjectInitializer& ObjectInitializer);
 
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 
 	/**

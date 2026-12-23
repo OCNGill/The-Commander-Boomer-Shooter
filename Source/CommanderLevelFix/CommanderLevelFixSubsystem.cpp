@@ -105,7 +105,47 @@ bool UCommanderLevelFixSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 		return false;
 	}
 	const EWorldType::Type WorldType = World->WorldType;
-	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE;
+	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE
+		|| (WorldType == EWorldType::Editor
+			&& FParse::Param(FCommandLine::Get(), TEXT("CommanderLevelFixEditor")));
+}
+
+void UCommanderLevelFixSubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+
+#if WITH_EDITOR
+	// Headless editor verification only: OnWorldBeginPlay never fires for an
+	// editor world, so without this hook the runtime fixes are unobservable
+	// outside PIE/game. Gated on -CommanderLevelFixEditor (commandlet flag);
+	// a normal editor session is untouched. A deferred timer proved racy
+	// (UnrealEditor-Cmd may exit ~2s after the Python script returns, before
+	// any world tick), so apply synchronously if the world already holds
+	// actors; load_map creates the world after spawning its persistent level.
+	if (UWorld* World = GetWorld())
+	{
+		if (World->WorldType == EWorldType::Editor
+			&& FParse::Param(FCommandLine::Get(), TEXT("CommanderLevelFixEditor")))
+		{
+			UE_LOG(LogCommanderLevelFix, Log,
+				TEXT("Editor hook: applying fixes to %s"), *World->GetName());
+			ApplyFixesToWorld(*World);
+			// Retry once next tick: Initialize fires before the persistent
+			// level's actors spawn, so anchor-dependent fixes (pit rim,
+			// pillar ledges) miss on the first pass. ApplyFixesToWorld is
+			// idempotent for spawns (FindByName guards), so no duplicates.
+			FTimerHandle Handle;
+			World->GetTimerManager().SetTimerForNextTick(
+				[World]()
+				{
+					if (IsValid(World))
+					{
+						ApplyFixesToWorld(*World);
+					}
+				});
+		}
+	}
+#endif
 }
 
 void UCommanderLevelFixSubsystem::OnWorldBeginPlay(UWorld& InWorld)
@@ -455,15 +495,15 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 		// Ebert's re-measure, exactly like the sun/skylight numbers.
 		// ------------------------------------------------------------------
 		{
-			struct FPractical { FVector Loc; float Radius; float Intensity; FLinearColor Color; const TCHAR* Tag; };
+			struct FPractical { FVector Loc; float Radius; float Intensity; FLinearColor Color; const TCHAR* Tag; bool IsFlood; };
 			const FPractical Practicals[] = {
 				// streetlamps — warm amber, mid-height, ring around the play space
-				{ FVector( 1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampE") },
-				{ FVector(-1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampW") },
-				{ FVector(    0.0f, -1400.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampS") },
+				{ FVector( 1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampE"), false },
+				{ FVector(-1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampW"), false },
+				{ FVector(    0.0f, -1400.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampS"), false },
 				// harbor floods — high + broad, warm white, +Y (waterfront) side
-				{ FVector(  900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNE") },
-				{ FVector( -900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNW") },
+				{ FVector(  900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNE"), true },
+				{ FVector( -900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNW"), true },
 			};
 			for (const FPractical& P : Practicals)
 			{
@@ -488,6 +528,78 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					}
 					++Fixed;
 					UE_LOG(LogCommanderLevelFix, Log, TEXT("Practical light added: %s"), P.Tag);
+				}
+			}
+		}
+		// 6c. PRACTICAL FIXTURES — round-044 exposure leg (Dec 23).
+		//
+		// Ebert r043 audit (verified PIL pass, 8 shots): worst crushed 48.5%
+		// (shot_01), worst blown 26.2% (shot_03); the 5 practicals above had
+		// NO fixture geometry, so in 4/6 ground frames they read as nothing —
+		// an invisible light pool is not a lamp. Add a pole/mast + head at
+		// every practical position, material grabbed from the cover template
+		// (dark hardware; the light pool sells it). NoCollision, Movable,
+		// idempotent by FName like the lights. Intensities UNTOUCHED this
+		// leg — geometry first, measure, then any intensity move.
+		{
+			// Local mirror of the FPractical table above (that scope closed at
+			// the loop's brace) — Tag + Loc + IsFlood only; keep in sync.
+			struct FFixture { FVector Loc; const TCHAR* Tag; bool IsFlood; };
+			const FFixture Fixtures[] = {
+				{ FVector( 1300.0f,   750.0f,  300.0f), TEXT("CommanderStreetlampE"), false },
+				{ FVector(-1300.0f,   750.0f,  300.0f), TEXT("CommanderStreetlampW"), false },
+				{ FVector(    0.0f, -1400.0f,  300.0f), TEXT("CommanderStreetlampS"), false },
+				{ FVector(  900.0f,  1500.0f,  620.0f), TEXT("CommanderHarborFloodNE"), true },
+				{ FVector( -900.0f,  1500.0f,  620.0f), TEXT("CommanderHarborFloodNW"), true },
+			};
+			UMaterialInterface* FixtureMaterial = GrabMapMaterial(World, CoverTemplateName);
+			UStaticMesh* FixtureCube = CubeMesh ? CubeMesh.Get()
+				: LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+			UStaticMesh* FixtureCylinder = CylinderMesh ? CylinderMesh.Get()
+				: LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+			for (const FFixture& P : Fixtures)
+			{
+				const FString FixtureBase = FString(P.Tag) + TEXT("_Fixture");
+				if (FindByName(World, *(FixtureBase + TEXT("_Pole"))))
+				{
+					continue;
+				}
+				const float PoleTopZ = P.Loc.Z;
+				const float PoleScale = P.IsFlood ? 0.15f : 0.12f;
+				const float PoleHalf = PoleTopZ * 0.5f;
+				const FVector PoleLoc(P.Loc.X, P.Loc.Y, PoleHalf);
+				const FVector HeadScale(P.IsFlood ? 0.80f : 0.45f,
+					P.IsFlood ? 0.80f : 0.45f, P.IsFlood ? 0.40f : 0.30f);
+				const FVector HeadLoc(P.Loc.X, P.Loc.Y, PoleTopZ + HeadScale.Z * 50.0f);
+				auto SpawnPart = [&](const TCHAR* Suffix, const FVector& Loc,
+					const FVector& Scale, UStaticMesh* Mesh)
+				{
+					FActorSpawnParameters Params;
+					Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+					Params.Name = FName(*(FixtureBase + Suffix));
+					AStaticMeshActor* Part = World.SpawnActor<AStaticMeshActor>(
+						AStaticMeshActor::StaticClass(), Loc, FRotator::ZeroRotator, Params);
+					if (Part)
+					{
+						if (UStaticMeshComponent* M = Part->GetStaticMeshComponent())
+						{
+							if (Mesh) { M->SetStaticMesh(Mesh); }
+							M->SetRelativeScale3D(Scale);
+							if (FixtureMaterial) { M->SetMaterial(0, FixtureMaterial); }
+							M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+							M->SetMobility(EComponentMobility::Movable);
+						}
+						++Fixed;
+						UE_LOG(LogCommanderLevelFix, Log, TEXT("Practical fixture part added: %s%s"), P.Tag, Suffix);
+					}
+				};
+				if (FixtureCylinder)
+				{
+					SpawnPart(TEXT("_Pole"), PoleLoc, FVector(PoleScale, PoleScale, PoleTopZ / 100.0f), FixtureCylinder);
+				}
+				if (FixtureCube)
+				{
+					SpawnPart(TEXT("_Head"), HeadLoc, HeadScale, FixtureCube);
 				}
 			}
 		}
