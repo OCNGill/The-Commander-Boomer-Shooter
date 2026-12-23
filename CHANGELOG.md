@@ -16,7 +16,7 @@
 - **EDI v03 hair pass** (`CRW_EDI_BLACKICE_v03_hairpass`) committed as the v04 parent.
 
 ### Known gaps (honest)
-- Right-hand fingers 3–5 have **no geometry** in either mesh (verified: 0 verts within 1.5u of their segments) — a sculpt task, not a bind task. Bind covers wrist + fingers 1–2 only.
+- Right-hand fingers 3–5: **rest-pose/sculpt mismatch, not missing geometry** (diagnosed after v04). The sculpted `EDI_Hand_R_New` is a curled grip occupying x∈[-31.3,-22.3], y∈[-45.9,-38.1], z∈[131.5,143.3] in armature space, but the rig's metacarpal1/finger2 segments point away from that volume (metacarpal1 exits the bbox toward +x; finger2-1 head sits below y=-45.9). Proximity binding therefore skins only finger1 (segment passes through the mesh). The real fix is pose-fitting the finger chains to the sculpt, then re-binding — a visual-gate task, deferred until it can be reviewed. v04's finger1–2 groups are relative-proximity weights, not a fitted skin.
 - Next-tick retry in the editor hook is best-effort; `UnrealEditor-Cmd` may exit ~2s after the Python script returns before any world tick. Fixture spawning itself is deterministically verified; anchor-dependent fixes (pit rim, pillar ledges) verified once at 31 changes via the deferred path.
 - Live packaged-game capture of the fixtures is still the round-044 gate (MAIN-dependent).
 
