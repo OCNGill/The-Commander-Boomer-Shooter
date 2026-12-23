@@ -136,9 +136,9 @@ void UCommanderLevelFixSubsystem::Initialize(FSubsystemCollectionBase& Collectio
 			// idempotent for spawns (FindByName guards), so no duplicates.
 			FTimerHandle Handle;
 			World->GetTimerManager().SetTimerForNextTick(
-				[World]()
+				[this, World]()
 				{
-					if (IsValid(World))
+					if (IsValid(this) && IsValid(World))
 					{
 						ApplyFixesToWorld(*World);
 					}

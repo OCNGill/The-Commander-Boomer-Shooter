@@ -21,8 +21,14 @@ tail = engine_log[engine_log.rfind("CommanderLevelFix module started"):]
 parts = re.findall(r"Practical fixture part added: (\S+)", tail)
 lights = re.findall(r"Practical light added: (\S+)", tail)
 applied = re.search(r"Level fixes applied: (\d+) changes", tail)
-print("[VERIFY] fixture parts (%d): %s" % (len(parts), parts))
-print("[VERIFY] practical lights (%d): %s" % (len(lights), lights))
-print("[VERIFY] applied summary:", applied.group(0) if applied else "MISSING")
-ok = len(parts) == 10 and len(lights) == 5 and bool(applied)
+# The hook fires once per world (Untitled startup world + M_Blockout01), so
+# assert on UNIQUE names and the LAST applied summary, not raw counts.
+uniq_parts = sorted(set(parts))
+uniq_lights = sorted(set(lights))
+print("[VERIFY] unique fixture parts (%d): %s" % (len(uniq_parts), uniq_parts))
+print("[VERIFY] unique practical lights (%d): %s" % (len(uniq_lights), uniq_lights))
+applied_list = re.findall(r"Level fixes applied: (\d+) changes", tail)
+print("[VERIFY] applied summaries:", applied_list)
+ok = len(uniq_parts) == 10 and len(uniq_lights) == 5 and bool(applied_list) \
+    and int(applied_list[-1]) >= 21
 print("[VERIFY] " + ("PASS" if ok else "FAIL"))
