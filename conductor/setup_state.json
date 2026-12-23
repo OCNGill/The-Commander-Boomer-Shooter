@@ -36,7 +36,7 @@
     "blender": "D:\\Blender\\blender.exe (4.2.23, headless)",
     "anim": "Mixamo (free) or Blender-authored",
     "quality_gate": "Ebert >= 8.5 (hard gate)",
-    "inference": "Qwen3.8-27B on Main (sovereign, no cloud) — no DeepSeek/DeepInfer"
+    "inference": "Qwen4-35B-A3B on Main (sovereign, no cloud) — no DeepSeek/DeepInfer"
   },
   "enemy_bestiary": {
     "kit": "v3 (2026-12-01)",

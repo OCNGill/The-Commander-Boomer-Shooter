@@ -50,7 +50,7 @@ The_Commander_Boomer_Shooter/
 ## Node Map
 | Host | Role |
 |------|------|
-| Main (7900 XTX, 24 GB) | UE5 dev + local inference (Qwen3.8-27B) |
+| Main (7900 XTX, 24 GB) | UE5 dev + local inference (Qwen4-35B-A3B) |
 | HTPC (RX 7600) | Blender rendering, ZFS, cold storage |
 | Deck (16 GB) | test chamber, quiet builds |
 | Laptop (10.0.0.93) | command post, always on |
@@ -61,6 +61,6 @@ The_Commander_Boomer_Shooter/
 1. Open `TheCommander.uproject` in UE 5.8 (the boomer core builds as before).
 2. Build a crew character: `"D:\Blender\blender.exe" -b -P Tools/blender/crew_build.py -- --char HERMES`
 3. Import the FBX → `/Game/Characters/Crew/`. Ebert gates it (≥8.5 to ship).
-4. Local inference for NPC dialogue: Qwen3.8-27B on Main (sovereign, no cloud).
+4. Local inference for NPC dialogue: Qwen4-35B-A3B on Main (sovereign, no cloud).
 5. The story layer (dialogue/choices/crew) is bolted on *between* boomer levels — it never
    slows a firefight.

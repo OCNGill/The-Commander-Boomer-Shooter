@@ -47,7 +47,7 @@ engine config, and the authoritative design brief are in place; gameplay tracks 
 | **Genre** | Retro FPS / boomer shooter |
 | **Engine** | Unreal Engine 5.8 (Blueprints-first) |
 | **Asset tooling** | Blender 4.x via the blender-mcp skill |
-| **AI assist** | Local llama.cpp (Qwen3.8-27B) — sovereign, no cloud |
+| **AI assist** | Local llama.cpp (Qwen4-35B-A3B) — sovereign, no cloud |
 | **Targets** | itch.io / Steam |
 | **Status** | UE 5.8 project initialized (commit `cef143e`) |
 
@@ -101,7 +101,7 @@ RIGHT:  FireRocket();                        // instant, overpowered, shake + BO
 ```
             THE COMMANDER — SOVEREIGN GAME PIPELINE
 
-  Blender 4.x (blender-mcp)          Local llama.cpp (Qwen3.8-27B)
+  Blender 4.x (blender-mcp)          Local llama.cpp (Qwen4-35B-A3B)
    models → retopo → UV → rig              code / Blueprint assist
              │ FBX export                          │
              ▼                                     ▼
@@ -154,7 +154,7 @@ The_Commander_Boomer_Shooter/
 
 ## Development Rules
 
-- Code assist runs on the local llama.cpp stack (Qwen3.8-27B) — no cloud inference in the loop.
+- Code assist runs on the local llama.cpp stack (Qwen4-35B-A3B) — no cloud inference in the loop.
 - Git LFS is the plan for binary assets (see [`conductor/tech-stack.md`](conductor/tech-stack.md)).
 - Every milestone lands with a `CHANGELOG.md` entry in `## [YYYY-MM-DD]` format plus an ESV verse.
 
@@ -168,7 +168,7 @@ From [`conductor/tracks.md`](conductor/tracks.md):
 | 2 | Blender asset pipeline (blender-mcp): weapons, enemies, levels | Future |
 | 3 | Core combat loop: movement, shooting, enemy AI | Future |
 | 4 | Level design: Plymouth, MA themed levels | Future |
-| 5 | Local AI integration: Qwen3.8-27B Blueprint assist | Future |
+| 5 | Local AI integration: Qwen4-35B-A3B Blueprint assist | Future |
 | 6 | itch.io / Steam release (sovereign deployment) | Future |
 
 ## Documentation & 7D

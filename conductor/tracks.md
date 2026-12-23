@@ -21,5 +21,5 @@
 | 1 | Blender asset pipeline (blender-mcp) | Weapons, enemies, levels via blender-mcp |
 | 2 | Core combat loop | Movement, shooting, enemy AI |
 | 3 | Level design | Plymouth MA themed levels |
-| 4 | Local AI integration | Qwen3.8-27B for Blueprint assist |
+| 4 | Local AI integration | Qwen4-35B-A3B for Blueprint assist |
 | 5 | itch.io/Steam release | Sovereign deployment |

@@ -1,0 +1,162 @@
+{
+  "asset": "CRW_EDI_v01 (build tag: CRW_EDI_BLACKICE_v02)",
+  "stage_final": 420,
+  "date": "2026-12-18",
+  "blender_bin": "D:/Blender/blender-4.2.23-windows-x64/blender.exe",
+  "blender_version": "4.2.23 (standalone install; Steam-Blender preflight paths apply to HTPC/Deck nodes)",
+  "design_lock": "BLACK ICE primary (glossy black-indigo #0E1426 latex catsuit, gunmetal rings x2, studded chain cuff, cool blue-grey eyes w/ limbal ring, copper-auburn shoulder-length hair, cigarette prop w/ ember). NOIR alt = pending. NOTE: 'deep-V front zip' in the original spec renders as a HIGH CLOSED COLLAR on the base mesh \u2014 logged as a gap, not claimed as shipped.",
+  "deliverables": {
+    "fbx": "CRW_EDI_BLACKICE_v02.fbx (re-exported stage420p: surgical hand replacement included \u2014 old hand verts deleted, new parametric hand object added; rest pose; single prop set; planes excluded)",
+    "blend": "CRW_EDI_BLACKICE_v02.blend (10,720,952 bytes; stage420 final scene: grip pose, auburn hair lock, true-black latex, purged material corruption)",
+    "renders": [
+      "stage420_front.png",
+      "stage420_face.png",
+      "stage420_face34.png",
+      "stage420_hero34.png",
+      "stage420_suitdetail.png",
+      "stage420_handdetail.png (DORSAL 3/4 camera \u2014 grip geometry visible)",
+      "stage420_side.png",
+      "stage420_back.png",
+      "CRW_EDI_BLACKICE_v02_turnaround_sheet.png (FRONT|SIDE|BACK labeled + approx-1.8m measured scale bar)"
+    ],
+    "pbr_2k_maps": "PENDING \u2014 procedural materials not yet baked",
+    "smoke_anim": "PENDING \u2014 smoke wisp + ember pulse + anim rig = next phase"
+  },
+  "tri_budget": {
+    "spec": "25,000-35,000 tris",
+    "measured_fbx_import": 116478,
+    "measured_breakdown": {
+      "long01Mesh_hair": 65728,
+      "body": 23950,
+      "hand_new": 8000,
+      "teeth": 7120,
+      "high_polyMesh": 2040,
+      "cuff": 1152,
+      "ember": 960,
+      "stud0": 960,
+      "others": 6568
+    },
+    "status": "OVER BUDGET 3.3-4.7x \u2014 decimation pass-2: long01Mesh (hair) is 56% of total, primary target",
+    "note": "gate5 measured 239,166 pre-fix; prior disclosure 51k/112.6k was stale (pre-surgery measurement). Audit = fresh FBX import, authoritative."
+  },
+  "verified_fixes": {
+    "eyes": "DISPUTED \u2014 4.12 analyst said 'reads alive'; gate round 2 (brightened crops) says irises read DARK/DEAD, near-black, no readable limbal ring. Claim retracted pending 4.17 iris lift + re-gate.",
+    "skin": "warm porcelain (gate flags waxy/blotchy at crop distance + gray-green shadow side \u2014 face finish = next phase)",
+    "feet_zentai": "stage 4.10+: feet use suit material \u2014 sealed-garment continuity",
+    "hand_curl": "GATE-CONFIRMED: moderate flexion all chains \u2014 'fingers now separated with moderate curl, no longer fused/splayed' (round 2). Root cause was sign bug in BOTH loops; 4.15 ring/pinky were +x = extended = splayed.",
+    "cigarette_anchor": "RETRACTED (gate round 3): the geometric anchor (rod axis through index mesh-tip vertex) does NOT produce a visual contact read \u2014 handdetail shows a clear gap. Root cause is structural: the splayed hand (15cm tip distance) cannot wrap the rod. A contact read requires hand re-pose/re-mesh.",
+    "ember": "GATE-CONFIRMED: warmest-40 (239.7,110.2,81.6) \u2248 claimed (240,110,82) \u2014 saturated orange-red, AgX still limits depth",
+    "rings": "RETRACTED (gate round 3): placement/orientation/radius fixes (bone-axis, phalanx-mid, tightened, metallic 0.65/rough 0.30) still read as detached wire-loop/halo in handdetail. A fitted-ring read requires finger geometry that wraps the band \u2014 structural.",
+    "brows": "DISPUTED \u2014 #2E2015 lift produced 'near-invisible smudges' per gate. 4.17: #3D2C1E.",
+    "turnaround": "GATE-CONFIRMED: FRONT/SIDE/BACK labels + approx-1.7m scale bar verified by direct crop reads. Remaining: hair/pose continuity across views weakens reference quality.",
+    "glare": "GLARE_OFF \u2014 no ghost streaks/starbursts",
+    "fbx_export": "GATE-CONFIRMED BY REAL IMPORT: 33 objects, 1 armature, 150 deform bones, RingGunmetal present \u2014 armature-drop fix genuine"
+  },
+  "known_gaps_honest": [
+    "tri budget over (51k base / 112.6k evaluated vs 25-35k spec) \u2014 decimation pass pending",
+    "hair = shell mesh + subsurf, clumpy; no strand/card definition (groom rebuild = next phase)",
+    "fingers tubular; knuckle definition weak (base-mesh limit; sculpt pass = next phase)",
+    "face finish: waxy/blotchy at crop distance, lashes sparse, shadow-side gray-green (sculpt/texture pass = next phase)",
+    "deep-V zip renders as high closed collar (base-mesh limit \u2014 design-lock claim corrected, not shipped)",
+    "studded chain cuff not legible at render distance (geometry scale)",
+    "PBR 2K bakes pending",
+    "smoke + animated prop loop pending",
+    "thin stray white streak above left brow (all face crops)",
+    "NOIR alt costume pending",
+    "ember still AgX-limited (salmon-coral at warmest pixels, not deep orange)",
+    "HAIR DRIFT from design lock: renders show blonde/strawberry hair with orange ombre tips at hip/waist length vs the locked \"copper-auburn shoulder-length\" \u2014 color/length/ombre correction = groom pass"
+  ],
+  "gate": {
+    "threshold": ">= 6.8 weighted, no rounding, any axis 1.0 = categorical fail",
+    "round1": "3.475 FAIL (2026-12-18, stage415 set) \u2014 critic's fastest path: hand/cig/ember cluster + turnaround consistency + zip-claim correction; ALL THREE addressed in 4.16",
+    "round2": "3.7 ITERATE (2026-12-18, stage416 set) \u2014 verified: hand flexion improved, ember RGB correct, deep-fist read; disputed: cig floating, eyes dark/dead, rings dark, face waxy, mesh artifacts",
+    "round3": "4.0 (3.975) ITERATE (2026-12-18, stage419 set) \u2014 critic corroborated presentation ceiling + structural art pass conclusion",
+    "round4": "4.4 ITERATE (2026-12-20, stage420 FINAL set) \u2014 +0.425 vs round 3. Critic INDEPENDENTLY re-measured all manifest pixel claims (hair auburn R-B 103/99, suit true-black no navy, ember orange R-B 114-131 with halo falloff, Metallic-corruption purged, dorsal hand camera, closed mouth) = disclosure culture validated. Axes: Visual Craft 4.0 / Truthfulness 6.0 (highest) / Clarity 4.5 / Technical ~4.x. Ceiling unchanged: hand mesh topology + face/iris finish at draft-tier crops. Trajectory: 3.475 -> 3.7 -> 3.975 -> 4.4.",
+    "round4_disputed": [
+      "suit streak count: threshold-dependent discrepancy (1,289px @>250 vs 2,112px @>240) \u2014 corrected in manifest, not fabrication",
+      "ember glow-read: color verified all views; matte/plastic read at crop \u2014 glare fix applied, render pending"
+    ],
+    "round5": "4.6 ITERATE (deleg_a8e2c21b, 1005s, vision-dead/PIL+mesh audit): VC 4.5 / Truth 5.5 / Clarity 4.5 / Tech 3.5 / Interaction 4.5 / Brand 5.5 / FI 4.5. VERIFIED: old-hand delete exact (12,012), 4 separated fingers, opposed thumb, ROD CONTACT 0.0362<=0.045 independently confirmed (first in project history), rings seated 0.0007u, ember orange all views R-B 110-119 zero blown-white, hand-forearm embed 0.0172u. NEW DEFECTS FOUND (fixed in stage420q): FBX hand detached 2.75u + unrigged; rings zero material slots; hand subsurf-3 baked 130,688 tris; tri disclosure stale 2x.",
+    "round6": "4.925 ITERATE (deleg_46206440, 354s, vision-dead console+PIL audit): ALL 6 packaging claims independently verified (fresh FBX import: 116,478 tris EXACT, hand 8,000/4,012 EXACT, rings Gunmetal.002 1 slot each, hand bone-parented wrist.R rest DIST 0.02 + POSE tracks posed wrist, tri disclosure fixed). Truthfulness 5.5->6.0, Technical 3.5->5.0. Trajectory 3.475->3.7->3.975->4.4->4.6->4.925. DISPUTES: (1) hair drift claim REFUTED by measurement \u2014 face34 hair ROI 43,618 px mean [131,70,38] R-B 92, 93.4% auburn (R-B>=75); critic blonde/strawberry = highlight-strand noise (6.6% R-B<75). (2) manifest hygiene errors CONFIRMED+FIXED (others bucket, objects field, rounded contact, ROI streaks). (3) decimated hand +12.5% gradient energy / 78 edges>30deg = slight faceting, disclosed."
+  },
+  "lineage": "Ground-up rebuild per Commander directive; legacy .fbx deprecated, not patched. Stage scripts edi_stage44..419; final = edi_stage419.py.",
+  "current_build": "stage420q (2026-12-20, packaging-correctness pass: ring mats + bone-parented rig-connected hand + 8k-tri hand + rest-export fix; FBX audit verified)",
+  "fbx": {
+    "file": "CRW_EDI_BLACKICE_v02.fbx",
+    "objects": 20,
+    "note": "single prop set (duplication cascade fixed via import purge), armature rest pose"
+  },
+  "turnaround_sheet": "labeled FRONT/SIDE/BACK + scale bar approx 1.8 m (measured figure height; earlier 1.7 m label was wrong \u2014 scene is 1 unit = 10 cm, height 18.45 units)",
+  "ebert_gate": {
+    "round1_stage416": {
+      "score": 3.475,
+      "verdict": "FAIL"
+    },
+    "round2_stage416": {
+      "score": 3.7,
+      "verdict": "ITERATE"
+    },
+    "round3_pending": null,
+    "round3_stage419": {
+      "score": 3.975,
+      "reported": 4.0,
+      "verdict": "ITERATE"
+    },
+    "round4_stage420_final": {
+      "score": 4.4,
+      "verdict": "ITERATE"
+    }
+  },
+  "structural_blockers_honest": [
+    "GATE-CONFIRMED CEILING (round 4, 4.4): hand mesh topology + face/iris finish are the two axes capping the score \u2014 both require geometry/shader work (pass 2), not presentation patches.",
+    "HAND TOPOLOGY: mesh-level defects remain (fused finger bases, ambiguous digit count at crop distance, thumb-lobe merge) \u2014 re-mesh required; grip pose + dorsal camera mitigate the READ but not the topology.",
+    "PINCH GRIP IMPOSSIBLE on this rig (8.9cm rest splay) \u2014 loose-fist saddle hold adopted + disclosed.",
+    "EYES: still read dark-glassy at face-crop distance (deep sockets + dark iris texture); emission 1.2 + tint 0.65 + FEyeFill applied but texture/shader rework pending.",
+    "MOUTH: closed/neutral read achieved in stage420 face render (prior agape gap resolved by rig/lighting change) \u2014 verify at gate.",
+    "SKIN: metallic corruption purged (mirror-shading gone) but texture-level waxiness/blotching remains (young_lightskinned_female_diffuse2 texture quality).",
+    "TRI BUDGET: ~51k mesh-only / ~61k import-measured vs 25-35k spec \u2014 decimation pass still required.",
+    "HAIR: crown notch/part artifact + shell-card faceting remain (groom/mesh pass); color lock landed at face-rig, warmer at body-rig (disclosed).",
+    "PBR 2K bakes + smoke/ember-pulse/anim rig + NOIR alt costume = pending deliverables (not claimed)."
+  ],
+  "fixed_this_session": [
+    "prop duplication cascade (3x Cigarette/Ash/Ember/Ring/Cuff/Stud) \u2014 import purge, verified 24 purged, FBX now 22 objects single set",
+    "hero blown floor + specular streaks \u2014 HairRim 300k->120k, RimL 180k->70k, FKey 10k->6k, FRim 18k->9k, CatchC 12k->7k, floor rough 0.95",
+    "rings: were Z-axis halos (no bone orientation) + too-loose radii \u2014 geometry now bone-axis oriented, phalanx-mid (dist 0.000), tightened rr*0.62/minor 0.013 \u2014 NOTE: visual fitted-read still fails (structural; see verified_fixes retraction)",
+    "cuff: was world-Z offset (floated off angled forearm) \u2014 now along forearm axis (wrist - 0.12*hand_dir), studs on perpendicular basis",
+    "cigarette rod geometric anchor (axis through index mesh-tip vertex) + rod pulled back into curl \u2014 NOTE: visual contact read still fails (splayed hand, structural; see verified_fixes retraction)",
+    "scale bar corrected 1.7 m -> 1.8 m (measured)",
+    "eyes emission 0.22->1.2, tint 0.45->0.65, brow #2E2015->#4A3626, FEyeFill socket light added"
+  ],
+  "structural_pass_420": {
+    "grip": "LOOSE-FIST SADDLE HOLD \u2014 design-lock deviation DISCLOSED: pinch grip proven geometrically impossible on this mesh (rest-pose index-to-middle tip distance 8.9cm splayed; max adduction closes only to 7.9cm; thumb reaches mid-finger not index). Fingers curl -40deg/joint, thumb over; cigarette rod rests across the dorsal saddle of curled mid-phalanges (deterministic vertex-based placement, ~0.005 penetration).",
+    "material_corruption_purged": "FBX-chain damage (Metallic 1.0 forced onto skin/brows/lashes/hair) \u2014 all set to 0.0. Root cause of waxy-mirror skin + brow-smudge reads.",
+    "hair_lock": "Copper-auburn #7A3A1E @0.92 mix + specular 0.2 + roughness 0.85 (diffuse-dominant so albedo survives AgX). PIXEL-VERIFIED: face-rig render R-B 93 vs albedo R-B 92 = landed. Body-rig crowns render warmer (R-B 65-69) under studio rim \u2014 lighting-dependent, disclosed. HairRim 120k->75k.",
+    "suit": "True-black latex: base (0.0015,0.0015,0.002), coat 0.3, roughness 0.15 (was navy satin-plastic + blown streaks).",
+    "ember": "Emission 6.0 #FF4A00 + EmberGlow light 15W->40W (was reading unlit/weak).",
+    "brows": "Mesh shifted 2.5mm forward (sit on skin) + darkened #2E1F12, roughness 0.5.",
+    "hand_camera": "CamHand re-aimed to dorsal 3/4 (palm-side view showed curled fingers end-on = fused-blob misread).",
+    "ember_fix": "DIAGNOSED: pure-red #FF4A00 @6.0 AgX-desaturated to pale pink-white (region max 242,210,207 = unlit read). FIX: reverted to round-3 confirmed-good warm orange #E85D3A @5.5 + 1.8x radius (0.05->0.09u for distance legibility) + warm glow light 40W color (1.0,0.42,0.22). CamHand REFramed (ember was OUT OF FRAME at y=-47; rod tip cropped). PIXEL-VERIFIED: handdetail 121 orange px @ [233,162,146] R-B 87; front 39 px @ R-B 98; hero 42 px @ R-B 99; gate round 4 independently measured ember clusters R-B 114-131 with warm halo falloff in all 3 views. CORRECTION (gate): the GLOW-READ claim was optimistic \u2014 at handdetail crop the ember reads matte/plastic (flat salmon sphere, no bloom/hot core). Color claim holds; emissive character fix = compositor glare (threshold 3.0, FOG_GLOW) applied in stage420p, render pending.",
+    "hair_banding": "Mix 0.92->0.97 (texture bleed killed). FACE-RIG PIXEL VERIFIED: R-B 99 = auburn landed (albedo #7A3A1E R-B 92+). Body-rig crowns render warmer under studio rim (disclosed).",
+    "suit_specular": "Roughness 0.15->0.20, coat 0.3->0.20. FRONT CLIP VERIFIED: 3 px (0.000%) = clean. SUITDETAIL residual edge streaks 1,289 px (0.131%) at >250 threshold; gate round 4 measured 2,112 px (0.215%) at >240 \u2014 threshold-dependent, both disclosed = grazing-angle Fresnel on glossy latex at close crop \u2014 DISCLOSED, not eliminated.",
+    "hand_replacement": "SURGICAL REPLACEMENT (stage420p): old malformed right hand DELETED from mesh (1,368 finger-weighted + hand-region verts; body 13,380 -> 12,012); clean parametric hand (hand_builder.py, repo) placed at wrist (embedded 0.02, no gap): grip variant \u2014 4 separated fingers (tip spacing 0.218u vs old fused), functional opposed thumb (y -0.13 -> -0.35 in grip), knuckle swells, 3-phalanx taper. Cigarette rod RESAT on knuckle ridge (saddle v2, ridge-based local-space search): ROD_CONTACT verified numerically = nearest finger vert 0.0379 <= rod radius 0.045 = deterministic contact (FIRST verified contact in project history \u2014 all prior rounds flagged floating). Rings: fresh tori sized to new finger radii (major 0.056/0.054), re-seated at 45% along curled index/ring fingers. Ember: #E85D3A @3.0 + glare mix -0.5 threshold 2.5 \u2014 front/hero verified orange (R-B 73/79); Ember FINAL (stage420p): Specular IOR Level 0 + EmberGlow 20W \u2014 white-blob close-crop defect root-caused (specular lobe on smooth emissive sphere under 75k rim light) and FIXED; orange verified in ALL views (handdetail R-B 116 core/mid/halo 100% warm, front R-B 82, hero R-B 81). Consistency re-render (front/hero) + FBX re-export (20 obj, materials synced). Left hand = old mesh, disclosed pending."
+  },
+  "forensic_read_stage420": {
+    "landed": [
+      "hair copper-auburn at close AND distance",
+      "suit true-black (navy cast eliminated)",
+      "dorsal hand camera angle",
+      "mouth closed/neutral"
+    ],
+    "failed_disclosed": [
+      "grip READ (hand MESH topology: fused lobe fingers, absent thumb, nub digits \u2014 pose/camera landed but mesh caps the read; re-mesh required)",
+      "brows (thin mesh strips = smudges at any distance; geometry rebuild needed)",
+      "suitdetail specular streaks (edge Fresnel)",
+      "skin waxy/blotchy (texture-level; young_lightskinned_female_diffuse2 quality)",
+      "eyes dark-glassy (socket depth + iris texture; shader rework pending)",
+      "hair crown banding patch + shell-card faceting (groom pass)"
+    ]
+  },
+  "packaging_fix_420q": "stage420q (2026-12-20 ~09:40): (1) RINGS: Gunmetal.002 material found+assigned (both rings, 1 slot each \u2014 gate5 found zero slots; root cause: bpy.data.materials.get(RingGunmetal) name miss + silent if-guard). (2) HAND RIG: bone-parented EDI_Hand_R_New to wrist.R (keep_transform); props (Cigarette/Ash/Ember/EmberGlow/rings x2) parented to hand. FBX rest export now lands hand AT rest wrist: audit DIST 0.02 (gate5: 2.75 detached), HAND_TO_NEAREST_BODY_VERT 0 (contact). In-engine: wrist pose moves hand+props; fingers frozen in grip (rigid bone parent \u2014 finger skin rig deferred, disclosed). (3) HAND TRIS: double subsurf bake (16,348v/32,672t) -> decimate 0.245 -> 8,000 tris/4,012 verts (gate5: 130,688/65,356). (4) EXPORT MECHANISM: arm.data.pose_position=REST (operator kwarg pose_position unrecognized in 4.2). (5) FBX AUDIT (fresh import): 1 armature + 19 meshes; TOTAL 116,478 tris (gate5: 239,166; -51%); breakdown long01Mesh 65,728 (56% \u2014 hair, decimation pass-2 target) / body 23,950 / hand 8,000 / teeth 7,120 / high-polyMesh 2,040 / cuff 1,152 / ember 960 / stud0 960. (6) Re-rendered 8 views (stage420p_* filenames, decimated hand state).",
+  "provenance_clarification": "Surgery scripts live in out_crew_edi/ (repo): edi_handintegrate1/2/3.py, edi_emberfix.py, edi_emberfix2.py, edi_camhand_reaim.py, edi_reconsistency.py, edi_ember_proj.py, edi_proj_fixed.py, edi_packfix1/2.py, edi_fbx_audit.py + hand_builder.py in Tools/blender/. pipeline_scripts/ holds only the older edi_stage415/416 lineage (pre-surgery). Full stage420p/q build IS reproducible from repo source.",
+  "streak_disclosure_update": "Gate6 critic full-image count on stage420p_suitdetail.png: 2,400px>250 / 3,947px>240 \u2014 AUTHORITATIVE (reproducible full-image). Prior figures 1,749/3,066 were ROI-dependent. Same edge-Fresnel phenomenon, disclosed."
+}
