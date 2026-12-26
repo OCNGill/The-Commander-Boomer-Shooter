@@ -45,11 +45,20 @@ TEXTURE_TARGETS = [
     ("metal plate", "textures", "2k", "machinery, hazards, WRAITH-07 kitbash"),
     # water / wet surfaces (harbor town!)
     ("wet asphalt", "textures", "2k", "rain-slick streets — Turbo Overkill mood"),
+    # === PLYMOUTH IDENTITY targets (harbor town) — added 2026-12-26 for the #4 identity pass ===
+    ("ocean", "textures", "2k", "harbor / open-water surface (Plymouth waterfront)"),
+    ("rock", "textures", "2k", "rocky coastline, granite outcrops, harbor rock"),
+    ("sand", "textures", "2k", "beach, harbor sand, tidal flats"),
+    ("mossy stone wall", "textures", "2k", "old seawall, granite boundary wall, period masonry"),
 ]
 HDRI_TARGETS = [
     ("city night", "hdris", "2k", "neon night sky for the boomer mood"),
     ("urban overcast", "hdris", "2k", "grey Plymouth-day atmosphere"),
     ("kloofendal", "hdris", "2k", "neutral daylight backup"),
+    # === identity HDRIs — North Atlantic coastal sky ===
+    ("coast", "hdris", "2k", "coastal sea sky — harbor horizon"),
+    ("sea", "hdris", "2k", "overcast open sea — grey New England day"),
+    ("storm", "hdris", "2k", "North Atlantic storm — boomer horror mood"),
 ]
 
 
