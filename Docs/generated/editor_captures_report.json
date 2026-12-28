@@ -1,0 +1,51 @@
+{
+ "views": [
+  {
+   "view": "HARBOR_01_wide",
+   "validation": {
+    "pixels": 921600,
+    "unique_colors": 3731,
+    "blown_frac": 0.0075,
+    "dark_frac": 0.9925
+   },
+   "exported": [
+    "HARBOR_01_wide"
+   ],
+   "file": "HARBOR_01_wide.png",
+   "bytes": 47354,
+   "ok": true
+  },
+  {
+   "view": "LIGHTHOUSE_02",
+   "validation": {
+    "pixels": 921600,
+    "unique_colors": 338,
+    "blown_frac": 0.0063,
+    "dark_frac": 0.9937
+   },
+   "exported": [
+    "LIGHTHOUSE_02"
+   ],
+   "file": "LIGHTHOUSE_02.png",
+   "bytes": 33897,
+   "ok": true
+  },
+  {
+   "view": "DOCK_QUAY_03",
+   "error": "unusable RT",
+   "pixels": 921600,
+   "unique_colors": 1,
+   "blown_frac": 0.0,
+   "dark_frac": 1.0
+  },
+  {
+   "view": "DISTRICT_04_anchors",
+   "error": "unusable RT",
+   "pixels": 921600,
+   "unique_colors": 1,
+   "blown_frac": 0.0,
+   "dark_frac": 1.0
+  }
+ ],
+ "status": "OK"
+}
