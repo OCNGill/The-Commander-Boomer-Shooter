@@ -122,14 +122,20 @@ lines are benign engine startup deadlock-avoidance messages). **8 HighResShot PN
   ledge, wood fence, cylinder), directional-light shadows, sky + horizon, HUD live** (HOSTILES 5,
   KILLS 3, 90/100).
 - **00004-00007 = VOID/FLAT (4/8):** identical clear-color frames (mean 16.9/std 15.2 — literally
-  the same empty frame), HUD intact, HOSTILES 2 KILLS 6. Leading hypothesis: **bot fell out of the
-  world late-round** (camera under the map → all geometry backface-culled → clear color). Flagged
-  as a bot-nav/collision defect for the morning, NOT a package render failure.
+  the same empty frame), HUD intact, HOSTILES 2 KILLS 6. **Mechanism (telemetry-corrected): the bot
+  never fell — it PINNED inside geometry.** BOT MOVE shows pos=(1332,726) Z=91.15 constant,
+  vel=0, grounded=1 from ~7s to round end; shot 3 (t=11s) from that spot was a REAL scene, shots
+  5-8 (t≥19s) void → mid-fight (KILLS 3→6) the bot was pushed into the Platform_NE/monolith
+  collision and the camera sat inside a solid (backface-culled → clear color). Defect = **no
+  unstuck behavior** (morning task: back-off/teleport when vel=0 + enemy contact for N seconds).
+  NOT a package render failure.
 
-**Two flags from shot 00002 (honest list, not yet triaged):**
-1. **Floating geometry in sky** — a black cube top-center + two flat slabs mid-right hover
-   unsupported. Either the monoliths float BY DESIGN (level-design intent — confirm) or anchor
-   placement went wrong (map actor audit = morning task).
+**Flags from shot 00002 — one RESOLVED, one open:**
+1. ~~Floating sky geometry~~ **RESOLVED — BY DESIGN:** verticality_graph.md:71 doctrine: the
+   monoliths are intentional climb points; they "read as floating disconnected monoliths only
+   because they are untextured with black undersides" (NIGHT-042/043 same read). KEEP + ANCHOR,
+   NO deletion — anchors already applied tonight. The visual read improves with the exposure/
+   texture pass (phase3, still open).
 2. **Cross-hatched cylinder** at frame right reads as a debug/placeholder material — identify
    (lamp post? practical fixture? placeholder mesh?) in the morning audit.
 
