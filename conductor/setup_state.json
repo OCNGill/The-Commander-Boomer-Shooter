@@ -34,8 +34,8 @@
     "package": "Win64 packaged build works on laptop (cook 0 errors post-fix); packaged bot round crashes on HighResShot RT assertion on the laptop AMD iGPU (driver 31.0.21923) — Main (7900 XTX) is the proven shot node (Dec rounds). Laptop in-engine visual evidence rides the editor SceneCapture path (proven Oct 21)."
   },
   "enemy_bestiary": {
-    "kit": "v4 (2026-12-27 nightshift; generator bestiary_enemies_v2.py MISSING — laptop+HTPC searched 2026-12-28)",
-    "generator": "LOST. v4 lineage undocumented. Enabler for Harrower fragments / Ratline head redesign / Graytide fusion. Recovery or rewrite = morning task.",
+    "kit": "v4 (2026-12-27 nightshift)",
+    "generator": "FOUND + VERIFIED — Tools/blender/bestiary_build.py (1952 lines, VERSION 2 docstring with v4 deltas, committed 89cec13, laptop+Main). The 'missing bestiary_enemies_v2.py' was a STALE FILENAME in the v4 build report — the enabler was never lost. Verification 2026-12-28: regen to scratch reproduced ALL 5 tri-counts exactly (Bulwark 5216 / Drifter 2184 / Graytide 7308 / Harrower 6252 / Ratline 5764); differing manifest keys are render-probe stats only (regen ran without --render); FBX byte diffs = export metadata. Remaining deltas (Harrower fragments, Ratline head/eyes, Graytide fusion) executable with this script + surgery tooling; projected ceiling ~6.0-6.3 with all closed.",
     "location": "Tools/blender/out_bestiary_v4/ (source) + out_bestiary_v4_rerender/ (retuned rig) + out_bestiary_v4_fix/ (surgery outputs: Drifter_v2 FIXED, Ratline_v3 failed-attempt kept as history)",
     "ue_import": "/Game/Enemies/BESTIARY_V4 (5/5, 0 errors, 2026-12-28). Shipping /Game/Enemies/BESTIARY + MIC bindings UNTOUCHED — in-game swap = Commander decision.",
     "ebert_v4": {

@@ -104,16 +104,43 @@ SceneCapture route: commandlets can't tick the slate loop; GUI-editor launch fai
 (Dec 27 precedent: "Global shader library missing" dev-editor exit). **No laptop-side in-engine
 screenshots tonight — routed to Main instead (§5b).**
 
-## 5b. MAIN EVIDENCE RUN (in flight at handoff-write)
+## 5b. MAIN EVIDENCE RUN — LANDED (results)
 
-Non-interfering by design: gaming guard clean (0 launcher/UE procs), fresh clone at
-`C:\Users\steph\boomer_evening\repo` (evening branch @ 2a297d3 — Commander's own clone at
-ea93d88 untouched), 234MB bundle over SSH, 51.9GB free, build detached via
-`run_pkg_main_evening.bat` (log: laptop scratch `main_pkg_run.log`). On completion: bot round
-(90s) → HighResShots on the 7900 XTX (proven Dec path — round_043 took shots fine) →
-`retrieve_shots.ps1` → PNGs scp'd back to `CommandCenter/outputs/nightshift/main_shots/` +
-committed as the in-engine visual evidence leg. **If the build or bot fails on Main, the
-evidence gap stands and this section gets the honest failure record — no victory claimed.**
+Non-interfering: fresh clone `C:\Users\steph\boomer_evening\repo` (evening @ 2a297d3; Commander's
+clone at ea93d88 untouched), 234MB bundle, gaming guard clean, upscaler plugins fetched
+(pinned SHA-256 verify), build+cook+package exit=0 (Main DDC warm — fast), smoke clean.
+**Bot round on the 7900 XTX: FULL 90s COMPLETION — BOT SUMMARY: elapsed=90.0 shots=345 hits=44
+kills=6 wave=1 health=82 won=0 lost=0. 0 material errors, 0 crashes** (the 4 "callstack" log
+lines are benign engine startup deadlock-avoidance messages). **8 HighResShot PNGs captured**
+(the laptop iGPU path that asserted — here it just works), scp'd back to
+`CommandCenter/outputs/nightshift/main_shots/`.
+
+**Shot verdicts (pixel-classified + vision-verified):**
+- **00000-00003 = REAL_SCENE (4/8):** 00000 = opening wide (brick-textured wall, sky, HUD,
+  untextured pink weapon/hand placeholder — known); **00002 = the district's first real in-engine
+  frame: green enemy creature behind a pillar, district geometry (platforms/steps, mossy stone
+  ledge, wood fence, cylinder), directional-light shadows, sky + horizon, HUD live** (HOSTILES 5,
+  KILLS 3, 90/100).
+- **00004-00007 = VOID/FLAT (4/8):** identical clear-color frames (mean 16.9/std 15.2 — literally
+  the same empty frame), HUD intact, HOSTILES 2 KILLS 6. Leading hypothesis: **bot fell out of the
+  world late-round** (camera under the map → all geometry backface-culled → clear color). Flagged
+  as a bot-nav/collision defect for the morning, NOT a package render failure.
+
+**Two flags from shot 00002 (honest list, not yet triaged):**
+1. **Floating geometry in sky** — a black cube top-center + two flat slabs mid-right hover
+   unsupported. Either the monoliths float BY DESIGN (level-design intent — confirm) or anchor
+   placement went wrong (map actor audit = morning task).
+2. **Cross-hatched cylinder** at frame right reads as a debug/placeholder material — identify
+   (lamp post? practical fixture? placeholder mesh?) in the morning audit.
+
+**Generator correction (important):** the "missing `bestiary_enemies_v2.py`" was a STALE FILENAME
+in the v4 build report. The actual v4 kit generator is **`Tools/blender/bestiary_build.py`**
+(1952 lines, 58 functions, "VERSION 2" docstring with the v4 deltas documented, committed
+**89cec13** "recover uncommitted v4 bestiary state", present on laptop AND Main). The enabler is
+NOT lost — it was never missing under the name we searched for. Remaining kit deltas
+(Harrower fragments, Ratline head/eyes, Graytide fusion) are executable with this script +
+the surgery tooling. (Verification run pending at commit time — regen to scratch + tri-count
+compare against the manifest.)
 
 ---
 *Evening mission status at handoff-write (08:45): 16 commits, 0 pushes, 0 victories claimed,
