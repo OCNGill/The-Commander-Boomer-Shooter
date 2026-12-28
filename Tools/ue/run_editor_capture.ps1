@@ -11,9 +11,13 @@ $log = "$repo\CommandCenter\outputs\nightshift\editor_capture_full_20261228.log"
 if (Test-Path $report) { Remove-Item $report -Force }
 if (Test-Path $log) { Remove-Item $log -Force }
 
-$proj = "$repo"TheCommander.uproject
 $proj = "$repo\TheCommander.uproject"
-$p = Start-Process -FilePath $editor -ArgumentList @("`"$proj`"", "-ExecutePythonScript=`"$script`"", "-unattended", "-nop4", "-nosplash", "-NoSound", "-log", "-abslog=`"$log`"") -PassThru
+# Skill-documented invocation: -ExecutePythonScript EXITS when the script returns
+# (state machine never ticks); -ExecCmds=py exec(...) keeps the full editor alive
+# and ticking. Forward slashes inside the embedded path (backslashes abort with
+# truncated-escape errors). Path has spaces -> whole -ExecCmds value quoted.
+$execCmds = "-ExecCmds=py exec(open('C:/Users/Gillsystems Laptop/source/repos/OCNGill/The_Commander_Boomer_Shooter/Tools/python/editor_capture_harbor.py').read())"
+$p = Start-Process -FilePath $editor -ArgumentList @("`"$proj`"", "`"$execCmds`"", "-unattended", "-nop4", "-nosplash", "-NoSound", "-log", "-abslog=`"$log`"") -PassThru
 Write-Output "EDITOR_PID=$($p.Id)"
 
 $deadline = (Get-Date).AddMinutes(8)

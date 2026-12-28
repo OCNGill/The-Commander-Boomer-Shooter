@@ -42,6 +42,23 @@ have NOT yet been in-engine captured; the package+bot round is the evidence leg.
 7. **v4 in-game swap:** meshes staged at BESTIARY_V4, shipping roster untouched — swap or hold?
 8. **Bulwark eyes:** visor-bar vs almond-eye spec — your design call.
 9. **Review local paths → release PUSH HOLD** (standing order: nothing publishes until you've looked).
+10. **Harbor orientation ruling (NEW — docs disagree):** tonight's west-strip placement was INFERRED
+    before the level docs landed; `outputs/level-1228/identity_landmark_plan.md` derives the harbor
+    edge as **NORTH** from the 7D §9c GPS anchors (house 41.9120,-70.7044 south → Lobster Hut
+    41.9627,-70.6674 + waterfront cluster north). If north wins: the re-place is mechanical
+    (~30-45 min — PLACEMENTS coords + water plane + shore pad + re-verify). Your call, or approve
+    the north re-place and I execute.
+11. **Story-proposal conflicts (5 flagged by the drafter, UNRECONCILED — your rulings):**
+    (a) "Nyx" appears NOWHERE in Docs/ — the crew-interjection log uses EDI (bears on the pending
+    EDI→NYX rename); (b) GAME_DESIGN_v01 §0 locks shipped crew as RIGGER/SABLE/PARSON while
+    CREW_CHARACTERS.md uses HERMES/LIARA/GEORDI/EDI — proposals flag, not resolve; (c) GDD v01
+    mandates third-person + bullet time + 16-unit roster + water-vector drones vs SYSTEM_FRAMEWORK
+    v0.2's first-person-leaning boomer core — proposals treat GDD v01 as the newer lock; (d)
+    framework §5 gives Act 1 a single choice with no mid-act mission structure — proposals
+    operationalize via the intro wheel; a dedicated mid-act mission may be wanted; (e) SPINNER's
+    no-tell design bends DESIGN.md's telegraph-first doctrine + Registry shatter-not-gib exemption +
+    human-casualty gore budget = Commander decisions.
+    Minor spot-check: harbor_ambience.mp3 duration (7:30) is from the pack README, not header-parsed.
 
 ## 3. KNOWN GAPS / FLAGS (honest list)
 
@@ -99,10 +116,22 @@ the bytes; a bundle of committed state would have re-shipped the crash to Main).
 **0 material errors**, but at t=3.0s the bot's opening `HighResShot 1280x720` asserts
 `RenderTargetPool.cpp Line 95: Texture` on the laptop's AMD iGPU (driver 31.0.21923). Basic
 DX12 rendering works (smoke passes, 3s of gameplay); the offscreen-RT shot path does not.
-DX11 isolation: dead end (UE 5.8 packages are DX12-only, no D3D11 RHI staged). Full-editor
-SceneCapture route: commandlets can't tick the slate loop; GUI-editor launch failed to start
-(Dec 27 precedent: "Global shader library missing" dev-editor exit). **No laptop-side in-engine
-screenshots tonight — routed to Main instead (§5b).**
+DX11 isolation: dead end (UE 5.8 packages are DX12-only, no D3D11 RHI staged). **No laptop-side
+packaged screenshots** — routed to Main (§5b), which delivered 8/8 REAL after the bot fix.
+
+**Editor SceneCapture route (harbor views) — pipeline PROVEN, frames deferred:** three attempts.
+(1) `-run=pythonscript` commandlet: slate never ticks after the script returns — state machine
+dead on arrival. (2) Full editor + `-ExecutePythonScript`: died on a ps1 parse error (a leftover
+bad line killed the script before launch — the "GUI editor failed" claim in an earlier draft was
+WRONG; the editor never started). (3) Full editor + **`-ExecCmds=py exec(...)`** (the skill's
+documented invocation — editor stays alive and ticking): **WORKS** — 4/4 views captured, exported,
+readback-validated (921,600 px each). But HARBOR_01/LIGHTHOUSE_02 came out **99% dark**
+(dark_frac 0.9925/0.9937) and DOCK_QUAY/DISTRICT_04 unusable (empty RT): the viewpoints face
+unlit water/wall backsides, and the district's exposure gate (round-044, phase3) is still open —
+the packaged bot shots show the same flat-dim lighting. Tuning viewpoints is pointless until the
+exposure pass lands. The two dark PNGs are committed as pipeline proof + honest record
+(`editor_captures/`); harbor visual evidence awaits the exposure session or Main-side re-shoot
+with tuned cameras.
 
 ## 5b. MAIN EVIDENCE RUN — LANDED (results)
 
