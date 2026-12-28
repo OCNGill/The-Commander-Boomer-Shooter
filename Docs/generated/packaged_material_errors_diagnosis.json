@@ -1,0 +1,61 @@
+{
+ "actors_total": 65,
+ "none_slot_actors": [],
+ "mesh_audits": [
+  {
+   "path": "/Game/Plymouth/Identity/IDN_Lighthouse",
+   "class": "StaticMesh",
+   "slots": -1
+  },
+  {
+   "path": "/Game/Plymouth/Identity/IDN_Dock",
+   "class": "StaticMesh",
+   "slots": -1
+  },
+  {
+   "path": "/Game/Plymouth/Identity/IDN_Seawall",
+   "class": "StaticMesh",
+   "slots": -1
+  },
+  {
+   "path": "/Game/Plymouth/Identity/IDN_FishShack",
+   "class": "StaticMesh",
+   "slots": -1
+  },
+  {
+   "path": "/Game/Plymouth/Identity/IDN_Props",
+   "class": "StaticMesh",
+   "slots": -1
+  },
+  {
+   "path": "/Game/Enemies/BESTIARY_V4/Graytide",
+   "error": "LOAD NONE"
+  },
+  {
+   "path": "/Game/Enemies/BESTIARY_V4/Ratline",
+   "error": "LOAD NONE"
+  },
+  {
+   "path": "/Game/Enemies/BESTIARY_V4/Drifter",
+   "error": "LOAD NONE"
+  },
+  {
+   "path": "/Game/Enemies/BESTIARY_V4/Bulwark",
+   "error": "LOAD NONE"
+  },
+  {
+   "path": "/Game/Enemies/BESTIARY_V4/Harrower",
+   "error": "LOAD NONE"
+  }
+ ],
+ "notes": [
+  "/Game/Plymouth/Materials/M_MAT_water: loaded class=Material",
+  "/Game/Plymouth/Identity/M_IDN_plaster: loaded class=MaterialInstanceConstant",
+  "/Game/Plymouth/Identity/M_IDN_brick: loaded class=MaterialInstanceConstant",
+  "/Game/Plymouth/Identity/M_IDN_roof: loaded class=MaterialInstanceConstant",
+  "/Game/Plymouth/Identity/M_IDN_rope: loaded class=MaterialInstanceConstant",
+  "M_IDN materials: 0 []",
+  "BESTIARY_V4 materials: 0 []"
+ ],
+ "status": "OK"
+}

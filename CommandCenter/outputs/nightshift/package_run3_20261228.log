@@ -1,0 +1,32 @@
+
+=== [1/5] BUILD GAME TARGET ===
+    build exit = 0
+
+=== [2/5] COOK + STAGE + PACKAGE ===
+    package exit = 0
+
+=== [3/5] SMOKE PASS 1 (-logpso, records the PSO cache) ===
+    powershell exit (pass1) = 0
+    collected .rec.upipelinecache files : 0
+    [WARN] no .rec.upipelinecache was written - -logpso did not record anything
+    pass 1 runtime PSO misses : 22
+
+=== [4/5] MERGE COLLECTED PSO CACHE INTO STABLE CACHE ===
+    [SKIP] nothing to merge - no collected cache
+
+=== [5/5] SMOKE PASS 2 (stable cache installed) ===
+    [SKIP] merge did not succeed - cannot install stable cache for pass 2
+    pass 2 runtime PSO misses : 0
+
+=== VERDICT ===
+    boot verdict        : BOOTED
+    FSR provider        : ENGAGED
+    input audit         : OK
+    collected cache     : NONE
+    merged cache        : C:\Users\GILLSY~1\AppData\Local\Temp\TheCommander_Pkg\merged\TheCommander_PCD3D_SM6.stable.upipelinecache
+    pso misses pass1/2  : 22 / 0
+    archive             : C:\Users\GILLSY~1\AppData\Local\Temp\TheCommander_Pkg\Win64
+    log                 : C:\Users\GILLSY~1\AppData\Local\Temp\TheCommander_Pkg\_smoke.log
+    RESULT: PASS 
+WRAP_EXIT=0
+PKG3_EXIT=0

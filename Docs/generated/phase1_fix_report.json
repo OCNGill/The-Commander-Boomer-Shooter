@@ -1,0 +1,145 @@
+{
+ "results": [
+  {
+   "mat": "MAT_street_asphalt",
+   "slug": "asphalt_03",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_street_cobble",
+   "slug": "cobblestone_02",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_street_concrete",
+   "slug": "concrete",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_brick",
+   "slug": "patterned_brick_wall_03",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_plaster",
+   "slug": "plastered_wall_05",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_wood",
+   "slug": "wood_planks",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_roof_tiles",
+   "slug": "roof_tiles",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_sand",
+   "slug": "sand_03",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_gravel",
+   "slug": "gravel",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_dirt",
+   "slug": "dirt",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_grass",
+   "slug": "grass_ground",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_metal_rusty",
+   "slug": "rusty_metal",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_metal_plate",
+   "slug": "metal_plate",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_seawall_mossy",
+   "slug": "mossy_stone_wall",
+   "removed": 2,
+   "added": [
+    "diff-sample:ok",
+    "rough-fail:AttributeError(\"type object 'MaterialSamplerType' has no attribute 'SAMPLERTYPE_LINEAR'\")"
+   ],
+   "status": "ok"
+  }
+ ],
+ "summary": "phase1 fix: 14/14 materials rebuilt with TextureSample"
+}

@@ -1,0 +1,89 @@
+{
+ "results": [
+  {
+   "mat": "MAT_street_asphalt",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_street_cobble",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_street_concrete",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_brick",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_plaster",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_building_wood",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_roof_tiles",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_sand",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_gravel",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_dirt",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_ground_grass",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_metal_rusty",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_metal_plate",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  },
+  {
+   "mat": "MAT_seawall_mossy",
+   "connected_via": "R",
+   "saved": true,
+   "status": "ok"
+  }
+ ],
+ "summary": "roughness fix: 14/14 connected"
+}

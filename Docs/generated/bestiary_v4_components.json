@@ -1,0 +1,5520 @@
+{
+ "BESTIARY_Graytide": [
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 58,
+   "verts": 16,
+   "tris": 396,
+   "bbox": [
+    0.127,
+    -0.1,
+    0.0,
+    0.164,
+    -0.036,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 25,
+   "verts": 42,
+   "tris": 320,
+   "bbox": [
+    -0.143,
+    -0.205,
+    0.022,
+    -0.047,
+    -0.105,
+    0.128
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 55,
+   "verts": 16,
+   "tris": 288,
+   "bbox": [
+    -0.073,
+    -0.295,
+    0.0,
+    -0.036,
+    -0.231,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 57,
+   "verts": 16,
+   "tris": 288,
+   "bbox": [
+    0.088,
+    -0.099,
+    0.0,
+    0.121,
+    -0.036,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 24,
+   "verts": 56,
+   "tris": 224,
+   "bbox": [
+    -0.013,
+    -0.338,
+    0.958,
+    0.035,
+    -0.238,
+    1.073
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 29,
+   "verts": 42,
+   "tris": 224,
+   "bbox": [
+    0.067,
+    -0.018,
+    0.075,
+    0.141,
+    0.06,
+    0.158
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 30,
+   "verts": 42,
+   "tris": 224,
+   "bbox": [
+    0.064,
+    -0.098,
+    0.252,
+    0.138,
+    -0.02,
+    0.335
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 42,
+   "verts": 42,
+   "tris": 224,
+   "bbox": [
+    0.167,
+    -0.125,
+    0.709,
+    0.216,
+    -0.07,
+    0.763
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 43,
+   "verts": 42,
+   "tris": 224,
+   "bbox": [
+    0.14,
+    -0.227,
+    0.571,
+    0.189,
+    -0.172,
+    0.624
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 56,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    0.046,
+    -0.1,
+    0.0,
+    0.083,
+    -0.036,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 61,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    -0.156,
+    -0.556,
+    0.515,
+    -0.029,
+    -0.347,
+    0.557
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 63,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    0.001,
+    -0.468,
+    0.552,
+    0.117,
+    -0.305,
+    0.595
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 22,
+   "verts": 56,
+   "tris": 208,
+   "bbox": [
+    0.045,
+    -0.36,
+    0.519,
+    0.194,
+    -0.211,
+    0.622
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 23,
+   "verts": 56,
+   "tris": 208,
+   "bbox": [
+    0.008,
+    -0.418,
+    0.98,
+    0.038,
+    -0.347,
+    1.07
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 62,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    0.076,
+    -0.461,
+    0.543,
+    0.155,
+    -0.331,
+    0.586
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 64,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -0.074,
+    -0.474,
+    0.562,
+    0.081,
+    -0.281,
+    0.611
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 26,
+   "verts": 42,
+   "tris": 168,
+   "bbox": [
+    0.057,
+    -0.01,
+    0.022,
+    0.153,
+    0.09,
+    0.128
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 59,
+   "verts": 16,
+   "tris": 144,
+   "bbox": [
+    -0.082,
+    -0.413,
+    0.534,
+    0.022,
+    -0.296,
+    0.576
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 60,
+   "verts": 16,
+   "tris": 144,
+   "bbox": [
+    -0.119,
+    -0.484,
+    0.524,
+    -0.003,
+    -0.322,
+    0.567
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 0,
+   "verts": 200,
+   "tris": 108,
+   "bbox": [
+    -0.196,
+    -0.501,
+    0.955,
+    0.203,
+    -0.087,
+    1.392
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 5,
+   "verts": 114,
+   "tris": 108,
+   "bbox": [
+    -0.259,
+    -0.28,
+    0.834,
+    0.008,
+    -0.091,
+    0.971
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 37,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.212,
+    -0.167,
+    0.66,
+    -0.162,
+    -0.112,
+    0.713
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 50,
+   "verts": 24,
+   "tris": 108,
+   "bbox": [
+    -0.227,
+    -0.263,
+    0.521,
+    -0.132,
+    -0.091,
+    0.735
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 65,
+   "verts": 8,
+   "tris": 108,
+   "bbox": [
+    -0.086,
+    -0.198,
+    0.814,
+    0.086,
+    -0.184,
+    0.828
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 66,
+   "verts": 8,
+   "tris": 108,
+   "bbox": [
+    -0.072,
+    -0.147,
+    0.676,
+    0.072,
+    -0.133,
+    0.691
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 1,
+   "verts": 162,
+   "tris": 80,
+   "bbox": [
+    -0.127,
+    -0.198,
+    0.594,
+    0.127,
+    0.02,
+    0.937
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 6,
+   "verts": 114,
+   "tris": 80,
+   "bbox": [
+    -0.211,
+    -0.28,
+    0.811,
+    0.03,
+    -0.069,
+    1.015
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 11,
+   "verts": 114,
+   "tris": 80,
+   "bbox": [
+    0.05,
+    -0.483,
+    1.067,
+    0.125,
+    -0.408,
+    1.142
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 12,
+   "verts": 106,
+   "tris": 80,
+   "bbox": [
+    -0.148,
+    -0.068,
+    0.243,
+    -0.016,
+    0.08,
+    0.394
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 14,
+   "verts": 100,
+   "tris": 80,
+   "bbox": [
+    -0.06,
+    -0.503,
+    1.066,
+    -0.014,
+    -0.475,
+    1.105
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 15,
+   "verts": 100,
+   "tris": 80,
+   "bbox": [
+    0.08,
+    -0.487,
+    1.073,
+    0.123,
+    -0.455,
+    1.113
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 17,
+   "verts": 74,
+   "tris": 80,
+   "bbox": [
+    -0.097,
+    -0.522,
+    1.114,
+    0.035,
+    -0.452,
+    1.16
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 18,
+   "verts": 74,
+   "tris": 80,
+   "bbox": [
+    0.024,
+    -0.506,
+    1.12,
+    0.156,
+    -0.437,
+    1.166
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 20,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.05,
+    -0.079,
+    0.0,
+    0.16,
+    0.093,
+    0.055
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 21,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.196,
+    -0.376,
+    0.491,
+    -0.047,
+    -0.227,
+    0.594
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 32,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.125,
+    -0.078,
+    0.455,
+    -0.022,
+    0.03,
+    0.569
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 33,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.043,
+    -0.117,
+    0.311,
+    0.15,
+    -0.005,
+    0.429
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 35,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.185,
+    -0.23,
+    0.843,
+    -0.121,
+    -0.16,
+    0.911
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 36,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.217,
+    -0.17,
+    0.711,
+    -0.153,
+    -0.099,
+    0.78
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 38,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.19,
+    -0.249,
+    0.539,
+    -0.14,
+    -0.194,
+    0.592
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 45,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.15,
+    -0.262,
+    0.068,
+    -0.034,
+    -0.116,
+    0.351
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 46,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.04,
+    -0.133,
+    0.058,
+    0.16,
+    0.078,
+    0.36
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 48,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.0,
+    -0.131,
+    0.308,
+    0.159,
+    0.1,
+    0.591
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 49,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.226,
+    -0.251,
+    0.698,
+    -0.102,
+    -0.088,
+    0.929
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 51,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.105,
+    -0.191,
+    0.756,
+    0.233,
+    -0.039,
+    1.022
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 10,
+   "verts": 114,
+   "tris": 44,
+   "bbox": [
+    -0.068,
+    -0.499,
+    1.061,
+    0.006,
+    -0.424,
+    1.135
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 13,
+   "verts": 106,
+   "tris": 44,
+   "bbox": [
+    0.022,
+    -0.004,
+    0.271,
+    0.158,
+    0.148,
+    0.426
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 16,
+   "verts": 86,
+   "tris": 44,
+   "bbox": [
+    -0.045,
+    -0.194,
+    0.718,
+    0.045,
+    -0.132,
+    0.839
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 19,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.15,
+    -0.274,
+    0.0,
+    -0.04,
+    -0.102,
+    0.055
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 31,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.14,
+    -0.225,
+    0.316,
+    -0.037,
+    -0.117,
+    0.43
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 34,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    0.028,
+    -0.043,
+    0.461,
+    0.135,
+    0.069,
+    0.579
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 44,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    0.106,
+    -0.282,
+    0.509,
+    0.21,
+    -0.166,
+    0.621
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 47,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    -0.15,
+    -0.245,
+    0.298,
+    0.008,
+    0.063,
+    0.602
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 2,
+   "verts": 146,
+   "tris": 28,
+   "bbox": [
+    -0.214,
+    -0.349,
+    0.839,
+    0.214,
+    -0.005,
+    1.17
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 3,
+   "verts": 146,
+   "tris": 28,
+   "bbox": [
+    -0.241,
+    -0.281,
+    0.725,
+    0.241,
+    0.08,
+    1.012
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 4,
+   "verts": 114,
+   "tris": 28,
+   "bbox": [
+    -0.104,
+    -0.076,
+    0.5,
+    0.104,
+    0.099,
+    0.692
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 7,
+   "verts": 114,
+   "tris": 28,
+   "bbox": [
+    -0.005,
+    -0.218,
+    0.932,
+    0.263,
+    -0.029,
+    1.069
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 8,
+   "verts": 114,
+   "tris": 28,
+   "bbox": [
+    -0.027,
+    -0.218,
+    0.91,
+    0.213,
+    -0.008,
+    1.113
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 9,
+   "verts": 114,
+   "tris": 28,
+   "bbox": [
+    -0.148,
+    -0.252,
+    0.811,
+    0.148,
+    0.021,
+    1.054
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 39,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.212,
+    -0.298,
+    0.481,
+    -0.108,
+    -0.183,
+    0.593
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 40,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.126,
+    -0.171,
+    0.934,
+    0.19,
+    -0.1,
+    1.002
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 41,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.158,
+    -0.12,
+    0.772,
+    0.222,
+    -0.05,
+    0.841
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 52,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    0.13,
+    -0.246,
+    0.548,
+    0.233,
+    -0.045,
+    0.79
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 53,
+   "verts": 16,
+   "tris": 28,
+   "bbox": [
+    -0.154,
+    -0.295,
+    0.0,
+    -0.117,
+    -0.231,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 54,
+   "verts": 16,
+   "tris": 28,
+   "bbox": [
+    -0.111,
+    -0.294,
+    0.0,
+    -0.079,
+    -0.231,
+    0.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 27,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.13,
+    -0.2,
+    0.078,
+    -0.059,
+    -0.126,
+    0.157
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Graytide",
+   "comp": 28,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.128,
+    -0.234,
+    0.258,
+    -0.057,
+    -0.16,
+    0.337
+   ],
+   "mats_sample": [
+    "BESTIARY_Graytide_CHITIN"
+   ]
+  }
+ ],
+ "BESTIARY_Ratline": [
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 63,
+   "verts": 16,
+   "tris": 320,
+   "bbox": [
+    -0.05,
+    0.054,
+    1.476,
+    0.05,
+    0.199,
+    1.632
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 67,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    -0.236,
+    -0.16,
+    1.017,
+    -0.211,
+    -0.111,
+    1.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 69,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    -0.309,
+    -0.171,
+    1.017,
+    -0.259,
+    -0.092,
+    1.057
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 68,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -0.27,
+    -0.166,
+    1.017,
+    -0.235,
+    -0.101,
+    1.052
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 70,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -0.054,
+    -0.409,
+    1.82,
+    0.073,
+    -0.03,
+    1.94
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 61,
+   "verts": 16,
+   "tris": 120,
+   "bbox": [
+    -0.05,
+    0.052,
+    1.314,
+    0.05,
+    0.187,
+    1.467
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 62,
+   "verts": 16,
+   "tris": 120,
+   "bbox": [
+    -0.05,
+    0.053,
+    1.395,
+    0.05,
+    0.193,
+    1.55
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 0,
+   "verts": 162,
+   "tris": 108,
+   "bbox": [
+    -0.091,
+    -0.124,
+    1.861,
+    0.094,
+    0.104,
+    2.059
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 5,
+   "verts": 60,
+   "tris": 108,
+   "bbox": [
+    0.213,
+    -0.167,
+    0.928,
+    0.293,
+    -0.127,
+    1.01
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 22,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.138,
+    -0.175,
+    0.053,
+    -0.062,
+    -0.095,
+    0.137
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 23,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    0.062,
+    -0.005,
+    0.053,
+    0.138,
+    0.075,
+    0.137
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 24,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.14,
+    -0.167,
+    0.121,
+    -0.058,
+    -0.082,
+    0.211
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 25,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.136,
+    -0.123,
+    0.424,
+    -0.054,
+    -0.038,
+    0.514
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 34,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.242,
+    -0.051,
+    1.159,
+    -0.192,
+    0.001,
+    1.214
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 41,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.258,
+    -0.081,
+    0.977,
+    -0.198,
+    -0.019,
+    1.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 48,
+   "verts": 24,
+   "tris": 108,
+   "bbox": [
+    0.14,
+    -0.056,
+    1.214,
+    0.252,
+    0.065,
+    1.518
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 53,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    -0.147,
+    -0.247,
+    0.001,
+    -0.118,
+    -0.196,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 58,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.118,
+    -0.077,
+    0.001,
+    0.147,
+    -0.026,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 60,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    -0.05,
+    0.051,
+    1.233,
+    0.05,
+    0.181,
+    1.385
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 65,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.232,
+    -0.153,
+    0.937,
+    0.263,
+    -0.093,
+    0.986
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 66,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.208,
+    -0.178,
+    0.927,
+    0.234,
+    -0.1,
+    0.986
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 78,
+   "verts": 8,
+   "tris": 108,
+   "bbox": [
+    -0.104,
+    -0.113,
+    1.333,
+    0.104,
+    -0.103,
+    1.347
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 1,
+   "verts": 114,
+   "tris": 80,
+   "bbox": [
+    -0.049,
+    -0.141,
+    1.933,
+    0.022,
+    -0.071,
+    2.005
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 6,
+   "verts": 60,
+   "tris": 80,
+   "bbox": [
+    0.169,
+    -0.286,
+    0.99,
+    0.264,
+    -0.232,
+    1.088
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 11,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.162,
+    -0.108,
+    1.12,
+    0.162,
+    0.108,
+    1.68
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 12,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.066,
+    -0.116,
+    1.34,
+    0.066,
+    -0.08,
+    1.56
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 14,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.126,
+    -0.062,
+    1.462,
+    0.234,
+    0.102,
+    1.578
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 15,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.202,
+    -0.126,
+    0.952,
+    0.274,
+    -0.039,
+    1.023
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 17,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.163,
+    -0.31,
+    0.924,
+    0.329,
+    -0.027,
+    1.088
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 18,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.218,
+    -0.186,
+    0.841,
+    0.308,
+    -0.047,
+    0.996
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 20,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.141,
+    -0.154,
+    1.98,
+    0.165,
+    -0.016,
+    2.02
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 21,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.048,
+    -0.132,
+    1.82,
+    0.068,
+    -0.016,
+    1.856
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 36,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.157,
+    -0.021,
+    1.427,
+    0.223,
+    0.048,
+    1.5
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 37,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.177,
+    -0.048,
+    1.23,
+    0.243,
+    0.021,
+    1.303
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 39,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.201,
+    -0.071,
+    1.016,
+    0.251,
+    -0.019,
+    1.071
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 40,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.198,
+    -0.081,
+    0.977,
+    0.258,
+    -0.019,
+    1.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 43,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.039,
+    -0.01,
+    0.092,
+    0.153,
+    0.119,
+    0.544
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 44,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.16,
+    -0.127,
+    0.532,
+    -0.016,
+    0.061,
+    0.99
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 46,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.251,
+    -0.075,
+    1.216,
+    -0.14,
+    0.016,
+    1.515
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 47,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.256,
+    -0.078,
+    1.006,
+    -0.178,
+    0.016,
+    1.226
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 49,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.178,
+    -0.078,
+    1.006,
+    0.256,
+    0.016,
+    1.226
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 54,
+   "verts": 16,
+   "tris": 80,
+   "bbox": [
+    -0.113,
+    -0.247,
+    0.001,
+    -0.087,
+    -0.196,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 10,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.122,
+    -0.086,
+    0.94,
+    0.122,
+    0.106,
+    1.36
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 13,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.234,
+    -0.112,
+    1.462,
+    -0.126,
+    0.052,
+    1.578
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 16,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.277,
+    -0.13,
+    0.992,
+    -0.204,
+    -0.045,
+    1.053
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 19,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.013,
+    -0.448,
+    1.946,
+    0.086,
+    -0.067,
+    1.99
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 35,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.251,
+    -0.071,
+    1.016,
+    -0.201,
+    -0.019,
+    1.071
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 38,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    0.192,
+    -0.051,
+    1.159,
+    0.242,
+    0.001,
+    1.214
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 42,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    -0.152,
+    -0.18,
+    0.088,
+    -0.036,
+    -0.013,
+    0.548
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 45,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    0.019,
+    -0.051,
+    0.534,
+    0.161,
+    0.119,
+    0.987
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 28,
+   "verts": 42,
+   "tris": 36,
+   "bbox": [
+    -0.144,
+    -0.114,
+    0.554,
+    -0.042,
+    -0.006,
+    0.667
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 59,
+   "verts": 16,
+   "tris": 36,
+   "bbox": [
+    -0.05,
+    0.05,
+    1.153,
+    0.05,
+    0.176,
+    1.303
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 64,
+   "verts": 16,
+   "tris": 36,
+   "bbox": [
+    0.257,
+    -0.128,
+    0.948,
+    0.292,
+    -0.084,
+    0.986
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 2,
+   "verts": 114,
+   "tris": 28,
+   "bbox": [
+    0.006,
+    -0.133,
+    1.933,
+    0.077,
+    -0.063,
+    2.005
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 3,
+   "verts": 100,
+   "tris": 28,
+   "bbox": [
+    -0.04,
+    -0.146,
+    1.952,
+    0.005,
+    -0.124,
+    1.992
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 4,
+   "verts": 100,
+   "tris": 28,
+   "bbox": [
+    0.033,
+    -0.138,
+    1.952,
+    0.075,
+    -0.111,
+    1.992
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 7,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.144,
+    -0.23,
+    0.0,
+    -0.056,
+    -0.093,
+    0.044
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 8,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    0.056,
+    -0.06,
+    0.0,
+    0.144,
+    0.077,
+    0.044
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 9,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.115,
+    -0.092,
+    0.895,
+    0.115,
+    0.092,
+    1.075
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 29,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.14,
+    -0.074,
+    0.853,
+    -0.038,
+    0.034,
+    0.966
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 30,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.044,
+    0.001,
+    0.554,
+    0.146,
+    0.109,
+    0.667
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 31,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.04,
+    -0.027,
+    0.853,
+    0.142,
+    0.081,
+    0.966
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 32,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.223,
+    -0.063,
+    1.427,
+    -0.157,
+    0.006,
+    1.5
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 33,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.243,
+    -0.056,
+    1.23,
+    -0.177,
+    0.013,
+    1.303
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 50,
+   "verts": 20,
+   "tris": 28,
+   "bbox": [
+    -0.063,
+    -0.07,
+    1.538,
+    0.063,
+    0.066,
+    1.954
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 51,
+   "verts": 20,
+   "tris": 28,
+   "bbox": [
+    0.164,
+    -0.361,
+    1.009,
+    0.248,
+    -0.223,
+    1.083
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 52,
+   "verts": 20,
+   "tris": 28,
+   "bbox": [
+    -0.066,
+    -0.498,
+    1.852,
+    0.089,
+    -0.042,
+    2.008
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 55,
+   "verts": 16,
+   "tris": 28,
+   "bbox": [
+    -0.082,
+    -0.247,
+    0.001,
+    -0.053,
+    -0.196,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 56,
+   "verts": 16,
+   "tris": 28,
+   "bbox": [
+    0.053,
+    -0.077,
+    0.001,
+    0.082,
+    -0.026,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 57,
+   "verts": 16,
+   "tris": 28,
+   "bbox": [
+    0.087,
+    -0.077,
+    0.001,
+    0.113,
+    -0.026,
+    0.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 71,
+   "verts": 14,
+   "tris": 28,
+   "bbox": [
+    -0.016,
+    -0.165,
+    1.888,
+    0.009,
+    -0.139,
+    1.916
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 72,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    0.032,
+    -0.158,
+    1.888,
+    0.057,
+    -0.133,
+    1.916
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 73,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    -0.005,
+    -0.259,
+    1.878,
+    0.02,
+    -0.234,
+    1.906
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 74,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    0.047,
+    -0.252,
+    1.878,
+    0.072,
+    -0.227,
+    1.906
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 75,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    0.013,
+    -0.342,
+    1.868,
+    0.038,
+    -0.317,
+    1.896
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 76,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    0.053,
+    -0.337,
+    1.868,
+    0.078,
+    -0.312,
+    1.896
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 77,
+   "verts": 8,
+   "tris": 24,
+   "bbox": [
+    -0.12,
+    -0.113,
+    1.523,
+    0.12,
+    -0.103,
+    1.537
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 26,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.059,
+    -0.004,
+    0.121,
+    0.14,
+    0.082,
+    0.211
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 27,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.056,
+    0.015,
+    0.424,
+    0.137,
+    0.101,
+    0.514
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Ratline",
+   "comp": 79,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.003,
+    -0.403,
+    1.859,
+    0.068,
+    -0.101,
+    1.905
+   ],
+   "mats_sample": [
+    "BESTIARY_Ratline_PLATE_DARK"
+   ]
+  }
+ ],
+ "BESTIARY_Drifter": [
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 5,
+   "verts": 114,
+   "tris": 320,
+   "bbox": [
+    -0.098,
+    -0.592,
+    1.109,
+    -0.021,
+    -0.515,
+    1.188
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 1,
+   "verts": 114,
+   "tris": 224,
+   "bbox": [
+    -0.055,
+    -0.373,
+    1.043,
+    0.055,
+    0.413,
+    1.157
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 2,
+   "verts": 114,
+   "tris": 224,
+   "bbox": [
+    -0.08,
+    -0.432,
+    1.128,
+    0.034,
+    -0.04,
+    1.192
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 3,
+   "verts": 114,
+   "tris": 224,
+   "bbox": [
+    -0.106,
+    -0.178,
+    1.128,
+    0.007,
+    0.213,
+    1.192
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 4,
+   "verts": 114,
+   "tris": 224,
+   "bbox": [
+    -0.133,
+    0.075,
+    1.128,
+    -0.02,
+    0.467,
+    1.192
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 6,
+   "verts": 114,
+   "tris": 224,
+   "bbox": [
+    0.04,
+    -0.578,
+    1.109,
+    0.117,
+    -0.5,
+    1.188
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 8,
+   "verts": 100,
+   "tris": 224,
+   "bbox": [
+    0.06,
+    -0.583,
+    1.131,
+    0.109,
+    -0.558,
+    1.175
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 7,
+   "verts": 100,
+   "tris": 196,
+   "bbox": [
+    -0.083,
+    -0.597,
+    1.131,
+    -0.034,
+    -0.574,
+    1.175
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 9,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -1.24,
+    -0.615,
+    1.023,
+    1.24,
+    0.48,
+    1.128
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 0,
+   "verts": 162,
+   "tris": 28,
+   "bbox": [
+    -0.156,
+    -0.632,
+    1.073,
+    0.156,
+    -0.278,
+    1.167
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 10,
+   "verts": 12,
+   "tris": 20,
+   "bbox": [
+    -0.229,
+    0.454,
+    1.065,
+    -0.173,
+    0.743,
+    1.116
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 11,
+   "verts": 12,
+   "tris": 20,
+   "bbox": [
+    -0.026,
+    0.472,
+    1.065,
+    -0.003,
+    0.764,
+    1.116
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 12,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    -0.983,
+    -0.533,
+    1.064,
+    -0.142,
+    0.034,
+    1.084
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 13,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    -0.601,
+    0.317,
+    1.061,
+    -0.118,
+    0.441,
+    1.079
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 14,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.142,
+    -0.533,
+    1.064,
+    0.983,
+    0.034,
+    1.084
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 15,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.118,
+    0.317,
+    1.061,
+    0.601,
+    0.441,
+    1.079
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Drifter",
+   "comp": 16,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    -0.043,
+    -0.624,
+    1.086,
+    0.074,
+    -0.592,
+    1.11
+   ],
+   "mats_sample": [
+    "BESTIARY_Drifter_PLATE_DARK"
+   ]
+  }
+ ],
+ "BESTIARY_Bulwark": [
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 69,
+   "verts": 8,
+   "tris": 168,
+   "bbox": [
+    -0.009,
+    -0.206,
+    1.175,
+    0.009,
+    -0.194,
+    1.575
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 65,
+   "verts": 16,
+   "tris": 120,
+   "bbox": [
+    0.112,
+    -0.522,
+    1.021,
+    0.142,
+    -0.493,
+    1.099
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 0,
+   "verts": 84,
+   "tris": 108,
+   "bbox": [
+    0.057,
+    -0.635,
+    1.051,
+    0.183,
+    -0.605,
+    1.173
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 5,
+   "verts": 56,
+   "tris": 108,
+   "bbox": [
+    -0.24,
+    -0.155,
+    0.92,
+    0.24,
+    0.175,
+    1.28
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 22,
+   "verts": 56,
+   "tris": 108,
+   "bbox": [
+    0.088,
+    -0.296,
+    0.963,
+    0.167,
+    -0.219,
+    1.05
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 23,
+   "verts": 56,
+   "tris": 108,
+   "bbox": [
+    0.08,
+    -0.548,
+    0.954,
+    0.165,
+    -0.462,
+    1.042
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 24,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.206,
+    -0.168,
+    0.064,
+    -0.124,
+    -0.082,
+    0.156
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 25,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    0.119,
+    0.007,
+    0.064,
+    0.201,
+    0.093,
+    0.156
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 34,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    0.334,
+    -0.072,
+    1.328,
+    0.444,
+    0.044,
+    1.449
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 36,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    0.276,
+    -0.206,
+    1.085,
+    0.368,
+    -0.109,
+    1.187
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 44,
+   "verts": 24,
+   "tris": 108,
+   "bbox": [
+    -0.236,
+    -0.186,
+    0.1,
+    -0.08,
+    0.021,
+    0.533
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 51,
+   "verts": 24,
+   "tris": 108,
+   "bbox": [
+    -0.169,
+    -0.545,
+    0.909,
+    0.156,
+    -0.247,
+    1.239
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 53,
+   "verts": 20,
+   "tris": 108,
+   "bbox": [
+    0.093,
+    -0.79,
+    1.084,
+    0.147,
+    -0.59,
+    1.14
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 54,
+   "verts": 20,
+   "tris": 108,
+   "bbox": [
+    0.084,
+    -0.835,
+    1.074,
+    0.156,
+    -0.785,
+    1.15
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 55,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    -0.216,
+    -0.245,
+    0.001,
+    -0.184,
+    -0.19,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 56,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    -0.179,
+    -0.245,
+    0.001,
+    -0.151,
+    -0.191,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 57,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    -0.146,
+    -0.245,
+    0.001,
+    -0.114,
+    -0.19,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 58,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.109,
+    -0.07,
+    0.001,
+    0.141,
+    -0.015,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 62,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.115,
+    -0.277,
+    1.029,
+    0.143,
+    -0.247,
+    1.108
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 63,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.087,
+    -0.293,
+    1.029,
+    0.114,
+    -0.257,
+    1.129
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 64,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.129,
+    -0.497,
+    1.019,
+    0.162,
+    -0.469,
+    1.078
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 66,
+   "verts": 16,
+   "tris": 108,
+   "bbox": [
+    0.096,
+    -0.557,
+    1.02,
+    0.123,
+    -0.518,
+    1.121
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 70,
+   "verts": 8,
+   "tris": 108,
+   "bbox": [
+    0.066,
+    -0.21,
+    1.333,
+    0.198,
+    -0.194,
+    1.357
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 75,
+   "verts": 8,
+   "tris": 108,
+   "bbox": [
+    -0.511,
+    -0.176,
+    1.511,
+    -0.285,
+    -0.084,
+    1.529
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 1,
+   "verts": 60,
+   "tris": 80,
+   "bbox": [
+    0.073,
+    -0.314,
+    1.017,
+    0.167,
+    -0.296,
+    1.111
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 6,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.295,
+    -0.18,
+    1.04,
+    0.295,
+    0.18,
+    1.68
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 11,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.054,
+    -0.57,
+    0.908,
+    0.17,
+    -0.426,
+    1.016
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 12,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.16,
+    -0.168,
+    1.73,
+    0.16,
+    0.168,
+    2.01
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 14,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.088,
+    -0.201,
+    1.865,
+    0.137,
+    -0.147,
+    1.905
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 15,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.063,
+    -0.211,
+    1.927,
+    0.06,
+    0.235,
+    2.069
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 17,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    -0.085,
+    -0.189,
+    1.71,
+    0.113,
+    -0.009,
+    1.814
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 18,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.068,
+    -0.66,
+    1.02,
+    0.172,
+    -0.1,
+    1.18
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 20,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.09,
+    -0.321,
+    0.934,
+    0.15,
+    -0.189,
+    1.102
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 21,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.092,
+    -0.579,
+    0.952,
+    0.148,
+    -0.451,
+    1.112
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 39,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.219,
+    -0.308,
+    1.168,
+    -0.109,
+    -0.193,
+    1.289
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 40,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.128,
+    -0.38,
+    1.101,
+    -0.036,
+    -0.284,
+    1.203
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 42,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.09,
+    -0.287,
+    0.919,
+    0.16,
+    -0.213,
+    0.997
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 43,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.08,
+    -0.537,
+    0.911,
+    0.15,
+    -0.463,
+    0.989
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 46,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.236,
+    -0.131,
+    0.51,
+    -0.044,
+    0.095,
+    0.973
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 47,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.043,
+    -0.067,
+    0.513,
+    0.237,
+    0.142,
+    0.968
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 49,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.088,
+    -0.298,
+    0.918,
+    0.404,
+    -0.083,
+    1.218
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 50,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.455,
+    -0.347,
+    1.136,
+    -0.07,
+    0.066,
+    1.494
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 71,
+   "verts": 8,
+   "tris": 80,
+   "bbox": [
+    0.066,
+    -0.21,
+    1.363,
+    0.198,
+    -0.194,
+    1.387
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 76,
+   "verts": 8,
+   "tris": 80,
+   "bbox": [
+    0.285,
+    -0.106,
+    1.511,
+    0.511,
+    -0.014,
+    1.529
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 10,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    0.072,
+    -0.32,
+    0.916,
+    0.188,
+    -0.176,
+    1.024
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 13,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.111,
+    -0.19,
+    1.841,
+    0.152,
+    -0.1,
+    1.929
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 16,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    -0.117,
+    -0.182,
+    1.92,
+    0.153,
+    -0.072,
+    1.976
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 19,
+   "verts": 56,
+   "tris": 44,
+   "bbox": [
+    0.078,
+    -0.265,
+    1.02,
+    0.162,
+    -0.025,
+    1.152
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 38,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.406,
+    -0.097,
+    1.331,
+    -0.296,
+    0.018,
+    1.452
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 41,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    0.031,
+    -0.516,
+    0.937,
+    0.123,
+    -0.42,
+    1.039
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 45,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    0.077,
+    -0.012,
+    0.108,
+    0.231,
+    0.142,
+    0.523
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 48,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    0.3,
+    -0.192,
+    1.138,
+    0.467,
+    0.072,
+    1.468
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 52,
+   "verts": 20,
+   "tris": 36,
+   "bbox": [
+    -0.089,
+    -0.089,
+    1.61,
+    0.089,
+    0.089,
+    1.74
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 67,
+   "verts": 8,
+   "tris": 36,
+   "bbox": [
+    -0.19,
+    -0.206,
+    1.446,
+    0.19,
+    -0.194,
+    1.464
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 68,
+   "verts": 8,
+   "tris": 36,
+   "bbox": [
+    -0.19,
+    -0.206,
+    1.286,
+    0.19,
+    -0.194,
+    1.304
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 2,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.213,
+    -0.228,
+    0.0,
+    -0.118,
+    -0.079,
+    0.047
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 3,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    0.112,
+    -0.053,
+    0.0,
+    0.207,
+    0.096,
+    0.047
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 4,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.215,
+    -0.138,
+    0.86,
+    0.215,
+    0.162,
+    1.07
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 7,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.225,
+    -0.216,
+    1.145,
+    0.225,
+    -0.156,
+    1.605
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_OXBLOOD"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 8,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.573,
+    -0.26,
+    1.385,
+    -0.217,
+    0.18,
+    1.655
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 9,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    0.217,
+    -0.19,
+    1.385,
+    0.573,
+    0.25,
+    1.655
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 72,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    0.066,
+    -0.21,
+    1.393,
+    0.198,
+    -0.194,
+    1.417
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 73,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    -0.127,
+    -0.212,
+    1.347,
+    -0.049,
+    -0.196,
+    1.469
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 74,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    -0.127,
+    -0.212,
+    1.279,
+    -0.049,
+    -0.196,
+    1.401
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 77,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    -0.047,
+    -0.162,
+    1.735,
+    0.087,
+    -0.12,
+    1.749
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 78,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    -0.047,
+    -0.162,
+    1.755,
+    0.087,
+    -0.12,
+    1.769
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 79,
+   "verts": 8,
+   "tris": 28,
+   "bbox": [
+    -0.047,
+    -0.162,
+    1.775,
+    0.087,
+    -0.12,
+    1.789
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 26,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.219,
+    -0.172,
+    0.115,
+    -0.109,
+    -0.056,
+    0.236
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 27,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.214,
+    -0.124,
+    0.394,
+    -0.104,
+    -0.008,
+    0.515
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 28,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.104,
+    -0.005,
+    0.115,
+    0.214,
+    0.11,
+    0.236
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 29,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.1,
+    0.005,
+    0.394,
+    0.21,
+    0.12,
+    0.515
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 30,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.224,
+    -0.119,
+    0.514,
+    -0.086,
+    0.026,
+    0.667
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 31,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    -0.212,
+    -0.081,
+    0.813,
+    -0.074,
+    0.064,
+    0.966
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 32,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.083,
+    -0.013,
+    0.514,
+    0.221,
+    0.132,
+    0.667
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 33,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.073,
+    -0.037,
+    0.813,
+    0.211,
+    0.108,
+    0.966
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 35,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.311,
+    -0.174,
+    1.151,
+    0.421,
+    -0.058,
+    1.272
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 37,
+   "verts": 42,
+   "tris": 12,
+   "bbox": [
+    0.117,
+    -0.281,
+    0.941,
+    0.209,
+    -0.184,
+    1.043
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 59,
+   "verts": 16,
+   "tris": 12,
+   "bbox": [
+    0.146,
+    -0.07,
+    0.001,
+    0.174,
+    -0.016,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 60,
+   "verts": 16,
+   "tris": 12,
+   "bbox": [
+    0.179,
+    -0.07,
+    0.001,
+    0.211,
+    -0.015,
+    0.046
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Bulwark",
+   "comp": 61,
+   "verts": 16,
+   "tris": 12,
+   "bbox": [
+    0.143,
+    -0.266,
+    1.028,
+    0.176,
+    -0.238,
+    1.086
+   ],
+   "mats_sample": [
+    "BESTIARY_Bulwark_CHITIN"
+   ]
+  }
+ ],
+ "BESTIARY_Harrower": [
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 52,
+   "verts": 24,
+   "tris": 320,
+   "bbox": [
+    -0.669,
+    0.034,
+    -0.508,
+    -0.495,
+    0.268,
+    -0.241
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 53,
+   "verts": 24,
+   "tris": 320,
+   "bbox": [
+    -0.544,
+    -0.015,
+    -0.267,
+    -0.492,
+    0.08,
+    -0.081
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 65,
+   "verts": 16,
+   "tris": 320,
+   "bbox": [
+    -0.081,
+    -0.352,
+    -0.336,
+    -0.059,
+    -0.338,
+    -0.307
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 66,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    -0.069,
+    -0.362,
+    -0.346,
+    -0.041,
+    -0.347,
+    -0.319
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 69,
+   "verts": 16,
+   "tris": 224,
+   "bbox": [
+    -0.311,
+    0.351,
+    -0.882,
+    -0.189,
+    0.475,
+    -0.778
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 54,
+   "verts": 24,
+   "tris": 208,
+   "bbox": [
+    -0.231,
+    -0.122,
+    -0.883,
+    -0.125,
+    0.268,
+    -0.766
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 67,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -0.145,
+    0.471,
+    -0.808,
+    -0.017,
+    0.589,
+    -0.674
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 70,
+   "verts": 16,
+   "tris": 196,
+   "bbox": [
+    -0.392,
+    0.291,
+    -0.919,
+    -0.277,
+    0.419,
+    -0.83
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 72,
+   "verts": 14,
+   "tris": 168,
+   "bbox": [
+    0.372,
+    0.481,
+    -0.224,
+    0.53,
+    0.535,
+    -0.095
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 9,
+   "verts": 56,
+   "tris": 108,
+   "bbox": [
+    -0.258,
+    0.185,
+    0.146,
+    -0.171,
+    0.258,
+    0.214
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 22,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    0.28,
+    0.11,
+    -0.48,
+    0.328,
+    0.159,
+    -0.43
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 35,
+   "verts": 42,
+   "tris": 108,
+   "bbox": [
+    -0.225,
+    -0.092,
+    -0.842,
+    -0.158,
+    -0.023,
+    -0.773
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 48,
+   "verts": 24,
+   "tris": 108,
+   "bbox": [
+    0.04,
+    0.14,
+    -0.719,
+    0.359,
+    0.418,
+    -0.447
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 1,
+   "verts": 162,
+   "tris": 80,
+   "bbox": [
+    -0.287,
+    0.221,
+    -0.778,
+    0.228,
+    0.643,
+    -0.273
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 2,
+   "verts": 162,
+   "tris": 80,
+   "bbox": [
+    0.125,
+    0.413,
+    -0.403,
+    0.445,
+    0.662,
+    -0.099
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 4,
+   "verts": 114,
+   "tris": 80,
+   "bbox": [
+    0.393,
+    0.506,
+    -0.223,
+    0.467,
+    0.581,
+    -0.148
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 5,
+   "verts": 106,
+   "tris": 80,
+   "bbox": [
+    0.035,
+    0.39,
+    -0.47,
+    0.313,
+    0.627,
+    -0.194
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 7,
+   "verts": 100,
+   "tris": 80,
+   "bbox": [
+    0.444,
+    0.522,
+    -0.194,
+    0.472,
+    0.567,
+    -0.152
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 8,
+   "verts": 86,
+   "tris": 80,
+   "bbox": [
+    0.095,
+    0.348,
+    -0.327,
+    0.224,
+    0.492,
+    -0.183
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 10,
+   "verts": 56,
+   "tris": 80,
+   "bbox": [
+    0.223,
+    -0.205,
+    -0.201,
+    0.31,
+    -0.132,
+    -0.134
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 14,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.196,
+    0.537,
+    -0.218,
+    -0.129,
+    0.605,
+    -0.148
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 15,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.2,
+    0.5,
+    -0.133,
+    -0.152,
+    0.549,
+    -0.083
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 17,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.26,
+    0.257,
+    -0.029,
+    -0.228,
+    0.289,
+    0.004
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 18,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.245,
+    0.237,
+    0.09,
+    -0.214,
+    0.269,
+    0.123
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 20,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.082,
+    0.311,
+    -0.683,
+    0.149,
+    0.38,
+    -0.613
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 21,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.257,
+    0.17,
+    -0.545,
+    0.324,
+    0.238,
+    -0.475
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 23,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.163,
+    -0.041,
+    -0.382,
+    0.211,
+    0.008,
+    -0.332
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 27,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.449,
+    0.363,
+    -0.692,
+    -0.382,
+    0.431,
+    -0.623
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 28,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.627,
+    0.235,
+    -0.552,
+    -0.561,
+    0.303,
+    -0.482
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 30,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.561,
+    0.06,
+    -0.32,
+    -0.513,
+    0.109,
+    -0.27
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 31,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.534,
+    0.03,
+    -0.248,
+    -0.503,
+    0.063,
+    -0.215
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 33,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.543,
+    -0.023,
+    -0.111,
+    -0.495,
+    0.025,
+    -0.061
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 34,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.208,
+    0.167,
+    -0.867,
+    -0.141,
+    0.236,
+    -0.797
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 36,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.216,
+    -0.16,
+    -0.78,
+    -0.168,
+    -0.111,
+    -0.73
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 40,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.122,
+    -0.364,
+    -0.414,
+    -0.075,
+    -0.315,
+    -0.365
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 41,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    -0.118,
+    0.541,
+    -0.361,
+    -0.043,
+    0.617,
+    -0.284
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 43,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.174,
+    0.305,
+    -0.572,
+    0.248,
+    0.381,
+    -0.494
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 44,
+   "verts": 42,
+   "tris": 80,
+   "bbox": [
+    0.336,
+    0.249,
+    -0.457,
+    0.41,
+    0.325,
+    -0.38
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 46,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.272,
+    0.268,
+    -0.155,
+    -0.128,
+    0.584,
+    -0.016
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 47,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    -0.273,
+    0.232,
+    -0.046,
+    -0.209,
+    0.303,
+    0.138
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 49,
+   "verts": 24,
+   "tris": 80,
+   "bbox": [
+    0.137,
+    -0.07,
+    -0.509,
+    0.362,
+    0.195,
+    -0.312
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 60,
+   "verts": 16,
+   "tris": 80,
+   "bbox": [
+    -0.195,
+    0.225,
+    0.177,
+    -0.168,
+    0.241,
+    0.204
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 61,
+   "verts": 16,
+   "tris": 80,
+   "bbox": [
+    0.273,
+    -0.154,
+    -0.16,
+    0.295,
+    -0.14,
+    -0.13
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 63,
+   "verts": 16,
+   "tris": 80,
+   "bbox": [
+    -0.501,
+    -0.012,
+    -0.033,
+    -0.479,
+    0.003,
+    -0.003
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 64,
+   "verts": 16,
+   "tris": 80,
+   "bbox": [
+    -0.489,
+    -0.022,
+    -0.043,
+    -0.461,
+    -0.006,
+    -0.016
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 0,
+   "verts": 162,
+   "tris": 44,
+   "bbox": [
+    -0.643,
+    0.035,
+    -1.052,
+    -0.049,
+    0.58,
+    -0.596
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 3,
+   "verts": 114,
+   "tris": 44,
+   "bbox": [
+    0.34,
+    0.561,
+    -0.174,
+    0.414,
+    0.636,
+    -0.099
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE_DARK"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 6,
+   "verts": 100,
+   "tris": 44,
+   "bbox": [
+    0.374,
+    0.59,
+    -0.131,
+    0.415,
+    0.631,
+    -0.097
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 13,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.196,
+    0.537,
+    -0.482,
+    -0.129,
+    0.605,
+    -0.412
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 16,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.258,
+    0.3,
+    -0.079,
+    -0.21,
+    0.349,
+    -0.028
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 19,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.249,
+    0.224,
+    0.11,
+    -0.202,
+    0.273,
+    0.159
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 26,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    0.232,
+    -0.166,
+    -0.238,
+    0.279,
+    -0.117,
+    -0.189
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 29,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.641,
+    0.185,
+    -0.473,
+    -0.593,
+    0.234,
+    -0.423
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 32,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.535,
+    -0.006,
+    -0.13,
+    -0.503,
+    0.026,
+    -0.097
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 39,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.126,
+    -0.337,
+    -0.425,
+    -0.095,
+    -0.305,
+    -0.392
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 42,
+   "verts": 42,
+   "tris": 44,
+   "bbox": [
+    -0.07,
+    0.579,
+    -0.164,
+    0.004,
+    0.655,
+    -0.086
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 45,
+   "verts": 24,
+   "tris": 44,
+   "bbox": [
+    -0.209,
+    0.525,
+    -0.509,
+    -0.117,
+    0.617,
+    -0.121
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 59,
+   "verts": 16,
+   "tris": 44,
+   "bbox": [
+    -0.208,
+    0.236,
+    0.187,
+    -0.186,
+    0.25,
+    0.217
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 62,
+   "verts": 16,
+   "tris": 44,
+   "bbox": [
+    0.286,
+    -0.165,
+    -0.17,
+    0.313,
+    -0.149,
+    -0.143
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 11,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.551,
+    -0.062,
+    -0.074,
+    -0.464,
+    0.011,
+    -0.007
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 12,
+   "verts": 56,
+   "tris": 28,
+   "bbox": [
+    -0.131,
+    -0.402,
+    -0.377,
+    -0.044,
+    -0.33,
+    -0.31
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 24,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.159,
+    -0.083,
+    -0.331,
+    0.19,
+    -0.05,
+    -0.299
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 25,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    0.224,
+    -0.143,
+    -0.249,
+    0.256,
+    -0.111,
+    -0.216
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 37,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.201,
+    -0.233,
+    -0.58,
+    -0.152,
+    -0.183,
+    -0.53
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 38,
+   "verts": 42,
+   "tris": 28,
+   "bbox": [
+    -0.177,
+    -0.259,
+    -0.506,
+    -0.145,
+    -0.227,
+    -0.473
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 50,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    0.138,
+    -0.156,
+    -0.353,
+    0.269,
+    -0.03,
+    -0.201
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 51,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    -0.662,
+    0.207,
+    -0.729,
+    -0.34,
+    0.467,
+    -0.454
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 55,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    -0.231,
+    -0.249,
+    -0.814,
+    -0.147,
+    -0.085,
+    -0.499
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 56,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    -0.197,
+    -0.352,
+    -0.528,
+    -0.083,
+    -0.205,
+    -0.377
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 57,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    -0.141,
+    0.521,
+    -0.384,
+    0.016,
+    0.664,
+    -0.067
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 58,
+   "verts": 24,
+   "tris": 28,
+   "bbox": [
+    0.141,
+    0.236,
+    -0.603,
+    0.436,
+    0.406,
+    -0.359
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 68,
+   "verts": 16,
+   "tris": 24,
+   "bbox": [
+    -0.228,
+    0.411,
+    -0.845,
+    -0.103,
+    0.532,
+    -0.726
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 71,
+   "verts": 14,
+   "tris": 24,
+   "bbox": [
+    0.305,
+    0.543,
+    -0.161,
+    0.428,
+    0.599,
+    -0.0
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 73,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    -0.087,
+    0.558,
+    -0.108,
+    0.247,
+    0.781,
+    0.153
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 74,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.138,
+    0.712,
+    0.056,
+    0.408,
+    0.767,
+    0.278
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 75,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    -0.036,
+    0.623,
+    -0.077,
+    0.398,
+    0.772,
+    0.267
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 76,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.347,
+    0.224,
+    -0.441,
+    0.694,
+    0.404,
+    -0.155
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 77,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.585,
+    0.3,
+    -0.212,
+    0.787,
+    0.469,
+    -0.007
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 78,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.412,
+    0.256,
+    -0.394,
+    0.783,
+    0.462,
+    -0.014
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_CHITIN_BONE"
+   ]
+  },
+  {
+   "mesh": "BESTIARY_Harrower",
+   "comp": 79,
+   "verts": 8,
+   "tris": 12,
+   "bbox": [
+    0.342,
+    0.511,
+    -0.198,
+    0.406,
+    0.586,
+    -0.127
+   ],
+   "mats_sample": [
+    "BESTIARY_Harrower_PLATE_DARK"
+   ]
+  }
+ ]
+}

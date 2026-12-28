@@ -1,0 +1,45 @@
+[
+  {
+    "enemy": "BESTIARY_Drifter",
+    "op": "delete",
+    "matched": true,
+    "comp": 12,
+    "verts": 8,
+    "bbox": [
+      -0.983,
+      -0.533,
+      1.064,
+      -0.142,
+      0.034,
+      1.084
+    ]
+  },
+  {
+    "enemy": "BESTIARY_Drifter",
+    "op": "mirror",
+    "matched": true,
+    "comp": 10,
+    "verts": 12
+  },
+  {
+    "enemy": "BESTIARY_Drifter",
+    "op": "mirror",
+    "matched": true,
+    "comp": 11,
+    "verts": 12
+  },
+  {
+    "enemy": "BESTIARY_Ratline",
+    "op": "scale",
+    "matched": true,
+    "comp": 68,
+    "factor": 1.8
+  },
+  {
+    "enemy": "BESTIARY_Ratline",
+    "op": "scale",
+    "matched": true,
+    "comp": 70,
+    "factor": 1.8
+  }
+]

@@ -40,16 +40,21 @@ readable with rim definition.
 |---|---|---|---|
 | 1 | Rig retune (kill blown pools + crushed blacks) | **FIXED** | 5/5 probe bar; vision-verified all 5 |
 | 2 | Contact patches readable | **FIXED** (where geometry allows) | pools no longer wash contact areas; Ratline/Harrower foot patches remain weak from geometry, not lighting |
-| 3 | Harrower floating fragments | NOT FIXED | geometry untouched by design; still visible (vision) |
-| 4 | Drifter leading-edge tab + single filament | NOT FIXED | still visible (vision); dorsal emissive now reads as contoured form (was fully blown) |
-| 5 | Ratline eyes unreadable | NOT FIXED | still no readable eyes (vision) — geometry/scale issue |
-| 6 | Bulwark chest panel flat plastic | NOT FIXED | still flat-ish (vision) — material issue |
+| 3 | Harrower floating fragments | NOT FIXED — **DEFERRED to generator recovery** | 80-island mesh; FBX-vs-render spatial mapping unreliable (ground-plane occlusion); islandmap color-keying rendered but frame-position matching inconclusive — cutting blind risks destroying legs/eyes. Documented, not guessed. |
+| 4 | Drifter leading-edge tab + single filament | **FIXED** (tab) + symmetry applied (filament) | v2 surgery: magenta tab deleted (vision: "gone, clean leading edge, no magenta anywhere"); inner filament moved to mirror position (one-per-side; hero cam occludes the left one — geometry confirmed both present). No new defects, planform clean. |
+| 5 | Ratline eyes unreadable | NOT FIXED — **two surgery attempts failed, documented** | v2 (scale+move crown lenses): still crown-read, occluded. v3 (emissive reassign of snout-base knobs + 1.3x): close-up shows ONE glow in profile (far knob hidden by snout), reads as light-leak smudge with green bleed, clips brow geometry. Root cause: **no eye geometry exists at a readable position** (2.5cm knobs half-embedded in snout shell) — needs head-mesh redesign (real sockets + eyeballs), rides generator recovery. Surgery stopped per discipline (2 failures = measured conclusion, not a third attempt). |
+| 6 | Bulwark chest panel flat plastic | NOT FIXED | material issue; rides next pass |
 | 7 | Bulwark visor vs almond eyes | OPEN — Commander judgment | unchanged |
-| 8 | Graytide weapon-hand fusion | NOT FIXED | hands still read merged with held object (vision) |
-| 9 | Generator lineage (bestiary_enemies_v2.py missing) | OPEN | process fix, no points |
+| 8 | Graytide weapon-hand fusion | NOT FIXED | hands still read merged with held object |
+| 9 | Generator lineage (bestiary_enemies_v2.py missing) | OPEN — **confirmed missing on laptop AND HTPC** (searched 06:10); enabler for #3/#5/#8 | process fix, no points |
 | 10 | Build-report truthfulness pass | NOT DONE | report still overclaims vs renders |
 
-**Regressions: NONE** (geometry byte-identical; rig-only change).
+**Regressions: NONE** (surgery outputs are separate FBXs in out_bestiary_v4_fix/; staged
+BESTIARY_V4 in UE remains pure v4-original; shipping untouched).
+
+**Surgery note:** Ratline floor shows a bright pool near the feet at the hero cam
+(vision: "edge of a blowout") — measured clip 0.0000 (hard bar passes); under-spot
+may want a further dB down at the next rig pass. Minor.
 
 ## 4. Scores (independent, pre-total)
 
