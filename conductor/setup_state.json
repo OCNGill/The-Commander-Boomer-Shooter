@@ -1,10 +1,10 @@
 {
   "repo": "The_Commander_Boomer_Shooter",
-  "last_updated": "2026-12-01",
-  "conductor_version": "1.0",
+  "last_updated": "2026-12-28",
+  "conductor_version": "1.1",
   "engine": "Unreal Engine 5.8",
   "genre": "boomer shooter (backbone, locked) + story/crew/choices as a layer on top (not a genre swap)",
-  "status": "v3 ENEMY BESTIARY on HTPC, hash-verified to laptop. EBERT v3 RE-SCORE: 4.85/7 ITERATE (+1.525 vs 3.33 v1, gap 1.35 to 6.2 bar, no categorical fail). v1 deltas: silhouettes MOSTLY FIXED, renders FIXED, emissives FIXED, weapons PARTIAL, detached parts NOT FIXED (Ratline head-neck seam, independently verified), contact shadow PARTIAL. Lighting rig on v3 = 40/65 (13-criterion); targeted per-subject retune TIED at 40/65 and was NOT shipped (tie != improvement). NEXT: v4 kit against the 3-delta list + pool/under aim probe for the band.",
+  "status": "2026-12-28 EVENING PASS (Commander order 03:29: 'do it all, don't stop'; Commander home ~17:00 for login stuff). v4 bestiary scored 4.7 -> rig retune -> 5.1 ITERATE (bar 6.2); surgery: Drifter tab FIXED, Ratline eyes FAILED x2 (head redesign needed), Harrower deferred to generator recovery. District: 14 CC0 materials wired (TextureObject->TextureSample crash fix, cook-clean), monoliths ANCHORED (keep+anchor doctrine), harbor strip LIVE (9 identity-kitbash actors west, readback PASS, actors 47->65). Crew: blank-render class fixed (Cycles 8/8 evidence), fixlists = HERMES/LIARA/GEORDI REBUILD + EDI v1 DEPRECATE. Music (6 CC0 tracks) + story (4 proposals) + level-design (4 docs) staged for Commander review. First Win64 package since Oct 22: cook 0 errors, material crash FIXED; packaged bot round still crashes on HighResShot RT assertion (laptop AMD iGPU-specific; Main 7900 XTX took Dec shots fine). Full detail: CommandCenter/outputs/nightshift/EVENING_HANDOFF_2026-12-28.md.",
   "boomer_core": "Doom 2016 movement, 144+ FPS, gibs, overpowered guns — DESIGN.md locked, unchanged",
   "story_layer": {
     "enemy": "The System — real-world shadow architecture (shadow govt, big corps/insurance cartels, AI corps, captured institutions). Ground zero: Plymouth MA.",
@@ -16,58 +16,52 @@
       "loyalty missions",
       "the price of everything (flavor)"
     ],
-    "influence": [
-      "Deus Ex",
-      "Bioshock",
-      "Mass Effect"
-    ]
+    "influence": ["Deus Ex", "Bioshock", "Mass Effect"],
+    "proposals_2026_12_28": "CommandCenter/outputs/story-1228/ — 4 PROPOSAL docs (6 Act-1 audio-log scripts, faction dossiers, choice-wheel intro beats, 5-act beat map). Arch remains Commander-owned; nothing here is canon until he approves."
   },
   "crew": {
     "total": 16,
-    "core_four": [
-      "HERMES",
-      "LIARA",
-      "GEORDI",
-      "EDI"
-    ],
-    "liara_lock": "semi-liara + cyberpunk, no antennae/tentacles, hair up, neural fiber + left-ear data jack, violet/black"
+    "core_four": ["HERMES", "LIARA", "GEORDI", "EDI"],
+    "liara_lock": "semi-liara + cyberpunk, no antennae/tentacles, hair up, neural fiber + left-ear data jack, violet/black",
+    "evidence_2026_12_28": "Old EEVEE-headless reveals were BLANK (failure class confirmed). Cycles CPU re-render 8/8 non-blank (manifest-probed), all 4 vision-verified. Fixlist: CommandCenter/briefs/CREW_V2_FIXLIST.md — HERMES/LIARA/GEORDI = REBUILD from Tools/blender/crew_specs/ (LIARA v1 violates 2 lock clauses), EDI v1 = DEPRECATE (v04 canonical; finger 3-5 pose-fit = v05). Sequencing rec: EDI v05 -> HERMES -> LIARA -> GEORDI.",
+    "gate_flag": "quality_gate below says 8.5 — IMPOSSIBLE on the 1-7 Likert rubric (stale pre-rubric entry). Flagged for Commander to confirm the real crew gate (6.2? 8.5-on-10-era?)."
   },
   "pipeline": {
-    "blender": "D:\\Blender\\blender.exe (4.2.23, headless)",
+    "blender": "D:\\Blender\\blender-4.2.23-windows-x64\\blender.exe (headless; Cycles CPU for ALL renders — EEVEE-headless is a proven blank-frame class on this fleet)",
     "anim": "Mixamo (free) or Blender-authored",
-    "quality_gate": "Ebert >= 8.5 (hard gate)",
-    "inference": "Qwen4-35B-A3B on Main (sovereign, no cloud) — no DeepSeek/DeepInfer"
+    "quality_gate": "Ebert >= 8.5 (hard gate) — STALE/IMPOSSIBLE on 1-7 rubric, see crew.gate_flag",
+    "inference": "Qwen4-35B-A3B on Main (sovereign, no cloud) — no DeepSeek/DeepInfer",
+    "package": "Win64 packaged build works on laptop (cook 0 errors post-fix); packaged bot round crashes on HighResShot RT assertion on the laptop AMD iGPU (driver 31.0.21923) — Main (7900 XTX) is the proven shot node (Dec rounds). Laptop in-engine visual evidence rides the editor SceneCapture path (proven Oct 21)."
   },
   "enemy_bestiary": {
-    "kit": "v3 (2026-12-01)",
-    "generator": "Tools/blender/bestiary_build.py (Blender 4.2.23 headless, EEVEE, 48 samples, Cycles render pass on HTPC)",
-    "location": "Tools/blender/out_bestiary/ (canonical) + CommandCenter/outputs/enemy_models/ (published gallery)",
-    "render_node": "HTPC (Blender + GPU); working tree ~/boomer_night",
-    "evidence": "Tools/blender/out_lighting_night/ (v3 rig measurement, 40/65, 2026-12-01T06:23Z)",
-    "ebert_baseline": "v1 verdict 3.33/7.0 ITERATE (CommandCenter/outputs/ebert/EBERT_ENEMY_VERDICT.md); v3 rescore pending",
-    "ebert_v3": {
+    "kit": "v4 (2026-12-27 nightshift; generator bestiary_enemies_v2.py MISSING — laptop+HTPC searched 2026-12-28)",
+    "generator": "LOST. v4 lineage undocumented. Enabler for Harrower fragments / Ratline head redesign / Graytide fusion. Recovery or rewrite = morning task.",
+    "location": "Tools/blender/out_bestiary_v4/ (source) + out_bestiary_v4_rerender/ (retuned rig) + out_bestiary_v4_fix/ (surgery outputs: Drifter_v2 FIXED, Ratline_v3 failed-attempt kept as history)",
+    "ue_import": "/Game/Enemies/BESTIARY_V4 (5/5, 0 errors, 2026-12-28). Shipping /Game/Enemies/BESTIARY + MIC bindings UNTOUCHED — in-game swap = Commander decision.",
+    "ebert_v4": {
       "verdict": "ITERATE",
-      "weighted_total": 4.85,
+      "weighted_total_original": 4.7,
+      "weighted_total_retuned": 5.1,
       "bar": 6.2,
-      "gap": 1.35,
-      "delta_from_v1": 1.525,
+      "gap": 1.1,
       "categorical_fail": false,
-      "axes": {
-        "visual_craft": 5.0,
-        "truthfulness": 4.5,
-        "clarity": 5.0,
-        "technical": 5.0,
-        "interaction": 4.5,
-        "brand": 5.5,
-        "first_impression": 4.5
-      },
-      "file": "CommandCenter/outputs/ebert/EBERT_V3_ENEMY_VERDICT.md",
-      "top_deltas": [
-        "Ratline head-neck gap (thin seam, background visible in all 3 turnaround panels) - VERIFIED by independent vision pass 2026-12-01",
-        "Drifter underside lobe breaks body bottom edge in 6 views - reposition or merge into planform",
-        "Blown whites: Graytide shins clip + floor pools; contact patches not reading in-frame on Ratline/Bulwark"
-      ]
-    },
-    "next": "v4 kit: close the 3 deltas in bestiary_build.py, regenerate on HTPC, Ebert round 4. Lighting band (rim_band_mean>=120 on 4/5) is the rig-side target; per-subject knob retune PROVEN NEUTRAL (40/65 tie) - pool/under aim sweep is the measured next lever."
+      "files": ["CommandCenter/outputs/ebert/EBERT_V4_ENEMY_VERDICT.md", "CommandCenter/outputs/ebert/EBERT_V4_RETUNE_RESCORE.md"],
+      "rig_retune": "Blown pools killed 5/5 (clip 0.0000, bg 87-122, floor 152-193) — Cycles CPU retuned rig, geometry byte-identical, zero regressions.",
+      "surgery": "Drifter: magenta leading-edge tab DELETED + filament symmetry (vision-verified FIXED). Ratline eyes: v2 (move/scale crown lenses) + v3 (emissive snout-base knobs) BOTH FAILED — no eye geometry at a readable position; head-mesh redesign needed. Harrower: fragments DEFERRED (80-island mesh, blind cutting risky).",
+      "path_to_6_2": "Generator recovery/rewrite unlocks #3/#5/#8; projected ceiling ~6.0-6.3 with all deltas closed."
+    }
+  },
+  "district_plymouth": {
+    "materials": "14 CC0 PBR materials wired (phase1, 2026-12-28) — CRASH FIX applied: TextureObject->TextureSample graph rebuild (14/14 diff+rough, cook 0 failures). M_MAT_street_urban deleted (urban_street_02 was HDRI-only). 4 staged HDRIs = sky levers for the exposure pass (unused).",
+    "anchors": "KEEP+ANCHOR doctrine applied (phase2, 9/9, verify PASS): 6 brick corbels under BO_PillarStep_1/2/3, mossy plinth under BO_Platform_NE, west quay BO_Anchor_Quay_W, harbor water plane BO_Water_Harbor (M_MAT_water, west = INFERRED side — confirm vs plymouth_map_design).",
+    "identity": "Kitbash FALLBACK kit LIVE (phase3, 9/9 actors, readback PASS): lighthouse, 3 docks, 2 seawalls, fish shack, props tray, shore pad — west harbor strip, CC0 district materials. Actors 47->65. Fab/Quixel login (Commander, ~17:00) swaps/augments via outputs/level-1228/identity_landmark_plan.md.",
+    "level_design_docs": "CommandCenter/outputs/level-1228/ — district pacing, identity-landmark plan, verticality graph (measured), waterfront extension concept.",
+    "music": "CommandCenter/outputs/music-1228/ — 6 CC0 tracks (menu/combat/boss/victory/defeat/harbor-ambience), licenses verbatim, magic-byte verified. Commander picks -> Content/Audio/Music wiring."
+  },
+  "evening_2026_12_28": {
+    "commits_local_only": "15+ commits, PUSH HELD per standing order (Commander reviews local paths first)",
+    "package": "Win64 rebuilt (cook 0 errors); bot round: gameplay healthy (waves/hits/health logged, 0 material errors) but HighResShot asserts on laptop iGPU — packaged shots ride Main or a driver decision (Commander's call).",
+    "evidence": "Blender renders (kitbash 10/10, crew 8/8, bestiary retune 5/5 + surgery verifications) + editor map verifies (phase1/2/3 readback PASS) + bot telemetry log. Editor SceneCapture harbor views: see CommandCenter/outputs/nightshift/editor_captures/ (run pending at write time).",
+    "handoff": "CommandCenter/outputs/nightshift/EVENING_HANDOFF_2026-12-28.md — 17:00 checklist (Fab/Quixel login, normals decision, music pick, bar confirm, crew gate confirm, v4 swap, Bulwark eyes, push release)."
   }
 }
