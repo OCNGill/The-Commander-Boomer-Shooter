@@ -1,0 +1,62 @@
+{
+  "renders": [
+    {
+      "name": "CREW_HERMES_hero",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_HERMES_hero.png",
+      "mean_luma": 0.4,
+      "subject_frac": 0.3905,
+      "blank": false
+    },
+    {
+      "name": "CREW_HERMES_side",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_HERMES_side.png",
+      "mean_luma": 0.4,
+      "subject_frac": 0.7874,
+      "blank": false
+    },
+    {
+      "name": "CREW_LIARA_hero",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_LIARA_hero.png",
+      "mean_luma": 0.4,
+      "subject_frac": 0.3488,
+      "blank": false
+    },
+    {
+      "name": "CREW_LIARA_side",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_LIARA_side.png",
+      "mean_luma": 0.3,
+      "subject_frac": 0.7567,
+      "blank": false
+    },
+    {
+      "name": "CREW_GEORDI_hero",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_GEORDI_hero.png",
+      "mean_luma": 0.4,
+      "subject_frac": 0.3705,
+      "blank": false
+    },
+    {
+      "name": "CREW_GEORDI_side",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_GEORDI_side.png",
+      "mean_luma": 0.3,
+      "subject_frac": 0.7752,
+      "blank": false
+    },
+    {
+      "name": "CREW_EDI_hero",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_EDI_hero.png",
+      "mean_luma": 0.4,
+      "subject_frac": 0.3936,
+      "blank": false
+    },
+    {
+      "name": "CREW_EDI_side",
+      "png": "Tools\\blender\\out_crew_rerender\\CREW_EDI_side.png",
+      "mean_luma": 0.3,
+      "subject_frac": 0.7989,
+      "blank": false
+    }
+  ],
+  "errors": [],
+  "note": "Cycles CPU re-render of out_crew v1 blockouts; replaces blank EEVEE reveal PNGs as the evidence set for the crew fixlist pass."
+}
