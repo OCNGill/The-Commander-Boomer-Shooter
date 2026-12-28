@@ -1,0 +1,488 @@
+{
+  "inventory": [
+    {
+      "label": "BO_Cover_00",
+      "loc": [
+        600,
+        600,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_01",
+      "loc": [
+        -600,
+        600,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_02",
+      "loc": [
+        600,
+        -600,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_03",
+      "loc": [
+        -600,
+        -600,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_04",
+      "loc": [
+        0,
+        1200,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_05",
+      "loc": [
+        0,
+        -1200,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_06",
+      "loc": [
+        1400,
+        0,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Cover_07",
+      "loc": [
+        -1400,
+        0,
+        50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Floor_E",
+      "loc": [
+        562,
+        -1300,
+        0
+      ],
+      "mesh": "Cube_PlyFloor",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_Floor_N",
+      "loc": [
+        0,
+        462,
+        0
+      ],
+      "mesh": "Cube_PlyFloor",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_Floor_S",
+      "loc": [
+        0,
+        -1762,
+        0
+      ],
+      "mesh": "Cube_PlyFloor",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_Floor_W",
+      "loc": [
+        -1762,
+        -1300,
+        0
+      ],
+      "mesh": "Cube_PlyFloor",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PillarStep_1",
+      "loc": [
+        234,
+        135,
+        185
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_PillarStep_2",
+      "loc": [
+        -234,
+        135,
+        375
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_PillarStep_3",
+      "loc": [
+        0,
+        -270,
+        565
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Pillar_Center",
+      "loc": [
+        0,
+        0,
+        300
+      ],
+      "mesh": "Cylinder",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_PitFloor",
+      "loc": [
+        -1200,
+        -1200,
+        -125
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E1",
+      "loc": [
+        -900,
+        -1462,
+        0
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_E2",
+      "loc": [
+        -900,
+        -1138,
+        0
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_N",
+      "loc": [
+        -1200,
+        -1100,
+        0
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_S",
+      "loc": [
+        -1200,
+        -1500,
+        0
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_PitRim_W",
+      "loc": [
+        -1500,
+        -1300,
+        0
+      ],
+      "mesh": "Cube",
+      "mat0": "M_MAT_road"
+    },
+    {
+      "label": "BO_Platform_NE",
+      "loc": [
+        1200,
+        1200,
+        250
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_PlayerStart",
+      "loc": [
+        0,
+        -1500,
+        100
+      ],
+      "mesh": "",
+      "mat0": ""
+    },
+    {
+      "label": "BO_Ramp_NE",
+      "loc": [
+        1120,
+        50,
+        250
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Ramp_Pit",
+      "loc": [
+        -965,
+        -1300,
+        -50
+      ],
+      "mesh": "Cube_PlyCover",
+      "mat0": "M_MAT_wall_1"
+    },
+    {
+      "label": "BO_Sun",
+      "loc": [
+        0,
+        0,
+        3000
+      ],
+      "mesh": "",
+      "mat0": ""
+    },
+    {
+      "label": "BO_Wall_E",
+      "loc": [
+        2000,
+        0,
+        200
+      ],
+      "mesh": "Cube_PlyWall",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_Wall_N",
+      "loc": [
+        0,
+        2000,
+        200
+      ],
+      "mesh": "Cube_PlyWall",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_Wall_S",
+      "loc": [
+        0,
+        -2000,
+        200
+      ],
+      "mesh": "Cube_PlyWall",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "BO_Wall_W",
+      "loc": [
+        -2000,
+        0,
+        200
+      ],
+      "mesh": "Cube_PlyWall",
+      "mat0": "M_MAT_wall_0"
+    },
+    {
+      "label": "PU_Ammo_01",
+      "loc": [
+        500,
+        100,
+        30
+      ],
+      "mesh": "P_AmmoBox",
+      "mat0": "M_AmmoYellow"
+    },
+    {
+      "label": "PU_Ammo_02",
+      "loc": [
+        -500,
+        -100,
+        30
+      ],
+      "mesh": "P_AmmoBox",
+      "mat0": "M_AmmoYellow"
+    },
+    {
+      "label": "PU_Armor_Platform",
+      "loc": [
+        1300,
+        1300,
+        520
+      ],
+      "mesh": "P_ArmorShard",
+      "mat0": "M_ArmorBlue"
+    },
+    {
+      "label": "PU_Health_Pit",
+      "loc": [
+        -1150,
+        -1150,
+        -100
+      ],
+      "mesh": "P_HealthCross",
+      "mat0": "M_HealthRed"
+    }
+  ],
+  "sweep": [],
+  "placed": [
+    {
+      "label": "BO_Anchor_Step1_A",
+      "loc": [
+        209,
+        69,
+        140
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Step1_B",
+      "loc": [
+        164,
+        146,
+        140
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Step2_A",
+      "loc": [
+        -164,
+        146,
+        330
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Step2_B",
+      "loc": [
+        -209,
+        69,
+        330
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Step3_A",
+      "loc": [
+        -45,
+        -215,
+        520
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Step3_B",
+      "loc": [
+        45,
+        -215,
+        520
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_brick"
+    },
+    {
+      "label": "BO_Anchor_Platform_Base",
+      "loc": [
+        1200,
+        1200,
+        40
+      ],
+      "scale": [
+        8.8,
+        8.8,
+        0.8
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_seawall_mossy"
+    },
+    {
+      "label": "BO_Anchor_Quay_W",
+      "loc": [
+        -2150,
+        0,
+        40
+      ],
+      "scale": [
+        2.5,
+        40.0,
+        1.6
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_seawall_mossy"
+    },
+    {
+      "label": "BO_Water_Harbor",
+      "loc": [
+        -4100,
+        0,
+        -40
+      ],
+      "scale": [
+        42.0,
+        62.0,
+        1.0
+      ],
+      "mat": "/Game/Plymouth/Materials/M_MAT_water"
+    }
+  ],
+  "skipped": [],
+  "water_mat": "M_MAT_water",
+  "saved": true,
+  "status": "OK",
+  "summary": "RESULT placed=9 skipped=0 swept=0 expected=9 saved=True"
+}

@@ -16,7 +16,9 @@ PROJ = unreal.SystemLibrary.get_project_directory()
 # FBX source dir. Override with BESTIARY_FBX_DIR to import a different export
 # generation (e.g. Tools/blender/out_bestiary_new) without editing this file.
 FBX_DIR = os.environ.get('BESTIARY_FBX_DIR') or os.path.join(PROJ, 'Tools', 'blender', 'out_bestiary')
-DEST = '/Game/Enemies/BESTIARY'
+# DEST override so a new generation (e.g. out_bestiary_v4) can import to a fresh
+# folder without clobbering shipping meshes + their per-type MIC material bindings.
+DEST = os.environ.get('BESTIARY_DEST') or '/Game/Enemies/BESTIARY'
 REPORT_JSON = os.path.join(PROJ, 'Docs', 'generated', 'bestiary_ue_import_report.json')
 
 ENEMIES = [
