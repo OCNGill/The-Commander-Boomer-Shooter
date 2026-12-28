@@ -1,0 +1,221 @@
+{
+  "pieces": [
+    {
+      "name": "IDN_Lighthouse",
+      "fbx": "Tools\\blender\\out_identity_kit\\IDN_Lighthouse.fbx",
+      "fbx_kb": 32.6
+    },
+    {
+      "name": "IDN_Dock",
+      "fbx": "Tools\\blender\\out_identity_kit\\IDN_Dock.fbx",
+      "fbx_kb": 25.6
+    },
+    {
+      "name": "IDN_Seawall",
+      "fbx": "Tools\\blender\\out_identity_kit\\IDN_Seawall.fbx",
+      "fbx_kb": 25.5
+    },
+    {
+      "name": "IDN_FishShack",
+      "fbx": "Tools\\blender\\out_identity_kit\\IDN_FishShack.fbx",
+      "fbx_kb": 34.4
+    },
+    {
+      "name": "IDN_Props",
+      "fbx": "Tools\\blender\\out_identity_kit\\IDN_Props.fbx",
+      "fbx_kb": 37.8
+    }
+  ],
+  "renders": [
+    {
+      "piece": "IDN_Lighthouse_hero",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Lighthouse_hero.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Lighthouse_side",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Lighthouse_side.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Dock_hero",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Dock_hero.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Dock_side",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Dock_side.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Seawall_hero",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Seawall_hero.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Seawall_side",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Seawall_side.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_FishShack_hero",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_FishShack_hero.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_FishShack_side",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_FishShack_side.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Props_hero",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Props_hero.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    },
+    {
+      "piece": "IDN_Props_side",
+      "png": "Tools\\blender\\out_identity_kit\\IDN_Props_side.png",
+      "res": [
+        720,
+        900
+      ],
+      "samples": 32
+    }
+  ],
+  "materials": [
+    {
+      "name": "M_IDN_plaster",
+      "slug": "plastered_wall_05",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_wood",
+      "slug": "wood_planks",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_mossy_stone",
+      "slug": "mossy_stone_wall",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_brick",
+      "slug": "patterned_brick_wall_03",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_roof",
+      "slug": "roof_tiles",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_dirt",
+      "slug": "dirt",
+      "maps": [
+        "diff",
+        "rough"
+      ]
+    },
+    {
+      "name": "M_IDN_tower_white",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_lantern_dark",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_lantern_glass",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_rope",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_buoy",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_iron",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    },
+    {
+      "name": "M_IDN_backdrop",
+      "slug": null,
+      "maps": [
+        "flat"
+      ]
+    }
+  ],
+  "errors": []
+}

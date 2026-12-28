@@ -57,3 +57,4 @@ TheCommanderParity.uproject
 # Downloaded CC0 asset staging (Poly Haven / ambientCG packs - never committed,
 # re-acquirable via Tools/assets/fetch_polyhaven.py)
 Tools/assets/staging/
+*.fbm/
