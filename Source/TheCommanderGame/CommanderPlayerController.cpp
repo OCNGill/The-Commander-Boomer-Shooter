@@ -344,18 +344,19 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         ? FVector(1.0f, 0.0f, 0.0f)
         : FVector(-Radial.Y, Radial.X, 0.0f);
 
-    // Round-045c scar (second retest, 2026-12-28): ladder v2 ALSO failed —
-    // escapes=41, teleports=0. Telemetry: each 1s backward slide produced a
-    // momentary vel>10 blip, the "not pinned" reset fired, and the rung
-    // counter wiped before the teleport could ever accumulate its 2s.
-    // Velocity-based pin detection is too fragile. Ladder v3 — DISTANCE
-    // ANCHORED: stuck time accumulates while the bot is pinned OR hasn't
-    // drifted 50uu from the pin anchor (velocity blips irrelevant); free =
-    // drifted 50uu+ (reset + re-anchor). Rungs: 2s anchored -> ONE 1s
-    // backward-tangent slide; 2s more anchored -> teleport 45 deg ahead on
-    // the ring (+50uu lift). Teleport reachable BY CONSTRUCTION: the slide
-    // no longer resets the rung counter, and the anchor only clears on real
-    // movement. Teleports capped at 6.
+    // Round-045d scar (third retest, 2026-12-28): ladder v3 ALSO failed —
+    // escapes=32, teleports=0, and the slide log showed the IDENTICAL pin
+    // coordinate every ~2.5s cycle. Mechanism: the backward slide DID free
+    // the bot (drift >= 50uu -> free branch -> rung counter reset), but the
+    // orbit input (+Tangent) then pulled it straight back into the same
+    // pocket — the obstacle sits on the tangent-FORWARD side of the ring at
+    // that spot, so ANY along-ring escape is undone the moment the orbit
+    // resumes. The slide rung is dead weight (failed twice: wrong vector in
+    // v1, orbit-pullback in v2/v3). Ladder v4 — TELEPORT-FIRST: 2s anchored
+    // -> teleport 45 deg ahead on the ring (+50uu lift). Deterministic and
+    // obstacle-agnostic; capped at 6; anchor moves to the destination so a
+    // clean ring position ends the ladder. Detection (v3's distance anchor)
+    // was never the problem — it caught every pin.
     const bool bPinned = MC->IsMovingOnGround()
         && MyChar->GetVelocity().Size2D() < 10.0f;
     if (BotPinAnchor.IsNearlyZero())
@@ -371,27 +372,9 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
     else
     {
         BotStuckTime = 0.0f;
-        BotUnstickTime = 0.0f;
-        BotEscapes = 0;
         BotPinAnchor = Me;  // re-anchor on real freedom
     }
-    if (BotUnstickTime > 0.0f)
-    {
-        BotUnstickTime -= DeltaSeconds;
-        MC->AddInputVector(-Tangent, 1.0f);
-    }
-    else if (BotStuckTime > 2.0f && BotEscapes < 1)
-    {
-        ++BotEscapes;
-        ++BotEscapeCount;
-        BotUnstickTime = 1.0f;
-        BotStuckTime = 0.0f;
-        UE_LOG(LogCommander, Display,
-            TEXT("BOT UNSTICK: backward slide at %s (escapes=%d teleports=%d)"),
-            *Me.ToCompactString(), BotEscapeCount, BotTeleports);
-        MC->AddInputVector(-Tangent, 1.0f);
-    }
-    else if (BotStuckTime > 2.0f && BotTeleports < 6)
+    if (BotStuckTime > 2.0f && BotTeleports < 6)
     {
         const float Radius = 1500.0f;
         const float Angle = FMath::Atan2(Me.Y, Me.X) + FMath::DegreesToRadians(45.0f);
@@ -400,7 +383,6 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         MyChar->SetActorLocation(Dest, false, nullptr, ETeleportType::TeleportPhysics);
         ++BotTeleports;
         BotStuckTime = 0.0f;
-        BotEscapes = 0;
         BotPinAnchor = Dest;  // next frame's drift check anchors at the new spot
         UE_LOG(LogCommander, Display,
             TEXT("BOT UNSTICK: teleport #%d -> %s"), BotTeleports,
