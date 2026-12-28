@@ -70,6 +70,13 @@
       ]
     },
     {
+      "Name": "Water",
+      "Enabled": true,
+      "PlatformAllowList": [
+        "Win64"
+      ]
+    },
+    {
       "Name": "AdvancedFileSystem",
       "Enabled": false
     }
