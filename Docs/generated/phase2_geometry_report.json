@@ -1,0 +1,19 @@
+{
+  "verified_geometry": {
+    "BO_Platform_NE": { "z": 250, "scale_z": 5.0, "mesh": "Cube_PlyCover", "class": "StaticMeshActor" },
+    "BO_PillarStep_1": { "z": 185, "scale_z": 0.3, "mesh": "Cube_PlyCover", "class": "StaticMeshActor" },
+    "BO_PillarStep_2": { "z": 375, "scale_z": 0.3, "mesh": "Cube_PlyCover", "class": "StaticMeshActor" },
+    "BO_PillarStep_3": { "z": 565, "scale_z": 0.3, "mesh": "Cube_PlyCover", "class": "StaticMeshActor" },
+    "PU_Armor_Platform": { "z": 520, "scale_z": 1.14, "mesh": "P_ArmorShard", "class": "StaticMeshActor" }
+  },
+  "gameplay_vs_aesthetics_call": {
+    "finding": "Monoliths are intentional verticality gameplay (climb ramp→platform→pillar flow), but read as 'floating disconnected monoliths' because they are untextured greybox meshes with black undersides.",
+    "action": "Anchor/texturize the meshes so they no longer read as floating - add material maps, break up black undersides, integrate them visually with the environment - WITHOUT deleting or removing any gameplay geometry.",
+    "rationale": "Removing them loses the climb-ramp-platform-pillar gameplay loop. The 'floating' read is a cosmetic issue (untextured blockout), not a structural one. Anchoring/texturing fixes the visual read while preserving the gameplay path.",
+    "reference": "map_actors_full.json (47 actors, round_027 report). Assessment PATH_TO_62_ASSESSMENT.md §2.2 identifies these as 'partly intentional verticality... that reads as floating disconnected monoliths only because they're untextured greybox with black undersides.'",
+    "shot_01_black_triangle": "Attributed to unlit underside of BO_Platform_NE floating slab - texturing the underside face resolves this.",
+    "priority": "MEDIUM - coordinated art pass element; does not block other phases but must be done before brand-fit evaluation is meaningful."
+  },
+  "documented_for_morning": true,
+  "timestamp": "2026-12-27T04:59:00-05:00"
+}

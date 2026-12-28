@@ -1,0 +1,16 @@
+{
+  "map": "/Game/Maps/M_Blockout01",
+  "total_actors": 68,
+  "fixture_actors": [],
+  "lights": [
+    "LGT_PitRed",
+    "LGT_KeyGreen",
+    "LGT_BossCold",
+    "LGT_SpawnWarm",
+    "PointLight",
+    "PointLight",
+    "PointLight",
+    "PointLight",
+    "PointLight"
+  ]
+}

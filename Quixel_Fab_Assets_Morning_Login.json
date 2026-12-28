@@ -1,0 +1,447 @@
+{
+  "asset_list": {
+    "coastal_rocks": [
+      {
+        "name": "Coastal Seawalls Pack",
+        "fab_listing": "https://www.fab.com/listings/2046829e-bf6e-4c3d-9e87-a44412ff7d2f",
+        "assets": [
+          "Arched Drainage Outfall",
+          "Boulder Ridge Groyne",
+          "Cast Iron Mooring Bollard",
+          "Concrete Beach Staircase",
+          "Galvanized Access Ladder",
+          "Interlocking Armor Block",
+          "Recurved Concrete Seawall",
+          "Stepped Granite Seawall",
+          "Tetrapod Armor Block",
+          "Timber Pile Groyne"
+        ],
+        "triangles": "5,500-22,500 per asset",
+        "formats": ["FBX", "GLB"],
+        "textures": "PBR (color, metallic, roughness, normal, AO)",
+        "unreal_ready": true
+      },
+      {
+        "name": "Abandoned Fishing Village - Rocks/Ground",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "assets": [
+          "Coastal Rock Outcrop",
+          "Small Rock Cluster",
+          "Broken Dry-stone Wall",
+          "Dry-stone Wall",
+          "Terrace Retaining Wall",
+          "Weathered Picket Fence"
+        ],
+        "triangles": "240-48,320 per model",
+        "formats": ["FBX"],
+        "textures": "Flat-color materials (57 materials)",
+        "unreal_ready": true
+      }
+    ],
+    "seawall": [
+      {
+        "name": "Coastal Seawalls Pack - Recurved Concrete Seawall",
+        "fab_listing": "https://www.fab.com/listings/2046829e-bf6e-4c3d-9e87-a44412ff7d2f",
+        "type": "Recurved Concrete Seawall",
+        "triangles": "5,500-22,500",
+        "formats": ["FBX", "GLB"]
+      },
+      {
+        "name": "Abandoned Fishing Village - Breached Quay Seawall",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "type": "Breached Quay Seawall (whole, breached, round bastion)",
+        "triangles": "240-48,320",
+        "formats": ["FBX"]
+      }
+    ],
+    "dock_pier_wood": [
+      {
+        "name": "Wooden Pier – Lake Dock and Boat Jetty",
+        "fab_listing": "https://www.fab.com/listings/10a470ac-27de-4ec6-aada-4da31d61ed6b",
+        "type": "Wooden Pier",
+        "dimensions": "22.2 × 4.2 × 5.4 m",
+        "triangles": "8,682 (LOD0)",
+        "collision": "189 UCX parts (auto-import)",
+        "textures": "4K PBR",
+        "formats": ["FBX", "GLB", "Unreal project"],
+        "unreal_ready": true
+      },
+      {
+        "name": "Fishing Village Harbor Pack - Wooden Pier",
+        "fab_listing": "https://www.fab.com/listings/ba144a64-0ca4-4a46-bba7-afbd77d7660a",
+        "type": "Wooden Pier",
+        "dimensions": "22.2 × 4.2 m",
+        "triangles": "8,682 (LOD0)",
+        "collision": "189 UCX parts",
+        "textures": "4K PBR",
+        "formats": ["FBX", "GLB", "Unreal project"],
+        "unreal_ready": true
+      },
+      {
+        "name": "Abandoned Fishing Village - Timber Wharf",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "type": "Timber Wharf Bay (whole, storm-broken)",
+        "triangles": "240-48,320",
+        "formats": ["FBX"]
+      },
+      {
+        "name": "Modular Pier and Dock 3D Pack",
+        "fab_listing": "https://www.fab.com/listings/5b8c04f1-3c84-4476-8557-3d072541d952",
+        "type": "Modular Dock System",
+        "assets": [
+          "Square Platform",
+          "Wooden Plank Bridges (I-Shape & L-Shape)"
+        ],
+        "triangles": "11,836 total",
+        "meshes": "13",
+        "textures": "2K PBR",
+        "formats": ["FBX", "GLB", "zip"],
+        "unreal_ready": true
+      }
+    ],
+    "new_england_buildings": [
+      {
+        "name": "Fishing Village Harbor Pack",
+        "fab_listing": "https://www.fab.com/listings/ba144a64-0ca4-4a46-bba7-afbd77d7660a",
+        "buildings": [
+          {
+            "name": "Lighthouse",
+            "dimensions": "7.8 × 6.8 m",
+            "triangles": "2,262 (LOD0)",
+            "parts": "27 UCX",
+            "includes": "Keeper's House (placeable)"
+          },
+          {
+            "name": "Boathouse",
+            "dimensions": "19.3 × 8.3 m",
+            "triangles": "12,750 (LOD0)",
+            "parts": "163 UCX",
+            "includes": "Skiff (placeable)"
+          },
+          {
+            "name": "Fishing Shack",
+            "dimensions": "4.8 × 3.6 m",
+            "triangles": "4,938 (LOD0)",
+            "parts": "17 UCX",
+            "includes": "Fish Crate, Rope Coil, Plastic Drum, Work Bench"
+          },
+          {
+            "name": "White Church",
+            "dimensions": "16.8 × 7.7 m",
+            "triangles": "4,305 (LOD0)",
+            "parts": "46 UCX"
+          }
+        ],
+        "textures": "4K PBR",
+        "formats": ["FBX", "GLB", "Unreal project"],
+        "unreal_ready": true
+      },
+      {
+        "name": "Abandoned Fishing Village & Lighthouse Wharf",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "total_models": "100",
+        "categories": [
+          "21 lighthouse, harbour and village structures",
+          "20 cottage modules and roofs",
+          "20 fishing work and story props",
+          "14 ground, walls and rock",
+          "12 boats and sea gear",
+          "7 ruins and repair",
+          "6 plants"
+        ],
+        "triangles_total": "407,008 across 100 models",
+        "textures": "Flat-color materials (57 materials)",
+        "formats": ["FBX", "Blender .blend"],
+        "unreal_ready": true
+      }
+    ],
+    "lighthouse": [
+      {
+        "name": "Fishing Village Harbor Pack - Lighthouse",
+        "fab_listing": "https://www.fab.com/listings/ba144a64-0ca4-4a46-bba7-afbd77d7660a",
+        "dimensions": "7.8 × 6.8 m",
+        "triangles": "2,262 (LOD0)",
+        "parts": "27 UCX",
+        "includes": "Keeper's House (placeable)",
+        "formats": ["FBX", "GLB", "Unreal project"],
+        "unreal_ready": true
+      },
+      {
+        "name": "Abandoned Fishing Village - Three-Part Lighthouse",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "components": [
+          "Lighthouse Base Storey",
+          "Lighthouse Shaft Storey",
+          "Lighthouse Lantern Room"
+        ],
+        "textures": "Emissive materials (flame, embers, lantern glass)",
+        "formats": ["FBX", "Blender .blend"]
+      }
+    ],
+    "fishing_boat": [
+      {
+        "name": "Boats & Harbour Pack - Fishing Boat",
+        "fab_listing": "https://www.fab.com/listings/0a184df1-9832-4611-8db3-fdd667652e6b",
+        "boat_types": [
+          "Sailboat",
+          "Fishing Boat",
+          "Yacht",
+          "Rowboat",
+          "Motorboat",
+          "Tugboat",
+          "Ferry",
+          "Canoe",
+          "Speedboat",
+          "Houseboat"
+        ],
+        "animations": [
+          "Sail Sway",
+          "Buoy Bob",
+          "Flag Wave",
+          "Flame Flicker",
+          "Hook Sway",
+          "Wing Flutter"
+        ],
+        "formats": ["GLB", "FBX", "OBJ + MTL", "Blender .blend"],
+        "textures": "2K PNG PBR (embedded in GLB)"
+      },
+      {
+        "name": "Abandoned Fishing Village - Boats",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "boat_types": [
+          "Fishing Lugger",
+          "Ochre Rowboat",
+          "Teal Rowboat",
+          "Upturned Rowboat",
+          "Wrecked Hull Ribs",
+          "Hull on Repair Trestles"
+        ],
+        "props": [
+          "Anchor",
+          "Buoys and Floats",
+          "Channel Marker Post",
+          "Creel Pots",
+          "Mooring Bollard",
+          "Oar Bundle"
+        ],
+        "formats": ["FBX", "Blender .blend"]
+      }
+    ],
+    "harbor_props": [
+      {
+        "name": "Boats & Harbour Pack",
+        "fab_listing": "https://www.fab.com/listings/0a184df1-9832-4611-8db3-fdd667652e6b",
+        "total_assets": "35",
+        "categories": {
+          "harbor_structures": [
+            "Pier",
+            "Floating Dock",
+            "Lighthouse",
+            "Harbour Office",
+            "Boathouse",
+            "Breakwater",
+            "Marina Berth",
+            "Harbour Crane",
+            "Slipway"
+          ],
+          "fishing_marina_gear": [
+            "Fishing Net",
+            "Buoy",
+            "Anchor",
+            "Rope Coil",
+            "Life Ring",
+            "Tackle Box",
+            "Fish Crate",
+            "Boat Hook"
+          ],
+          "dressing": [
+            "Harbour Lantern",
+            "Harbour Sign",
+            "Seagull",
+            "Barrel",
+            "Harbour Bench",
+            "Lamp Post",
+            "Harbour Flag",
+            "Storage Chest"
+          ]
+        },
+        "animations": [
+          "Beacon Rotate",
+          "Sail Sway",
+          "Buoy Bob",
+          "Flag Wave",
+          "Flame Flicker",
+          "Hook Sway",
+          "Wing Flutter"
+        ],
+        "formats": ["GLB", "FBX", "OBJ + MTL", "Blender .blend"],
+        "textures": "2K PNG PBR"
+      },
+      {
+        "name": "Abandoned Fishing Village - Harbor Props",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "props": [
+          "Mooring Pile Dolphin",
+          "Net Loft",
+          "Fish Smokehouse",
+          "Harbour Lantern Post",
+          "Lamp-oil Cask Sledge",
+          "Net Drying Rack",
+          "Fish Baskets",
+          "Fish Crates",
+          "Gutting Table",
+          "Salt Barrels",
+          "Rope Coil",
+          "Tide Notice Board",
+          "Weathered Bench",
+          "Wheelbarrow"
+        ],
+        "formats": ["FBX", "Blender .blend"]
+      }
+    ],
+    "granite_cliffs": [
+      {
+        "name": "Coastal Seawalls Pack - Boulder Ridge Groyne",
+        "fab_listing": "https://www.fab.com/listings/2046829e-bf6e-4c3d-9e87-a44412ff7d2f",
+        "type": "Boulder Ridge Groyne",
+        "description": "Granite boulder formation for coastal defense",
+        "triangles": "5,500-22,500",
+        "formats": ["FBX", "GLB"]
+      },
+      {
+        "name": "Abandoned Fishing Village - Coastal Rock Outcrop",
+        "fab_listing": "https://www.fab.com/listings/e5583f05-4fb0-4762-85d0-52874fd3527a",
+        "type": "Coastal Rock Outcrop",
+        "description": "Natural granite coastal rock formation",
+        "triangles": "240-48,320",
+        "formats": ["FBX"]
+      }
+    ]
+  },
+  "import_pipeline": {
+    "platform": "Quixel Bridge / Fab Bridge for Unreal Engine 5",
+    "login_required": true,
+    "account_type": "Fab Bundle subscription or Epic Games account",
+    "unreal_engine_version": "5.8+",
+    "preflight_checks": [
+      "Verify Quixel Bridge plugin is enabled (Edit > Plugins > search 'bridge')",
+      "Confirm Unreal Unlimited plan OR Fab Bundle subscription active",
+      "Ensure stable internet connection for library access",
+      "Check available disk space (estimated: 15-50 GB for full pack downloads)"
+    ],
+    "bridge_access": {
+      "launch_methods": [
+        "Content dropdown > Quixel Bridge",
+        "Window > Quixel Bridge",
+        "Content Browser > Add > Add Quixel Content"
+      ],
+      "login_steps": [
+        "Click user icon (top right of Bridge panel)",
+        "Select 'Sign In'",
+        "Authenticate with Epic Games account",
+        "Verify Fab Bundle subscription status in account settings"
+      ]
+    },
+    "asset_workflow": {
+      "step_1_search": {
+        "action": "Search for assets by name or browse categories",
+        "filters_available": [
+          "Asset Type (3D Assets, Surfaces, Decals, Imperfections)",
+          "Color",
+          "Biome",
+          "State",
+          "Size"
+        ]
+      },
+      "step_2_select_resolution": {
+        "3d_asset_resolutions": [
+          "Nanite (recommended for UE5)",
+          "High",
+          "Medium",
+          "Low"
+        ],
+        "other_asset_resolutions": [
+          "Highest",
+          "High",
+          "Medium",
+          "Low"
+        ]
+      },
+      "step_3_download": {
+        "methods": [
+          "Drag and drop into viewport (auto-downloads)",
+          "Click Download button (downloads to Local tab)",
+          "Click Add button (download then export to scene)"
+        ],
+        "download_location_unreal": "Content/Megascans/",
+        "download_location_disk": "C:\\Users\\<username>\\Documents\\Megascans Library"
+      },
+      "step_4_add_to_scene": {
+        "methods": [
+          "Drag downloaded asset from Local tab into viewport",
+          "Click 'Add' button in asset info panel",
+          "Export Settings dialog: configure resolution, master materials, material blends"
+        ],
+        "export_settings_options": [
+          "Auto-Populate Foliage Painter",
+          "Apply to Selection",
+          "Master Material Overrides",
+          "Material Blend Settings (Vertex Blend Shader)"
+        ]
+      }
+    },
+    "project_setup": {
+      "content_folder_structure": [
+        "Content/Megascans/",
+        "Content/Megascans/3D_Assets/",
+        "Content/Megascans/3D_Plants/",
+        "Content/Megascans/Surfaces/",
+        "Content/Megascans/Decals/",
+        "Content/Megascans/Imperfections/",
+        "Content/MSPresets/"
+      ],
+      "nanite_configuration": {
+        "enabled": true,
+        "fallback": "LODs used when Nanite disabled or unsupported",
+        "lightmap_uv_channel": "UV1"
+      },
+      "lighting_setup": {
+        "recommended": "Lumen with movable lights",
+        "baked_lighting": "Not required",
+        "fire_effects": "Point lights (max 3 cd), soft translucent volumes"
+      }
+    },
+    "optimization_notes": [
+      "Nanite-enabled meshes use virtualized geometry (no manual LODs needed)",
+      "Fallback LODs (LOD0-3) used when Nanite disabled",
+      "Convex collision auto-generated for most assets",
+      "Lightmap UVs pre-baked on static meshes",
+      "Consider texture resolution for target platform (2K minimum, 4K recommended)"
+    ],
+    "troubleshooting": [
+      "Bridge not appearing: Edit > Plugins > enable 'Quixel Bridge'",
+      "Download fails: Check internet connection, verify subscription status",
+      "Assets appear gray: Verify material assignment, check lightmap UVs",
+      "Performance issues: Disable Nanite, reduce texture resolution, use LODs",
+      "Missing textures: Ensure texture folder accompanies FBX/OBJ imports"
+    ]
+  },
+  "morning_login_checklist": [
+    "Fab Bundle subscription active in Epic Games account",
+    "Quixel Bridge plugin enabled in Unreal Engine",
+    "Bridge accessible via Content > Quixel Bridge",
+    "All target assets purchased/downloaded to Local tab",
+    "Nanite enabled in project settings (optional but recommended)",
+    "Content folder structure ready in project"
+  ],
+  "total_assets_by_category": {
+    "coastal_rocks": 16,
+    "seawall": 2,
+    "dock_pier_wood": 6,
+    "new_england_buildings": 10,
+    "lighthouse": 2,
+    "fishing_boat": 26,
+    "harbor_props": 63,
+    "granite_cliffs": 2
+  }
+}
