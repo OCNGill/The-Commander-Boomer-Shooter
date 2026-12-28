@@ -376,8 +376,14 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
     }
     if (BotStuckTime > 2.0f && BotTeleports < 6)
     {
+        // Round-045e: escalating step — v4 retest showed all 5 teleports
+        // landing on the SAME destination (+45 deg from the same pin pocket,
+        // which was itself a bad spot; the bot kept cycling back). Step
+        // = 45 deg x (1 + teleports-so-far): each consecutive failure jumps
+        // further around the ring, so a bad destination can never loop.
         const float Radius = 1500.0f;
-        const float Angle = FMath::Atan2(Me.Y, Me.X) + FMath::DegreesToRadians(45.0f);
+        const float StepDeg = 45.0f * (1.0f + (float)BotTeleports);
+        const float Angle = FMath::Atan2(Me.Y, Me.X) + FMath::DegreesToRadians(StepDeg);
         const FVector Dest(FMath::Cos(Angle) * Radius, FMath::Sin(Angle) * Radius,
                            Me.Z + 50.0f);
         MyChar->SetActorLocation(Dest, false, nullptr, ETeleportType::TeleportPhysics);
@@ -385,8 +391,8 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         BotStuckTime = 0.0f;
         BotPinAnchor = Dest;  // next frame's drift check anchors at the new spot
         UE_LOG(LogCommander, Display,
-            TEXT("BOT UNSTICK: teleport #%d -> %s"), BotTeleports,
-            *Dest.ToCompactString());
+            TEXT("BOT UNSTICK: teleport #%d (step=%.0fdeg) -> %s"), BotTeleports,
+            StepDeg, *Dest.ToCompactString());
     }
     else
     {
