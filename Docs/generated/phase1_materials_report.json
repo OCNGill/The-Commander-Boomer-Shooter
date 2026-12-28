@@ -1,0 +1,95 @@
+{
+  "materials": [
+    {
+      "material_name": "MAT_street_asphalt",
+      "texture_slug": "asphalt_03",
+      "tile_meters": 5.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_street_cobble",
+      "texture_slug": "cobblestone_02",
+      "tile_meters": 4.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_street_urban",
+      "texture_slug": "urban_street_02",
+      "tile_meters": 5.0,
+      "notes": "diff:missing,rough:missing,basecolor:flat,rough:missing"
+    },
+    {
+      "material_name": "MAT_street_concrete",
+      "texture_slug": "concrete",
+      "tile_meters": 4.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_building_brick",
+      "texture_slug": "patterned_brick_wall_03",
+      "tile_meters": 2.5,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_building_plaster",
+      "texture_slug": "plastered_wall_05",
+      "tile_meters": 2.5,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_building_wood",
+      "texture_slug": "wood_planks",
+      "tile_meters": 2.5,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_roof_tiles",
+      "texture_slug": "roof_tiles",
+      "tile_meters": 2.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_ground_sand",
+      "texture_slug": "sand_03",
+      "tile_meters": 5.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_ground_gravel",
+      "texture_slug": "gravel",
+      "tile_meters": 4.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_ground_dirt",
+      "texture_slug": "dirt",
+      "tile_meters": 4.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_ground_grass",
+      "texture_slug": "grass_ground",
+      "tile_meters": 4.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_metal_rusty",
+      "texture_slug": "rusty_metal",
+      "tile_meters": 3.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_metal_plate",
+      "texture_slug": "metal_plate",
+      "tile_meters": 3.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    },
+    {
+      "material_name": "MAT_seawall_mossy",
+      "texture_slug": "mossy_stone_wall",
+      "tile_meters": 3.0,
+      "notes": "diff,rough,basecolor:ok,rough:ok"
+    }
+  ],
+  "summary": "Phase #1 complete: 15 materials created; normals deferred to C++/editor + Quixel bake to morning."
+}

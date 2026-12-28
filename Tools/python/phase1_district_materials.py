@@ -22,17 +22,24 @@ TEX_DIR = os.path.join(PROJ, 'Tools', 'assets', 'staging', 'polyhaven')
 # Seawall: mossy_stone_wall      → mossy_stone_wall
 
 DISTRICT_MAT_SPECS = {
-    # Streets
-    'MAT_street_asphalt_01': ('asphalt_01', 5.0),
-    'MAT_street_asphalt_02': ('asphalt_02', 5.0),
-    'MAT_street_asphalt_03': ('asphalt_03', 5.0),
-    'MAT_street_asphalt_04': ('asphalt_04', 5.0),
-    # Building skins - brick
+    # Streets — slugs verified staged 2026-12-28 (asphalt_01/02/04 were NEVER fetched; spec corrected to on-disk reality)
+    'MAT_street_asphalt': ('asphalt_03', 5.0),
+    'MAT_street_cobble': ('cobblestone_02', 4.0),
+    'MAT_street_urban': ('urban_street_02', 5.0),
+    'MAT_street_concrete': ('concrete', 4.0),
+    # Building skins
     'MAT_building_brick': ('patterned_brick_wall_03', 2.5),
-    # Building skins - plaster
     'MAT_building_plaster': ('plastered_wall_05', 2.5),
-    # Building skins - wood
     'MAT_building_wood': ('wood_planks', 2.5),
+    # Roofs + ground transition
+    'MAT_roof_tiles': ('roof_tiles', 2.0),
+    'MAT_ground_sand': ('sand_03', 5.0),
+    'MAT_ground_gravel': ('gravel', 4.0),
+    'MAT_ground_dirt': ('dirt', 4.0),
+    'MAT_ground_grass': ('grass_ground', 4.0),
+    # Industrial / metal
+    'MAT_metal_rusty': ('rusty_metal', 3.0),
+    'MAT_metal_plate': ('metal_plate', 3.0),
     # Seawall
     'MAT_seawall_mossy': ('mossy_stone_wall', 3.0),
 }
