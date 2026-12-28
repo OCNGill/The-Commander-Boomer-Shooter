@@ -1,0 +1,31 @@
+{
+  "imported": [
+    {
+      "piece": "IDN_Lighthouse",
+      "mesh": "/Game/Plymouth/Identity/IDN_Lighthouse.IDN_Lighthouse",
+      "tris": -1
+    },
+    {
+      "piece": "IDN_Dock",
+      "mesh": "/Game/Plymouth/Identity/IDN_Dock.IDN_Dock",
+      "tris": -1
+    },
+    {
+      "piece": "IDN_Seawall",
+      "mesh": "/Game/Plymouth/Identity/IDN_Seawall.IDN_Seawall",
+      "tris": -1
+    },
+    {
+      "piece": "IDN_FishShack",
+      "mesh": "/Game/Plymouth/Identity/IDN_FishShack.IDN_FishShack",
+      "tris": -1
+    },
+    {
+      "piece": "IDN_Props",
+      "mesh": "/Game/Plymouth/Identity/IDN_Props.IDN_Props",
+      "tris": -1
+    }
+  ],
+  "errors": [],
+  "status": "OK"
+}

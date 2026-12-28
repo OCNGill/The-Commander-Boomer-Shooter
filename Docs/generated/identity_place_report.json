@@ -1,0 +1,110 @@
+{
+  "placed": [
+    {
+      "label": "IDN_Shore_Pad",
+      "loc": [
+        -2900,
+        0,
+        -20
+      ],
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "mat": "/Game/Plymouth/Materials/M_MAT_ground_dirt"
+    },
+    {
+      "label": "IDN_Lighthouse",
+      "loc": [
+        -3300,
+        1600,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Lighthouse",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_plaster"
+    },
+    {
+      "label": "IDN_Dock_A",
+      "loc": [
+        -2600,
+        -900,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Dock",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+      "label": "IDN_Dock_B",
+      "loc": [
+        -2600,
+        100,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Dock",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+      "label": "IDN_Dock_C",
+      "loc": [
+        -3050,
+        -400,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Dock",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+      "label": "IDN_Seawall_N",
+      "loc": [
+        -2350,
+        900,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Seawall",
+      "mat": "/Game/Plymouth/Materials/M_MAT_seawall_mossy"
+    },
+    {
+      "label": "IDN_Seawall_S",
+      "loc": [
+        -2350,
+        -1400,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Seawall",
+      "mat": "/Game/Plymouth/Materials/M_MAT_seawall_mossy"
+    },
+    {
+      "label": "IDN_FishShack",
+      "loc": [
+        -2950,
+        -1650,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_FishShack",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+      "label": "IDN_Props_Tray",
+      "loc": [
+        -2450,
+        -450,
+        -20
+      ],
+      "mesh": "/Game/Plymouth/Identity/IDN_Props",
+      "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    }
+  ],
+  "skipped": [],
+  "errors": [],
+  "saved": true,
+  "status": "OK",
+  "idn_found": [
+    "IDN_Dock_A",
+    "IDN_Dock_B",
+    "IDN_Dock_C",
+    "IDN_FishShack",
+    "IDN_Lighthouse",
+    "IDN_Props_Tray",
+    "IDN_Seawall_N",
+    "IDN_Seawall_S",
+    "IDN_Shore_Pad"
+  ],
+  "missing": []
+}
