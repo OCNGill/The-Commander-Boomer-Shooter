@@ -119,19 +119,22 @@ DX12 rendering works (smoke passes, 3s of gameplay); the offscreen-RT shot path 
 DX11 isolation: dead end (UE 5.8 packages are DX12-only, no D3D11 RHI staged). **No laptop-side
 packaged screenshots** — routed to Main (§5b), which delivered 8/8 REAL after the bot fix.
 
-**Editor SceneCapture route (harbor views) — pipeline PROVEN, frames deferred:** three attempts.
+**Editor SceneCapture route (harbor views) — pipeline PROVEN, frames deferred:** four attempts.
 (1) `-run=pythonscript` commandlet: slate never ticks after the script returns — state machine
-dead on arrival. (2) Full editor + `-ExecutePythonScript`: died on a ps1 parse error (a leftover
-bad line killed the script before launch — the "GUI editor failed" claim in an earlier draft was
-WRONG; the editor never started). (3) Full editor + **`-ExecCmds=py exec(...)`** (the skill's
-documented invocation — editor stays alive and ticking): **WORKS** — 4/4 views captured, exported,
+dead on arrival. (2) Full editor + `-ExecutePythonScript`, first try: died on a ps1 PARSE ERROR
+(a leftover bad line killed the script before launch — the "GUI editor failed" claim in an earlier
+draft was WRONG; the editor never started). (2b) Same invocation after the parse fix: editor
+launched (PID 5412) but **exited early code=0 with no report** — the skill-documented behavior:
+`-ExecutePythonScript` exits when the script returns, so the slate state machine never reaches its
+later ticks. (3) Full editor + **`-ExecCmds=py exec(...)`** (the skill's documented invocation —
+editor stays alive and ticking): **WORKS** — 4/4 views captured, exported,
 readback-validated (921,600 px each). But HARBOR_01/LIGHTHOUSE_02 came out **99% dark**
-(dark_frac 0.9925/0.9937) and DOCK_QUAY/DISTRICT_04 unusable (empty RT): the viewpoints face
-unlit water/wall backsides, and the district's exposure gate (round-044, phase3) is still open —
-the packaged bot shots show the same flat-dim lighting. Tuning viewpoints is pointless until the
-exposure pass lands. The two dark PNGs are committed as pipeline proof + honest record
-(`editor_captures/`); harbor visual evidence awaits the exposure session or Main-side re-shoot
-with tuned cameras.
+(dark_frac 0.9925/0.9937) and DOCK_QUAY/DISTRICT_04 unusable (empty RT, unique_colors=1): the
+viewpoints face unlit water/wall backsides, and the district's exposure gate (round-044, phase3)
+is still open — the packaged bot shots show the same flat-dim lighting. Tuning viewpoints is
+pointless until the exposure pass lands. The two dark PNGs are committed as pipeline proof +
+honest record (`editor_captures/`); harbor visual evidence awaits the exposure session or
+Main-side re-shoot with tuned cameras.
 
 ## 5b. MAIN EVIDENCE RUN — LANDED (results)
 
