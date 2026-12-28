@@ -25,4 +25,4 @@
 | 5 | itch.io/Steam release | Sovereign deployment |
 | 6 | Crew v2 rebuilds | HERMES/LIARA/GEORDI from specs (EDI v05 first) — ~1 session each at EDI v04 pace |
 | 7 | Kit delta execution | Harrower fragments, Ratline head/eyes redesign, Graytide fusion — with bestiary_build.py (FOUND) + surgery tooling; projected 5.1 → ~6.0-6.3 |
-| 8 | Bot + map audit | Bot pinned inside geometry mid-fight (no unstuck behavior — 4/8 void frames; teleports/back-off fix); cross-hatched cylinder identification. Floating sky geometry RESOLVED (monoliths = intentional climb points, verticality doctrine) |
+| 8 | Bot + map audit | **Bot unstuck FIXED + VERIFIED (v5, 2a21df8): escalating-step teleport-first — won=1 wave=3 kills=15 (first wins ever), 8/8 REAL_SCENE shots (was 4/8), vel=0 windows 40→2.** Remaining: identify the (1332,726) pocket obstacle + cross-hatched cylinder (map actor audit). Floating sky geometry RESOLVED (monoliths = intentional climb points, verticality doctrine) |

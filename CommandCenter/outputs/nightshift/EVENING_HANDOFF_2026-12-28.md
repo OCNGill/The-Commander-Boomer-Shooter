@@ -145,12 +145,41 @@ in the v4 build report. The actual v4 kit generator is **`Tools/blender/bestiary
 **89cec13** "recover uncommitted v4 bestiary state", present on laptop AND Main). The enabler is
 NOT lost — it was never missing under the name we searched for. Remaining kit deltas
 (Harrower fragments, Ratline head/eyes, Graytide fusion) are executable with this script +
-the surgery tooling. (Verification run pending at commit time — regen to scratch + tri-count
-compare against the manifest.)
+the surgery tooling. **VERIFIED 2026-12-28: regen to scratch reproduced ALL 5 tri-counts exactly
+(Bulwark 5216 / Drifter 2184 / Graytide 7308 / Harrower 6252 / Ratline 5764); differing manifest
+keys are render-probe stats only; FBX byte diffs = export metadata.**
+
+## 5c. BOT UNSTUCK FIX + v5 EVIDENCE ROUND (the win)
+
+The 4 void frames traced to a movement defect: the bot's pure CCW orbit has no obstacle
+avoidance — mid-fight it was pushed into a collision pocket at (1332,726) and pinned there
+80+ seconds (vel=0, Z constant). **Four ladder iterations, each shaped by the previous retest's
+telemetry** (commits 70daf5b → 9438e7f → 52d46ec → 1a15adb → 2a21df8):
+- v1: radial-outward push — wrong vector (drove INTO the obstacle) + teleport rung unreachable
+  (escape restart kept resetting the stuck timer). Retest: 41 escapes, 0 movement, 0 teleports.
+- v2: backward-tangent slide — vel-blip resets wiped the rung counter. Retest: 41 escapes, 0 teleports.
+- v3: distance-anchored detection (50uu drift) — detection finally solid, but the orbit pulled
+  the bot back into the SAME pocket every cycle (obstacle sits tangent-forward on the ring).
+  Retest: 32 escapes at the identical coordinate, 0 teleports.
+- v4: teleport-first — teleports fired (5x) but all landed on the SAME destination (+45° fixed
+  step from the same pocket). Retest: vel=0 windows 40→3, **BOT WON (won=1, wave=3, kills=15)**
+  — first win ever — but the repeat-destination loop remained.
+- **v5 (2a21df8, VERIFIED): escalating step (45°×n) + teleport-first.** Retest on Main:
+  **teleports=3 at 45/90/135° (distinct ring positions), vel=0 windows=2, BOT WON AGAIN —
+  won=1, wave=3, kills=15, hits=115/163 (70%), health=63, round ended at 48.5s on victory.
+  8/8 HighResShots REAL_SCENE (was 4/8).** Shot 00006 vision-verified: real greybox arena
+  frame — working shooter loop (HUD KILLS 10 / 63-100 matches telemetry), two shipping-roster
+  enemies + one fallen kill, district geometry, floating slab = monolith (by design, verticality
+  doctrine), flat lighting = exposure phase3 still open. Greybox quality — honest, expected.
+
+**The unstuck fix did more than clear void frames: it transformed bot performance** (a pinned
+bot can't fight — the freed bot cleared 3 waves and won). The (1332,726) pocket obstacle itself
+remains unidentified — morning map-audit item alongside the cross-hatched cylinder.
 
 ---
-*Evening mission status at handoff-write (08:45): 16 commits, 0 pushes, 0 victories claimed,
-0 regressions. The district has its first harbor; the kit has its rig back and one fixed
-fragment; the crew finally has evidence; the package crash is root-caused and fixed at the
-compile gate. Main evidence run in flight for the in-engine shots. Your move at 17:00,
-Commander.*
+*Evening mission FINAL status (10:40): 27 local commits, 0 pushes (HELD for Commander review),
+0 regressions. The district has its first harbor AND its first in-engine visual proof (8/8 REAL
+shots, bot WON the round twice after the 4-iteration unstuck fix); the kit has its rig back, one
+fixed fragment, and its VERIFIED generator; the crew finally has evidence; the package crash is
+root-caused and fixed at the compile gate. Your move at 17:00, Commander — the checklist in §2
+is the whole ask.*
