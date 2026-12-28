@@ -100,6 +100,10 @@ protected:
     FTimerHandle BotTimerHandle;
     float BotLogCooldown = 0.0f;
     FVector BotStrafeDir = FVector::ZeroVector;
+    // Round-045 (2026-12-28): orbit-unstuck ladder state (see PlayerTick).
+    float BotStuckTime = 0.0f;
+    float BotUnstickTime = 0.0f;
+    int32 BotTeleports = 0;
     float BotStrafeTimeLeft = 0.0f;
     float BotStrafeCooldown = 2.0f;
 

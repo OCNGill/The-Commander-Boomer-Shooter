@@ -343,7 +343,60 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
     const FVector Tangent = Radial.IsNearlyZero()
         ? FVector(1.0f, 0.0f, 0.0f)
         : FVector(-Radial.Y, Radial.X, 0.0f);
-    MC->AddInputVector(Tangent, 1.0f);
+
+    // Round-045 scar (2026-12-28, Main evidence run): the pure orbit has NO
+    // obstacle avoidance — mid-fight the bot was pushed into the
+    // Platform_NE/monolith collision at (1332,726) and stayed PINNED
+    // (vel=0, grounded=1, Z constant) for 80+ seconds while still firing;
+    // the 4 late HighResShots captured from inside the solid were void
+    // frames (backface-culled geometry = clear color + HUD). Unstuck ladder:
+    // (1) 2s pinned -> 1.5s radial-outward escape push blended with the
+    // tangent so the orbit resumes cleanly; (2) still pinned after the
+    // escape -> teleport onto the orbit ring 45 deg ahead at the current Z
+    // (+50uu lift, gravity settles). Teleports are counted and logged —
+    // capped at 6 per round so a bad ring can never loop silently.
+    const bool bPinned = MC->IsMovingOnGround()
+        && MyChar->GetVelocity().Size2D() < 10.0f;
+    if (bPinned)
+    {
+        BotStuckTime += DeltaSeconds;
+    }
+    else
+    {
+        BotStuckTime = 0.0f;
+        BotUnstickTime = 0.0f;
+    }
+    if (BotUnstickTime > 0.0f)
+    {
+        BotUnstickTime -= DeltaSeconds;
+        MC->AddInputVector((Radial + Tangent * 0.5f).GetSafeNormal2D(), 1.0f);
+    }
+    else if (BotStuckTime > 2.0f)
+    {
+        BotUnstickTime = 1.5f;
+        BotStuckTime = 0.0f;
+        UE_LOG(LogCommander, Display,
+            TEXT("BOT UNSTICK: escape push at %s (teleports=%d)"),
+            *Me.ToCompactString(), BotTeleports);
+        MC->AddInputVector(Radial, 1.0f);
+    }
+    else
+    {
+        MC->AddInputVector(Tangent, 1.0f);
+    }
+    if (BotStuckTime > 2.0f && BotUnstickTime <= 0.0f && BotTeleports < 6)
+    {
+        const float Radius = 1500.0f;
+        const float Angle = FMath::Atan2(Me.Y, Me.X) + FMath::DegreesToRadians(45.0f);
+        const FVector Dest(FMath::Cos(Angle) * Radius, FMath::Sin(Angle) * Radius,
+                           Me.Z + 50.0f);
+        MyChar->SetActorLocation(Dest, false, nullptr, ETeleportType::TeleportPhysics);
+        ++BotTeleports;
+        BotStuckTime = 0.0f;
+        UE_LOG(LogCommander, Display,
+            TEXT("BOT UNSTICK: teleport #%d -> %s"), BotTeleports,
+            *Dest.ToCompactString());
+    }
 }
 
 void ACommanderPlayerController::BotComplete()
