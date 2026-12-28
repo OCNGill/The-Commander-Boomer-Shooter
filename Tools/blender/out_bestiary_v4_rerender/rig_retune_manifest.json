@@ -1,0 +1,147 @@
+{
+  "rig": "retuned-2026-12-28",
+  "renders": [
+    {
+      "name": "BESTIARY_Graytide",
+      "png": "Tools\\blender\\out_bestiary_v4_rerender\\BESTIARY_Graytide_retuned.png",
+      "exposure": 0.6,
+      "cam": {
+        "az": 305.0,
+        "dist": 3.2707,
+        "z": 0.8629,
+        "lens": 50.0
+      },
+      "bottom5": {
+        "min": 152.0,
+        "mean": 160.0,
+        "p05": 153.5,
+        "p95": 166.7
+      },
+      "bottom5_clip_frac": 0.0,
+      "bottom5_dark_frac": 0.0,
+      "background_top20_mean": 91.3,
+      "clip_frac_whole": 0.0,
+      "frame_mean": 123.3,
+      "bar": {
+        "clipped": true,
+        "background_not_black": true,
+        "floor_mean_in_band": true
+      },
+      "probe_scale_fix": "2026-12-28 x255 correction (original run read 0-1 floats against 0-255 thresholds)"
+    },
+    {
+      "name": "BESTIARY_Ratline",
+      "png": "Tools\\blender\\out_bestiary_v4_rerender\\BESTIARY_Ratline_retuned.png",
+      "exposure": 1.0,
+      "cam": {
+        "az": 305.0,
+        "dist": 4.8376,
+        "z": 1.2763,
+        "lens": 50.0
+      },
+      "bottom5": {
+        "min": 155.5,
+        "mean": 163.9,
+        "p05": 157.5,
+        "p95": 171.4
+      },
+      "bottom5_clip_frac": 0.0,
+      "bottom5_dark_frac": 0.0,
+      "background_top20_mean": 100.7,
+      "clip_frac_whole": 0.0,
+      "frame_mean": 124.1,
+      "bar": {
+        "clipped": true,
+        "background_not_black": true,
+        "floor_mean_in_band": true
+      },
+      "probe_scale_fix": "2026-12-28 x255 correction (original run read 0-1 floats against 0-255 thresholds)"
+    },
+    {
+      "name": "BESTIARY_Drifter",
+      "png": "Tools\\blender\\out_bestiary_v4_rerender\\BESTIARY_Drifter_retuned.png",
+      "exposure": 1.6,
+      "cam": {
+        "az": 305.0,
+        "dist": 3.1512,
+        "z": 1.5376,
+        "lens": 50.0
+      },
+      "bottom5": {
+        "min": 176.6,
+        "mean": 193.3,
+        "p05": 179.2,
+        "p95": 208.6
+      },
+      "bottom5_clip_frac": 0.0,
+      "bottom5_dark_frac": 0.0,
+      "background_top20_mean": 122.2,
+      "clip_frac_whole": 0.0,
+      "frame_mean": 142.1,
+      "bar": {
+        "clipped": true,
+        "background_not_black": true,
+        "floor_mean_in_band": true
+      },
+      "probe_scale_fix": "2026-12-28 x255 correction (original run read 0-1 floats against 0-255 thresholds)"
+    },
+    {
+      "name": "BESTIARY_Bulwark",
+      "png": "Tools\\blender\\out_bestiary_v4_rerender\\BESTIARY_Bulwark_retuned.png",
+      "exposure": 0.6,
+      "cam": {
+        "az": 305.0,
+        "dist": 4.8617,
+        "z": 1.2827,
+        "lens": 50.0
+      },
+      "bottom5": {
+        "min": 143.1,
+        "mean": 152.3,
+        "p05": 145.3,
+        "p95": 160.2
+      },
+      "bottom5_clip_frac": 0.0,
+      "bottom5_dark_frac": 0.0,
+      "background_top20_mean": 87.6,
+      "clip_frac_whole": 0.0,
+      "frame_mean": 112.4,
+      "bar": {
+        "clipped": true,
+        "background_not_black": true,
+        "floor_mean_in_band": true
+      },
+      "probe_scale_fix": "2026-12-28 x255 correction (original run read 0-1 floats against 0-255 thresholds)"
+    },
+    {
+      "name": "BESTIARY_Harrower",
+      "png": "Tools\\blender\\out_bestiary_v4_rerender\\BESTIARY_Harrower_retuned.png",
+      "exposure": 1.0,
+      "cam": {
+        "az": 305.0,
+        "dist": 2.4153,
+        "z": 1.0062,
+        "lens": 50.0
+      },
+      "bottom5": {
+        "min": 147.9,
+        "mean": 179.6,
+        "p05": 150.2,
+        "p95": 208.5
+      },
+      "bottom5_clip_frac": 0.0,
+      "bottom5_dark_frac": 0.0,
+      "background_top20_mean": 99.4,
+      "clip_frac_whole": 0.0,
+      "frame_mean": 121.0,
+      "bar": {
+        "clipped": true,
+        "background_not_black": true,
+        "floor_mean_in_band": true
+      },
+      "probe_scale_fix": "2026-12-28 x255 correction (original run read 0-1 floats against 0-255 thresholds)"
+    }
+  ],
+  "errors": [],
+  "baseline": "out_lighting_v4/rig_params.json (2026-12-03)"
+}
