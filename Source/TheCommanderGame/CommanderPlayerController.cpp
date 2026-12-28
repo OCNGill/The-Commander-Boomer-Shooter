@@ -344,18 +344,27 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         ? FVector(1.0f, 0.0f, 0.0f)
         : FVector(-Radial.Y, Radial.X, 0.0f);
 
-    // Round-045b scar (retest of the 2026-12-28 Main evidence run): ladder v1
-    // FAILED — 41 escape pushes, zero movement (the radial-outward push drove
-    // INTO the obstacle at (1332,726)), and the teleport rung was unreachable:
-    // the escape restart kept resetting BotStuckTime before the teleport check
-    // could ever see it. Ladder v2, teleport reachable BY CONSTRUCTION:
-    // pinned 2s -> ONE sustained 1s backward-tangent slide (moves ALONG the
-    // ring, away from the obstacle); still pinned 2s later -> teleport 45 deg
-    // ahead on the ring (+50uu lift, gravity settles). Teleports capped at 6;
-    // escapes counted for the summary line.
+    // Round-045c scar (second retest, 2026-12-28): ladder v2 ALSO failed —
+    // escapes=41, teleports=0. Telemetry: each 1s backward slide produced a
+    // momentary vel>10 blip, the "not pinned" reset fired, and the rung
+    // counter wiped before the teleport could ever accumulate its 2s.
+    // Velocity-based pin detection is too fragile. Ladder v3 — DISTANCE
+    // ANCHORED: stuck time accumulates while the bot is pinned OR hasn't
+    // drifted 50uu from the pin anchor (velocity blips irrelevant); free =
+    // drifted 50uu+ (reset + re-anchor). Rungs: 2s anchored -> ONE 1s
+    // backward-tangent slide; 2s more anchored -> teleport 45 deg ahead on
+    // the ring (+50uu lift). Teleport reachable BY CONSTRUCTION: the slide
+    // no longer resets the rung counter, and the anchor only clears on real
+    // movement. Teleports capped at 6.
     const bool bPinned = MC->IsMovingOnGround()
         && MyChar->GetVelocity().Size2D() < 10.0f;
-    if (bPinned)
+    if (BotPinAnchor.IsNearlyZero())
+    {
+        BotPinAnchor = Me;
+    }
+    const float AnchorDriftSq = FVector::DistSquared2D(Me, BotPinAnchor);
+    const bool bAnchored = bPinned || AnchorDriftSq < 2500.0f;  // 50uu
+    if (bAnchored)
     {
         BotStuckTime += DeltaSeconds;
     }
@@ -364,6 +373,7 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         BotStuckTime = 0.0f;
         BotUnstickTime = 0.0f;
         BotEscapes = 0;
+        BotPinAnchor = Me;  // re-anchor on real freedom
     }
     if (BotUnstickTime > 0.0f)
     {
@@ -391,6 +401,7 @@ void ACommanderPlayerController::PlayerTick(float DeltaSeconds)
         ++BotTeleports;
         BotStuckTime = 0.0f;
         BotEscapes = 0;
+        BotPinAnchor = Dest;  // next frame's drift check anchors at the new spot
         UE_LOG(LogCommander, Display,
             TEXT("BOT UNSTICK: teleport #%d -> %s"), BotTeleports,
             *Dest.ToCompactString());

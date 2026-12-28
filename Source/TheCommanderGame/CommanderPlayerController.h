@@ -106,6 +106,7 @@ protected:
     int32 BotTeleports = 0;
     int32 BotEscapes = 0;       // ladder rung counter (reset on free/teleport)
     int32 BotEscapeCount = 0;   // cumulative escapes this round (summary line)
+    FVector BotPinAnchor = FVector::ZeroVector;  // round-045c: drift anchor
     float BotStrafeTimeLeft = 0.0f;
     float BotStrafeCooldown = 2.0f;
 
