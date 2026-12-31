@@ -1066,8 +1066,16 @@ def build_graytide(M):
     panel_line(tp, 'graytide_seam2', (0, -0.096, 0.838), (0.072, 0.005, 0.006),
                M['plate_dark'])
     # --- rounded, UNEQUAL shoulder mass (never a level bar)
-    sh_defs = ((-1, (-0.146, -0.076, 1.072), (-0.192, -0.066, 0.860), (-0.160, -0.244, 0.740)),
-               (1, (0.150, 0.018, 1.140), (0.198, -0.002, 0.892), (0.158, -0.218, 0.760)))
+    # v5 SEPARATION (Ebert delta #8, 2026-12-31): the v4 render fused the
+    # hands/forearms/lower torso into ONE ambiguous midsection mass — zero
+    # negative space (vision: "the hands read as fused, not separate"; the
+    # "held object" Ebert saw IS the fused hand mass — has_weapon=false).
+    # Fixed at GENERATION time: wrists travel FORWARD and OUTBOARD, fingers
+    # point FORWARD (not inward across the belly), so each hand is its own
+    # silhouette with clear air between hand and torso. Arm lengths stay
+    # within ~10% — the gaunt stick-limb read is preserved.
+    sh_defs = ((-1, (-0.146, -0.076, 1.072), (-0.215, -0.100, 0.852), (-0.240, -0.300, 0.716)),
+               (1, (0.150, 0.018, 1.140), (0.225, -0.040, 0.882), (0.250, -0.272, 0.732)))
     for s, shp, elb, wri in sh_defs:
         # a wide flattened shoulder mass, pushed inward so it melts into the
         # torso instead of reading as a ball joint
@@ -1078,10 +1086,10 @@ def build_graytide(M):
                          0.112, M['chitin'], scale=(1.12, 0.96, 0.90), segs=14, rings=9))
         limb(tp, 'graytide_uarm%d' % s, shp, elb, 0.046, 0.036, M['chitin'])
         limb(tp, 'graytide_farm%d' % s, elb, wri, 0.036, 0.028, M['chitin'])
-        # big, simple clasped hand, held forward AND outboard of the torso so
-        # the gesture survives a pure silhouette read
+        # big, simple hand held FORWARD and OUTBOARD — its own silhouette,
+        # clear negative space against the belly (v5 delta #8 fix)
         hand(tp, 'graytide_hand%d' % s, wri,
-             (0.52 if s < 0 else -0.52, -0.74, 0.38), M['chitin'], scale=1.45,
+             (0.18 if s < 0 else -0.18, -0.92, 0.14), M['chitin'], scale=1.45,
              digit_lens=(0.088, 0.120, 0.152))
     # --- head: oversized cranium fused into a fleshy nape (mass, not a collar)
     tp.append(sphere('graytide_nape', (0, -0.010, 1.150), 0.165, M['chitin'],
@@ -1358,17 +1366,33 @@ def build_harrower(M):
         o.append(taper('chry_ridge%d' % i, (0, 0.110 + i * 0.115, 0.880),
                        (0, 0.150 + i * 0.115, 0.985 - i * 0.020), 0.066, 0.011,
                        M['bone'], verts=8))
-    # two real scythe forelimbs
+    # two real scythe forelimbs — v5 CHAIN-CONTINUITY fix (Ebert delta #3,
+    # 2026-12-31): the v4 hero render (vision-verified) showed a detached
+    # triangular blade bottom-centre + two mis-oriented left plates — the
+    # blade() boxes met at shared endpoints but twisted against each other
+    # and the root floated 14 mm off the arm tip. Fixed at GENERATION time
+    # (parametric — NOT blind cutting of the 80-island mesh): every segment
+    # root is embedded into the preceding volume and a joint sphere seats
+    # across each junction.
     for s in (-1, 1):
         limb(o, 'chry_scythearm%d' % s, (s * 0.195, -0.055, 0.655),
              (s * 0.320, -0.265, 0.475), 0.052, 0.040, M['chitin'])
-        o.append(blade('chry_scythe_a%d' % s, (s * 0.320, -0.275, 0.465),
+        # elbow: sphere across the arm-tip / blade-root junction
+        joint(o, 'chry_scythe_elbow%d' % s, (s * 0.320, -0.265, 0.475),
+              0.050, M['chitin'])
+        # blade a: root EMBEDDED back into the arm cylinder
+        o.append(blade('chry_scythe_a%d' % s, (s * 0.300, -0.243, 0.487),
                        (s * 0.330, -0.560, 0.395), 0.185, 0.145, 0.028, M['plate'],
                        up=(0, 1, 0)))
-        o.append(blade('chry_scythe_b%d' % s, (s * 0.330, -0.560, 0.395),
+        # mid: sphere across the a/b junction (twist-wedge filler)
+        joint(o, 'chry_scythe_mid%d' % s, (s * 0.330, -0.560, 0.395),
+              0.042, M['plate'])
+        # blade b: root EMBEDDED back into blade a
+        o.append(blade('chry_scythe_b%d' % s, (s * 0.324, -0.545, 0.401),
                        (s * 0.280, -0.790, 0.310), 0.145, 0.028, 0.022, M['plate'],
                        up=(0, 1, 0)))
-        o.append(blade('chry_scythe_edge%d' % s, (s * 0.330, -0.285, 0.468),
+        # cutting edge: root EMBEDDED at the elbow so the bone edge never floats
+        o.append(blade('chry_scythe_edge%d' % s, (s * 0.312, -0.258, 0.480),
                        (s * 0.284, -0.780, 0.316), 0.028, 0.014, 0.034, M['bone'],
                        up=(0, 1, 0)))
     # head: low, forward-pitched, mandibles + emissive eyes + venom glow
@@ -1411,8 +1435,11 @@ BUILDERS = [
                  'tapered and knee-bent with the weight on the right leg; the hands '
                  'are enlarged and clasped forward and outboard so the gesture breaks '
                  'the torso outline; and both feet have a tight dark contact patch on '
-                 'the floor.'),
-    dict(name='BESTIARY_Ratline', fn=build_ratline, frame='ground', fill=0.66,
+                 'the floor. v5 (2026-12-31, Ebert delta #8): the clasped gesture '
+                 'fused into the torso mass with zero negative space, so the hands '
+                 'now travel FORWARD and OUTBOARD with forward-pointing fingers — '
+                 'each hand is its own silhouette with clear air against the belly.'),
+                 dict(name='BESTIARY_Ratline', fn=build_ratline, frame='ground', fill=0.66,
          az=28, cam_h=1.32, ground=True, weapon=True,
          feet=[(-0.100, -0.161), (0.100, 0.009)],
          chitin=(0.062, 0.052, 0.038), plate=(0.105, 0.092, 0.078),
@@ -1483,8 +1510,12 @@ BUILDERS = [
                  'edge, a dorsal ridge of bone spurs, a low head with emissive eyes, '
                  'mandibles, a mouth seam and a glowing venom sac. v3: the chrome eye '
                  'bezel was replaced by an alien almond eye and all four feet now '
-                 'carry a tight dark contact patch on the floor.'),
-]
+                 'carry a tight dark contact patch on the floor. v5 (2026-12-31, Ebert '
+                 'delta #3): the scythe chain is now CONTINUOUS — elbow and mid joint '
+                 'spheres bridge every segment junction and each blade root is '
+                 'embedded into the preceding volume, fixing the detached '
+                 'bottom-centre blade and mis-oriented left plates the v4 render showed.'),
+                 ]
 
 
 # ==================================================================== render pass
@@ -1568,7 +1599,7 @@ def set_emission(material, strength):
 
 def write_report(manifest, path):
     lines = []
-    lines.append('# X-COM Enemy Models - v2 / v3 Build Report')
+    lines.append('# Bestiary Enemy Models - v5 Build Report')
     lines.append('')
     lines.append('v2 rebuilt the five enemies from scratch for the Ebert round-1 '
                  'rubric deltas. **v3 closes the two named round-2 failures and then '
@@ -1602,8 +1633,8 @@ def write_report(manifest, path):
     lines.append('Everything below is produced by the generator script - no '
                  'hand-placed or hand-edited assets.')
     lines.append('')
-    lines.append('Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE '
-                 'Next). Every model, render and measurement below was produced by '
+    lines.append('Generator: `Tools/blender/bestiary_build.py` (Blender 4.2.23, Cycles '
+                 'CPU). Every model, render and measurement below was produced by '
                  'running that script - nothing is hand-placed or hand-edited.')
     lines.append('')
     lines.append('## Per enemy')
