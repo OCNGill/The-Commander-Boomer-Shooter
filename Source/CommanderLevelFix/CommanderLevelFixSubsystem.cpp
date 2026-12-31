@@ -440,6 +440,30 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				USkyAtmosphereComponent* Sky = NewObject<USkyAtmosphereComponent>(Holder, TEXT("CommanderSkyComp"));
 				if (Sky)
 				{
+					// CYCLE-2 NIGHT ATMOSPHERE (2026-12-31, evidence: v6_ae pixel
+					// A/B + vision reads). Cycle 1 (histogram AE at engine defaults)
+					// measured: crush>25% 2/8 -> 1/8 (worst 59.5 -> 35.1) but
+					// blow>15% 4/8 -> 5/8 (worst 44.8 -> 58.1). Both residual
+					// failures trace to ONE outlier: the default Earth atmosphere
+					// renders a PALE DAYLIGHT sky over a night district.
+					// - shot 00005 (sun-facing, big sky): AE lifted to mid-gray ->
+					//   sky + sunlit ground 58% >=200 luma; vision: "reads as
+					//   daylight", no night mood.
+					// - shot 00006 (wall-facing, thin sky sliver): the near-white
+					//   band dominated the histogram -> AE DARKENED already-dark
+					//   walls -> 35% crushed. The sky swings the meter both ways.
+					// Fix at the source: scale the scattering coefficients down so
+					// the dome reads NIGHT (the district identity, fix #4: harbor
+					// floods + streetlamps). Ratios, not absolutes — engine
+					// defaults are physics-normalized (Rayleigh scale = 0.0331,
+					// Multi = 1.0; verified in 5.8 SkyAtmosphereComponent.cpp),
+					// so scale multiplicatively and re-measure. SkyLight 2.0
+					// captures the dome, so ambient follows — practicals (6b) +
+					// sun 5.0 carry the fill; AE re-adapts. If cycle 2 over-darkens
+					// (crush regression), cycle 3 raises SkyLight or eases ratios.
+					Sky->RayleighScatteringScale *= 0.25f;
+					Sky->MieScatteringScale *= 0.25f;
+					Sky->MultiScatteringFactor *= 0.35f;
 					Sky->RegisterComponent();
 					Sky->AttachToComponent(Holder->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
 					++Fixed;
@@ -663,7 +687,12 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				S.bOverride_AutoExposureSpeedUp = true;
 				S.AutoExposureSpeedUp = 3.0f;
 				S.bOverride_AutoExposureSpeedDown = true;
-				S.AutoExposureSpeedDown = 1.0f;
+				// CYCLE-2 (2026-12-31): was 1.0 (engine default). v6_ae measurement:
+				// shot 00006 caught mid-DESCENT — AE darkened wall-facing frames
+				// 35% crushed because SpeedDown 1.0 f-stop/s cannot converge inside
+				// the bot's 4s shot cadence after bright sun-facing framings.
+				// Match SpeedUp so every shot lands on converged exposure.
+				S.AutoExposureSpeedDown = 3.0f;
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Exposure volume added (histogram AE, engine-default metering)"));
 			}
