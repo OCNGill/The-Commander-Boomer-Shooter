@@ -20,7 +20,22 @@ project." (~04:00, Commander asleep)
 
 ---
 
-## 1. EXPOSURE LEG (THE lever) — 3 cycles, full matrix, evidence-ranked
+## 1. EXPOSURE LEG (THE lever) — 3 cycles, full matrix, INDEPENDENT VERDICT: 3.39 FAIL
+
+> **CORRECTION (2026-12-31, post-verdict):** this section originally claimed the v7 config
+> "reads NIGHT." **EBERT_ROUND044_VERDICT.md refutes it with objective sky-band probes: 0/8 frames
+> read night** (B>G>R sky in every frame; vision reads day/deep-dusk; hard sun shadows + brightly
+> lit tan ground persist). Builder impression is inadmissible against the critic's pixels. The
+> ×0.25 dome DID mute the sky (not bright noon) and kill the 58% blow outlier, but the district
+> score moved **3.54 → 3.39 (−0.15, gap WIDENED to 2.81)**. Fixture gate (round-044): **narrow
+> PASS** — poles+heads in frames 00003/00004/00005, no harbor floods in any frame, no water
+> visible in any shot. Exposure bar missed 7/8 (only 00007 passes both).
+>
+> **Critic's next move (his recommendation, not acted on):** ONE combined pass — verify night read
+> in-frame via probe+scout, tune AE against the 0/8 bar using f00007 as reference, land ground
+> materials + floating-geometry cleanup TOGETHER. **No fourth lighting-only cycle.** If the night
+> read is still absent after that, retire the night brief. That is a Commander creative call —
+> queued, untouched.
 
 **What shipped in code (commit lineage):**
 - `5c4b6cd` — histogram auto-exposure PostProcessVolume (section 6d): unbound, engine-default
@@ -126,9 +141,23 @@ new scythe joint spheres, as designed)**. Untouched subjects byte-stable; budget
 stand as the measured conclusion), #6 Bulwark chest material, #7 visor-vs-almond (Commander
 judgment). #9/#10 closed by the truthfulness pass.
 
-**Ebert v5 re-score:** dispatched (independent child, v5 heroes vs 5.1 baseline, per-delta
-landed/not-landed findings). Verdict lands at
-`CommandCenter/outputs/ebert/EBERT_V5_ENEMY_RESCORE.md` — see LEDGER for the score row when it does.
+**Ebert v5 re-score: LANDED 4.89/7 (−0.24 vs 5.1) — REGRESSION, deltas verified.**
+`EBERT_V5_ENEMY_RESCORE.md` (independent child): **#3 Harrower scythes LANDED** (hero + all 3
+turnaround views: continuous chains, no detached pieces, legs rooted; manifest +320 tris
+corroborates) and **#8 Graytide hands LANDED** (clear open-air gaps hero + profile; +0 tris).
+BUT the regen ran the ORIGINAL rig (world 0.10 + 700W reveal_cast) — the +0.4 retune was never
+merged into the generator: top-20% luma = 1.0 (pure black) on 5/5 vs 86–121 on the retuned v4
+frames, blown floor pools 4/5. Geometry improved; the scored renders regressed. Critic's path to
+6.2: **(1) re-apply the retuned rig and merge it into the generator (~+0.4, LOW effort)**, then
+#5 Ratline head redesign, #6 Bulwark chest material, #7 visor judgment, v5 report truthfulness,
+Drifter grounding, Graytide shin clip. New defects flagged: Graytide right shin blown emissive-white
+in turnaround + heel bulb artifact (verify — pre-existing under-light read, not charged to the
+delta), Drifter unanchored read + shadow misalignment (rig blowout, geometry identical), Harrower
+report emissive claims vs emissive_px=0.
+**Action taken tonight:** the proven standalone retune (`Tools/blender/bestiary_v4_rig_retune.py`)
+re-run against the v5 FBX → corrected render set in `out_bestiary_v5_rerender/` (status + rig-bar
+probes in LEDGER NIGHT-052). Generator rig-merge = open morning task. Re-score of the retuned set
+awaits Commander authorization (wake checklist).
 
 ---
 
