@@ -1,10 +1,10 @@
 {
   "repo": "The_Commander_Boomer_Shooter",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-31",
   "conductor_version": "1.1",
   "engine": "Unreal Engine 5.8",
   "genre": "boomer shooter (backbone, locked) + story/crew/choices as a layer on top (not a genre swap)",
-  "status": "2026-12-28 EVENING PASS (Commander order 03:29: 'do it all, don't stop'; Commander home ~17:00 for login stuff). v4 bestiary scored 4.7 -> rig retune -> 5.1 ITERATE (bar 6.2); surgery: Drifter tab FIXED, Ratline eyes FAILED x2 (head redesign needed), Harrower deferred to generator recovery. District: 14 CC0 materials wired (TextureObject->TextureSample crash fix, cook-clean), monoliths ANCHORED (keep+anchor doctrine), harbor strip LIVE (9 identity-kitbash actors west, readback PASS, actors 47->65). Crew: blank-render class fixed (Cycles 8/8 evidence), fixlists = HERMES/LIARA/GEORDI REBUILD + EDI v1 DEPRECATE. Music (6 CC0 tracks) + story (4 proposals) + level-design (4 docs) staged for Commander review. First Win64 package since Oct 22: cook 0 errors, material crash FIXED; packaged bot round still crashes on HighResShot RT assertion (laptop AMD iGPU-specific; Main 7900 XTX took Dec shots fine). Full detail: CommandCenter/outputs/nightshift/EVENING_HANDOFF_2026-12-28.md.",
+  "status": "2026-12-31 NIGHT MISSION (Commander order ~04:00: 'Execute tonights plans... ALL nodes are yours... Keep working until I wake up and we work on E2D'). EXPOSURE LEG: 3 measured build cycles on Main — histogram AE volume + night atmosphere dome shipped; best config = v7 (dome x0.25, sun 0.5x, SkyLight 2.0, AE SpeedDown 3.0), package rebuilt + smoke-PASS at that state; pixel bar (0/8 crush>25% + 0/8 blow>15%) NOT met by any config — matrix in LEDGER NIGHT-045..048, creative call queued. LESSON: real-time-capture SkyLight ambient = intensity x dome brightness — darkening the dome starves shadows at any SkyLight value. MAP AUDIT CLOSED: pocket = open floor (no stray actor), cross-hatch = brick pillar UV-wrap, NEW FLAG 6 WRAITH07_MEGA on WorldGridMaterial (Commander decision). BESTIARY: truthfulness pass CLOSED #10 (+0.5 Truth); generator deltas #3/#8 LANDED (Harrower scythe chain + Graytide hand separation, both vision-verified, Harrower +320 tris = 4 joint spheres exactly); v5 regen committed (e9906ef); Ebert v5 re-score dispatched. LAPTOP UE ENGINE GONE (D:\\Unreal_Engine\\UE_5.8 Binaries hold only Saved) — reinstall-or-Main-only decision queued for Commander; Main proved out end-to-end (4 cycles, zero friction). HTPC/Deck untouched (sibling lane / serving). Full detail: CommandCenter/outputs/nightshift/NIGHT_HANDOFF_2026-12-31.md.",
   "boomer_core": "Doom 2016 movement, 144+ FPS, gibs, overpowered guns — DESIGN.md locked, unchanged",
   "story_layer": {
     "enemy": "The System — real-world shadow architecture (shadow govt, big corps/insurance cartels, AI corps, captured institutions). Ground zero: Plymouth MA.",
@@ -34,10 +34,10 @@
     "package": "Win64 packaged build works on laptop (cook 0 errors post-fix); packaged bot round crashes on HighResShot RT assertion on the laptop AMD iGPU (driver 31.0.21923) — Main (7900 XTX) is the proven shot node (Dec rounds). Laptop in-engine visual evidence rides the editor SceneCapture path (proven Oct 21)."
   },
   "enemy_bestiary": {
-    "kit": "v4 (2026-12-27 nightshift)",
-    "generator": "FOUND + VERIFIED — Tools/blender/bestiary_build.py (1952 lines, VERSION 2 docstring with v4 deltas, committed 89cec13, laptop+Main). The 'missing bestiary_enemies_v2.py' was a STALE FILENAME in the v4 build report — the enabler was never lost. Verification 2026-12-28: regen to scratch reproduced ALL 5 tri-counts exactly (Bulwark 5216 / Drifter 2184 / Graytide 7308 / Harrower 6252 / Ratline 5764); differing manifest keys are render-probe stats only (regen ran without --render); FBX byte diffs = export metadata. Remaining deltas (Harrower fragments, Ratline head/eyes, Graytide fusion) executable with this script + surgery tooling; projected ceiling ~6.0-6.3 with all closed.",
-    "location": "Tools/blender/out_bestiary_v4/ (source) + out_bestiary_v4_rerender/ (retuned rig) + out_bestiary_v4_fix/ (surgery outputs: Drifter_v2 FIXED, Ratline_v3 failed-attempt kept as history)",
-    "ue_import": "/Game/Enemies/BESTIARY_V4 (5/5, 0 errors, 2026-12-28). Shipping /Game/Enemies/BESTIARY + MIC bindings UNTOUCHED — in-game swap = Commander decision.",
+    "kit": "v5 (2026-12-31 night mission) — v4 staged, v5 deltas landed",
+    "generator": "Tools/blender/bestiary_build.py (verified; stale 'bestiary_enemies_v2.py' references corrected in the report generator itself 2026-12-31). v5 deltas committed bcffe08: Harrower scythe CHAIN-CONTINUITY (elbow+mid joint spheres, embedded blade roots — fixes detached blade + mis-oriented plates) + Graytide hand SEPARATION (forward/outboard, negative space vs belly — fixes fused midsection). Regen e9906ef: tri-counts Graytide 7308(+0) Ratline 5764(+0) Drifter 2184(+0) Bulwark 5216(+0) Harrower 6572(+320 = 4 joint spheres exactly). Both deltas vision-verified landed.",
+    "location": "Tools/blender/out_bestiary_v5/ (CURRENT) + out_bestiary_v4/ (evidence, truthfulness-appended report) + out_bestiary_v4_rerender/ + out_bestiary_v4_fix/ (surgery history)",
+    "ue_import": "/Game/Enemies/BESTIARY_V4 = v4 kit (5/5, 0 errors, 2026-12-28). v5 FBX NOT imported — in-game swap = Commander decision. Shipping /Game/Enemies/BESTIARY + MIC bindings UNTOUCHED.",
     "ebert_v4": {
       "verdict": "ITERATE",
       "weighted_total_original": 4.7,
@@ -45,10 +45,12 @@
       "bar": 6.2,
       "gap": 1.1,
       "categorical_fail": false,
-      "files": ["CommandCenter/outputs/ebert/EBERT_V4_ENEMY_VERDICT.md", "CommandCenter/outputs/ebert/EBERT_V4_RETUNE_RESCORE.md"],
+      "files": ["CommandCenter/outputs/ebert/EBERT_V4_ENEMY_VERDICT.md", "CommandCenter/outputs/ebert/EBERT_V4_RETUNE_RESCORE.md", "CommandCenter/outputs/ebert/EBERT_V4_REPORT_TRUTHFULNESS_2026-12-31.md"],
       "rig_retune": "Blown pools killed 5/5 (clip 0.0000, bg 87-122, floor 152-193) — Cycles CPU retuned rig, geometry byte-identical, zero regressions.",
-      "surgery": "Drifter: magenta leading-edge tab DELETED + filament symmetry (vision-verified FIXED). Ratline eyes: v2 (move/scale crown lenses) + v3 (emissive snout-base knobs) BOTH FAILED — no eye geometry at a readable position; head-mesh redesign needed. Harrower: fragments DEFERRED (80-island mesh, blind cutting risky).",
-      "path_to_6_2": "Generator recovery/rewrite unlocks #3/#5/#8; projected ceiling ~6.0-6.3 with all deltas closed."
+      "surgery": "Drifter: magenta leading-edge tab DELETED + filament symmetry (vision-verified FIXED). Ratline eyes: v2 + v3 BOTH FAILED — no eye geometry at a readable position; head-mesh redesign needed (CARRIED). Harrower: fragments DEFERRED to generator — CLOSED by v5 chain-continuity fix.",
+      "truthfulness_2026_12_31": "Delta #10 CLOSED — 17-row correction table (6 OVERCLAIM / 4 STALE / 4 UNDERCLAIM / 4 TRUE-with-notes), build report appended not edited. Key: Harrower 'venom glow' = 0 emissive px; Drifter hover 1.02m not 0.90; generator never missing.",
+      "v5_rescore": "DISPATCHED 2026-12-31 (independent child) -> EBERT_V5_ENEMY_RESCORE.md; score row lands in LEDGER when it does.",
+      "path_to_6_2": "#3/#8 closed by v5. Remaining: #5 Ratline head-socket redesign (the big one), #6 Bulwark chest material, #7 visor-vs-almond (Commander judgment)."
     }
   },
   "district_plymouth": {
