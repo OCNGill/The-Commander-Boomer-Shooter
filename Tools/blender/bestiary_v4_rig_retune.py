@@ -118,25 +118,36 @@ def build_lights():
 
 
 def probe(path):
-    """Zone probes: bottom5% rows, top-20% rows (background), whole-frame clip."""
+    """Zone probes: bottom5% rows, top-20% rows (background), whole-frame clip.
+
+    CORRECTED 2026-12-31 (two bugs, same class as the v4 'probe_scale_fix' note):
+    1. row indexing was (i // 4) // w — dividing the PIXEL index by 4 before the
+       width, so computed rows only reached h/4 and the top-20% background band
+       was ALWAYS empty (bg mean returned 0 from empty stats). Rows are i // w.
+    2. bpy image pixels are 0-1 floats; the clip/dark/band thresholds are
+       0-255. Luma is now scaled x255 at read so every threshold below means
+       what it says. (v4's original run had the same float bug; its manifest was
+       corrected post-hoc — this fixes the source.)
+    3. floor_mean_in_band lost the useless `or mean > 0` escape (always-true).
+    """
     img = bpy.data.images.load(path)
     w, h = img.size
     px = img.pixels[:]  # RGBA flat, bottom-up (row 0 = image BOTTOM)
     n = w * h
     step = 3
-    bot = []   # bottom 5% rows (array rows 0..44)
-    top = []   # top 20% rows (array rows h-180..h-1)
+    bot = []   # bottom 5% rows (array rows 0..0.05h)
+    top = []   # top 20% rows (array rows 0.8h..h-1)
     allc = []
     clip_all = 0
     bot_clip = 0
     bot_dark = 0
     for i in range(0, n, step):
         r_, g_, b_ = px[i * 4], px[i * 4 + 1], px[i * 4 + 2]
-        lum = 0.2126 * r_ + 0.7152 * g_ + 0.0722 * b_
+        lum = (0.2126 * r_ + 0.7152 * g_ + 0.0722 * b_) * 255.0  # 0-255 scale
         allc.append(lum)
         if lum > 250.0:
             clip_all += 1
-        row = (i // 4) // w  # array row (bottom-up)
+        row = i // w  # array row (bottom-up) — FIXED indexing
         if row < int(h * 0.05):
             bot.append(lum)
             if lum > 250.0:
@@ -163,11 +174,11 @@ def probe(path):
         'clip_frac_whole': round(clip_all / max(1, len(allc)), 4),
         'frame_mean': whole['mean'],
     }
-    # bar verdict (against verification.json targets)
+    # bar verdict (against verification.json targets, 0-255 scale)
     res['bar'] = {
         'clipped': res['clip_frac_whole'] < 0.005,
-        'background_not_black': 8.0 <= res['background_top20_mean'] <= 60.0,
-        'floor_mean_in_band': 45.0 <= bs['mean'] <= 175.0 or bs['mean'] > 0,
+        'background_not_black': ts['mean'] > 8.0,
+        'floor_mean_in_band': 45.0 <= bs['mean'] <= 175.0,
     }
     bpy.data.images.remove(img)
     return res

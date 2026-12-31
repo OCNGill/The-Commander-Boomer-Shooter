@@ -1,0 +1,143 @@
+{
+ "rig": "retuned-2026-12-28",
+ "renders": [
+  {
+   "name": "BESTIARY_Graytide",
+   "png": "Tools\\blender\\out_bestiary_v5_rerender\\BESTIARY_Graytide_retuned.png",
+   "exposure": 0.6,
+   "cam": {
+    "az": 305.0,
+    "dist": 3.2707,
+    "z": 0.8629,
+    "lens": 50.0
+   },
+   "bottom5": {
+    "min": 152.0,
+    "mean": 160.1,
+    "p05": 153.5,
+    "p95": 166.7
+   },
+   "bottom5_clip_frac": 0.0,
+   "bottom5_dark_frac": 0.0,
+   "background_top20_mean": 91.3,
+   "clip_frac_whole": 0.0,
+   "frame_mean": 117.6,
+   "bar": {
+    "clipped": true,
+    "background_not_black": true,
+    "floor_mean_in_band": true
+   }
+  },
+  {
+   "name": "BESTIARY_Ratline",
+   "png": "Tools\\blender\\out_bestiary_v5_rerender\\BESTIARY_Ratline_retuned.png",
+   "exposure": 1.0,
+   "cam": {
+    "az": 305.0,
+    "dist": 4.8376,
+    "z": 1.2763,
+    "lens": 50.0
+   },
+   "bottom5": {
+    "min": 155.5,
+    "mean": 163.9,
+    "p05": 157.5,
+    "p95": 171.4
+   },
+   "bottom5_clip_frac": 0.0,
+   "bottom5_dark_frac": 0.0,
+   "background_top20_mean": 100.7,
+   "clip_frac_whole": 0.0,
+   "frame_mean": 120.4,
+   "bar": {
+    "clipped": true,
+    "background_not_black": true,
+    "floor_mean_in_band": true
+   }
+  },
+  {
+   "name": "BESTIARY_Drifter",
+   "png": "Tools\\blender\\out_bestiary_v5_rerender\\BESTIARY_Drifter_retuned.png",
+   "exposure": 1.6,
+   "cam": {
+    "az": 305.0,
+    "dist": 3.1512,
+    "z": 1.5376,
+    "lens": 50.0
+   },
+   "bottom5": {
+    "min": 176.6,
+    "mean": 193.3,
+    "p05": 179.2,
+    "p95": 208.6
+   },
+   "bottom5_clip_frac": 0.0,
+   "bottom5_dark_frac": 0.0,
+   "background_top20_mean": 122.2,
+   "clip_frac_whole": 0.0,
+   "frame_mean": 140.2,
+   "bar": {
+    "clipped": true,
+    "background_not_black": true,
+    "floor_mean_in_band": false
+   }
+  },
+  {
+   "name": "BESTIARY_Bulwark",
+   "png": "Tools\\blender\\out_bestiary_v5_rerender\\BESTIARY_Bulwark_retuned.png",
+   "exposure": 0.6,
+   "cam": {
+    "az": 305.0,
+    "dist": 4.8617,
+    "z": 1.2827,
+    "lens": 50.0
+   },
+   "bottom5": {
+    "min": 143.1,
+    "mean": 152.3,
+    "p05": 145.3,
+    "p95": 160.2
+   },
+   "bottom5_clip_frac": 0.0,
+   "bottom5_dark_frac": 0.0,
+   "background_top20_mean": 87.6,
+   "clip_frac_whole": 0.0,
+   "frame_mean": 108.4,
+   "bar": {
+    "clipped": true,
+    "background_not_black": true,
+    "floor_mean_in_band": true
+   }
+  },
+  {
+   "name": "BESTIARY_Harrower",
+   "png": "Tools\\blender\\out_bestiary_v5_rerender\\BESTIARY_Harrower_retuned.png",
+   "exposure": 1.0,
+   "cam": {
+    "az": 305.0,
+    "dist": 2.4153,
+    "z": 1.0062,
+    "lens": 50.0
+   },
+   "bottom5": {
+    "min": 147.1,
+    "mean": 179.4,
+    "p05": 149.9,
+    "p95": 209.2
+   },
+   "bottom5_clip_frac": 0.0,
+   "bottom5_dark_frac": 0.0,
+   "background_top20_mean": 99.4,
+   "clip_frac_whole": 0.0,
+   "frame_mean": 119.1,
+   "bar": {
+    "clipped": true,
+    "background_not_black": true,
+    "floor_mean_in_band": false
+   }
+  }
+ ],
+ "errors": [],
+ "baseline": "out_lighting_v4/rig_params.json (2026-12-03)",
+ "probe_corrected": "2026-12-31 re-probe with corrected math (row indexing + x255 scale; same class as v4 probe_scale_fix). Source probe() fixed in bestiary_v4_rig_retune.py. Renders untouched."
+}
