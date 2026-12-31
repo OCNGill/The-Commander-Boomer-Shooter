@@ -22,14 +22,28 @@ Outputs: Tools/blender/out_bestiary_v4_rerender/
 """
 import bpy
 import os
+import sys
 import math
 import json
 import mathutils
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SRC = os.path.join(REPO, 'Tools', 'blender', 'out_bestiary_v4')
+
+
+def _argv_arg(name, default):
+    """Optional override (2026-12-31): re-run the proven retune against newer FBX
+    sets (e.g. --src .../out_bestiary_v5 --out .../out_bestiary_v5_rerender)
+    without touching the v4 defaults/provenance."""
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
+SRC = _argv_arg('--src', os.path.join(REPO, 'Tools', 'blender', 'out_bestiary_v4'))
 RIG = os.path.join(REPO, 'Tools', 'blender', 'out_lighting_v4', 'rig_params.json')
-OUT = os.path.join(REPO, 'Tools', 'blender', 'out_bestiary_v4_rerender')
+OUT = _argv_arg('--out', os.path.join(REPO, 'Tools', 'blender', 'out_bestiary_v4_rerender'))
 os.makedirs(OUT, exist_ok=True)
 
 ENEMIES = ['BESTIARY_Graytide', 'BESTIARY_Ratline', 'BESTIARY_Drifter',

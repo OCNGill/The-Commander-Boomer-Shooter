@@ -1502,20 +1502,22 @@ BUILDERS = [
          chitin=(0.068, 0.042, 0.032), plate=(0.100, 0.082, 0.070),
          oxblood=(0.230, 0.050, 0.035), bone=(0.250, 0.230, 0.180),
          accent=(0.45, 1.00, 0.05), accent_str=2.0,
-         silhouette='low + wide forward-pitched stalker on four long digitigrade legs, '
-                    'two scythe forelimbs sweeping forward, venom glow - a fast crouch',
+         silhouette='low + wide forward-pitched stalker on four long digitigrade legs, two scythe '
+                    'forelimbs sweeping forward, venom sac (geometry present; measured emissive_px=0 '
+                    'in render — it does NOT read as a glow), a fast crouch',
          changed='v1 was a biped. v2: NOT a biped - four long digitigrade legs (femur, '
                  'tibia, tarsus, clawed foot touching the floor), a low forward-pitched '
                  'body, TWO real scythe forelimbs sweeping forward with a bone cutting '
-                 'edge, a dorsal ridge of bone spurs, a low head with emissive eyes, '
-                 'mandibles, a mouth seam and a glowing venom sac. v3: the chrome eye '
+                 'edge, a dorsal ridge of bone spurs, a low head with accent-material eyes '
+                 '(emissive material assigned; measured emissive_px=0 in render - not a glow '
+                 'claim), mandibles, a mouth seam and a venom sac (same caveat). v3: the chrome eye '
                  'bezel was replaced by an alien almond eye and all four feet now '
                  'carry a tight dark contact patch on the floor. v5 (2026-12-31, Ebert '
                  'delta #3): the scythe chain is now CONTINUOUS — elbow and mid joint '
                  'spheres bridge every segment junction and each blade root is '
                  'embedded into the preceding volume, fixing the detached '
                  'bottom-centre blade and mis-oriented left plates the v4 render showed.'),
-                 ]
+]
 
 
 # ==================================================================== render pass
@@ -1695,20 +1697,23 @@ def write_report(manifest, path):
     lines.append('3. **The scale-reference shot uses a neutral grey capsule** standing '
                  'in for a 1.8 m human, not a rigged human character. It proves scale, '
                  'not anatomy.')
-    lines.append('4. **Three extra lights were added beyond the brief.** The '
-                 'specified key (front-left) and rim (behind-right) spots throw their '
-                 'shadows away from camera, so no cast contact shadow was visible in '
-                 'frame, and the specified cyan under-glow point sat on the feet and '
-                 'washed the contact area out. The rig therefore also carries: a '
-                 '220 W overhead anchor; a 640 W hard near-vertical cast spot (2.3 m up, '
-                 '24 deg cone, 0.012 m shadow radius) directly over the subject so its '
-                 'shadow lands AT the feet as a tight dark shape inside a small lit '
-                 'ellipse; and a 260 W near-vertical floor wash centred on the '
-                 'subject so the wet concrete is lit as an even ellipse with the '
-                 'figure\'s shadow inside it, instead of a bright pool in the '
-                 'foreground. Each foot additionally carries a painted dark occlusion '
-                 'patch. This is a deviation from the specified three-light rig and is '
-                 'disclosed here.')
+    lines.append('4. **The rig deviates from the specified three-light brief - and this '
+                 'item previously MISDESCRIBED the rig it shipped with (corrected '
+                 '2026-12-31).** The frames an un-retuned regeneration ships use the '
+                 'generator reveal rig (cold hard key spot front-left + alien-green rim '
+                 'spot behind-right + cyan floor under-point + dim overhead anchor, see '
+                 'add_reveal_lights()) on a near-black world (strength 0.10, background '
+                 '~(0.007, 0.009, 0.014)). The earlier \'220 W overhead / 640 W cast / '
+                 '260 W floor wash\' description belonged to a pre-2026-12-28 rig '
+                 'generation and did NOT match the shipped frames: the '
+                 'EBERT_V5_ENEMY_RESCORE pixel audit measured top-20% background luma = '
+                 '1.0 (pure black) on 5/5 subjects and blown floor pools on 4/5. '
+                 'Per-render probe values are in the manifest. The RETUNED rig '
+                 '(Tools/blender/bestiary_v4_rig_retune.py - navy world + 900 W key / '
+                 '320 W fill / 45 W soft under + AgX) is the proven scoring rig; its '
+                 're-render of the v5 FBX lives in out_bestiary_v5_rerender/. Each foot '
+                 'carries a painted dark occlusion patch; the extra lights remain a '
+                 'disclosed deviation from the three-light brief.')
     lines.append('4b. **The silhouette plates (`*_silh.png`) are a shape-only render:** '
                  'the enemy is re-materialised as pure black emission, the floor and '
                  'all lights are hidden, and the world is a flat mid-grey field. They '
