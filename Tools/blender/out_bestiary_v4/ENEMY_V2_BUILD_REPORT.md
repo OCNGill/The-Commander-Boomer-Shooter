@@ -90,3 +90,48 @@ Generator: `Tools/blender/bestiary_enemies_v2.py` (Blender 4.2.23, EEVEE Next). 
 7e. **The materials are still fairly matte and low-contrast on the Graytide and Bulwark.** Procedural noise and bump were reduced to stop the "dusty concrete" read and the three material families (CHITIN / PLATE / ACCENT) are separated in value, but there is no texture variation beyond the procedural layers at this stage.
 8. **The contact shadow is a render-time rig, not baked into the FBX.** The cast shadow comes from the overhead spot in the reveal rig and the per-foot occlusion patches are render geometry. The FBX ships the enemy mesh only; the floor, the shadow blobs and the lights live in the render scene, so a UE placement will need its own shadow/lighting rig to reproduce these frames.
 
+---
+
+## CORRECTIONS 2026-12-31 (appended; original text above is preserved unedited)
+
+Truthfulness pass for Ebert delta #10. Full analysis with per-claim evidence:
+`CommandCenter/outputs/ebert/EBERT_V4_REPORT_TRUTHFULNESS_2026-12-31.md`.
+
+1. **Generator line is STALE.** This report says the generator is
+   `Tools/blender/bestiary_enemies_v2.py`. That file does not exist; the real generator is
+   `Tools/blender/bestiary_build.py` (the stale name is hardcoded in its report writer at
+   line 1605). Any claim that the generator is "missing" is FALSE.
+2. **Title is stale.** Despite "v2 / v3" in the title, this document is the v4 kit build
+   report (it sits in `out_bestiary_v4/` and was audited as such by
+   `CommandCenter/outputs/ebert/EBERT_V4_ENEMY_VERDICT.md`).
+3. **"All eyes rebuilt as alien almond eyes" is an OVERCLAIM.** Ratline eyes do not read
+   in-frame (verdict section 3); two surgery attempts failed (2026-12-28) — no eye geometry
+   exists at a readable position, head redesign needed (`EBERT_V4_RETUNE_RESCORE.md` #5).
+   Bulwark has a visor bar, not almond eyes (Commander judgment, re-score #7).
+4. **"All feet carry a dark contact patch" is an OVERCLAIM for the v4 renders.** Contact
+   patches were washed out or absent on Ratline/Bulwark/Harrower (verdict section 2);
+   after the rig retune they read only where geometry allows (re-score #2).
+5. **Drifter "pair of filaments" was an OVERCLAIM at render time** — only one was visible
+   (verdict section 2). The 2026-12-28 surgery deleted the leading-edge tab and mirrored the
+   filament; both are present in `out_bestiary_v4_fix/BESTIARY_Drifter_v2.fbx` geometry
+   (re-score #4, FIXED, vision-verified).
+6. **Contact-probe "confirms a real dark contact patch" lines are OVERCLAIMS** — the blown
+   floor pools in the v4 renders washed or erased the patches they cite.
+7. **Harrower "venom glow" is unsupported**: its own manifest records `emissive_px: 0`.
+8. **Drifter hover is 1.02 m, not 0.90 m** (manifest `hover_clearance_m: 1.02`; the 0.90
+   figure conflates the head-pod vertex z).
+9. **"No import-ready UE assets" is STALE**: as of 2026-12-28 the kit is imported at
+   `/Game/Enemies/BESTIARY_V4`, 5/5, 0 errors
+   (`CommandCenter/outputs/nightshift/bestiary_v4_import_20261228.log`). Shipping roster
+   `/Game/Enemies/BESTIARY` is untouched; the in-game swap is a Commander decision and has
+   NOT happened.
+10. **Missing from this report (underclaims):** the 2026-12-28 rig retune passed the
+    exposure bar 5/5 (bottom5 clip 0.0000 all 5; bg top20 87.6-122.2; floor means
+    152.3-193.3 — `out_bestiary_v4_rerender/rig_retune_manifest.json`); the Drifter tab/
+    filament surgery is FIXED; generator regen 2026-12-28 reproduced all 5 tri-counts exactly
+    (5216/2184/7308/6252/5764); and four defects remain open (Ratline eyes, Harrower
+    fragments DEFERRED, Bulwark chest panel, Graytide weapon-hand fusion).
+11. **Still true and unchanged:** tri-counts/dimensions above match the manifest and regen;
+    emissive proof values match the manifest; FBX are static meshes with no rig/animation;
+    procedural materials do not survive FBX; no LODs/collision/texture bakes.
+
