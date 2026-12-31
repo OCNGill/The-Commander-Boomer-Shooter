@@ -459,11 +459,17 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					// Multi = 1.0; verified in 5.8 SkyAtmosphereComponent.cpp),
 					// so scale multiplicatively and re-measure. SkyLight 2.0
 					// captures the dome, so ambient follows — practicals (6b) +
-					// sun 5.0 carry the fill; AE re-adapts. If cycle 2 over-darkens
+					// sun carry the fill; AE re-adapts. If cycle 2 over-darkens
 					// (crush regression), cycle 3 raises SkyLight or eases ratios.
-					Sky->RayleighScatteringScale *= 0.25f;
-					Sky->MieScatteringScale *= 0.25f;
-					Sky->MultiScatteringFactor *= 0.35f;
+					// (Cycle 3 did exactly that — see the CYCLE-3 note below.)
+					// CYCLE-3 (2026-12-31): x0.25 still left a "bright blue
+					// gradient" sky (v7 shot 00005 vision: 40% frame clean
+					// daytime-blue while the district side crushed to a
+					// 51.7% void — AE kept chasing the sky). Deepen to a true
+					// night dome so the meter reads the DISTRICT, not the sky.
+					Sky->RayleighScatteringScale *= 0.10f;
+					Sky->MieScatteringScale *= 0.10f;
+					Sky->MultiScatteringFactor *= 0.20f;
 					Sky->RegisterComponent();
 					Sky->AttachToComponent(Holder->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
 					++Fixed;
@@ -502,7 +508,12 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 					// practical lights." -> 2.0 global lift HERE + practicals below carry
 					// the localized shadow fill (so ambient alone doesn't re-blow the
 					// lit frames). Iterate from Ebert's re-measure.
-					LC->SetIntensity(2.0f);
+					// CYCLE-3 (2026-12-31): 2.0 -> 2.8. The night dome (scattering
+					// x0.10) DARKENS the real-time capture, so the effective ambient
+					// would fall below the r041 target; 2.8 restores the shadow floor
+					// against the darker dome. Paired with sun 0.38x — ratio
+					// compression, not a flat lift.
+					LC->SetIntensity(2.8f);
 				}
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log, TEXT("Sky light added (real-time capture)"));
@@ -524,12 +535,18 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 			struct FPractical { FVector Loc; float Radius; float Intensity; FLinearColor Color; const TCHAR* Tag; bool IsFlood; };
 			const FPractical Practicals[] = {
 				// streetlamps — warm amber, mid-height, ring around the play space
-				{ FVector( 1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampE"), false },
-				{ FVector(-1300.0f,   750.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampW"), false },
-				{ FVector(    0.0f, -1400.0f,  300.0f),  750.0f, 18.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampS"), false },
+				// CYCLE-3 (2026-12-31): v7 night frame 00005 vision — the dark
+				// side was an information-free void with NO glowing sources.
+				// Intensity ~x1.8 + radius ~x1.2 widens the pool (coverage ~x2.2,
+				// peak only ~x1.2) so the shadow floor lifts WITHOUT re-blowing
+				// the ground under the lamp. Ebert r041: "practicals not just
+				// higher sky value" — this is that iteration, from v7 pixels.
+				{ FVector( 1300.0f,   750.0f,  300.0f),  900.0f, 32.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampE"), false },
+				{ FVector(-1300.0f,   750.0f,  300.0f),  900.0f, 32.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampW"), false },
+				{ FVector(    0.0f, -1400.0f,  300.0f),  900.0f, 32.0f, FLinearColor(1.00f, 0.72f, 0.42f), TEXT("CommanderStreetlampS"), false },
 				// harbor floods — high + broad, warm white, +Y (waterfront) side
-				{ FVector(  900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNE"), true },
-				{ FVector( -900.0f,  1500.0f,  620.0f), 1200.0f, 26.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNW"), true },
+				{ FVector(  900.0f,  1500.0f,  620.0f), 1400.0f, 44.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNE"), true },
+				{ FVector( -900.0f,  1500.0f,  620.0f), 1400.0f, 44.0f, FLinearColor(1.00f, 0.90f, 0.72f), TEXT("CommanderHarborFloodNW"), true },
 			};
 			for (const FPractical& P : Practicals)
 			{
@@ -750,7 +767,14 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				// of shot_07's pixels (>=200 luma). Cut to 0.5x (10->5) to pull the
 				// highlight ceiling under Ebert's 15% target while the raised skylight
 				// (1.2) lifts the crushed-shadow floor — balance, not flat.
-				DC->SetIntensity(Old * 0.5f);
+				// CYCLE-3 (2026-12-31): 0.5x STILL missed — v7 night+AE measured
+				// blow>15% on 5/8 frames (worst 35.8), all sunlit-face dominated.
+				// The district's sunlit:shadow ratio (~4x) exceeds the 40-200
+				// luma window; AE cannot fix a ratio. Compress at the source:
+				// 0.38x (10 -> 3.8, -0.4 stops) paired with the practical/skylight
+				// lift below (+~0.5 stops on the shadow side) — the balanced
+				// move, every number traceable to the v5/v6/v7 A/B rows.
+				DC->SetIntensity(Old * 0.38f);
 				Dir->Rename(*FString::Printf(TEXT("%s_CmdrDimmed"), *DirName), nullptr, REN_DontCreateRedirectors);
 				++Fixed;
 				UE_LOG(LogCommanderLevelFix, Log,
