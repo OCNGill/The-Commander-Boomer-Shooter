@@ -1,0 +1,1121 @@
+{
+ "generated": "2026-12-31 night mission",
+ "map": "/Game/Maps/M_Blockout01",
+ "umap_bytes_before": 109755,
+ "actor_count": 65,
+ "pocket_query": {
+  "x": 1332.0,
+  "y": 726.0,
+  "r": 150.0,
+  "hits": []
+ },
+ "cylinders": [
+  {
+   "name": "StaticMeshActor_23",
+   "label": "BO_Pillar_Center",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    0.0,
+    300.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_56",
+   "label": "BO_PillarStep_1",
+   "class": "StaticMeshActor",
+   "loc": [
+    233.83,
+    135.0,
+    185.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_57",
+   "label": "BO_PillarStep_2",
+   "class": "StaticMeshActor",
+   "loc": [
+    -233.83,
+    135.0,
+    375.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_58",
+   "label": "BO_PillarStep_3",
+   "class": "StaticMeshActor",
+   "loc": [
+    -0.0,
+    -270.0,
+    565.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  }
+ ],
+ "placeholders": [
+  {
+   "name": "StaticMeshActor_33",
+   "label": "WRAITH07_MEGA_0",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    2900.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "StaticMeshActor_48",
+   "label": "WRAITH07_MEGA_1",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    1450.0,
+    2511.47,
+    0.0
+   ]
+  },
+  {
+   "name": "StaticMeshActor_49",
+   "label": "WRAITH07_MEGA_2",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    -1450.0,
+    2511.47,
+    0.0
+   ]
+  },
+  {
+   "name": "StaticMeshActor_50",
+   "label": "WRAITH07_MEGA_3",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    -2900.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "StaticMeshActor_51",
+   "label": "WRAITH07_MEGA_4",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    -1450.0,
+    -2511.47,
+    0.0
+   ]
+  },
+  {
+   "name": "StaticMeshActor_53",
+   "label": "WRAITH07_MEGA_5",
+   "mesh": "",
+   "material": "WorldGridMaterial",
+   "loc": [
+    1450.0,
+    -2511.47,
+    0.0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "name": "DirectionalLight_0",
+   "label": "BO_Sun",
+   "class": "DirectionalLight",
+   "loc": [
+    0.0,
+    0.0,
+    3000.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "ExponentialHeightFog_0",
+   "label": "LGT_Fog",
+   "class": "ExponentialHeightFog",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "PlayerStart_0",
+   "label": "BO_PlayerStart",
+   "class": "PlayerStart",
+   "loc": [
+    0.0,
+    -1500.0,
+    100.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "PointLight_0",
+   "label": "LGT_PitRed",
+   "class": "PointLight",
+   "loc": [
+    -1200.0,
+    -1200.0,
+    220.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "PointLight_1",
+   "label": "LGT_KeyGreen",
+   "class": "PointLight",
+   "loc": [
+    0.0,
+    0.0,
+    750.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "PointLight_2",
+   "label": "LGT_BossCold",
+   "class": "PointLight",
+   "loc": [
+    0.0,
+    1600.0,
+    260.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "PointLight_3",
+   "label": "LGT_SpawnWarm",
+   "class": "PointLight",
+   "loc": [
+    0.0,
+    -1450.0,
+    220.0
+   ],
+   "mesh": "",
+   "materials": []
+  },
+  {
+   "name": "StaticMeshActor_0",
+   "label": "BO_Anchor_Step1_A",
+   "class": "StaticMeshActor",
+   "loc": [
+    209.0,
+    69.0,
+    140.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_1",
+   "label": "BO_Anchor_Step1_B",
+   "class": "StaticMeshActor",
+   "loc": [
+    164.0,
+    146.0,
+    140.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_10",
+   "label": "PU_Armor_Platform",
+   "class": "StaticMeshActor",
+   "loc": [
+    1300.0,
+    1300.0,
+    520.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_ArmorBlue"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_11",
+   "label": "PU_Ammo_01",
+   "class": "StaticMeshActor",
+   "loc": [
+    500.0,
+    100.0,
+    30.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_AmmoYellow"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_12",
+   "label": "PU_Ammo_02",
+   "class": "StaticMeshActor",
+   "loc": [
+    -500.0,
+    -100.0,
+    30.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_AmmoYellow"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_13",
+   "label": "IDN_Shore_Pad",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2900.0,
+    0.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_ground_dirt"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_14",
+   "label": "IDN_Lighthouse",
+   "class": "StaticMeshActor",
+   "loc": [
+    -3300.0,
+    1600.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_plaster",
+    "M_IDN_tower_white",
+    "M_IDN_lantern_dark",
+    "M_IDN_iron",
+    "M_IDN_lantern_glass",
+    "M_IDN_buoy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_15",
+   "label": "IDN_Dock_A",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2600.0,
+    -900.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_16",
+   "label": "IDN_Dock_B",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2600.0,
+    100.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_17",
+   "label": "IDN_Dock_C",
+   "class": "StaticMeshActor",
+   "loc": [
+    -3050.0,
+    -400.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_18",
+   "label": "IDN_Seawall_N",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2350.0,
+    900.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_19",
+   "label": "BO_Wall_N",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    2000.0,
+    200.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_2",
+   "label": "BO_Anchor_Step2_A",
+   "class": "StaticMeshActor",
+   "loc": [
+    -164.0,
+    146.0,
+    330.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_20",
+   "label": "BO_Wall_S",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    -2000.0,
+    200.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_21",
+   "label": "BO_Wall_E",
+   "class": "StaticMeshActor",
+   "loc": [
+    2000.0,
+    0.0,
+    200.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_22",
+   "label": "BO_Wall_W",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2000.0,
+    0.0,
+    200.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_23",
+   "label": "BO_Pillar_Center",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    0.0,
+    300.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_24",
+   "label": "BO_Cover_00",
+   "class": "StaticMeshActor",
+   "loc": [
+    600.0,
+    600.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_25",
+   "label": "BO_Cover_01",
+   "class": "StaticMeshActor",
+   "loc": [
+    -600.0,
+    600.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_26",
+   "label": "BO_Cover_02",
+   "class": "StaticMeshActor",
+   "loc": [
+    600.0,
+    -600.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_27",
+   "label": "BO_Cover_03",
+   "class": "StaticMeshActor",
+   "loc": [
+    -600.0,
+    -600.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_28",
+   "label": "BO_Cover_04",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    1200.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_29",
+   "label": "BO_Cover_05",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    -1200.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_3",
+   "label": "BO_Anchor_Step2_B",
+   "class": "StaticMeshActor",
+   "loc": [
+    -209.0,
+    69.0,
+    330.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_30",
+   "label": "BO_Cover_06",
+   "class": "StaticMeshActor",
+   "loc": [
+    1400.0,
+    0.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_31",
+   "label": "BO_Cover_07",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1400.0,
+    0.0,
+    50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_32",
+   "label": "BO_Platform_NE",
+   "class": "StaticMeshActor",
+   "loc": [
+    1200.0,
+    1200.0,
+    250.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_33",
+   "label": "WRAITH07_MEGA_0",
+   "class": "StaticMeshActor",
+   "loc": [
+    2900.0,
+    0.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_34",
+   "label": "BO_PitFloor",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1200.0,
+    -1200.0,
+    -125.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_35",
+   "label": "IDN_Seawall_S",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2350.0,
+    -1400.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_36",
+   "label": "BO_PitRim_W",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1500.0,
+    -1300.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_37",
+   "label": "BO_PitRim_N",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1200.0,
+    -1100.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_38",
+   "label": "BO_PitRim_S",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1200.0,
+    -1500.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_39",
+   "label": "BO_Floor_N",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    462.5,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_4",
+   "label": "BO_Anchor_Step3_A",
+   "class": "StaticMeshActor",
+   "loc": [
+    -45.0,
+    -215.0,
+    520.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_40",
+   "label": "BO_Floor_S",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    -1762.5,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_41",
+   "label": "BO_Floor_E",
+   "class": "StaticMeshActor",
+   "loc": [
+    562.5,
+    -1300.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_42",
+   "label": "BO_Floor_W",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1762.5,
+    -1300.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_43",
+   "label": "BO_PitRim_E1",
+   "class": "StaticMeshActor",
+   "loc": [
+    -900.0,
+    -1462.5,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_44",
+   "label": "BO_PitRim_E2",
+   "class": "StaticMeshActor",
+   "loc": [
+    -900.0,
+    -1137.5,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_45",
+   "label": "BO_Ramp_NE",
+   "class": "StaticMeshActor",
+   "loc": [
+    1120.0,
+    50.0,
+    250.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_46",
+   "label": "IDN_FishShack",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2950.0,
+    -1650.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_wood",
+    "M_IDN_roof",
+    "M_IDN_plaster",
+    "M_IDN_lantern_dark",
+    "M_IDN_lantern_glass",
+    "M_IDN_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_47",
+   "label": "IDN_Props_Tray",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2450.0,
+    -450.0,
+    -20.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_wood",
+    "M_IDN_iron",
+    "M_IDN_buoy",
+    "M_IDN_rope"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_48",
+   "label": "WRAITH07_MEGA_1",
+   "class": "StaticMeshActor",
+   "loc": [
+    1450.0,
+    2511.47,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_49",
+   "label": "WRAITH07_MEGA_2",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1450.0,
+    2511.47,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_5",
+   "label": "BO_Anchor_Step3_B",
+   "class": "StaticMeshActor",
+   "loc": [
+    45.0,
+    -215.0,
+    520.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_50",
+   "label": "WRAITH07_MEGA_3",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2900.0,
+    0.0,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_51",
+   "label": "WRAITH07_MEGA_4",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1450.0,
+    -2511.47,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_52",
+   "label": "BO_Ramp_Pit",
+   "class": "StaticMeshActor",
+   "loc": [
+    -965.0,
+    -1300.0,
+    -50.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_53",
+   "label": "WRAITH07_MEGA_5",
+   "class": "StaticMeshActor",
+   "loc": [
+    1450.0,
+    -2511.47,
+    0.0
+   ],
+   "mesh": "",
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "WorldGridMaterial"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_54",
+   "label": "PLYMOUTH_MASSING",
+   "class": "StaticMeshActor",
+   "loc": [
+    0.0,
+    15000.0,
+    4000.0
+   ],
+   "mesh": "",
+   "materials": [
+    "MIC_PLY_plaster",
+    "MIC_PLY_roof",
+    "MIC_PLY_brick",
+    "MIC_PLY_wood",
+    "MIC_PLY_road",
+    "MIC_PLY_water",
+    "MIC_PLY_park"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_56",
+   "label": "BO_PillarStep_1",
+   "class": "StaticMeshActor",
+   "loc": [
+    233.83,
+    135.0,
+    185.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_57",
+   "label": "BO_PillarStep_2",
+   "class": "StaticMeshActor",
+   "loc": [
+    -233.83,
+    135.0,
+    375.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_58",
+   "label": "BO_PillarStep_3",
+   "class": "StaticMeshActor",
+   "loc": [
+    -0.0,
+    -270.0,
+    565.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_6",
+   "label": "BO_Anchor_Platform_Base",
+   "class": "StaticMeshActor",
+   "loc": [
+    1200.0,
+    1200.0,
+    40.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_7",
+   "label": "BO_Anchor_Quay_W",
+   "class": "StaticMeshActor",
+   "loc": [
+    -2150.0,
+    0.0,
+    40.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_8",
+   "label": "BO_Water_Harbor",
+   "class": "StaticMeshActor",
+   "loc": [
+    -4100.0,
+    0.0,
+    -40.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_MAT_water"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_9",
+   "label": "PU_Health_Pit",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1150.0,
+    -1150.0,
+    -100.0
+   ],
+   "mesh": "",
+   "materials": [
+    "M_HealthRed"
+   ]
+  }
+ ]
+}
