@@ -15,7 +15,10 @@ project." (~04:00, Commander asleep)
    The pixel bar (0/8 crush>25% AND 0/8 blow>15%) is a creative-direction call now — the matrix is
    yours, Ebert's round-044 re-score is in the folder.
 3. **Map audit: both flags closed, one new finding flagged** (§2). No map mutation tonight (doctrine).
-4. **Bestiary v4 truthfulness pass DONE (+0.5 Truth delta closed); v5 geometry deltas generated** (§3).
+4. **Bestiary: truthfulness CLOSED (+0.5 Truth); v5 geometry deltas #3/#8 LANDED (critic-verified);
+   retuned-rig restoration COMPLETE** — the +0.4 rig is back on the v5 geometry (frames numerically
+   identical to the proven v4 retune). Kit sits at 4.89 on the un-retuned v5 renders; expected ~5.3
+   on the retuned set (re-score awaits your authorization). (§3/§3b)
 5. **E2D project: NOT touched** — your morning project, together (per plan).
 
 ---
@@ -154,10 +157,20 @@ Drifter grounding, Graytide shin clip. New defects flagged: Graytide right shin 
 in turnaround + heel bulb artifact (verify — pre-existing under-light read, not charged to the
 delta), Drifter unanchored read + shadow misalignment (rig blowout, geometry identical), Harrower
 report emissive claims vs emissive_px=0.
-**Action taken tonight:** the proven standalone retune (`Tools/blender/bestiary_v4_rig_retune.py`)
-re-run against the v5 FBX → corrected render set in `out_bestiary_v5_rerender/` (status + rig-bar
-probes in LEDGER NIGHT-052). Generator rig-merge = open morning task. Re-score of the retuned set
-awaits Commander authorization (wake checklist).
+**Action taken tonight — retuned-rig restoration COMPLETE (LEDGER NIGHT-052):** the proven
+standalone retune (`bestiary_v4_rig_retune.py`, argv-overridden this session) re-ran against the
+v5 FBX → `out_bestiary_v5_rerender/` (5 renders, 0 errors, v4 set untouched). The probe layer had
+two bugs (row indexing starved the bg band to empty; 0-1 float luma vs 0-255 thresholds) — fixed
+at source + standalone re-probe tool. Corrected verdicts: **clip 0.0000 on 5/5, bg lit 87.6-122.2,
+no dark regions**; and the v5 retuned frames are **numerically identical to the v4 proven frames**
+(bottom5 Δ≤0.2 rounding, bg identical to 0.1) — the +0.4 rig is restored on the v5 geometry.
+Drifter 193.3 / Harrower 179.4 floor sit above the strict 45-175 band **with the identical values
+the v4 5.1-scored set carried** (v4's bar passed them via an always-true escape the corrected probe
+removed) — proven-rig trait, not a v5 regression. Vision check: Graytide retuned reads clean —
+delta #8 visible on the scoring rig. **OPEN morning tasks:** (1) merge the retuned rig into the
+generator's own render pass (critic path item #1, ~+0.4 already banked via the standalone route);
+(2) re-score of the retuned set — awaits Commander authorization; expected ~5.3 per the critic's
+path.
 
 ---
 
