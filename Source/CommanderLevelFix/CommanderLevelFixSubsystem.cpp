@@ -12,8 +12,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/ActorComponent.h"
+#include "Components/BrushComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
+#include "Engine/PostProcessVolume.h"
 #include "Engine/SkyLight.h"
 #include "Engine/PointLight.h"
 #include "Engine/StaticMeshActor.h"
@@ -601,6 +603,69 @@ void UCommanderLevelFixSubsystem::ApplyFixesToWorld(UWorld& World)
 				{
 					SpawnPart(TEXT("_Head"), HeadLoc, HeadScale, FixtureCube);
 				}
+			}
+		}
+		// ------------------------------------------------------------------
+		// 6d. EXPOSURE VOLUME — round-044 gate closure, night mission 2026-12-31.
+		//
+		// Measured baseline (v5_shots, Rec.709 luma, Tools/python/night_pixel_metrics.py):
+		// 2/8 frames >25% crushed (worst 59.5%), 4/8 >15% blown (worst 44.8%).
+		// Region split (night_region_analysis.py): blowouts are GROUND-dominated
+		// (bottom band to 62%), crush frames are uniformly dark across ALL bands
+		// including sky-adjacent geometry — the signature of FIXED exposure:
+		// DefaultEngine.ini carries r.DefaultFeature.AutoExposure=False, so no
+		// framing adapts. Sunlit ground clips, shadow-side wedges crush, and the
+		// SAME rig produces both failures depending on where the camera faces.
+		// Ebert r041 doctrine: "raise shadow floor ... paired with practical
+		// lights" — the practicals + fixtures landed in 6b/6c; this is the
+		// adaptive half of that prescription.
+		//
+		// Unbound histogram AE at engine-proven metering (Scene.cpp defaults:
+		// Low 10 / High 90, Min 0.03 / Max 8.0, SpeedUp 3 / SpeedDown 1,
+		// Calibration 18) — ENABLE first, tune from the next round's pixel
+		// re-measure, the same iterate-from-evidence loop as the sun/skylight
+		// numbers. The ini default stays False (performance-first stance,
+		// editor untouched); this volume overrides at runtime only.
+		// Brush collision OFF: an invisible volume must never become the next
+		// pin pocket (round-045 scar). Idempotent by FName like every other
+		// spawn here. Field names + override flags verified against the 5.8
+		// headers on Main (Scene.h: AutoExposureMethod/LowPercent/HighPercent/
+		// MinBrightness/MaxBrightness/SpeedUp/SpeedDown + bOverride_* pair).
+		// ------------------------------------------------------------------
+		if (!FindByName(World, TEXT("CommanderExposureVolume")))
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Params.Name = TEXT("CommanderExposureVolume");
+			APostProcessVolume* PPV = World.SpawnActor<APostProcessVolume>(
+				APostProcessVolume::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, Params);
+			if (PPV)
+			{
+				PPV->bUnbound = true;
+				PPV->bEnabled = true;
+				PPV->Priority = 0.0f;
+				PPV->BlendWeight = 1.0f;
+				if (UBrushComponent* Brush = PPV->FindComponentByClass<UBrushComponent>())
+				{
+					Brush->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				}
+				FPostProcessSettings& S = PPV->Settings;
+				S.bOverride_AutoExposureMethod = true;
+				S.AutoExposureMethod = AEM_Histogram;
+				S.bOverride_AutoExposureLowPercent = true;
+				S.AutoExposureLowPercent = 10.0f;
+				S.bOverride_AutoExposureHighPercent = true;
+				S.AutoExposureHighPercent = 90.0f;
+				S.bOverride_AutoExposureMinBrightness = true;
+				S.AutoExposureMinBrightness = 0.03f;
+				S.bOverride_AutoExposureMaxBrightness = true;
+				S.AutoExposureMaxBrightness = 8.0f;
+				S.bOverride_AutoExposureSpeedUp = true;
+				S.AutoExposureSpeedUp = 3.0f;
+				S.bOverride_AutoExposureSpeedDown = true;
+				S.AutoExposureSpeedDown = 1.0f;
+				++Fixed;
+				UE_LOG(LogCommanderLevelFix, Log, TEXT("Exposure volume added (histogram AE, engine-default metering)"));
 			}
 		}
 		if (!FindByName(World, TEXT("CommanderHeightFog")))
