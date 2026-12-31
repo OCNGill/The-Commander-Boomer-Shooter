@@ -1,0 +1,111 @@
+{
+ "label": "v6_ae",
+ "dir": "CommandCenter/outputs/nightshift/main_shots/v6_ae_shots",
+ "frames": 8,
+ "aggregate_crush_pct": 13.846,
+ "aggregate_blow_pct": 22.646,
+ "worst_crush_pct": 35.072,
+ "worst_blow_pct": 58.138,
+ "frames_crush_fail_gt25": 1,
+ "frames_blow_fail_gt15": 5,
+ "bar": "0 frames >25% crush AND 0 frames >15% blow",
+ "bar_pass": false,
+ "rows": [
+  {
+   "file": "HighresScreenshot00000.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 144.22,
+   "crush_pct": 0.007,
+   "blow_pct": 11.573,
+   "crush_fail": false,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00001.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 123.62,
+   "crush_pct": 21.921,
+   "blow_pct": 20.576,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00002.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 121.06,
+   "crush_pct": 0.226,
+   "blow_pct": 10.639,
+   "crush_fail": false,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00003.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 124.97,
+   "crush_pct": 21.76,
+   "blow_pct": 27.412,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00004.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 126.56,
+   "crush_pct": 15.248,
+   "blow_pct": 28.335,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00005.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 178.79,
+   "crush_pct": 0.137,
+   "blow_pct": 58.138,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00006.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 67.88,
+   "crush_pct": 35.072,
+   "blow_pct": 6.495,
+   "crush_fail": true,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00007.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 115.85,
+   "crush_pct": 16.395,
+   "blow_pct": 18.003,
+   "crush_fail": false,
+   "blow_fail": true
+  }
+ ]
+}

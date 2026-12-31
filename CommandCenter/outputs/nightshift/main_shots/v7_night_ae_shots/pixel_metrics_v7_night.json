@@ -1,0 +1,111 @@
+{
+ "label": "v7_night",
+ "dir": "CommandCenter/outputs/nightshift/main_shots/v7_night_ae_shots",
+ "frames": 8,
+ "aggregate_crush_pct": 20.31,
+ "aggregate_blow_pct": 22.757,
+ "worst_crush_pct": 51.682,
+ "worst_blow_pct": 35.776,
+ "frames_crush_fail_gt25": 3,
+ "frames_blow_fail_gt15": 5,
+ "bar": "0 frames >25% crush AND 0 frames >15% blow",
+ "bar_pass": false,
+ "rows": [
+  {
+   "file": "HighresScreenshot00000.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 158.42,
+   "crush_pct": 1.368,
+   "blow_pct": 22.994,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00001.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 120.12,
+   "crush_pct": 25.158,
+   "blow_pct": 30.765,
+   "crush_fail": true,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00002.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 121.09,
+   "crush_pct": 26.457,
+   "blow_pct": 14.033,
+   "crush_fail": true,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00003.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 132.33,
+   "crush_pct": 14.661,
+   "blow_pct": 34.579,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00004.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 138.36,
+   "crush_pct": 23.624,
+   "blow_pct": 30.714,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00005.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 65.45,
+   "crush_pct": 51.682,
+   "blow_pct": 1.174,
+   "crush_fail": true,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00006.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 141.1,
+   "crush_pct": 4.364,
+   "blow_pct": 35.776,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00007.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 127.12,
+   "crush_pct": 15.165,
+   "blow_pct": 12.018,
+   "crush_fail": false,
+   "blow_fail": false
+  }
+ ]
+}
