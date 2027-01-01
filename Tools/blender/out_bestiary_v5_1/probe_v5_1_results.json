@@ -1,0 +1,127 @@
+{
+ "BESTIARY_Graytide": {
+  "bottom5": {
+   "min": 69.2,
+   "mean": 98.9,
+   "p05": 81.5,
+   "p95": 121.4,
+   "max": 149.8
+  },
+  "bottom5_clip_frac": 0.0,
+  "bottom5_dark_frac": 0.0,
+  "background_top20_mean": 63.5,
+  "clip_frac_whole": 0.0,
+  "frame_mean": 77.5,
+  "bar": {
+   "clipped": true,
+   "background_not_black": true,
+   "floor_mean_in_band": true
+  },
+  "task_bar": {
+   "bg_ge_40_not_black": true,
+   "clip_lt_0.005": true,
+   "bot5_max_le_215": true
+  },
+  "task_bar_pass": true
+ },
+ "BESTIARY_Ratline": {
+  "bottom5": {
+   "min": 75.6,
+   "mean": 114.4,
+   "p05": 89.7,
+   "p95": 186.0,
+   "max": 203.8
+  },
+  "bottom5_clip_frac": 0.0,
+  "bottom5_dark_frac": 0.0,
+  "background_top20_mean": 63.5,
+  "clip_frac_whole": 0.0,
+  "frame_mean": 72.0,
+  "bar": {
+   "clipped": true,
+   "background_not_black": true,
+   "floor_mean_in_band": true
+  },
+  "task_bar": {
+   "bg_ge_40_not_black": true,
+   "clip_lt_0.005": true,
+   "bot5_max_le_215": true
+  },
+  "task_bar_pass": true
+ },
+ "BESTIARY_Drifter": {
+  "bottom5": {
+   "min": 73.5,
+   "mean": 97.1,
+   "p05": 83.5,
+   "p95": 115.3,
+   "max": 126.3
+  },
+  "bottom5_clip_frac": 0.0,
+  "bottom5_dark_frac": 0.0,
+  "background_top20_mean": 63.5,
+  "clip_frac_whole": 0.0,
+  "frame_mean": 73.5,
+  "bar": {
+   "clipped": true,
+   "background_not_black": true,
+   "floor_mean_in_band": true
+  },
+  "task_bar": {
+   "bg_ge_40_not_black": true,
+   "clip_lt_0.005": true,
+   "bot5_max_le_215": true
+  },
+  "task_bar_pass": true
+ },
+ "BESTIARY_Bulwark": {
+  "bottom5": {
+   "min": 79.9,
+   "mean": 114.0,
+   "p05": 90.0,
+   "p95": 186.0,
+   "max": 204.5
+  },
+  "bottom5_clip_frac": 0.0,
+  "bottom5_dark_frac": 0.0,
+  "background_top20_mean": 63.5,
+  "clip_frac_whole": 0.0,
+  "frame_mean": 72.5,
+  "bar": {
+   "clipped": true,
+   "background_not_black": true,
+   "floor_mean_in_band": true
+  },
+  "task_bar": {
+   "bg_ge_40_not_black": true,
+   "clip_lt_0.005": true,
+   "bot5_max_le_215": true
+  },
+  "task_bar_pass": true
+ },
+ "BESTIARY_Harrower": {
+  "bottom5": {
+   "min": 22.9,
+   "mean": 74.5,
+   "p05": 34.7,
+   "p95": 110.7,
+   "max": 171.0
+  },
+  "bottom5_clip_frac": 0.0,
+  "bottom5_dark_frac": 0.1104,
+  "background_top20_mean": 63.5,
+  "clip_frac_whole": 0.0,
+  "frame_mean": 67.4,
+  "bar": {
+   "clipped": true,
+   "background_not_black": true,
+   "floor_mean_in_band": true
+  },
+  "task_bar": {
+   "bg_ge_40_not_black": true,
+   "clip_lt_0.005": true,
+   "bot5_max_le_215": true
+  },
+  "task_bar_pass": true
+ }
+}

@@ -47,13 +47,16 @@ Mechanical rules enforced by construction:
     noise -> Bump (0.25) -> Normal, plus a third noise -> roughness break-up.
   * Armour carries thin dark inset panel lines (seams, vents, insignia).
 
-Render rig (non-negotiable):
+Render rig (v5.1 — RETUNED 2027-01-01, merged from the proven rig; see the
+comment block above setup_world for provenance):
   * Dark wet concrete ground plane + contact shadow under every ground-standing
     enemy; the Drifter gets a soft hover shadow ellipse instead.
-  * World background strength 0.10 (near black).
-  * Key  = SPOT, hard, ~35 deg, 1400 W, cold blue-white, front-left, aimed at chest.
-  * Rim  = SPOT, 900 W, alien green (0.20, 1.0, 0.42), behind-right.
-  * Under = POINT at floor level, 70 W, cyan -> they come out of the floor.
+  * World background 1.0 x (0.05, 0.065, 0.085) dark-harbor navy (was 0.10 x
+    near-black, which crushed the top-20% background to luma 1.0).
+  * Key  = AREA, 900 W, size 3.2, cold blue-white (0.62, 0.78, 1.0), front-left.
+  * Fill = AREA, 320 W, size 1.8, green-leaning (0.35, 0.9, 0.55), behind-right.
+  * Under = POINT at z 0.06, 45 W, soft 0.35, cyan (the old 700 W reveal_cast
+    spot + hard under blew the floor pools to 221-231).
   * Compositor Glare (FOG_GLOW, HIGH, threshold 0.85): EEVEE Next has no legacy
     bloom, the Glare node is the only way to make the emissives bloom.
 
@@ -772,13 +775,26 @@ def plasma_rifle(o, name, origin, yaw_deg=0.0, M=None):
 
 
 # ========================================================================= rig
-def setup_world(strength=0.10):
+# RETUNED RIG PROVENANCE (merged 2027-01-01, mission: Ebert path item #1 /
+# EBERT_V5_ENEMY_RESCORE.md critic item #1 — the single biggest score lever).
+# Source of truth: Tools/blender/bestiary_v4_rig_retune.py. Its standalone run
+# against the v5 FBX (out_bestiary_v5_rerender/, rig_retune_manifest.json)
+# produced frames NUMERICALLY IDENTICAL to the proven v4-retuned set:
+# clip_frac 0.0000 on 5/5 and background top-20% luma 87.6-122.2. The ORIGINAL
+# generator rig (world 0.10 x near-black + 700 W 'reveal_cast' spot + hard under
+# point) crushed the top-20% background to luma 1.0 and blew the floor pools to
+# 221-231, so every fresh build regressed the rig. The retuned values below are
+# merged verbatim so new builds ship the proven rig; geometry is untouched.
+def setup_world(strength=1.0):
+    """Dark-harbor navy world. Retuned 2027-01-01: 1.0 x (0.05, 0.065, 0.085)
+    (was 0.10 x (0.007, 0.009, 0.014), which crushed the background to pure
+    black). Values from bestiary_v4_rig_retune.py setup_world block."""
     world = bpy.data.worlds.new('BESTIARY_World')
     bpy.context.scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes.get('Background')
     if bg:
-        bg.inputs[0].default_value = (0.007, 0.009, 0.014, 1.0)
+        bg.inputs[0].default_value = (0.05, 0.065, 0.085, 1.0)
         bg.inputs[1].default_value = strength
 
 
@@ -788,30 +804,35 @@ def aim_light(obj, target):
 
 
 def add_reveal_lights(target=(0, 0, 1.1), under=1.0, hover=False):
-    """Key = cold hard SPOT front-left. Rim = alien green SPOT behind-right.
-    Under = cyan POINT at floor level: they come out of the floor.
-    Anchor = a dim overhead SPOT so a real cast contact shadow lands on the floor
-    in frame (the key/rim alone throw their shadows away from camera)."""
+    """RETUNED 3-light studio rig (merged 2027-01-01 from bestiary_v4_rig_retune.py
+    build_lights(), values verbatim). Key = soft AREA front-left, Fill = green-
+    leaning AREA behind-right, Under = soft cyan POINT at z 0.06. The original
+    6-light reveal rig (hard 1400 W key spot, 900 W rim spot, 26 W under point,
+    95 W anchor, 700 W reveal_cast, 45 W floorwash) is REPLACED: the 700 W cast
+    spot + hard under blew the floor pools and the near-black world crushed the
+    background. `under` is retained from the generator's per-subject structure
+    (default 1.0 = the proven 45 W; Drifter passes under_glow=0.22). `hover` is
+    retained for API compatibility but is a no-op: the lights it used to scale
+    (anchor/cast/floorwash) were removed with the original profile, and the
+    proven retune rig was uniform across all five subjects."""
     lights = []
-    ld = bpy.data.lights.new('reveal_key', 'SPOT')
-    ld.energy = 1400.0
+    # key: soft AREA, cold blue-white, front-left (retune studio_key)
+    ld = bpy.data.lights.new('reveal_key', 'AREA')
+    ld.energy = 900.0
+    ld.size = 3.2
     ld.color = (0.62, 0.78, 1.0)
-    ld.spot_size = DEG(35)
-    ld.spot_blend = 0.16
-    ld.shadow_soft_size = 0.10
     ld.use_shadow = True
     o = bpy.data.objects.new('reveal_key', ld)
-    o.location = (-2.2, -2.6, 3.4)
+    o.location = (-2.6, -3.0, 3.1)
     bpy.context.scene.collection.objects.link(o)
     aim_light(o, target)
     lights.append(o)
 
-    ld2 = bpy.data.lights.new('reveal_rim', 'SPOT')
-    ld2.energy = 900.0
-    ld2.color = (0.20, 1.0, 0.42)
-    ld2.spot_size = DEG(50)
-    ld2.spot_blend = 0.45
-    ld2.shadow_soft_size = 0.30
+    # fill: green-leaning AREA, behind-right (retune studio_fill)
+    ld2 = bpy.data.lights.new('reveal_rim', 'AREA')
+    ld2.energy = 320.0
+    ld2.size = 1.8
+    ld2.color = (0.35, 0.90, 0.55)
     ld2.use_shadow = True
     o2 = bpy.data.objects.new('reveal_rim', ld2)
     o2.location = (2.8, 2.4, 2.4)
@@ -819,57 +840,16 @@ def add_reveal_lights(target=(0, 0, 1.1), under=1.0, hover=False):
     aim_light(o2, target)
     lights.append(o2)
 
+    # under: soft cyan POINT at z 0.06 (retune studio_under) — the pool-clipping
+    # culprit was the old 180 W/26 W hard under + 700 W cast; 45 W soft is the fix
     ld3 = bpy.data.lights.new('reveal_under', 'POINT')
-    ld3.energy = 26.0 * under
+    ld3.energy = 45.0 * under
     ld3.color = (0.45, 0.90, 1.0)
-    ld3.shadow_soft_size = 0.10
+    ld3.shadow_soft_size = 0.35
     o3 = bpy.data.objects.new('reveal_under', ld3)
-    o3.location = (0.0, -0.26, 0.14)
+    o3.location = (0.0, -0.6, 0.06)
     bpy.context.scene.collection.objects.link(o3)
     lights.append(o3)
-
-    ld4 = bpy.data.lights.new('reveal_anchor', 'SPOT')
-    ld4.energy = 95.0 * (0.5 if hover else 1.0)
-    ld4.color = (0.72, 0.82, 0.95)
-    ld4.spot_size = DEG(42)
-    ld4.spot_blend = 0.35
-    ld4.shadow_soft_size = 0.18
-    ld4.use_shadow = True
-    o4 = bpy.data.objects.new('reveal_anchor', ld4)
-    o4.location = (0.35, -0.30, 3.60)
-    bpy.context.scene.collection.objects.link(o4)
-    aim_light(o4, (0.0, 0.10, 0.0))
-    lights.append(o4)
-    # hard overhead cast-shadow light: throws a real, tight contact shadow
-    # directly under the feet (the key/rim throw theirs away from camera)
-    ld5 = bpy.data.lights.new('reveal_cast', 'SPOT')
-    ld5.energy = 700.0 * (0.18 if hover else 1.0)
-    ld5.color = (0.80, 0.86, 1.0)
-    ld5.spot_size = DEG(22)
-    ld5.spot_blend = 0.10
-    ld5.shadow_soft_size = 0.012
-    ld5.use_shadow = True
-    o5 = bpy.data.objects.new('reveal_cast', ld5)
-    o5.location = (0.05, 0.13, 2.10)
-    bpy.context.scene.collection.objects.link(o5)
-    aim_light(o5, (0.0, -0.03, 0.0))
-    lights.append(o5)
-    # grazing floor wash: a dim, wide, low light raking the wet concrete so
-    # the floor texture AND the contact shadow under the feet are both visible
-    ld6 = bpy.data.lights.new('reveal_floorwash', 'SPOT')
-    # v4: dimmed from 85 so the floor reads mid-grey and the dark contact
-    # patches (already strength 1.0) show instead of washing out
-    ld6.energy = 45.0 * (0.55 if hover else 1.0)
-    ld6.color = (0.58, 0.68, 0.90)
-    ld6.spot_size = DEG(74)
-    ld6.spot_blend = 0.85
-    ld6.shadow_soft_size = 0.40
-    ld6.use_shadow = True
-    o6 = bpy.data.objects.new('reveal_floorwash', ld6)
-    o6.location = (-0.55, -0.75, 3.60)
-    bpy.context.scene.collection.objects.link(o6)
-    aim_light(o6, (0.0, -0.05, 0.0))
-    lights.append(o6)
     return lights
 
 
@@ -1697,23 +1677,23 @@ def write_report(manifest, path):
     lines.append('3. **The scale-reference shot uses a neutral grey capsule** standing '
                  'in for a 1.8 m human, not a rigged human character. It proves scale, '
                  'not anatomy.')
-    lines.append('4. **The rig deviates from the specified three-light brief - and this '
-                 'item previously MISDESCRIBED the rig it shipped with (corrected '
-                 '2026-12-31).** The frames an un-retuned regeneration ships use the '
-                 'generator reveal rig (cold hard key spot front-left + alien-green rim '
-                 'spot behind-right + cyan floor under-point + dim overhead anchor, see '
-                 'add_reveal_lights()) on a near-black world (strength 0.10, background '
-                 '~(0.007, 0.009, 0.014)). The earlier \'220 W overhead / 640 W cast / '
-                 '260 W floor wash\' description belonged to a pre-2026-12-28 rig '
-                 'generation and did NOT match the shipped frames: the '
-                 'EBERT_V5_ENEMY_RESCORE pixel audit measured top-20% background luma = '
-                 '1.0 (pure black) on 5/5 subjects and blown floor pools on 4/5. '
-                 'Per-render probe values are in the manifest. The RETUNED rig '
-                 '(Tools/blender/bestiary_v4_rig_retune.py - navy world + 900 W key / '
-                 '320 W fill / 45 W soft under + AgX) is the proven scoring rig; its '
-                 're-render of the v5 FBX lives in out_bestiary_v5_rerender/. Each foot '
-                 'carries a painted dark occlusion patch; the extra lights remain a '
-                 'disclosed deviation from the three-light brief.')
+    lines.append('4. **The rig is the RETUNED 3-light studio rig (merged 2027-01-01 '
+                 'from Tools/blender/bestiary_v4_rig_retune.py) - this item previously '
+                 'described two superseded rig generations.** Fresh builds now ship '
+                 'the proven retune: dark-harbor navy world (1.0 x (0.05, 0.065, '
+                 '0.085)) + soft AREA key 900 W (size 3.2) front-left + green-leaning '
+                 'AREA fill 320 W behind-right + soft cyan POINT under 45 W at z 0.06 '
+                 '(see setup_world()/add_reveal_lights()). That retune was proven '
+                 'against the v5 FBX in out_bestiary_v5_rerender/ - frames '
+                 'numerically identical to the proven v4-retuned set: clip_frac '
+                 '0.0000 on 5/5 and background top-20% luma 87.6-122.2 - where the '
+                 'ORIGINAL generator rig (near-black world 0.10 + 700 W reveal_cast '
+                 'spot) measured top-20% background luma = 1.0 (pure black) on 5/5 '
+                 'and blown floor pools on 4/5 (EBERT_V5_ENEMY_RESCORE.md pixel '
+                 'audit). Per-render probe values are in the manifest. Each foot '
+                 'carries a painted dark occlusion patch; the 3-light rig remains a '
+                 'disclosed deviation from the three-light brief (it IS three '
+                 'lights - the earlier 6-light reveal rig is gone).')
     lines.append('4b. **The silhouette plates (`*_silh.png`) are a shape-only render:** '
                  'the enemy is re-materialised as pure black emission, the floor and '
                  'all lights are hidden, and the world is a flat mid-grey field. They '
@@ -1733,8 +1713,8 @@ def write_report(manifest, path):
                  'improved, not eliminated. The head-to-shoulder junction is now a '
                  'fused mass with no separate collar.')
     lines.append('7c. **The contact shadow is a render-time rig, not mesh geometry.** '
-                 'It is a painted occlusion patch plus the cast shadow of a 700 W '
-                 'near-vertical spot. It is verified per-enemy by probing the '
+                 'It is a painted occlusion patch plus the soft cast shadow of the '
+                 'retuned 900 W AREA key. It is verified per-enemy by probing the '
                  'rendered pixels at the projected foot positions (see the probe '
                  'line above), and it reads in the images, but it is not baked into '
                  'the FBX - a UE placement will need its own shadow rig.')
@@ -1748,10 +1728,10 @@ def write_report(manifest, path):
                  'PLATE / ACCENT) are separated in value, but there is no texture '
                  'variation beyond the procedural layers at this stage.')
     lines.append('8. **The contact shadow is a render-time rig, not baked into the '
-                 'FBX.** The cast shadow comes from the overhead spot in the reveal '
-                 'rig and the per-foot occlusion patches are render geometry. The FBX '
-                 'ships the enemy mesh only; the floor, the shadow blobs and the '
-                 'lights live in the render scene, so a UE placement will need its '
+                 'FBX.** The cast shadow comes from the retuned 900 W AREA key in the '
+                 'reveal rig and the per-foot occlusion patches are render geometry. '
+                 'The FBX ships the enemy mesh only; the floor, the shadow blobs and '
+                 'the lights live in the render scene, so a UE placement will need its '
                  'own shadow/lighting rig to reproduce these frames.')
     lines.append('')
     with open(path, 'w') as f:
@@ -1790,8 +1770,10 @@ def main():
                                  apply_scale_options='FBX_SCALE_ALL',
                                  object_types={'MESH'})
 
-        # ---- stage: floor, shadow, reveal rig, camera
-        setup_world(0.10)
+        # ---- stage: floor, shadow, retuned reveal rig, camera
+        # (rig retuned 2027-01-01 from bestiary_v4_rig_retune.py — see provenance
+        #  block above setup_world; world strength is now 1.0 navy, was 0.10)
+        setup_world(1.0)
         setup_render()
         setup_compositor(0.85)
         make_ground()
@@ -1887,11 +1869,14 @@ def main():
                     pass
             # human-scale reference shot
             human = make_human_reference(x=-0.95, y=0.25)
+            # widen the soft AREA key so the human reference is lit too (the old
+            # rig widened a SPOT cone; the retuned rig is AREA — widen its size)
             key = bpy.data.objects['reveal_key'].data
-            key.spot_size = DEG(62)
+            saved_key_size = key.size
+            key.size = saved_key_size * 2.0
             place_camera(cam, max(3.4, dist * 1.45), 20, 1.30, 0.95)
             render_to(scale)
-            key.spot_size = DEG(35)
+            key.size = saved_key_size
             for ho in human:
                 try:
                     bpy.data.objects.remove(ho, do_unlink=True)
@@ -1927,7 +1912,7 @@ def main():
             'has_weapon': bool(spec['weapon']),
             'has_face_detail': True,
             'contact_shadow': ('painted dark occlusion patch under each foot + a real '
-                               'cast shadow from the overhead reveal_cast spot'
+                               'cast shadow from the retuned 900 W AREA key'
                                if spec['ground'] else
                                'soft body-shaped hover ellipse on the floor; nothing '
                                'touches the ground'),
@@ -1947,8 +1932,8 @@ def main():
             'contact_probe_px': str(st.get('contact_probe', '')),
             'torso_pitch_deg': spec.get('pitch_deg', 0),
             'contact_shadow_source': ('tight dark occlusion patch painted under each '
-                                      'foot + a real cast shadow from the 700 W '
-                                      'near-vertical reveal_cast spot' if spec['ground']
+                                      'foot + a real cast shadow from the retuned '
+                                      '900 W AREA key' if spec['ground']
                                       else 'soft body-shaped hover ellipse on the '
                                            'floor; nothing touches the ground'),
         }
