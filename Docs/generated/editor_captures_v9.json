@@ -1,0 +1,161 @@
+{
+  "actor_count": 73,
+  "map": "/Game/Maps/M_Blockout01",
+  "ok_views": 0,
+  "status": "PARTIAL",
+  "umap_sha256_start": "10f80092241384f8a02b180e4dae55b684210f3c47d2c139508c06bc2916ad59",
+  "views": [
+    {
+      "camera": {
+        "fov": 90.0,
+        "loc": [
+          -3900,
+          0,
+          600
+        ],
+        "pitch": -10.0,
+        "yaw": 30.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "HARBOR_01_wide.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "HARBOR_01_wide"
+    },
+    {
+      "camera": {
+        "fov": 45.0,
+        "loc": [
+          -2850,
+          1050,
+          280
+        ],
+        "pitch": 4.0,
+        "yaw": 129.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "LIGHTHOUSE_02.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "LIGHTHOUSE_02"
+    },
+    {
+      "camera": {
+        "fov": 60.0,
+        "loc": [
+          -2150,
+          -1600,
+          300
+        ],
+        "pitch": -14.0,
+        "yaw": 117.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "DOCK_QUAY_03.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "DOCK_QUAY_03"
+    },
+    {
+      "camera": {
+        "fov": 65.0,
+        "loc": [
+          1600,
+          -1600,
+          700
+        ],
+        "pitch": -14.0,
+        "yaw": 135.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "DISTRICT_04_anchors.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "DISTRICT_04_anchors"
+    },
+    {
+      "camera": {
+        "fov": 50.0,
+        "loc": [
+          1150,
+          620,
+          340
+        ],
+        "pitch": -7.0,
+        "yaw": 41.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "LAMPHEAD_05_e.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "LAMPHEAD_05_e"
+    },
+    {
+      "camera": {
+        "fov": 60.0,
+        "loc": [
+          -2850,
+          450,
+          200
+        ],
+        "pitch": -5.0,
+        "yaw": 129.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "IDN_STRIP_06_dock.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "IDN_STRIP_06_dock"
+    },
+    {
+      "camera": {
+        "fov": 75.0,
+        "loc": [
+          0,
+          -600,
+          180
+        ],
+        "pitch": -30.0,
+        "yaw": 90.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "GROUND_07_road.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "GROUND_07_road"
+    },
+    {
+      "camera": {
+        "fov": 70.0,
+        "loc": [
+          1000,
+          400,
+          300
+        ],
+        "pitch": -8.0,
+        "yaw": 44.0
+      },
+      "captured": true,
+      "note": "png missing or trivial",
+      "ok": false,
+      "png": "PLATFORM_08_ne.png",
+      "png_bytes": 0,
+      "png_written": false,
+      "view": "PLATFORM_08_ne"
+    }
+  ]
+}

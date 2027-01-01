@@ -1,0 +1,99 @@
+{
+ "label": "v9_district_tex",
+ "dir": "CommandCenter/outputs/nightshift/main_shots/v9_district_tex_shots",
+ "frames": 7,
+ "aggregate_crush_pct": 28.391,
+ "aggregate_blow_pct": 23.234,
+ "worst_crush_pct": 89.384,
+ "worst_blow_pct": 44.246,
+ "frames_crush_fail_gt25": 4,
+ "frames_blow_fail_gt15": 5,
+ "bar": "0 frames >25% crush AND 0 frames >15% blow",
+ "bar_pass": false,
+ "rows": [
+  {
+   "file": "HighresScreenshot00000.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 169.15,
+   "crush_pct": 0.01,
+   "blow_pct": 28.764,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00001.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 121.0,
+   "crush_pct": 25.298,
+   "blow_pct": 35.152,
+   "crush_fail": true,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00002.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 128.11,
+   "crush_pct": 0.192,
+   "blow_pct": 12.13,
+   "crush_fail": false,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00003.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 114.45,
+   "crush_pct": 25.476,
+   "blow_pct": 24.045,
+   "crush_fail": true,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00004.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 167.17,
+   "crush_pct": 9.466,
+   "blow_pct": 44.246,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00005.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 37.25,
+   "crush_pct": 89.384,
+   "blow_pct": 0.905,
+   "crush_fail": true,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00006.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 94.01,
+   "crush_pct": 48.914,
+   "blow_pct": 17.398,
+   "crush_fail": true,
+   "blow_fail": true
+  }
+ ]
+}
