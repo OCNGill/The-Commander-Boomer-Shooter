@@ -4,6 +4,18 @@
 
 ---
 
+## [2027-01-01] NIGHT MISSION (fleet-optimization lane) — bestiary v6 character deltas (Ebert path #5/#6/#10)
+> **Verse of the entry — Psalm 139:14 (ESV):** "I will praise you, for I am fearfully and wonderfully made; your works are wonderful, and that I know full well." *Why: the craft serves the wonder of the made thing — and the ledger names plainly what landed and what did not.*
+
+- **Four deltas into the generator (leg C stage-1, 18 calls, scope discipline; parent ran the batch regen):**
+  - **Ratline head/eye REDESIGN (lands):** dark socket cups + proud torus rims + larger eyeballs + emissive iris lenses + brow ridges (the failed v4-fix-v3 re-material approach explicitly NOT repeated). Tris 5764 -> 6552 (+788, as predicted). Vision-verified: "distinct bright lens-like disc seated in a dark socket with a visible rim — not a smear, not a blank knob, not fused geometry"; silhouette coherent.
+  - **Graytide shin/heel (lands):** chitin_rough 0.66 / chitin_sss 0.20 overrides + ankle_r 0.036 (joint seats inside the shin volume). Vision-verified: no blown shins, ankle/heel connect cleanly, coherent chitin-sheathed limbs.
+  - **Drifter grounding (PARTIAL — honest ledger):** dorsal blow killed (vision: spine ridge clean, no protruding lump) + 0.20 m drop + hover_offset shadow-centroid key. Vision still reads the hover shadow as detached/floating and the craft as high-hover — grounding NOT fully landed; next pass owns shadow alignment.
+  - **Bulwark chest rebind (NOT LANDED — honest ledger):** generator claims a rebind from oxblood to a new BESTIARY_Bulwark_PLATE_CHEST (metalness 0.85 / roughness 0.28 / mottle 0.34 / wear 0.40), but vision reads the chest as flat matte rust — still the oxblood family, NOT the metallic family of the pauldrons/legs. The rebind did not take effect in the render; investigation queued (suspected silent fallback in the assignment path).
+- **#10 report truthfulness (lands):** title derives from the OUT basename, hover line manifest-driven (~0.70 m), new "addendum — manifest truth" section (original text preserved per doctrine), Harrower glow overclaim replaced with a manifest-checked statement (emi=0 -> no-glow), #7 Bulwark visor-vs-almond carried as AWAITING COMMANDER JUDGMENT (not acted on).
+- **Gates:** probe 5/5 PASS (bg_top20 63.5 >= 40, clip 0.0000, bottom5 max <= 188.0 — Bulwark highest). Tris: Ratline 6552 (delta), Graytide 7308 / Drifter 2184 / Bulwark 5216 / Harrower 6572 exact-match baseline. enemy_models republished as a consistent v6 set. Manifest + report + probe results in out_bestiary_v6/.
+- **Next queued:** Bulwark chest rebind investigation + single-subject rebuild; Drifter shadow alignment; Ebert bestiary re-score on the fixed set.
+
 ## [2027-01-01] NIGHT MISSION (fleet-optimization lane) — bestiary v5.1 retuned-rig merge + district stage-2 material pass
 > **Verse of the entry — Psalm 119:105 (ESV):** "Your word is a lamp to my feet and a light to my path." *Why: the retuned studio rig finally lights each creature the way the craft intends, and tonight's lamp work puts light into the district itself instead of leaning on the frozen sun.*
 

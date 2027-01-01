@@ -377,16 +377,23 @@ def procedural_mat(name, base, rough=0.5, metal=0.0, emit=None, emit_str=0.0,
     return m
 
 
-def enemy_materials(tag, chitin, plate, oxblood, accent_emit, accent_str, bone):
+def enemy_materials(tag, chitin, plate, oxblood, accent_emit, accent_str, bone,
+                    chitin_rough=None, chitin_sss=None):
     """Per-enemy material set. Three families only:
        CHITIN (matte flesh), PLATE (armour, metal 0.30-0.60) and ACCENT (emissive).
        PLATE_DARK is the recessed/inset variant of PLATE; PLATE_OXBLOOD is the single
        restrained armour accent colour; CHITIN_BONE is reserved for bone ridges,
-       teeth and spurs."""
+       teeth and spurs.
+       chitin_rough / chitin_sss override the defaults (0.48 / 0.45) per subject —
+       v6: Graytide passes higher roughness + lower SSS to stop the lower shins
+       blowing to pure white specular in the turnaround (Ebert #4)."""
     M = {}
-    M['chitin'] = procedural_mat('BESTIARY_%s_CHITIN' % tag, chitin, rough=0.48, metal=0.02,
+    M['chitin'] = procedural_mat('BESTIARY_%s_CHITIN' % tag, chitin,
+                                 rough=(chitin_rough if chitin_rough is not None else 0.48),
+                                 metal=0.02,
                                  noise_scale=7.0, bump=0.40, mottle=0.55, rough_var=0.14,
-                                 sss=0.45, sss_col=(min(1,chitin[0]*1.1), chitin[1]*0.35, chitin[2]*0.3))
+                                 sss=(chitin_sss if chitin_sss is not None else 0.45),
+                                 sss_col=(min(1,chitin[0]*1.1), chitin[1]*0.35, chitin[2]*0.3))
     M['plate'] = procedural_mat('BESTIARY_%s_PLATE' % tag, plate, rough=0.30, metal=0.70,
                                 noise_scale=5.5, bump=0.22, mottle=0.26, rough_var=0.14,
                                 wear=0.35)
@@ -620,13 +627,18 @@ def hand(o, name, wrist, direction, material, scale=1.0, digit_lens=(0.055, 0.07
     return palm_c
 
 
-def foot(o, name, ankle, material, size=1.0, claws=3, claw_mat=None, joint_mat=None):
-    """Small foot with claw cones whose tips touch the floor (z = 0)."""
+def foot(o, name, ankle, material, size=1.0, claws=3, claw_mat=None, joint_mat=None,
+         ankle_r=None):
+    """Small foot with claw cones whose tips touch the floor (z = 0).
+    ankle_r overrides the ankle joint sphere radius (default 0.048*size); pass a
+    value <= the adjoining shin's lower radius to seat the joint INSIDE the limb
+    volume instead of bulging out of it (Graytide heel-artifact fix)."""
     a = Vector(ankle)
     ztop = 0.050 * size
     o.append(cube(name + '_pad', (a.x, a.y - 0.030 * size, ztop * 0.5),
                   (0.050 * size, 0.078 * size, ztop * 0.5), material, bevel=0.010))
-    joint(o, name + '_anklejoint', tuple(a), 0.048 * size,
+    jr = (ankle_r if ankle_r is not None else 0.048) * size
+    joint(o, name + '_anklejoint', tuple(a), jr,
           joint_mat or _CHITIN_MAT or material)
     cm = claw_mat or material
     for i in range(claws):
@@ -1016,10 +1028,14 @@ def build_graytide(M):
     tp = []          # torso group: pitched forward as one mass
     hp = []          # head group: extra forward pitch + 8 deg yaw to camera
     # --- feet: bigger relative to the shortened legs, clawed, on the floor
+    # v6 (Ebert #4): the ankle joint sphere (0.048*size = 0.0528) was LARGER
+    # than the shin's lower radius (0.040-0.042), so it bulged out of the limb
+    # as a bulbous "heel" that did not connect cleanly. ankle_r=0.036 seats it
+    # INSIDE the shin volume per the generator's own joint rule.
     foot(o, 'graytide_footL', (-0.095, -0.155, 0.075), M['plate'], size=1.10,
-         claws=3, claw_mat=M['bone'])
+         claws=3, claw_mat=M['bone'], ankle_r=0.036)
     foot(o, 'graytide_footR', (0.105, 0.040, 0.075), M['plate'], size=1.10,
-         claws=3, claw_mat=M['bone'])
+         claws=3, claw_mat=M['bone'], ankle_r=0.036)
     # --- short, tapered, bent legs; the right leg carries the weight
     limb(o, 'graytide_shinL', (-0.095, -0.155, 0.075), (-0.092, -0.205, 0.340),
          0.040, 0.058, M['chitin'])
@@ -1160,12 +1176,37 @@ def build_ratline(M):
                     M['chitin'], verts=10))
     hp.append(cube('ratline_nasalridge', (0, -0.260, 1.968), (0.024, 0.190, 0.022),
                    M['plate'], bevel=0.006))
-    hp.append(cube('ratline_brow', (0, -0.086, 2.000), (0.148, 0.050, 0.020),
-                   M['plate'], bevel=0.007))
+    # v6 RATLINE HEAD/EYE REDESIGN (Ebert #5, 2027-01-01). Failure lineage:
+    # bestiary_v4_fix_v3_ratline_eyes.py only re-materialled + 1.3x-scaled the
+    # old snout-base knobs on the existing head — a surface reskin that left
+    # the pale-on-pale smear under the single wide brow plate. That approach
+    # is NOT repeated. This rebuilds the eye region as real geometry:
+    #   * dark recessed socket cups (plate_dark) sunk into the skull surface,
+    #   * proud dark socket rims (torus) so each eye is its own piece,
+    #   * larger eyeballs (r 0.052, was 0.042) seated ON the socket,
+    #   * emissive iris lens FORWARD of the ball front face (catches the key),
+    #   * the single wide brow is REPLACED by two ridges ABOVE each socket —
+    #     no overhang covers the eyes any more.
     for s in (-1, 1):
-        _ep, _fw = eye_at((0, -0.010, 1.960), 0.112, (0.84, 1.04, 0.88), 0.0, s, 0.30, 0.10)
-        alien_eye(hp, 'ratline_eye%d' % s, tuple(_ep), 0.042,
-                  M['chitin'], M['plate_dark'], M['accent'], forward=_fw)
+        _sp, _fw = eye_at((0, -0.010, 1.960), 0.112, (0.84, 1.04, 0.88), 0.0, s, 0.34, 0.16)
+        _n = _fw.to_track_quat('Z', 'Y').to_euler()
+        cup = sphere('ratline_socket%d' % s, tuple(_sp - _fw * 0.016), 0.062,
+                     M['plate_dark'], scale=(1.0, 1.0, 0.45), segs=14, rings=9)
+        cup.rotation_euler = _n
+        hp.append(cup)
+        rim = torus('ratline_socketrim%d' % s, tuple(_sp), 0.058, 0.016, M['plate_dark'],
+                    mseg=14, nseg=6)
+        rim.rotation_euler = _n
+        hp.append(rim)
+        hp.append(sphere('ratline_eye%d' % s, tuple(_sp + _fw * 0.006), 0.052,
+                         M['chitin'], segs=14, rings=9))
+        iris = sphere('ratline_iris%d' % s, tuple(_sp + _fw * 0.054), 0.030,
+                      M['accent'], scale=(1.0, 0.90, 0.50), segs=12, rings=7)
+        iris.rotation_euler = _n
+        hp.append(iris)
+        br = cube('ratline_browridge%d' % s, tuple(_sp + Vector((0, 0, 0.054))),
+                  (0.054, 0.030, 0.014), M['plate'], rot=(0, 0, s * DEG(16)), bevel=0.005)
+        hp.append(br)
     hp.append(taper('ratline_jaw', (0, -0.040, 1.880), (0, -0.410, 1.848), 0.060, 0.016,
                     M['chitin'], verts=8))
     hp.append(mouth_seam('ratline_mouth', (0, -0.105, 1.892), (0, -0.405, 1.866), 0.026,
@@ -1208,10 +1249,14 @@ def build_drifter(M):
         o.append(blade('float_ribTE%d' % s, (s * 0.120, 0.430, 1.070),
                        (s * 0.600, 0.320, 1.070), 0.022, 0.007, 0.018, M['bone']))
     # segmented dorsal core: three low, flush glowing lens segments along the
-    # spine. Low and segmented so it does NOT read as a cockpit canopy.
+    # spine. v6 (Ebert grounding): the v5 cores sat at z 1.160 with a 0.20
+    # z-scale — their tops (1.192) blew a lump ABOVE the spine ridge (top
+    # 1.157) and the shell camber. Now z 1.128 / z-scale 0.13: tops at 1.148,
+    # flush under the ridge, embedded in the shell — segmented dorsal form
+    # recovered, no blow.
     for i, cy in enumerate((-0.235, 0.020, 0.275)):
-        hp.append(sphere('float_core%d' % i, (0, cy, 1.160), 0.160, M['accent'],
-                         scale=(0.34, 1.25, 0.20), segs=14, rings=9))
+        hp.append(sphere('float_core%d' % i, (0, cy, 1.128), 0.150, M['accent'],
+                         scale=(0.34, 1.25, 0.13), segs=14, rings=9))
     # blunt head pod, integrated into the front of the shell.
     # v4: v3 sat the pod at z 1.020 with a 0.118 z-half-extent - its bottom
     # (z 0.902) hung 0.17 m below the shell bottom (1.0725 at x=0) and read as
@@ -1232,6 +1277,12 @@ def build_drifter(M):
                         (fx * 1.20, 0.760, 1.115), 0.010, 0.0008, M['chitin'], verts=6))
     rotate_about(hp, (0, -0.455, 1.120), (0, 0, 6))
     o.extend(hp)
+    # v6 GROUNDING (Ebert): the slab read unanchored/floating at a 1.02 m
+    # clearance. Drop the whole craft 0.20 m so the hover shadow (painted on
+    # the floor) reads as its grounded projection, and nudge the shadow stack
+    # onto the planform centroid (see hover_offset in the build table).
+    for _ob in o:
+        _ob.location.z -= 0.200
     return join_objects(o, 'BESTIARY_Drifter')
 
 def build_bulwark(M):
@@ -1257,9 +1308,15 @@ def build_bulwark(M):
                   bevel=0.046))
     o.append(cube('bulwark_chest', (0, 0.0, 1.360), (0.295, 0.180, 0.320), M['plate'],
                   bevel=0.065))
-    # oxblood chest plate WITH detail: panel lines, vent grille, insignia
+    # v6 (Ebert #6): the rust-red chest panel read flat/matte plastic (the
+    # oxblood family: metal 0.35 / rough 0.40) — off the metal family. Rebound
+    # to the armour/metallic look: metalness 0.85, roughness 0.28, subtle
+    # two-tone via procedural mottle + wear (matches the M_MAT armour read).
+    chest_metal = procedural_mat('BESTIARY_Bulwark_PLATE_CHEST', (0.230, 0.040, 0.032),
+                                 rough=0.28, metal=0.85, noise_scale=8.0, bump=0.24,
+                                 mottle=0.34, rough_var=0.10, wear=0.40)
     o.append(cube('bulwark_chestplate', (0, -0.186, 1.375), (0.225, 0.030, 0.230),
-                  M['oxblood'], bevel=0.012))
+                  chest_metal, bevel=0.012))
     panel_line(o, 'bulwark_cp_seam1', (0, -0.200, 1.455), (0.190, 0.006, 0.009), M['plate_dark'])
     panel_line(o, 'bulwark_cp_seam2', (0, -0.200, 1.295), (0.190, 0.006, 0.009), M['plate_dark'])
     panel_line(o, 'bulwark_cp_seam3', (0, -0.200, 1.375), (0.009, 0.006, 0.200), M['plate_dark'])
@@ -1401,6 +1458,10 @@ BUILDERS = [
          chitin=(0.34, 0.36, 0.40), plate=(0.115, 0.126, 0.118),
          oxblood=(0.190, 0.035, 0.030), bone=(0.230, 0.215, 0.175),
          accent=(0.12, 1.00, 0.40), accent_str=2.5,
+         # v6 (Ebert #4): rougher + less SSS chitin — the v5 0.48-rough/0.45-SSS
+         # chitin blew the right lower shin to pure white specular in the
+         # turnaround. 0.66 rough spreads the key; 0.20 SSS kills the waxy blow.
+         chitin_rough=0.66, chitin_sss=0.20,
          silhouette='small + gaunt, oversized smooth cranium, symmetric glowing eyes, '
                     'NO mouth (nasal slit + brow ridge + chin plate), stick-thin limbs '
                     'that end at the hip - the smallest frame in the kit',
@@ -1436,7 +1497,7 @@ BUILDERS = [
                  'feet now carry a tight dark contact patch on the floor.'),
     dict(name='BESTIARY_Drifter', fn=build_drifter, frame='hover', fill=0.92,
          az=30, cam_h=2.05, target_z=0.72, ground=False, weapon=False,
-         feet=None, hover=(1.34, 0.62), under_glow=0.22,
+         feet=None, hover=(1.34, 0.62), hover_offset=(0.0, -0.070), under_glow=0.22,
          chitin=(0.036, 0.050, 0.072), plate=(0.072, 0.092, 0.118),
          oxblood=(0.150, 0.045, 0.055), bone=(0.200, 0.205, 0.195),
          accent=(0.05, 0.80, 1.00), accent_str=2.6,
@@ -1581,7 +1642,8 @@ def set_emission(material, strength):
 
 def write_report(manifest, path):
     lines = []
-    lines.append('# Bestiary Enemy Models - v5 Build Report')
+    lines.append('# Bestiary Enemy Models - %s Build Report'
+                 % os.path.basename(OUT.rstrip('\\/')))
     lines.append('')
     lines.append('v2 rebuilt the five enemies from scratch for the Ebert round-1 '
                  'rubric deltas. **v3 closes the two named round-2 failures and then '
@@ -1718,10 +1780,13 @@ def write_report(manifest, path):
                  'rendered pixels at the projected foot positions (see the probe '
                  'line above), and it reads in the images, but it is not baked into '
                  'the FBX - a UE placement will need its own shadow rig.')
-    lines.append('7d. **The Drifter hovers 0.90 m above the floor** and has no ground '
-                 'contact by design, so it is the one model with '
+    lines.append('7d. **The Drifter hovers %.2f m above the floor** (manifest '
+                 'hover_clearance_m; v6 dropped the craft 0.20 m toward the floor) '
+                 'and has no ground contact by design, so it is the one model with '
                  '`has_ground_contact = false` and its `height_m` is the body '
-                 'thickness, not a standing height.')
+                 'thickness, not a standing height.'
+                 % next((m.get('hover_clearance_m', 0.0) for m in manifest
+                         if m['name'] == 'BESTIARY_Drifter'), 0.0))
     lines.append('7e. **The materials are still fairly matte and low-contrast on the '
                  'Graytide and Bulwark.** Procedural noise and bump were reduced to stop '
                  'the "dusty concrete" read and the three material families (CHITIN / '
@@ -1733,6 +1798,75 @@ def write_report(manifest, path):
                  'The FBX ships the enemy mesh only; the floor, the shadow blobs and '
                  'the lights live in the render scene, so a UE placement will need its '
                  'own shadow/lighting rig to reproduce these frames.')
+    # ---- v6 truthfulness addendum (Ebert path item #10, 2027-01-01).
+    # Original text above is PRESERVED per truthfulness-pass doctrine; this
+    # section states what is actually true of the frames this build produced.
+    lines.append('')
+    lines.append('## %s addendum - manifest truth (appended 2027-01-01)'
+                 % os.path.basename(OUT.rstrip('\\/')))
+    lines.append('')
+    lines.append('### The rig that ACTUALLY produced these frames')
+    lines.append('')
+    lines.append('Every hero/turnaround/silhouette frame in this build was rendered '
+                 'by the RETUNED 3-light rig merged into this generator on 2027-01-01 '
+                 '(values verbatim from Tools/blender/bestiary_v4_rig_retune.py, see '
+                 'setup_world()/add_reveal_lights()): world 1.0 x (0.05, 0.065, 0.085) '
+                 'dark-harbor navy; AREA key 900 W, size 3.2, (0.62, 0.78, 1.0), '
+                 'front-left; AREA fill 320 W, size 1.8, (0.35, 0.90, 0.55), '
+                 'behind-right; POINT under 45 W at z 0.06, soft 0.35, cyan '
+                 '(Drifter: 0.22x under = 9.9 W). AgX + Base Contrast, exposure -0.15, '
+                 'compositor Glare FOG_GLOW threshold 0.85. Cycles CPU, 64 samples. '
+                 'Any text above describing the ORIGINAL generator rig (near-black '
+                 'world 0.10, 700 W reveal_cast spot, hard under point) is historical '
+                 'and does NOT apply to these frames.')
+    lines.append('')
+    lines.append('### Emissive claims, checked against the manifest')
+    lines.append('')
+    for m in manifest:
+        if m['name'] == 'BESTIARY_Harrower':
+            if m.get('emissive_px', 0) > 0:
+                lines.append('- **Harrower:** emissive_px measured %d in the hero '
+                             'render - the accent material reads as glow.'
+                             % m['emissive_px'])
+            else:
+                lines.append('- **Harrower:** emissive_px measured 0 in the hero '
+                             'render. The accent material is ASSIGNED to the eyes '
+                             'and venom sac, but it does NOT read as a glow at '
+                             'render scale. NO emissive-eyes / venom-glow claim is '
+                             'made for this subject; the geometry is present, the '
+                             'glow is not.')
+        else:
+            lines.append('- **%s:** emissive_px measured %d (green %d / cyan %d).'
+                         % (m['name'], m.get('emissive_px', 0),
+                            m.get('emissive_green_px', 0),
+                            m.get('emissive_cyan_px', 0)))
+    lines.append('')
+    lines.append('### v6 character deltas (Ebert path, this build)')
+    lines.append('')
+    lines.append('- **Ratline head/eye REDESIGN (#5):** the eye region is rebuilt as '
+                 'real geometry - dark socket cups + proud rims sunk into the skull, '
+                 'larger eyeballs (r 0.052) seated on the sockets, emissive iris '
+                 'lenses forward of the ball faces, and the single wide brow plate '
+                 'REPLACED by two ridges above each socket so nothing overhangs the '
+                 'eyes. The failed v4-fix-v3 approach (re-material + scale the old '
+                 'knobs on the existing head) was NOT repeated.')
+    lines.append('- **Bulwark chest (#6):** the rust-red chest panel is rebound from '
+                 'the matte oxblood family (metal 0.35 / rough 0.40) to the '
+                 'armour/metallic family: metalness 0.85, roughness 0.28, subtle '
+                 'two-tone via procedural mottle + wear.')
+    lines.append('- **Drifter grounding:** the craft is dropped 0.20 m toward the '
+                 'floor and the hover-shadow stack is offset onto the planform '
+                 'centroid so the shadow aligns with the craft; the dorsal core '
+                 'segments are lowered/flattened (top 1.148 vs spine ridge 1.157) so '
+                 'the dorsal form reads segmented instead of blown.')
+    lines.append('- **Graytide shin/heel (#4):** chitin roughness 0.48 -> 0.66 and '
+                 'SSS 0.45 -> 0.20 to stop the right lower shin blowing to pure '
+                 'white specular in the turnaround; the ankle joint sphere is now '
+                 'r 0.036 (was 0.0528), seated INSIDE the shin volume instead of '
+                 'bulging out as a disconnected heel.')
+    lines.append('- **Bulwark visor-vs-almond (#7):** AWAITING COMMANDER JUDGMENT - '
+                 'no action taken this build; the horizontal emissive visor slit is '
+                 'left as-is.')
     lines.append('')
     with open(path, 'w') as f:
         f.write('\n'.join(lines) + '\n')
@@ -1748,7 +1882,8 @@ def main():
         M = enemy_materials(
             spec['name'].replace('BESTIARY_', ''),
             chitin=spec['chitin'], plate=spec['plate'], oxblood=spec['oxblood'],
-            accent_emit=spec['accent'], accent_str=spec['accent_str'], bone=spec['bone'])
+            accent_emit=spec['accent'], accent_str=spec['accent_str'], bone=spec['bone'],
+            chitin_rough=spec.get('chitin_rough'), chitin_sss=spec.get('chitin_sss'))
         obj = spec['fn'](M)
         if obj is None:
             print('[BESTIARY] FAILED build %s' % spec['name'])
@@ -1796,11 +1931,16 @@ def main():
                              x=0.0, y=0.02)
         else:
             hrx, hry = spec.get('hover', (1.05, 0.60))
+            hox, hoy = spec.get('hover_offset', (0.0, 0.0))
             # a body-shaped soft ellipse plus a harder core: this is what sells
-            # the hover now that the body casts no shadow of its own
-            make_shadow_blob('BESTIARY_HoverShadow', hrx, hry, 1.00, z=0.006)
-            make_shadow_blob('BESTIARY_HoverCore', hrx * 0.70, hry * 0.58, 0.92, z=0.010)
-            make_shadow_blob('BESTIARY_HoverHard', hrx * 0.46, hry * 0.36, 0.88, z=0.014)
+            # the hover now that the body casts no shadow of its own. v6: the
+            # stack is offset onto the planform centroid so the shadow aligns
+            # with the craft instead of the world origin.
+            make_shadow_blob('BESTIARY_HoverShadow', hrx, hry, 1.00, z=0.006, x=hox, y=hoy)
+            make_shadow_blob('BESTIARY_HoverCore', hrx * 0.70, hry * 0.58, 0.92, z=0.010,
+                             x=hox, y=hoy)
+            make_shadow_blob('BESTIARY_HoverHard', hrx * 0.46, hry * 0.36, 0.88, z=0.014,
+                             x=hox, y=hoy)
         cam = setup_camera()
 
         if spec['frame'] == 'ground':

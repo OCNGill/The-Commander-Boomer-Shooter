@@ -1,0 +1,62 @@
+{
+  "BESTIARY_Graytide": {
+    "bg_top20": 63.5,
+    "clip": 0.0,
+    "bot5_max": 149.8414,
+    "bot5_mean": 98.9,
+    "bar": {
+      "bg_ge_40_not_black": true,
+      "clip_lt_0.005": true,
+      "bot5_max_le_215": true
+    },
+    "pass": true
+  },
+  "BESTIARY_Ratline": {
+    "bg_top20": 63.5,
+    "clip": 0.0,
+    "bot5_max": 187.8964,
+    "bot5_mean": 114.4,
+    "bar": {
+      "bg_ge_40_not_black": true,
+      "clip_lt_0.005": true,
+      "bot5_max_le_215": true
+    },
+    "pass": true
+  },
+  "BESTIARY_Drifter": {
+    "bg_top20": 63.5,
+    "clip": 0.0,
+    "bot5_max": 121.67339999999999,
+    "bot5_mean": 97.2,
+    "bar": {
+      "bg_ge_40_not_black": true,
+      "clip_lt_0.005": true,
+      "bot5_max_le_215": true
+    },
+    "pass": true
+  },
+  "BESTIARY_Bulwark": {
+    "bg_top20": 63.5,
+    "clip": 0.0,
+    "bot5_max": 187.9686,
+    "bot5_mean": 114.0,
+    "bar": {
+      "bg_ge_40_not_black": true,
+      "clip_lt_0.005": true,
+      "bot5_max_le_215": true
+    },
+    "pass": true
+  },
+  "BESTIARY_Harrower": {
+    "bg_top20": 63.5,
+    "clip": 0.0,
+    "bot5_max": 171.0144,
+    "bot5_mean": 74.5,
+    "bar": {
+      "bg_ge_40_not_black": true,
+      "clip_lt_0.005": true,
+      "bot5_max_le_215": true
+    },
+    "pass": true
+  }
+}
