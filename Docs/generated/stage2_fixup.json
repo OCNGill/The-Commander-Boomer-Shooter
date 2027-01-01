@@ -1,0 +1,69 @@
+{
+ "status": "PARTIAL",
+ "connect_log": [
+  "tc->mul: MaterialExpressionTextureCoordinate_2.Out->MaterialExpressionMultiply_2.A ret=False",
+  "tc->mul: MaterialExpressionTextureCoordinate_2.Out->MaterialExpressionMultiply_2.InputA ret=False",
+  "tc->mul: MaterialExpressionTextureCoordinate_2.TexCoord->MaterialExpressionMultiply_2.A ret=False",
+  "tc->mul: MaterialExpressionTextureCoordinate_2.TexCoord->MaterialExpressionMultiply_2.InputA ret=False",
+  "const->mul: MaterialExpressionConstant_2.Out->MaterialExpressionMultiply_2.B ret=False",
+  "const->mul: MaterialExpressionConstant_2.Out->MaterialExpressionMultiply_2.InputB ret=False",
+  "const->mul: MaterialExpressionConstant_2.Result->MaterialExpressionMultiply_2.B ret=False",
+  "const->mul: MaterialExpressionConstant_2.Result->MaterialExpressionMultiply_2.InputB ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_6.UVs ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_6.UV ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_6.Coordinates ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_6.UVs ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_6.UV ret=False",
+  "mul->dsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_6.Coordinates ret=False",
+  "MP_BASE_COLOR: expr.RGB -> MP_BASE_COLOR ret=True",
+  "mul->rsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_7.UVs ret=False",
+  "mul->rsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_7.UV ret=False",
+  "mul->rsUV: MaterialExpressionMultiply_2.Out->MaterialExpressionTextureSample_7.Coordinates ret=False",
+  "mul->rsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_7.UVs ret=False",
+  "mul->rsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_7.UV ret=False",
+  "mul->rsUV: MaterialExpressionMultiply_2.Result->MaterialExpressionTextureSample_7.Coordinates ret=False",
+  "MP_ROUGHNESS: expr.RGB -> MP_ROUGHNESS ret=True"
+ ],
+ "api": [
+  "connect_material_expressions",
+  "connect_material_property",
+  "create_material_expression",
+  "create_material_expression_in_function",
+  "delete_all_material_expressions",
+  "delete_all_material_expressions_in_function",
+  "delete_material_expression",
+  "delete_material_expression_in_function",
+  "delete_unused_expressions",
+  "disconnect_material_expressions",
+  "disconnect_material_property",
+  "duplicate_material_expression",
+  "get_input_node_output_name_for_material_expression",
+  "get_inputs_for_material_expression",
+  "get_inputs_for_material_function_expression",
+  "get_material_expression_input_names",
+  "get_material_expression_input_types",
+  "get_material_expression_node_position",
+  "get_material_expression_output_names",
+  "get_material_expressions",
+  "get_material_function_expressions",
+  "get_num_material_expressions",
+  "get_num_material_expressions_in_function",
+  "layout_material_expressions",
+  "layout_material_function_expressions"
+ ],
+ "road": {
+  "chain": {
+   "diff": true,
+   "rough": true
+  },
+  "recompile": "recompile_material",
+  "saved": true
+ },
+ "concrete": {
+  "create-fail": "TypeError(\"create_asset() required argument 'factory' (pos 4) not found\")"
+ },
+ "errors": [
+  "concrete-basecolor",
+  "wall-assign"
+ ]
+}

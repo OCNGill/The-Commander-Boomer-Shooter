@@ -1,0 +1,71 @@
+{
+ "status": "OK",
+ "connect_log": [
+  "expression scan: 20 total, 8 TextureSample: [('MaterialExpressionTextureSample_0', 'T_asphalt_03_diff'), ('MaterialExpressionTextureSample_1', 'T_asphalt_03_rough'), ('MaterialExpressionTextureSample_2', 'T_asphalt_03_diff'), ('MaterialExpressionTextureSample_3', 'T_asphalt_03_rough'), ('MaterialExpressionTextureSample_4', 'T_dist_asphalt_03_diff'), ('MaterialExpressionTextureSample_5', 'T_dist_asphalt_03_rough'), ('MaterialExpressionTextureSample_6', 'T_dist_asphalt_03_diff'), ('MaterialExpressionTextureSample_7', 'T_dist_asphalt_03_rough')]",
+  "ds-BEFORE input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "rs-BEFORE input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "connect_prop MaterialExpressionTextureSample_2.RGB -> MP_BASE_COLOR ret=True",
+  "connect_prop MaterialExpressionTextureSample_3.RGB -> MP_ROUGHNESS ret=True",
+  "ds-AFTER input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "rs-AFTER input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "expression scan: 10 total, 4 TextureSample: [('MaterialExpressionTextureSample_0', 'T_wood_planks_diff'), ('MaterialExpressionTextureSample_1', 'T_wood_planks_rough'), ('MaterialExpressionTextureSample_2', 'T_wood_planks_diff'), ('MaterialExpressionTextureSample_3', 'T_wood_planks_rough')]",
+  "ds-BEFORE input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "rs-BEFORE input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "connect_prop MaterialExpressionTextureSample_2.RGB -> MP_BASE_COLOR ret=True",
+  "connect_prop MaterialExpressionTextureSample_3.RGB -> MP_ROUGHNESS ret=True",
+  "ds-AFTER input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")",
+  "rs-AFTER input-state FAIL TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+ ],
+ "road": {
+  "found_ds": "MaterialExpressionTextureSample_2",
+  "found_rs": "MaterialExpressionTextureSample_3",
+  "swapped": {
+   "diff": true,
+   "rough": true
+  },
+  "basecolor": true,
+  "roughness": true,
+  "recompile": "recompile_material",
+  "saved": true
+ },
+ "concrete": {
+  "duplicated_from": "M_MAT_wall_2",
+  "exists_now": true,
+  "found_ds": "MaterialExpressionTextureSample_2",
+  "found_rs": "MaterialExpressionTextureSample_3",
+  "swapped": {
+   "diff": true,
+   "rough": true
+  },
+  "basecolor": true,
+  "roughness": true,
+  "recompile": "recompile_material",
+  "saved": true,
+  "two_sided_set": true,
+  "assigned": [
+   {
+    "label": "BO_Wall_N",
+    "before": "M_MAT_wall_0",
+    "after": "M_MAT_wall_concrete"
+   },
+   {
+    "label": "BO_Wall_S",
+    "before": "M_MAT_wall_0",
+    "after": "M_MAT_wall_concrete"
+   },
+   {
+    "label": "BO_Wall_E",
+    "before": "M_MAT_wall_0",
+    "after": "M_MAT_wall_concrete"
+   },
+   {
+    "label": "BO_Wall_W",
+    "before": "M_MAT_wall_0",
+    "after": "M_MAT_wall_concrete"
+   }
+  ]
+ },
+ "save_dirty": true,
+ "save_level": true,
+ "errors": []
+}

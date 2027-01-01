@@ -1,0 +1,877 @@
+{
+ "status": "PARTIAL",
+ "phases": {
+  "diagnose": {
+   "materials": {
+    "M_MAT_road": {
+     "loaded": true,
+     "two_sided": "False",
+     "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+     "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+     "deps": [
+      "/Game/Plymouth/Materials/T_asphalt_03_diff",
+      "/Game/Plymouth/Materials/T_asphalt_03_nor_gl",
+      "/Game/Plymouth/Materials/T_asphalt_03_rough"
+     ]
+    },
+    "M_MAT_wall_0": {
+     "loaded": true,
+     "two_sided": "False",
+     "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+     "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+     "deps": [
+      "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff",
+      "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough",
+      "/Game/Plymouth/Materials/T_patterned_brick_wall_03_nor_gl"
+     ]
+    },
+    "M_MAT_wall_1": {
+     "loaded": true,
+     "two_sided": "False",
+     "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+     "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+     "deps": [
+      "/Game/Plymouth/Materials/T_plastered_wall_05_diff",
+      "/Game/Plymouth/Materials/T_plastered_wall_05_rough",
+      "/Game/Plymouth/Materials/T_plastered_wall_05_nor_gl"
+     ]
+    },
+    "M_MAT_wall_2": {
+     "loaded": true,
+     "two_sided": "False",
+     "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+     "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+     "deps": [
+      "/Game/Plymouth/Materials/T_wood_planks_diff",
+      "/Game/Plymouth/Materials/T_wood_planks_rough",
+      "/Game/Plymouth/Materials/T_wood_planks_nor_gl"
+     ]
+    }
+   },
+   "texture_disk_bytes": {
+    "T_asphalt_03_diff": 3734095,
+    "T_asphalt_03_rough": 2928817,
+    "T_asphalt_03_nor_gl": 4347233,
+    "T_patterned_brick_wall_03_diff": 2256483,
+    "T_patterned_brick_wall_03_rough": 926074,
+    "T_plastered_wall_05_diff": 2365380,
+    "T_plastered_wall_05_rough": 812026
+   },
+   "actors": {
+    "BO_Floor_N": {
+     "label": "BO_Floor_N",
+     "scale": [
+      40.0,
+      30.75,
+      0.02
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_Floor_S": {
+     "label": "BO_Floor_S",
+     "scale": [
+      40.0,
+      4.75,
+      0.02
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_Floor_E": {
+     "label": "BO_Floor_E",
+     "scale": [
+      28.75,
+      4.5,
+      0.02
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_Floor_W": {
+     "label": "BO_Floor_W",
+     "scale": [
+      4.75,
+      4.5,
+      0.02
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitFloor": {
+     "label": "BO_PitFloor",
+     "scale": [
+      10.0,
+      10.0,
+      0.5
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitRim_W": {
+     "label": "BO_PitRim_W",
+     "scale": [
+      0.5,
+      4.5,
+      2.0
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitRim_N": {
+     "label": "BO_PitRim_N",
+     "scale": [
+      5.5,
+      0.5,
+      2.0
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitRim_S": {
+     "label": "BO_PitRim_S",
+     "scale": [
+      5.5,
+      0.5,
+      2.0
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitRim_E1": {
+     "label": "BO_PitRim_E1",
+     "scale": [
+      0.5,
+      1.25,
+      2.0
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_PitRim_E2": {
+     "label": "BO_PitRim_E2",
+     "scale": [
+      0.5,
+      1.25,
+      2.0
+     ],
+     "materials": [
+      "M_MAT_road"
+     ]
+    },
+    "BO_Wall_N": {
+     "label": "BO_Wall_N",
+     "scale": [
+      40.0,
+      0.5,
+      4.0
+     ],
+     "materials": [
+      "M_MAT_wall_0"
+     ]
+    },
+    "BO_Wall_S": {
+     "label": "BO_Wall_S",
+     "scale": [
+      40.0,
+      0.5,
+      4.0
+     ],
+     "materials": [
+      "M_MAT_wall_0"
+     ]
+    },
+    "BO_Wall_E": {
+     "label": "BO_Wall_E",
+     "scale": [
+      0.5,
+      40.0,
+      4.0
+     ],
+     "materials": [
+      "M_MAT_wall_0"
+     ]
+    },
+    "BO_Wall_W": {
+     "label": "BO_Wall_W",
+     "scale": [
+      0.5,
+      40.0,
+      4.0
+     ],
+     "materials": [
+      "M_MAT_wall_0"
+     ]
+    },
+    "BO_Cover_00": {
+     "label": "BO_Cover_00",
+     "scale": [
+      3.0,
+      3.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_01": {
+     "label": "BO_Cover_01",
+     "scale": [
+      3.0,
+      3.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_02": {
+     "label": "BO_Cover_02",
+     "scale": [
+      3.0,
+      3.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_03": {
+     "label": "BO_Cover_03",
+     "scale": [
+      4.0,
+      2.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_04": {
+     "label": "BO_Cover_04",
+     "scale": [
+      6.0,
+      1.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_05": {
+     "label": "BO_Cover_05",
+     "scale": [
+      6.0,
+      1.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_06": {
+     "label": "BO_Cover_06",
+     "scale": [
+      1.0,
+      6.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Cover_07": {
+     "label": "BO_Cover_07",
+     "scale": [
+      1.0,
+      6.0,
+      1.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Platform_NE": {
+     "label": "BO_Platform_NE",
+     "scale": [
+      8.0,
+      8.0,
+      5.0
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Ramp_NE": {
+     "label": "BO_Ramp_NE",
+     "scale": [
+      4.0,
+      15.81,
+      0.5
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "BO_Ramp_Pit": {
+     "label": "BO_Ramp_Pit",
+     "scale": [
+      2.0,
+      2.06,
+      0.5
+     ],
+     "materials": [
+      "M_MAT_wall_1"
+     ]
+    },
+    "WRAITH07_MEGA_0": {
+     "label": "WRAITH07_MEGA_0",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    },
+    "WRAITH07_MEGA_1": {
+     "label": "WRAITH07_MEGA_1",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    },
+    "WRAITH07_MEGA_2": {
+     "label": "WRAITH07_MEGA_2",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    },
+    "WRAITH07_MEGA_3": {
+     "label": "WRAITH07_MEGA_3",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    },
+    "WRAITH07_MEGA_4": {
+     "label": "WRAITH07_MEGA_4",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    },
+    "WRAITH07_MEGA_5": {
+     "label": "WRAITH07_MEGA_5",
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "materials": [
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_DARK",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "BESTIARY_Bulwark_PLATE",
+      "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+      "MAT_backpack_yellow",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "BESTIARY_Bulwark_CHITIN",
+      "BESTIARY_Bulwark_PLATE_OXBLOOD",
+      "MAT_ground",
+      "WorldGridMaterial"
+     ]
+    }
+   }
+  },
+  "imports": {
+   "imports": [
+    {
+     "tex": "T_dist_asphalt_03_diff",
+     "status": "ok",
+     "bytes": 3723686
+    },
+    {
+     "tex": "T_dist_asphalt_03_nor_gl",
+     "status": "ok",
+     "bytes": 4336458
+    },
+    {
+     "tex": "T_dist_asphalt_03_rough",
+     "status": "ok",
+     "bytes": 2918347
+    },
+    {
+     "tex": "T_dist_cobblestone_02_diff",
+     "status": "ok",
+     "bytes": 3096505
+    },
+    {
+     "tex": "T_dist_cobblestone_02_nor_gl",
+     "status": "ok",
+     "bytes": 4069743
+    },
+    {
+     "tex": "T_dist_cobblestone_02_rough",
+     "status": "ok",
+     "bytes": 2376091
+    },
+    {
+     "tex": "T_dist_concrete_diff",
+     "status": "ok",
+     "bytes": 2265804
+    },
+    {
+     "tex": "T_dist_concrete_nor_gl",
+     "status": "ok",
+     "bytes": 589619
+    },
+    {
+     "tex": "T_dist_concrete_rough",
+     "status": "ok",
+     "bytes": 961406
+    },
+    {
+     "tex": "T_dist_gravel_diff",
+     "status": "ok",
+     "bytes": 3449100
+    },
+    {
+     "tex": "T_dist_gravel_nor_gl",
+     "status": "ok",
+     "bytes": 5709278
+    },
+    {
+     "tex": "T_dist_gravel_rough",
+     "status": "ok",
+     "bytes": 1706183
+    },
+    {
+     "tex": "T_dist_dirt_diff",
+     "status": "ok",
+     "bytes": 3053062
+    },
+    {
+     "tex": "T_dist_dirt_nor_gl",
+     "status": "ok",
+     "bytes": 4914156
+    },
+    {
+     "tex": "T_dist_dirt_rough",
+     "status": "ok",
+     "bytes": 964887
+    }
+   ]
+  },
+  "ground": {
+   "links": [
+    "tc->mul:FAIL",
+    "const->mul:FAIL",
+    "mul->dsUV:FAIL",
+    "ds->basecolor:True(RGB)",
+    "mul->rsUV:FAIL",
+    "rs->roughness:True(RGB)"
+   ],
+   "floor_repoints": [
+    {
+     "label": "BO_Floor_N",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_Floor_S",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_Floor_E",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_Floor_W",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitFloor",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitRim_W",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitRim_N",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitRim_S",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitRim_E1",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    },
+    {
+     "label": "BO_PitRim_E2",
+     "from": "<none>",
+     "to": "Cube_PlyFloor"
+    }
+   ],
+   "basecolor_ok": true,
+   "recompile": "recompile_material",
+   "saved": true
+  },
+  "walls": {
+   "two_sided": [
+    {
+     "mat": "M_MAT_wall_0",
+     "before": false,
+     "set": true,
+     "recompile": "recompile_material"
+    },
+    {
+     "mat": "M_MAT_wall_1",
+     "before": false,
+     "set": true,
+     "recompile": "recompile_material"
+    },
+    {
+     "mat": "M_MAT_wall_2",
+     "before": false,
+     "set": true,
+     "recompile": "recompile_material"
+    }
+   ],
+   "concrete": {
+    "create-fail": "TypeError(\"create_asset() required argument 'asset_class' (pos 3) not found\")"
+   }
+  },
+  "mega": {
+   "mesh_slots_before": [
+    [
+     0,
+     "BESTIARY_Bulwark_CHITIN"
+    ],
+    [
+     1,
+     "BESTIARY_Bulwark_CHITIN"
+    ],
+    [
+     2,
+     "BESTIARY_Bulwark_PLATE_DARK"
+    ],
+    [
+     3,
+     "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+    ],
+    [
+     4,
+     "BESTIARY_Bulwark_PLATE"
+    ],
+    [
+     5,
+     "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+    ],
+    [
+     6,
+     "MAT_backpack_yellow"
+    ],
+    [
+     7,
+     "BESTIARY_Bulwark_PLATE_OXBLOOD"
+    ],
+    [
+     8,
+     "BESTIARY_Bulwark_CHITIN"
+    ],
+    [
+     9,
+     "BESTIARY_Bulwark_PLATE_OXBLOOD"
+    ],
+    [
+     10,
+     "MAT_ground"
+    ],
+    [
+     11,
+     "WorldGridMaterial"
+    ]
+   ],
+   "rebind": [
+    {
+     "slot": 11,
+     "from": "WorldGridMaterial",
+     "to": "BESTIARY_Bulwark_PLATE_DARK"
+    }
+   ],
+   "actor_override_fix": [
+    {
+     "label": "WRAITH07_MEGA_0",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    },
+    {
+     "label": "WRAITH07_MEGA_1",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    },
+    {
+     "label": "WRAITH07_MEGA_2",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    },
+    {
+     "label": "WRAITH07_MEGA_3",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    },
+    {
+     "label": "WRAITH07_MEGA_4",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    },
+    {
+     "label": "WRAITH07_MEGA_5",
+     "slot": 11,
+     "to": "PLATE_DARK"
+    }
+   ],
+   "writeback": "ok",
+   "mesh_saved": true,
+   "rebound": 1
+  },
+  "emissive": {
+   "placed": [
+    {
+     "label": "EMSV_LampHead_E",
+     "loc": [
+      1300.0,
+      750.0,
+      315.0
+     ],
+     "scale": [
+      0.54,
+      0.54,
+      0.36
+     ],
+     "mat": "M_IDN_lantern_glass"
+    },
+    {
+     "label": "EMSV_LampHead_W",
+     "loc": [
+      -1300.0,
+      750.0,
+      315.0
+     ],
+     "scale": [
+      0.54,
+      0.54,
+      0.36
+     ],
+     "mat": "M_IDN_lantern_glass"
+    },
+    {
+     "label": "EMSV_LampHead_S",
+     "loc": [
+      0.0,
+      -1400.0,
+      315.0
+     ],
+     "scale": [
+      0.54,
+      0.54,
+      0.36
+     ],
+     "mat": "M_IDN_lantern_glass"
+    },
+    {
+     "label": "EMSV_LampHead_NE",
+     "loc": [
+      900.0,
+      1500.0,
+      640.0
+     ],
+     "scale": [
+      0.96,
+      0.96,
+      0.48
+     ],
+     "mat": "M_IDN_lantern_glass"
+    },
+    {
+     "label": "EMSV_LampHead_NW",
+     "loc": [
+      -900.0,
+      1500.0,
+      640.0
+     ],
+     "scale": [
+      0.96,
+      0.96,
+      0.48
+     ],
+     "mat": "M_IDN_lantern_glass"
+    }
+   ],
+   "skipped": [],
+   "errors": []
+  },
+  "identity": {
+   "placed": [
+    {
+     "label": "IDN_Dock_D",
+     "loc": [
+      -3050.0,
+      700.0,
+      -20.0
+     ],
+     "yaw": 90.0,
+     "mesh": "/Game/Plymouth/Identity/IDN_Dock",
+     "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+     "label": "IDN_Props_B",
+     "loc": [
+      -2850.0,
+      -1150.0,
+      -20.0
+     ],
+     "yaw": 0.0,
+     "mesh": "/Game/Plymouth/Identity/IDN_Props",
+     "mat": "/Game/Plymouth/Materials/M_MAT_building_wood"
+    },
+    {
+     "label": "IDN_Seawall_M",
+     "loc": [
+      -2350.0,
+      -250.0,
+      -20.0
+     ],
+     "yaw": 90.0,
+     "mesh": "/Game/Plymouth/Identity/IDN_Seawall",
+     "mat": "/Game/Plymouth/Materials/M_MAT_seawall_mossy"
+    }
+   ],
+   "skipped": [],
+   "errors": []
+  }
+ },
+ "actors_before": 65,
+ "save_dirty": true,
+ "save_level": true,
+ "actors_after": 73,
+ "idn_after": [
+  "IDN_Dock_A",
+  "IDN_Dock_B",
+  "IDN_Dock_C",
+  "IDN_Dock_D",
+  "IDN_FishShack",
+  "IDN_Lighthouse",
+  "IDN_Props_B",
+  "IDN_Props_Tray",
+  "IDN_Seawall_M",
+  "IDN_Seawall_N",
+  "IDN_Seawall_S",
+  "IDN_Shore_Pad"
+ ],
+ "emsv_after": [
+  "EMSV_LampHead_E",
+  "EMSV_LampHead_NE",
+  "EMSV_LampHead_NW",
+  "EMSV_LampHead_S",
+  "EMSV_LampHead_W"
+ ],
+ "errors": [
+  "concrete-basecolor"
+ ]
+}

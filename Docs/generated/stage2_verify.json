@@ -1,0 +1,359 @@
+{
+ "status": "OK",
+ "checks": {
+  "mega_slots_ok": true,
+  "ground_ok": true,
+  "walls_ok": true,
+  "emissive_ok": true,
+  "identity_ok": true
+ },
+ "errors": [],
+ "actor_total": 73,
+ "mega": {
+  "WRAITH07_MEGA_0": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  },
+  "WRAITH07_MEGA_1": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  },
+  "WRAITH07_MEGA_2": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  },
+  "WRAITH07_MEGA_3": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  },
+  "WRAITH07_MEGA_4": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  },
+  "WRAITH07_MEGA_5": {
+   "slots": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "BESTIARY_Bulwark_PLATE",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE",
+    "MAT_backpack_yellow",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_OXBLOOD",
+    "MAT_ground",
+    "BESTIARY_Bulwark_PLATE_DARK"
+   ],
+   "count": 12
+  }
+ },
+ "ground": {
+  "BO_Floor_N": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_Floor_S": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_Floor_E": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_Floor_W": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitFloor": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitRim_W": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitRim_N": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitRim_S": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitRim_E1": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  "BO_PitRim_E2": {
+   "materials": [
+    "M_MAT_road"
+   ]
+  }
+ },
+ "walls": {
+  "BO_Wall_N": {
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  "BO_Wall_S": {
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  "BO_Wall_E": {
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  "BO_Wall_W": {
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  "BO_Cover_00": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_01": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_02": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_03": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_04": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_05": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_06": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Cover_07": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Platform_NE": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Ramp_NE": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  "BO_Ramp_Pit": {
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  }
+ },
+ "emissive": {
+  "EMSV_LampHead_E": {
+   "loc": [
+    1300.0,
+    750.0,
+    315.0
+   ],
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  "EMSV_LampHead_W": {
+   "loc": [
+    -1300.0,
+    750.0,
+    315.0
+   ],
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  "EMSV_LampHead_S": {
+   "loc": [
+    0.0,
+    -1400.0,
+    315.0
+   ],
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  "EMSV_LampHead_NE": {
+   "loc": [
+    900.0,
+    1500.0,
+    640.0
+   ],
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  "EMSV_LampHead_NW": {
+   "loc": [
+    -900.0,
+    1500.0,
+    640.0
+   ],
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  }
+ },
+ "identity": {
+  "IDN_Shore_Pad": [
+   -2900.0,
+   0.0,
+   -20.0
+  ],
+  "IDN_Lighthouse": [
+   -3300.0,
+   1600.0,
+   -20.0
+  ],
+  "IDN_Dock_A": [
+   -2600.0,
+   -900.0,
+   -20.0
+  ],
+  "IDN_Dock_B": [
+   -2600.0,
+   100.0,
+   -20.0
+  ],
+  "IDN_Dock_C": [
+   -3050.0,
+   -400.0,
+   -20.0
+  ],
+  "IDN_Seawall_N": [
+   -2350.0,
+   900.0,
+   -20.0
+  ],
+  "IDN_Seawall_S": [
+   -2350.0,
+   -1400.0,
+   -20.0
+  ],
+  "IDN_FishShack": [
+   -2950.0,
+   -1650.0,
+   -20.0
+  ],
+  "IDN_Props_Tray": [
+   -2450.0,
+   -450.0,
+   -20.0
+  ],
+  "IDN_Dock_D": [
+   -3050.0,
+   700.0,
+   -20.0
+  ],
+  "IDN_Props_B": [
+   -2850.0,
+   -1150.0,
+   -20.0
+  ],
+  "IDN_Seawall_M": [
+   -2350.0,
+   -250.0,
+   -20.0
+  ]
+ }
+}
