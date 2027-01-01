@@ -4,6 +4,14 @@
 
 ---
 
+## [2027-01-01] NIGHT MISSION — bestiary v6.2: Bulwark chest family-match (Ebert #6 follow-up)
+> **Verse of the entry — 1 Corinthians 12:22 (ESV):** "Indeed, those members of the body which seem to be more feeble are necessary." *Why: the brighter chest plate reads as an outlier until its focal role is seen binding the set together — honor within unity, not uniformity.*
+
+- **v6.1 (warm-copper brighten) did not land** — vision still read the chest as "a separate, mismatched matte panel," tonally disconnected from the cool armor family. **v6.2 = brightened cool-steel variant of the pauldron plate family** (base (0.180,0.190,0.205) vs plate (0.112,0.118,0.126); metal 0.85 / rough 0.28 kept as the glossiest armor piece).
+- **Vision verdict:** hue problem FIXED — chest now "unambiguously cool and metallic" with a "clear two-tone effect within the cool family" (brighter glossy chest vs duller matte plates). Residual honest notes: chest reads lighter than the rest of the armor and lacks the family's green cast — retained as the deliberate focal two-tone (v3 design doctrine: "the chest plate is the focal point"); a green-cast/value micro-tune is queued as OPTIONAL polish, not chased tonight.
+- **Rig ceiling documented:** metallic sheen is limited by the dark-navy world (metals reflect little) — the family match, not the metalness value, is what answers the craft complaint.
+- **Gates:** probe 5/5 PASS (bg_top20 63.5, clip 0.0000, bottom5 max <= 188.0); tris exact-match baseline (Graytide 7308 / Ratline 6552 / Drifter 2184 / Bulwark 5216 / Harrower 6572); enemy_models republished as a consistent v6.2 set.
+
 ## [2027-01-01] NIGHT MISSION (fleet-optimization lane) — bestiary v6 character deltas (Ebert path #5/#6/#10)
 > **Verse of the entry — Psalm 139:14 (ESV):** "I will praise you, for I am fearfully and wonderfully made; your works are wonderful, and that I know full well." *Why: the craft serves the wonder of the made thing — and the ledger names plainly what landed and what did not.*
 

@@ -1312,7 +1312,15 @@ def build_bulwark(M):
     # oxblood family: metal 0.35 / rough 0.40) — off the metal family. Rebound
     # to the armour/metallic look: metalness 0.85, roughness 0.28, subtle
     # two-tone via procedural mottle + wear (matches the M_MAT armour read).
-    chest_metal = procedural_mat('BESTIARY_Bulwark_PLATE_CHEST', (0.230, 0.040, 0.032),
+    # v6.2: family-match fix — v6.1's brighter warm copper (0.420,0.180,0.140)
+    # still read tonally disconnected from the cool gray-green armor family
+    # (Ebert vision check: "a separate, mismatched matte panel"). The chest is
+    # now a BRIGHTENED cool-steel variant of the pauldron plate family
+    # (plate=(0.112,0.118,0.126) -> x1.6), keeping metal 0.85 / rough 0.28 as
+    # the glossiest armor piece = a deliberate two-tone WITHIN the family.
+    # NOTE: metallic sheen is rig-limited (dark navy world reflects little);
+    # the family match is the change that answers the craft complaint.
+    chest_metal = procedural_mat('BESTIARY_Bulwark_PLATE_CHEST', (0.180, 0.190, 0.205),
                                  rough=0.28, metal=0.85, noise_scale=8.0, bump=0.24,
                                  mottle=0.34, rough_var=0.10, wear=0.40)
     o.append(cube('bulwark_chestplate', (0, -0.186, 1.375), (0.225, 0.030, 0.230),
