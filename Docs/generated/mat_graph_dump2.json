@@ -1,0 +1,453 @@
+{
+  "materials": {
+    "/Game/Plymouth/Materials/M_MAT_road": {
+      "path": "/Game/Plymouth/Materials/M_MAT_road",
+      "exists": true,
+      "expr_count": 20,
+      "expressions": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_diff.T_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_rough.T_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_nor_gl.T_asphalt_03_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_asphalt_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_diff.T_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_asphalt_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_rough.T_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureCoordinate_0",
+          "class": "MaterialExpressionTextureCoordinate"
+        },
+        {
+          "name": "MaterialExpressionMultiply_0",
+          "class": "MaterialExpressionMultiply"
+        },
+        {
+          "name": "MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureCoordinate_1",
+          "class": "MaterialExpressionTextureCoordinate"
+        },
+        {
+          "name": "MaterialExpressionMultiply_1",
+          "class": "MaterialExpressionMultiply"
+        },
+        {
+          "name": "MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_4",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_5",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureCoordinate_2",
+          "class": "MaterialExpressionTextureCoordinate"
+        },
+        {
+          "name": "MaterialExpressionMultiply_2",
+          "class": "MaterialExpressionMultiply"
+        },
+        {
+          "name": "MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_6",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_7",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ],
+      "texture_samples": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_diff.T_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_rough.T_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_asphalt_03_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_nor_gl.T_asphalt_03_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_asphalt_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_diff.T_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_asphalt_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_asphalt_03_rough.T_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_4",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_5",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_6",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_diff",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_diff.T_dist_asphalt_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_7",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_asphalt_03_rough",
+          "texture_path": "/Game/Textures/District/T_dist_asphalt_03_rough.T_dist_asphalt_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ]
+    },
+    "/Game/Plymouth/Materials/M_MAT_wall_concrete": {
+      "path": "/Game/Plymouth/Materials/M_MAT_wall_concrete",
+      "exists": true,
+      "expr_count": 10,
+      "expressions": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_diff.T_wood_planks_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_rough.T_wood_planks_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_nor_gl.T_wood_planks_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_wood_planks_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_diff.T_wood_planks_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_wood_planks_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_rough.T_wood_planks_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureCoordinate_0",
+          "class": "MaterialExpressionTextureCoordinate"
+        },
+        {
+          "name": "MaterialExpressionMultiply_0",
+          "class": "MaterialExpressionMultiply"
+        },
+        {
+          "name": "MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_concrete_diff",
+          "texture_path": "/Game/Textures/District/T_dist_concrete_diff.T_dist_concrete_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_concrete_rough",
+          "texture_path": "/Game/Textures/District/T_dist_concrete_rough.T_dist_concrete_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ],
+      "texture_samples": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_diff.T_wood_planks_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_rough.T_wood_planks_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_wood_planks_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_nor_gl.T_wood_planks_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_wood_planks_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_diff.T_wood_planks_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_wood_planks_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_wood_planks_rough.T_wood_planks_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_concrete_diff",
+          "texture_path": "/Game/Textures/District/T_dist_concrete_diff.T_dist_concrete_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_dist_concrete_rough",
+          "texture_path": "/Game/Textures/District/T_dist_concrete_rough.T_dist_concrete_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ]
+    },
+    "/Game/Plymouth/Materials/M_MAT_wall_0": {
+      "path": "/Game/Plymouth/Materials/M_MAT_wall_0",
+      "exists": true,
+      "expr_count": 10,
+      "expressions": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_nor_gl.T_patterned_brick_wall_03_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureCoordinate_0",
+          "class": "MaterialExpressionTextureCoordinate"
+        },
+        {
+          "name": "MaterialExpressionMultiply_0",
+          "class": "MaterialExpressionMultiply"
+        },
+        {
+          "name": "MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ],
+      "texture_samples": [
+        {
+          "name": "MaterialExpressionTextureObject_0",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_1",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureObject_2",
+          "class": "MaterialExpressionTextureObject",
+          "texture": "T_patterned_brick_wall_03_nor_gl",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_nor_gl.T_patterned_brick_wall_03_nor_gl",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_diff",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff.T_patterned_brick_wall_03_diff",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        },
+        {
+          "name": "MaterialExpressionTextureSample_3",
+          "class": "MaterialExpressionTextureSample",
+          "texture": "T_patterned_brick_wall_03_rough",
+          "texture_path": "/Game/Plymouth/Materials/T_patterned_brick_wall_03_rough.T_patterned_brick_wall_03_rough",
+          "input_connections": "ERR TypeError(\"get_inputs_for_material_expression() required argument 'material_expression' (pos 2) not found\")"
+        }
+      ]
+    }
+  },
+  "ground_actors": [
+    {
+      "label": "BO_PitFloor",
+      "mesh": "Cube_PlyFloor",
+      "scale": "<Struct 'Vector' (0x000001979BAF7E90) {x: 10.000000, y: 10.000000, z: 0.500000}>"
+    },
+    {
+      "label": "BO_Floor_N",
+      "mesh": "Cube_PlyFloor",
+      "scale": "<Struct 'Vector' (0x000001979BAF7E90) {x: 40.000000, y: 30.750000, z: 0.020000}>"
+    }
+  ]
+}

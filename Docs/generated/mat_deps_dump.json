@@ -1,0 +1,106 @@
+{
+  "deps": {
+    "/Game/Plymouth/Materials/M_MAT_road": "ERR TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\") / TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\")",
+    "/Game/Plymouth/Materials/M_MAT_wall_concrete": "ERR TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\") / TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\")",
+    "/Game/Plymouth/Materials/M_MAT_wall_0": "ERR TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\") / TypeError(\"descriptor 'get_dependencies' requires a 'AssetRegistry' object but received a 'str'\")"
+  },
+  "textures": {
+    "T_dist_asphalt_03_diff.uasset": 3734134,
+    "T_dist_asphalt_03_nor_gl.uasset": 4347272,
+    "T_dist_asphalt_03_rough.uasset": 2928856,
+    "T_dist_cobblestone_02_diff.uasset": 3107042,
+    "T_dist_cobblestone_02_nor_gl.uasset": 4080646,
+    "T_dist_cobblestone_02_rough.uasset": 2386683,
+    "T_dist_concrete_diff.uasset": 2276209,
+    "T_dist_concrete_nor_gl.uasset": 600390,
+    "T_dist_concrete_rough.uasset": 971866,
+    "T_dist_dirt_diff.uasset": 3063380,
+    "T_dist_dirt_nor_gl.uasset": 4924840,
+    "T_dist_dirt_rough.uasset": 975260,
+    "T_dist_gravel_diff.uasset": 3459461,
+    "T_dist_gravel_nor_gl.uasset": 5720006,
+    "T_dist_gravel_rough.uasset": 1716600
+  },
+  "ground_actors": [
+    {
+      "label": "BO_Floor_N",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12900) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_Floor_S",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12800) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_Floor_E",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12580) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_Floor_W",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12680) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitFloor",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12980) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitRim_W",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12B00) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitRim_N",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12A00) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitRim_S",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12BC0) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitRim_E1",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12C40) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    },
+    {
+      "label": "BO_PitRim_E2",
+      "found": true,
+      "mesh": "Cube_PlyFloor",
+      "mesh_path": "/Game/Environment/PLY/Cube_PlyFloor.Cube_PlyFloor",
+      "uv_channels": null,
+      "bounds": "<Struct 'BoxSphereBounds' (0x000001D2DDA12D00) {origin: {x: 0.000000, y: 0.000000, z: 0.000000}, box_extent: {x: 50.0000"
+    }
+  ]
+}

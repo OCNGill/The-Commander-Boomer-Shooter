@@ -1,0 +1,71 @@
+{
+  "materials": [
+    {
+      "path": "/Game/Plymouth/Materials/M_MAT_road",
+      "exists": true,
+      "textures": [],
+      "inputs": {
+        "BaseColor": "<no api>",
+        "Roughness": "<no api>",
+        "Normal": "<no api>"
+      },
+      "mil_available": true
+    },
+    {
+      "path": "/Game/Plymouth/Materials/M_MAT_wall_concrete",
+      "exists": true,
+      "textures": [],
+      "inputs": {
+        "BaseColor": "<no api>",
+        "Roughness": "<no api>",
+        "Normal": "<no api>"
+      },
+      "mil_available": true
+    },
+    {
+      "path": "/Game/Plymouth/Materials/M_MAT_wall_0",
+      "exists": true,
+      "textures": [],
+      "inputs": {
+        "BaseColor": "<no api>",
+        "Roughness": "<no api>",
+        "Normal": "<no api>"
+      },
+      "mil_available": true
+    }
+  ],
+  "ground_actors": [
+    {
+      "label": "BO_Floor_N",
+      "found": true,
+      "slots": 1,
+      "materials": [
+        "M_MAT_road"
+      ]
+    },
+    {
+      "label": "BO_Floor_S",
+      "found": true,
+      "slots": 1,
+      "materials": [
+        "M_MAT_road"
+      ]
+    },
+    {
+      "label": "BO_PitFloor",
+      "found": true,
+      "slots": 1,
+      "materials": [
+        "M_MAT_road"
+      ]
+    },
+    {
+      "label": "BO_PitRim_W",
+      "found": true,
+      "slots": 1,
+      "materials": [
+        "M_MAT_road"
+      ]
+    }
+  ]
+}
