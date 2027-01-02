@@ -47,10 +47,55 @@ try:
 
     out['steps'].append('hidden=%d kept=%d' % (len(out['hidden']), len(out['kept'])))
 
-    # Save the map so the hidden state cooks.
+    # Save the map so the hidden state cooks. Round 1 used save_loaded_asset
+    # and the uasset NEVER changed (mtime frozen, git clean) — SetActorHiddenInGame
+    # does not dirty the package by itself. Now: explicit dirty marks + save_map.
     map_asset = unreal.EditorAssetLibrary.load_asset(MAP_PATH)
-    saved = unreal.EditorAssetLibrary.save_loaded_asset(map_asset) if map_asset else False
+    dirty_marked = 0
+    for a in actors:
+        if a is None:
+            continue
+        try:
+            a.mark_package_dirty()
+            dirty_marked += 1
+        except Exception:
+            pass
+    out['steps'].append('mark_package_dirty on %d actors' % dirty_marked)
+    saved = False
+    try:
+        saved = unreal.EditorLoadingAndSavingUtils.save_map(map_asset)
+    except Exception as ex:
+        out['steps'].append('save_map err: %s' % str(ex)[:100])
+    if not saved:
+        try:
+            saved = unreal.EditorAssetLibrary.save_loaded_asset(map_asset)
+        except Exception:
+            saved = False
     out['steps'].append('map saved: %r' % (saved,))
+
+    # Read-back verification: reload the map and check a sample actor's hidden
+    # state persisted.
+    try:
+        unreal.EditorLoadingAndSavingUtils.load_map(MAP_PATH)
+        eas2 = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+        sample = None
+        for a in eas2.get_all_level_actors():
+            if a is not None and (a.get_actor_label() or a.get_name()) == 'BO_Wall_N':
+                sample = a
+                break
+        if sample is not None:
+            try:
+                out['readback_hidden'] = bool(sample.get_editor_property('hidden'))
+            except Exception:
+                try:
+                    out['readback_hidden'] = bool(sample.hidden)
+                except Exception:
+                    out['readback_hidden'] = 'unknown'
+        else:
+            out['readback_hidden'] = 'actor-not-found'
+    except Exception as ex:
+        out['readback_hidden'] = 'readback-err: %s' % str(ex)[:80]
+
     out['verdict'] = 'SAVED' if saved else 'SAVE_FAILED'
 except Exception as e:  # noqa: BLE001
     import traceback
