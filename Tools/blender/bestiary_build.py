@@ -920,11 +920,40 @@ def setup_render():
         pass
 
 
+def _scene_compositor_tree(sc):
+    """Blender 4.x: sc.node_tree. Blender 5.x REMOVED it — the scene compositor
+    is a CompositorNodeTree assigned to sc.compositing_node_group (deprecated
+    in 5.3, removal slated for 6.0, but functional and the only path). If the
+    scene has no group yet, create one and assign it. All of this verified
+    live on 5.3.1: dir(scene) node attrs = ['compositing_node_group',
+    'compositor_effects', 'use_nodes']; node_groups.new + assignment PASS."""
+    tree = getattr(sc, 'node_tree', None)
+    if tree is not None:
+        return tree
+    tree = getattr(sc, 'compositing_node_group', None)
+    if tree is None:
+        try:
+            tree = bpy.data.node_groups.new('BestiaryCompositor',
+                                            'CompositorNodeTree')
+            sc.compositing_node_group = tree
+        except Exception as exc:
+            print('[BESTIARY] WARNING: could not create compositor group: %s' % exc)
+            return None
+    return tree
+
+
 def setup_compositor(threshold=0.85):
     """EEVEE Next has no legacy bloom: the Glare node is the only way to bloom."""
     sc = bpy.context.scene
-    sc.use_nodes = True
-    tree = sc.node_tree
+    try:
+        sc.use_nodes = True   # deprecated in 5.x (removal 6.0), still functional
+    except Exception:
+        pass
+    tree = _scene_compositor_tree(sc)
+    if tree is None:
+        print('[BESTIARY] WARNING: scene compositor tree unavailable on this '
+              'Blender build - Glare pass SKIPPED (frames will lack bloom)')
+        return None
     for n in list(tree.nodes):
         tree.nodes.remove(n)
     rl = tree.nodes.new('CompositorNodeRLayers')
