@@ -41,7 +41,11 @@ namespace
     void RegisterInCollection(UMaterial* Mat, UMaterialExpression* Node)
     {
         if (!Mat || !Node) return;
-        FMaterialExpressionCollection& Coll = Mat->GetExpressionCollection();
+        // NOTE: the member is a plain UPROPERTY (Material.h:416) and compiles
+        // for BOTH targets. GetExpressionCollection() is #if WITH_EDITOR-only
+        // (Material.h:1483) and C2039s the GAME target that BuildCookRun -build
+        // compiles — the round-045 clean-cook failure. Use the member.
+        FMaterialExpressionCollection& Coll = Mat->ExpressionCollection;
         for (UMaterialExpression* E : Coll.Expressions)
         {
             if (E == Node) return; // already registered — idempotent
@@ -158,7 +162,7 @@ FString UCommanderLevelFixLibrary::WireUVsIntoExpressions(
     RegisterInCollection(Mat, Constant);
     RegisterInCollection(Mat, Multiply);
     Diag += FString::Printf(TEXT("collection: registered chain in %s (%d nodes)\n"),
-                            *Mat->GetName(), Mat->GetExpressionCollection().Expressions.Num());
+                            *Mat->GetName(), Mat->ExpressionCollection.Expressions.Num());
 
     Constant->R = TileScale;   // plain float (header-verified): expands to (R,R)
     Multiply->A.Expression = TexCoord;
@@ -288,7 +292,7 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     RegisterInCollection(Mat, Multiply);
     RegisterInCollection(Mat, Constant);
     Diag += FString::Printf(TEXT("collection: registered world chain in %s (%d nodes)\n"),
-                            *Mat->GetName(), Mat->GetExpressionCollection().Expressions.Num());
+                            *Mat->GetName(), Mat->ExpressionCollection.Expressions.Num());
 
     // Mask keeps X+Y only (2D UV output). Bitfields are uint32 R:1/G:1/B:1/A:1
     // (header-verified: MaterialExpressionComponentMask.h lines 23-32).
