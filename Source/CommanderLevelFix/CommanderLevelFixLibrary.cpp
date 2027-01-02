@@ -22,6 +22,7 @@
 #include "Materials/MaterialExpressionWorldPosition.h"
 #include "Materials/MaterialExpressionComponentMask.h"
 #include "UObject/UnrealType.h"
+#include "UObject/UObjectGlobals.h"  // StaticObjectId(UClass*, Outer, Name) — UObjectGlobals.h:373; Object.h does NOT pull it in (C3861 observed 2027-01-02)
 
 namespace
 {
