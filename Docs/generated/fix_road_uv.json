@@ -1,0 +1,17 @@
+{
+ "status": "OK",
+ "steps": [
+  "scan: 20 exprs, targets: ['TextureSample_2', 'TextureSample_3'], uvfix reuse: {'TexCoord': False, 'Multiply': False, 'Constant': False}",
+  "TextureSample_2 Coordinates sources: ['MaterialExpressionMultiply_0']",
+  "TextureSample_3 Coordinates sources: ['MaterialExpressionMultiply_0']"
+ ],
+ "expr_count": 20,
+ "desc_fn": "describe_u_vs_of_expressions",
+ "wire_fn": "wire_u_vs_into_expressions",
+ "before": "MaterialExpressionTextureSample_2: Coordinates <- MaterialExpressionMultiply_0.0\nMaterialExpressionTextureSample_3: Coordinates <- MaterialExpressionMultiply_0.0\n",
+ "wire": "chain: UVFix_TexCoord.0 -> UVFix_Multiply.A | UVFix_Const.R(64.0) -> UVFix_Multiply.B | UVFix_Multiply.0 -> samples.Coordinates\nMaterialExpressionTextureSample_2: WIRED -> UVFix_Multiply.0 (was: MaterialExpressionTextureSample_2: Coordinates <- MaterialExpressionMultiply_0.0)\nMaterialExpressionTextureSample_3: WIRED -> UVFix_Multiply.0 (was: MaterialExpressionTextureSample_3: Coordinates <- MaterialExpressionMultiply_0.0)\n",
+ "recompile": true,
+ "saved": true,
+ "after": "MaterialExpressionTextureSample_2: Coordinates <- UVFix_Multiply.0\nMaterialExpressionTextureSample_3: Coordinates <- UVFix_Multiply.0\n",
+ "wired_count": 2
+}
