@@ -22,7 +22,8 @@
 #include "Materials/MaterialExpressionWorldPosition.h"
 #include "Materials/MaterialExpressionComponentMask.h"
 #include "UObject/UnrealType.h"
-#include "UObject/UObjectGlobals.h"  // StaticObjectId(UClass*, Outer, Name) — UObjectGlobals.h:373; Object.h does NOT pull it in (C3861 observed 2027-01-02)
+#include "UObject/UObjectGlobals.h"  // StaticObjectId — C3861-unreachable in this module (kept for the record)
+#include "UObject/UObjectIterator.h" // TObjectIterator — the proven memory-wide lookup (Psalm 139 lane)
 
 namespace
 {
@@ -181,16 +182,35 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
         return TEXT("ERROR: expressions have no outer — new nodes would not serialize");
     }
 
-    // Reuse-or-create the shared chain. The DRIVER passes prior-run nodes in
-    // (found via unreal.load_asset on the exact subobject path — see
-    // fix_road_worlduv.py); when a node arrives non-null we skip creation, so
-    // the rename-on-top-of-existing FATAL appError (Obj.cpp:383) can never
-    // fire. (A C++-side StaticObjectId reuse was tried and is unreachable in
-    // this module context — C3861 despite the header-verified include.)
+    // Reuse-or-create the shared chain. Lookup order: driver-passed node ->
+    // memory-wide TObjectIterator scan by outer+name -> create+rename. The
+    // iterator makes the rename-on-top-of-existing FATAL appError (Obj.cpp:383)
+    // structurally impossible: a prior-run node is ALWAYS found before we try
+    // to create one under its name. (StaticObjectId: C3861-unreachable in this
+    // module despite the header-verified include; Python load_asset: package-
+    // scoped, does not resolve the engine's internal ':SubObject' form.)
+    FName TargetPosName(TEXT("UVWorldFix_Pos"));
+    FName TargetMaskName(TEXT("UVWorldFix_Mask"));
+    FName TargetMulName(TEXT("UVWorldFix_Mul"));
+    FName TargetConstName(TEXT("UVWorldFix_Const"));
+    if (!WorldPosition)
+    {
+        for (TObjectIterator<UMaterialExpressionWorldPosition> It; It; ++It)
+        {
+            if (It->GetOuter() == Outer && It->GetFName() == TargetPosName) { WorldPosition = *It; break; }
+        }
+    }
     if (!WorldPosition)
     {
         WorldPosition = NewObject<UMaterialExpressionWorldPosition>(Outer);
         if (WorldPosition) WorldPosition->Rename(TEXT("UVWorldFix_Pos"), Outer);
+    }
+    if (!Mask)
+    {
+        for (TObjectIterator<UMaterialExpressionComponentMask> It; It; ++It)
+        {
+            if (It->GetOuter() == Outer && It->GetFName() == TargetMaskName) { Mask = *It; break; }
+        }
     }
     if (!Mask)
     {
@@ -199,8 +219,22 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Multiply)
     {
+        for (TObjectIterator<UMaterialExpressionMultiply> It; It; ++It)
+        {
+            if (It->GetOuter() == Outer && It->GetFName() == TargetMulName) { Multiply = *It; break; }
+        }
+    }
+    if (!Multiply)
+    {
         Multiply = NewObject<UMaterialExpressionMultiply>(Outer);
         if (Multiply) Multiply->Rename(TEXT("UVWorldFix_Mul"), Outer);
+    }
+    if (!Constant)
+    {
+        for (TObjectIterator<UMaterialExpressionConstant2Vector> It; It; ++It)
+        {
+            if (It->GetOuter() == Outer && It->GetFName() == TargetConstName) { Constant = *It; break; }
+        }
     }
     if (!Constant)
     {
