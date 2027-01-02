@@ -1,0 +1,1196 @@
+{
+ "actors": [
+  {
+   "name": "PlayerStart_0",
+   "loc": [
+    0.0,
+    -1500.0,
+    100.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'PlayerStart' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "DirectionalLight_0",
+   "loc": [
+    0.0,
+    0.0,
+    3000.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'DirectionalLight' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "StaticMeshActor_9",
+   "loc": [
+    -1150.0,
+    -1150.0,
+    -100.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_HealthRed"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_10",
+   "loc": [
+    1300.0,
+    1300.0,
+    520.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_ArmorBlue"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_11",
+   "loc": [
+    500.0,
+    100.0,
+    30.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_AmmoYellow"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_12",
+   "loc": [
+    -500.0,
+    -100.0,
+    30.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_AmmoYellow"
+   ]
+  },
+  {
+   "name": "PointLight_0",
+   "loc": [
+    -1200.0,
+    -1200.0,
+    220.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'PointLight' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "PointLight_1",
+   "loc": [
+    0.0,
+    0.0,
+    750.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'PointLight' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "PointLight_2",
+   "loc": [
+    0.0,
+    1600.0,
+    260.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'PointLight' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "PointLight_3",
+   "loc": [
+    0.0,
+    -1450.0,
+    220.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'PointLight' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "ExponentialHeightFog_0",
+   "loc": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'ExponentialHeightFog' object has no attribute 'static_mesh_component'\"",
+    "gcc": "None"
+   },
+   "materials": []
+  },
+  {
+   "name": "StaticMeshActor_19",
+   "loc": [
+    0.0,
+    2000.0,
+    200.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_20",
+   "loc": [
+    0.0,
+    -2000.0,
+    200.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_21",
+   "loc": [
+    2000.0,
+    0.0,
+    200.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_22",
+   "loc": [
+    -2000.0,
+    0.0,
+    200.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_concrete"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_23",
+   "loc": [
+    0.0,
+    0.0,
+    300.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_0"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_24",
+   "loc": [
+    600.0,
+    600.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_25",
+   "loc": [
+    -600.0,
+    600.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_26",
+   "loc": [
+    600.0,
+    -600.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_27",
+   "loc": [
+    -600.0,
+    -600.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_28",
+   "loc": [
+    0.0,
+    1200.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_29",
+   "loc": [
+    0.0,
+    -1200.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_30",
+   "loc": [
+    1400.0,
+    0.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_31",
+   "loc": [
+    -1400.0,
+    0.0,
+    50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_32",
+   "loc": [
+    1200.0,
+    1200.0,
+    250.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_34",
+   "loc": [
+    -1200.0,
+    -1200.0,
+    -125.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_36",
+   "loc": [
+    -1500.0,
+    -1300.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_37",
+   "loc": [
+    -1200.0,
+    -1100.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_38",
+   "loc": [
+    -1200.0,
+    -1500.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_39",
+   "loc": [
+    0.0,
+    462.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_40",
+   "loc": [
+    0.0,
+    -1762.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_41",
+   "loc": [
+    562.5,
+    -1300.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_42",
+   "loc": [
+    -1762.5,
+    -1300.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_43",
+   "loc": [
+    -900.0,
+    -1462.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_44",
+   "loc": [
+    -900.0,
+    -1137.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_road"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_45",
+   "loc": [
+    1120.0,
+    50.0,
+    250.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_52",
+   "loc": [
+    -965.0,
+    -1300.0,
+    -50.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_56",
+   "loc": [
+    233.8,
+    135.0,
+    185.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_57",
+   "loc": [
+    -233.8,
+    135.0,
+    375.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_58",
+   "loc": [
+    -0.0,
+    -270.0,
+    565.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_wall_1"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_33",
+   "loc": [
+    2900.0,
+    0.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_48",
+   "loc": [
+    1450.0,
+    2511.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_49",
+   "loc": [
+    -1450.0,
+    2511.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_50",
+   "loc": [
+    -2900.0,
+    0.0,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_51",
+   "loc": [
+    -1450.0,
+    -2511.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_53",
+   "loc": [
+    1450.0,
+    -2511.5,
+    0.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_CHITIN",
+    "BESTIARY_Bulwark_PLATE_DARK",
+    "BESTIARY_Bulwark_ACCENT_EMISSIVE"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_54",
+   "loc": [
+    0.0,
+    15000.0,
+    4000.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "MIC_PLY_plaster",
+    "MIC_PLY_roof",
+    "MIC_PLY_brick",
+    "MIC_PLY_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_0",
+   "loc": [
+    209.0,
+    69.0,
+    140.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_1",
+   "loc": [
+    164.0,
+    146.0,
+    140.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_2",
+   "loc": [
+    -164.0,
+    146.0,
+    330.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_3",
+   "loc": [
+    -209.0,
+    69.0,
+    330.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_4",
+   "loc": [
+    -45.0,
+    -215.0,
+    520.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_5",
+   "loc": [
+    45.0,
+    -215.0,
+    520.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_brick"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_6",
+   "loc": [
+    1200.0,
+    1200.0,
+    40.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_7",
+   "loc": [
+    -2150.0,
+    0.0,
+    40.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_8",
+   "loc": [
+    -4100.0,
+    0.0,
+    -40.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_water"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_13",
+   "loc": [
+    -2900.0,
+    0.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_ground_dirt"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_14",
+   "loc": [
+    -3300.0,
+    1600.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_plaster",
+    "M_IDN_tower_white",
+    "M_IDN_lantern_dark",
+    "M_IDN_iron"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_15",
+   "loc": [
+    -2600.0,
+    -900.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_16",
+   "loc": [
+    -2600.0,
+    100.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_17",
+   "loc": [
+    -3050.0,
+    -400.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_18",
+   "loc": [
+    -2350.0,
+    900.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_35",
+   "loc": [
+    -2350.0,
+    -1400.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_46",
+   "loc": [
+    -2950.0,
+    -1650.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood",
+    "M_IDN_roof",
+    "M_IDN_plaster",
+    "M_IDN_lantern_dark"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_47",
+   "loc": [
+    -2450.0,
+    -450.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood",
+    "M_IDN_iron",
+    "M_IDN_buoy",
+    "M_IDN_rope"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_55",
+   "loc": [
+    1300.0,
+    750.0,
+    315.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_59",
+   "loc": [
+    -1300.0,
+    750.0,
+    315.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_60",
+   "loc": [
+    0.0,
+    -1400.0,
+    315.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_61",
+   "loc": [
+    900.0,
+    1500.0,
+    640.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_62",
+   "loc": [
+    -900.0,
+    1500.0,
+    640.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_IDN_lantern_glass"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_63",
+   "loc": [
+    -3050.0,
+    700.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_64",
+   "loc": [
+    -2850.0,
+    -1150.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_building_wood",
+    "M_IDN_iron",
+    "M_IDN_buoy",
+    "M_IDN_rope"
+   ]
+  },
+  {
+   "name": "StaticMeshActor_65",
+   "loc": [
+    -2350.0,
+    -250.0,
+    -20.0
+   ],
+   "mesh": null,
+   "mesh_attempts": {
+    "prop": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\"",
+    "gcc": "ERR \"'StaticMeshComponent' object has no attribute 'get_static_mesh'\""
+   },
+   "materials": [
+    "M_MAT_seawall_mossy"
+   ]
+  }
+ ],
+ "mesh_audits": {},
+ "actor_total": 73,
+ "road_meshes": [
+  "UNKNOWN"
+ ]
+}

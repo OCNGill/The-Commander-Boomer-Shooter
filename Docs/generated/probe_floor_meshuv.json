@@ -1,0 +1,158 @@
+{
+ "meshes": {
+  "P_HealthCross": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_9"
+   ],
+   "mat": "M_HealthRed",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "P_ArmorShard": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_10"
+   ],
+   "mat": "M_ArmorBlue",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "P_AmmoBox": {
+   "count": 2,
+   "actors": [
+    "StaticMeshActor_11",
+    "StaticMeshActor_12"
+   ],
+   "mat": "M_AmmoYellow",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Cube_PlyWall": {
+   "count": 4,
+   "actors": [
+    "StaticMeshActor_19",
+    "StaticMeshActor_20",
+    "StaticMeshActor_21",
+    "StaticMeshActor_22"
+   ],
+   "mat": "M_MAT_wall_concrete",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Cylinder": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_23"
+   ],
+   "mat": "M_MAT_wall_0",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Cube_PlyCover": {
+   "count": 14,
+   "actors": [
+    "StaticMeshActor_24",
+    "StaticMeshActor_25",
+    "StaticMeshActor_26",
+    "StaticMeshActor_27"
+   ],
+   "mat": "M_MAT_wall_1",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Cube_PlyFloor": {
+   "count": 10,
+   "actors": [
+    "StaticMeshActor_34",
+    "StaticMeshActor_36",
+    "StaticMeshActor_37",
+    "StaticMeshActor_38"
+   ],
+   "mat": "M_MAT_road",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "WRAITH07_Density": {
+   "count": 6,
+   "actors": [
+    "StaticMeshActor_33",
+    "StaticMeshActor_48",
+    "StaticMeshActor_49",
+    "StaticMeshActor_50"
+   ],
+   "mat": "BESTIARY_Bulwark_CHITIN",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Plymouth_Massing": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_54"
+   ],
+   "mat": "MIC_PLY_plaster",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Cube": {
+   "count": 13,
+   "actors": [
+    "StaticMeshActor_0",
+    "StaticMeshActor_1",
+    "StaticMeshActor_2",
+    "StaticMeshActor_3"
+   ],
+   "mat": "M_MAT_building_brick",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "Plane": {
+   "count": 2,
+   "actors": [
+    "StaticMeshActor_8",
+    "StaticMeshActor_13"
+   ],
+   "mat": "M_MAT_water",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "IDN_Lighthouse": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_14"
+   ],
+   "mat": "M_MAT_building_plaster",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "IDN_Dock": {
+   "count": 4,
+   "actors": [
+    "StaticMeshActor_15",
+    "StaticMeshActor_16",
+    "StaticMeshActor_17",
+    "StaticMeshActor_63"
+   ],
+   "mat": "M_MAT_building_wood",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "IDN_Seawall": {
+   "count": 3,
+   "actors": [
+    "StaticMeshActor_18",
+    "StaticMeshActor_35",
+    "StaticMeshActor_65"
+   ],
+   "mat": "M_MAT_seawall_mossy",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "IDN_FishShack": {
+   "count": 1,
+   "actors": [
+    "StaticMeshActor_46"
+   ],
+   "mat": "M_MAT_building_wood",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  },
+  "IDN_Props": {
+   "count": 2,
+   "actors": [
+    "StaticMeshActor_47",
+    "StaticMeshActor_64"
+   ],
+   "mat": "M_MAT_building_wood",
+   "uv": "DESC-FAIL \"get_static_mesh_description() required argument 'lod_index' (pos 1) not found\""
+  }
+ },
+ "null_mesh_actors": [],
+ "err": [],
+ "actor_total": 73
+}
