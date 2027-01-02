@@ -1,31 +1,30 @@
-"""fix_road_uv.py — district ground UV repair (DISTRICT_FIX_SPEC_GUI_LANE.md steps 1+3).
+"""fix_road_uv.py v4 — district ground UV repair (DISTRICT_FIX_SPEC_GUI_LANE.md steps 1+3).
 
 UE 5.8 headless Python cannot connect expression-to-expression
 (connect_material_expressions returns False for EVERY name combo —
-stage2_fixup2.log). C++ lane: CommanderLevelFixLibrary wires the UV inputs
-via direct FExpressionInput assignment; this driver supplies everything
-Python CAN do headless (proven stage2 calls): enumeration, input-name
-discovery, recompile, save, and before/after evidence.
+stage2_fixup2.log). C++ lane: CommanderLevelFixLibrary wires the sample
+Coordinates inputs via direct FExpressionInput assignment; this driver
+supplies everything Python CAN do headless.
 
-Names/evidence basis: Docs/generated/mat_graph_dump2.json + fix_road_uv_diag
-run 2027-01-02 — M_MAT_road carries 20 expressions; the BaseColor-feeding
-district samples are MaterialExpressionTextureSample_2 (T_dist_asphalt_03_diff)
-and MaterialExpressionTextureSample_3 (T_dist_asphalt_03_rough); _4.._7 are
-duplicate residue. mel.get_inputs_for_material_expression takes
-(material, expression) — TWO args.
+Header-verified facts (MaterialExpressionTextureSample.h, UE 5.8 on Main):
+  - the UV input member is `Coordinates` (line 35), NOT `UV`/`UVs`
+  - mel.get_inputs_for_material_expression(mat, expr) returns the SOURCE
+    expressions of connected inputs (evidence, not slot names)
 
-C++ function discovery: UHT's Python name mangling for acronym runs is not
-guessed — dir(CommanderLevelFixLibrary) is dumped to the report and the
-describe/wire functions are selected by substring evidence.
+Run-3 evidence (fix_road_uv.json): TextureSample_2/_3 Coordinates inputs
+ARE connected (source: MaterialExpressionMultiply_0 — the existing 16x
+chain), so the flat read is the degenerate/coarse branch of the spec.
+This driver additionally records Constant_* values and Multiply_0's
+sources so the record shows WHICH failure mode was live.
 
-Tile scale raised 16 -> 64 per spec step 3 (crisp grain at gameplay
-distance on the 4000uu span).
+Idempotency: UVFix_* chain nodes created by earlier runs are re-found by
+prefix and passed to the C++ wire call for reuse (no orphan accumulation).
 
-Run (5.8 engine, proven stage2 invocation):
-  UnrealEditor-Cmd.exe <uproject> -run=pythonscript
-      -script=Tools/python/fix_road_uv.py -nullrhi -unattended -nosplash
-      -NoSound -stdout -FullStdOutLogOutput
+Tile scale 16 -> 64 per spec step 3 (crisp grain at gameplay distance).
 
+Run: UnrealEditor-Cmd.exe <uproject> -run=pythonscript
+     -script=Tools/python/fix_road_uv.py -nullrhi -unattended -nosplash
+     -NoSound -stdout -FullStdOutLogOutput
 Report: Docs/generated/fix_road_uv.json
 """
 import unreal
@@ -37,6 +36,7 @@ PROJ = unreal.SystemLibrary.get_project_directory()
 REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_uv.json')
 MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
 SAMPLE_TARGETS = ['TextureSample_2', 'TextureSample_3']  # suffix match
+UV_MEMBER = 'Coordinates'   # header-verified member name (5.8)
 TILE_SCALE = 64.0
 
 
@@ -51,11 +51,13 @@ try:
         raise RuntimeError('load-fail %s' % MAT_PATH)
     mel = unreal.MaterialEditingLibrary
 
-    # ---- 1. enumerate expressions, find the target samples (suffix match)
+    # ---- 1. enumerate expressions; find targets + reusable UVFix chain nodes
     exprs_all = mel.get_material_expressions(mat)
     out['expr_count'] = len(exprs_all)
     found = {}
     all_names = []
+    uvfix = {'TexCoord': None, 'Multiply': None, 'Constant': None}
+    constants = []
     for e in exprs_all:
         try:
             n = e.get_name()
@@ -66,13 +68,21 @@ try:
         for key in SAMPLE_TARGETS:
             if n.endswith(key) and key not in found:
                 found[key] = e
-    out['steps'].append('scan: %d exprs, targets found: %s' % (len(all_names), sorted(found)))
+        if n.startswith('UVFix_TexCoord'):
+            uvfix['TexCoord'] = uvfix['TexCoord'] or e
+        elif n.startswith('UVFix_Multiply'):
+            uvfix['Multiply'] = uvfix['Multiply'] or e
+        elif n.startswith('UVFix_Const'):
+            uvfix['Constant'] = uvfix['Constant'] or e
+        elif 'Constant' in n:
+            constants.append(e)
+    out['steps'].append('scan: %d exprs, targets: %s, uvfix reuse: %s' % (
+        len(all_names), sorted(found), {k: (v is not None) for k, v in uvfix.items()}))
     missing = [k for k in SAMPLE_TARGETS if k not in found]
     if missing:
         raise RuntimeError('samples missing: %s (names seen: %s)' % (missing, all_names[:30]))
 
-    # ---- 2. discover the samples' UV input NAME (TWO-arg mel call)
-    uv_name = ''
+    # ---- 2. evidence: existing chain state (sources + constant values)
     for key in SAMPLE_TARGETS:
         try:
             inputs = mel.get_inputs_for_material_expression(mat, found[key])
@@ -82,24 +92,21 @@ try:
                     names.append(i.get_name())
                 except Exception:
                     pass
-            out['steps'].append('%s inputs: %s' % (key, names))
-            for nm in names:
-                if 'uv' in str(nm).lower():
-                    uv_name = str(nm)
-                    break
+            out['steps'].append('%s %s sources: %s' % (key, UV_MEMBER, names))
         except Exception as ex:
             out['steps'].append('%s input-list FAIL %r' % (key, ex))
-        if uv_name:
-            break
-    if not uv_name:
-        uv_name = 'UV'
-        out['steps'].append('UV input name not discovered - defaulting to UV (C++ tries UV then UVs)')
-    out['uv_input_name'] = uv_name
+    for c in constants:
+        for prop in ('Constant', 'constant'):
+            try:
+                val = c.get_editor_property(prop)
+                out['steps'].append('constant %s.%s = %s' % (c.get_name(), prop, val))
+                break
+            except Exception:
+                continue
 
-    # ---- 3. C++ lane: SELF-DISCOVER the UFUNCTION python names, describe/wire/describe
+    # ---- 3. C++ lane: self-discovered functions, describe/wire/describe
     lib = unreal.CommanderLevelFixLibrary
     lib_attrs = [a for a in dir(lib) if not a.startswith('_')]
-    out['lib_attrs'] = lib_attrs
     desc_fn = wire_fn = None
     for a in lib_attrs:
         al = a.lower()
@@ -110,12 +117,13 @@ try:
             wire_fn = getattr(lib, a)
             out['wire_fn'] = a
     if desc_fn is None or wire_fn is None:
-        raise RuntimeError('C++ describe/wire functions not found; dir(lib)=%s' % lib_attrs)
+        raise RuntimeError('C++ describe/wire not found; dir(lib)=%s' % lib_attrs)
 
     expr_list = [found[k] for k in SAMPLE_TARGETS]
-    out['before'] = desc_fn(expr_list, uv_name)
+    out['before'] = desc_fn(expr_list, UV_MEMBER)
     L('BEFORE:\n' + str(out['before']))
-    out['wire'] = wire_fn(expr_list, uv_name, TILE_SCALE)
+    out['wire'] = wire_fn(expr_list, UV_MEMBER, TILE_SCALE,
+                          uvfix['TexCoord'], uvfix['Multiply'], uvfix['Constant'])
     L('WIRE:\n' + str(out['wire']))
 
     # ---- 4. recompile + save (proven stage2 calls)
@@ -134,9 +142,9 @@ try:
     except Exception as ex:
         out['saved'] = 'fail:%r' % (ex,)
 
-    # ---- 5. AFTER evidence (fresh read of the same objects)
+    # ---- 5. AFTER evidence
     try:
-        out['after'] = desc_fn(expr_list, uv_name)
+        out['after'] = desc_fn(expr_list, UV_MEMBER)
     except Exception as ex:
         out['after'] = 're-describe FAIL %r' % (ex,)
     L('AFTER:\n' + str(out.get('after')))

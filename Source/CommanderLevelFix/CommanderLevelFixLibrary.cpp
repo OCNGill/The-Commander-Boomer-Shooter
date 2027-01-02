@@ -29,6 +29,9 @@ namespace
         if (!Expr) return nullptr;
         TArray<FString> Candidates;
         if (!Preferred.IsEmpty()) Candidates.Add(Preferred);
+        // Header-verified (MaterialExpressionTextureSample.h:35, UE 5.8):
+        // the texture sample's UV input member is `Coordinates`, NOT `UV`/`UVs`.
+        Candidates.Add(TEXT("Coordinates"));
         Candidates.Add(TEXT("UV"));
         Candidates.Add(TEXT("UVs"));
         UClass* C = Expr->GetClass();
