@@ -32,10 +32,10 @@ SCALE = 0.004  # TEXTURE-SWAP TEST (post-registration fleece follow-up): 2.5m ti
                # samples to CONCRETE (gray, unmistakable vs off-white) at a
                # visible tile scale — gray 2.5m tiles = chain ACTIVE;
                # off-white streaks = inert (deeper cook lane).
-SWAP_TEXTURES = [
-    '/Game/Plymouth/Materials/T_patterned_brick_wall_03_diff',
-    '/Game/Plymouth/Textures/T_PLY_brick_wall_02_diff',
-]
+SWAP_TEXTURES = {
+    'MaterialExpressionTextureSample_2': '/Game/Textures/District/T_dist_cobblestone_02_diff',
+    'MaterialExpressionTextureSample_3': '/Game/Textures/District/T_dist_cobblestone_02_rough',
+}
 SWAP_SAMPLES = ('MaterialExpressionTextureSample_2', 'MaterialExpressionTextureSample_3')
 
 out = {'steps': []}
@@ -114,24 +114,22 @@ try:
             # Texture-swap test: point the BaseColor/Roughness feed samples at a
             # visually unmistakable texture (concrete gray vs asphalt tan).
             if SWAP_TEXTURES:
-                tex = None
-                tex_path = None
-                for cand in SWAP_TEXTURES:
-                    tex = unreal.EditorAssetLibrary.load_asset(cand)
-                    if tex is not None:
-                        tex_path = cand
-                        break
                 swapped = []
-                if tex is None:
-                    out['steps'].append('swap: ALL texture loads FAILED %r' % (SWAP_TEXTURES,))
                 for e in samples:
+                    name = e.get_name()
+                    if name not in SWAP_TEXTURES:
+                        continue
+                    path = SWAP_TEXTURES[name]
                     try:
-                        if e.get_name() in SWAP_SAMPLES:
-                            e.set_editor_property('texture', tex)
-                            swapped.append(e.get_name())
+                        tex = unreal.EditorAssetLibrary.load_asset(path)
+                        if tex is None:
+                            out['steps'].append('swap: texture load FAILED %s' % path)
+                            continue
+                        e.set_editor_property('texture', tex)
+                        swapped.append('%s -> %s' % (name, path))
                     except Exception as ex:
-                        out['steps'].append('swap err %s: %s' % (e.get_name(), str(ex)[:80]))
-                out['steps'].append('texture swap: %r -> %s' % (swapped, tex_path))
+                        out['steps'].append('swap err %s: %s' % (name, str(ex)[:80]))
+                out['steps'].append('texture swap: %r' % (swapped,))
 
             after = None
             if desc_name is not None:
