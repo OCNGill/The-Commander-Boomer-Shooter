@@ -15,6 +15,7 @@
 
 #include "CommanderLevelFixLibrary.h"
 
+#include "Materials/Material.h"
 #include "Materials/MaterialExpression.h"
 #include "Materials/MaterialExpressionTextureCoordinate.h"
 #include "Materials/MaterialExpressionMultiply.h"
@@ -27,6 +28,27 @@
 
 namespace
 {
+    /** Registers an expression in the material's ExpressionCollection
+     *  (idempotent). NewObject+outer=material serializes the node as a
+     *  subobject, but it stays INVISIBLE to MaterialEditingLibrary and the
+     *  graph model — and therefore to the cook's graph traversal — until it
+     *  sits in the collection. This was the root cause of the world-UV lane
+     *  reading 'wired' in memory (raw FExpressionInput pointers persist) while
+     *  every package round cooked a degenerate graph: the fleece test, round
+     *  045. FMaterialExpressionCollection::AddExpression — MaterialExpression
+     *  .h:129, ENGINE_API; UMaterial::GetExpressionCollection — Material.h
+     *  :1485. */
+    void RegisterInCollection(UMaterial* Mat, UMaterialExpression* Node)
+    {
+        if (!Mat || !Node) return;
+        FMaterialExpressionCollection& Coll = Mat->GetExpressionCollection();
+        for (UMaterialExpression* E : Coll.Expressions)
+        {
+            if (E == Node) return; // already registered — idempotent
+        }
+        Coll.AddExpression(Node);
+    }
+
     /** Locates the FExpressionInput member by name (class hierarchy walk). */
     FExpressionInput* FindNamedInput(UMaterialExpression* Expr, const FString& Preferred)
     {
@@ -127,6 +149,16 @@ FString UCommanderLevelFixLibrary::WireUVsIntoExpressions(
     {
         return TEXT("ERROR: chain node creation failed");
     }
+
+    // Register the chain in the material's expression collection so the graph
+    // model AND the cook see it (round-045 root cause: unregistered nodes cook
+    // to nothing no matter what the raw pointers say).
+    UMaterial* Mat = Cast<UMaterial>(Outer);
+    RegisterInCollection(Mat, TexCoord);
+    RegisterInCollection(Mat, Constant);
+    RegisterInCollection(Mat, Multiply);
+    Diag += FString::Printf(TEXT("collection: registered chain in %s (%d nodes)\n"),
+                            *Mat->GetName(), Mat->GetExpressionCollection().Expressions.Num());
 
     Constant->R = TileScale;   // plain float (header-verified): expands to (R,R)
     Multiply->A.Expression = TexCoord;
@@ -245,6 +277,18 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     {
         return TEXT("ERROR: world-aligned chain node creation failed");
     }
+
+    // Register the world chain in the material's expression collection so the
+    // graph model AND the cook see it (round-045 root cause: unregistered
+    // nodes cook to nothing — raw pointers persist, the collection never knew
+    // them, and every package round rendered the degenerate graph).
+    UMaterial* Mat = Cast<UMaterial>(Outer);
+    RegisterInCollection(Mat, WorldPosition);
+    RegisterInCollection(Mat, Mask);
+    RegisterInCollection(Mat, Multiply);
+    RegisterInCollection(Mat, Constant);
+    Diag += FString::Printf(TEXT("collection: registered world chain in %s (%d nodes)\n"),
+                            *Mat->GetName(), Mat->GetExpressionCollection().Expressions.Num());
 
     // Mask keeps X+Y only (2D UV output). Bitfields are uint32 R:1/G:1/B:1/A:1
     // (header-verified: MaterialExpressionComponentMask.h lines 23-32).
