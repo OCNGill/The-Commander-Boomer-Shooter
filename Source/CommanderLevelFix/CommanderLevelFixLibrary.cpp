@@ -184,11 +184,13 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     // on top of an existing one is a FATAL appError (Obj.cpp:383, observed
     // 2027-01-02), and get_material_expressions does NOT list NewObject'd inner
     // nodes — so the driver's reuse lookup misses them and passes nullptr.
-    // StaticFindObject finds the prior-run nodes by name under the outer.
+    // StaticObjectId(UClass*, Outer, Name) is the ONLY outer-taking form
+    // (UObjectGlobals.h:373; a template-with-outer-first guess C2672'd) and
+    // returns UObject* — Cast to the node type.
     if (!WorldPosition)
     {
-        WorldPosition = StaticFindObject<UMaterialExpressionWorldPosition>(
-            nullptr, Outer, TEXT("UVWorldFix_Pos"));
+        WorldPosition = Cast<UMaterialExpressionWorldPosition>(StaticObjectId(
+            UMaterialExpressionWorldPosition::StaticClass(), Outer, TEXT("UVWorldFix_Pos")));
     }
     if (!WorldPosition)
     {
@@ -197,8 +199,8 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Mask)
     {
-        Mask = StaticFindObject<UMaterialExpressionComponentMask>(
-            nullptr, Outer, TEXT("UVWorldFix_Mask"));
+        Mask = Cast<UMaterialExpressionComponentMask>(StaticObjectId(
+            UMaterialExpressionComponentMask::StaticClass(), Outer, TEXT("UVWorldFix_Mask")));
     }
     if (!Mask)
     {
@@ -207,8 +209,8 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Multiply)
     {
-        Multiply = StaticFindObject<UMaterialExpressionMultiply>(
-            nullptr, Outer, TEXT("UVWorldFix_Mul"));
+        Multiply = Cast<UMaterialExpressionMultiply>(StaticObjectId(
+            UMaterialExpressionMultiply::StaticClass(), Outer, TEXT("UVWorldFix_Mul")));
     }
     if (!Multiply)
     {
@@ -217,8 +219,8 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Constant)
     {
-        Constant = StaticFindObject<UMaterialExpressionConstant2Vector>(
-            nullptr, Outer, TEXT("UVWorldFix_Const"));
+        Constant = Cast<UMaterialExpressionConstant2Vector>(StaticObjectId(
+            UMaterialExpressionConstant2Vector::StaticClass(), Outer, TEXT("UVWorldFix_Const")));
     }
     if (!Constant)
     {
