@@ -7,12 +7,16 @@ via direct FExpressionInput assignment; this driver supplies everything
 Python CAN do headless (proven stage2 calls): enumeration, input-name
 discovery, recompile, save, and before/after evidence.
 
-Names/evidence basis: Docs/generated/mat_graph_dump2.json — M_MAT_road
-carries 20 expressions; the BaseColor-feeding district samples are
-MaterialExpressionTextureSample_2 (T_dist_asphalt_03_diff) and
-MaterialExpressionTextureSample_3 (T_dist_asphalt_03_rough); _4.._7 are
+Names/evidence basis: Docs/generated/mat_graph_dump2.json + fix_road_uv_diag
+run 2027-01-02 — M_MAT_road carries 20 expressions; the BaseColor-feeding
+district samples are MaterialExpressionTextureSample_2 (T_dist_asphalt_03_diff)
+and MaterialExpressionTextureSample_3 (T_dist_asphalt_03_rough); _4.._7 are
 duplicate residue. mel.get_inputs_for_material_expression takes
-(material, expression) — TWO args (dump2's own TypeError proves it).
+(material, expression) — TWO args.
+
+C++ function discovery: UHT's Python name mangling for acronym runs is not
+guessed — dir(CommanderLevelFixLibrary) is dumped to the report and the
+describe/wire functions are selected by substring evidence.
 
 Tile scale raised 16 -> 64 per spec step 3 (crisp grain at gameplay
 distance on the 4000uu span).
@@ -32,7 +36,7 @@ import traceback
 PROJ = unreal.SystemLibrary.get_project_directory()
 REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_uv.json')
 MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
-SAMPLE_TARGETS = ['TextureSample_2', 'TextureSample_3']  # suffix match: MaterialExpressionTextureSample_2/_3
+SAMPLE_TARGETS = ['TextureSample_2', 'TextureSample_3']  # suffix match
 TILE_SCALE = 64.0
 
 
@@ -62,7 +66,6 @@ try:
         for key in SAMPLE_TARGETS:
             if n.endswith(key) and key not in found:
                 found[key] = e
-    out['all_names'] = all_names
     out['steps'].append('scan: %d exprs, targets found: %s' % (len(all_names), sorted(found)))
     missing = [k for k in SAMPLE_TARGETS if k not in found]
     if missing:
@@ -90,16 +93,30 @@ try:
             break
     if not uv_name:
         uv_name = 'UV'
-        out['steps'].append('UV input name not discovered - defaulting to UV')
+        out['steps'].append('UV input name not discovered - defaulting to UV (C++ tries UV then UVs)')
     out['uv_input_name'] = uv_name
 
-    # ---- 3. C++ lane: describe BEFORE, wire, describe AFTER
+    # ---- 3. C++ lane: SELF-DISCOVER the UFUNCTION python names, describe/wire/describe
     lib = unreal.CommanderLevelFixLibrary
+    lib_attrs = [a for a in dir(lib) if not a.startswith('_')]
+    out['lib_attrs'] = lib_attrs
+    desc_fn = wire_fn = None
+    for a in lib_attrs:
+        al = a.lower()
+        if desc_fn is None and 'describ' in al and 'express' in al:
+            desc_fn = getattr(lib, a)
+            out['desc_fn'] = a
+        if wire_fn is None and 'wire' in al and 'express' in al:
+            wire_fn = getattr(lib, a)
+            out['wire_fn'] = a
+    if desc_fn is None or wire_fn is None:
+        raise RuntimeError('C++ describe/wire functions not found; dir(lib)=%s' % lib_attrs)
+
     expr_list = [found[k] for k in SAMPLE_TARGETS]
-    out['before'] = lib.describe_uvs_of_expressions(expr_list, uv_name)
-    L('BEFORE:\n' + out['before'])
-    out['wire'] = lib.wire_uvs_into_expressions(expr_list, uv_name, TILE_SCALE)
-    L('WIRE:\n' + out['wire'])
+    out['before'] = desc_fn(expr_list, uv_name)
+    L('BEFORE:\n' + str(out['before']))
+    out['wire'] = wire_fn(expr_list, uv_name, TILE_SCALE)
+    L('WIRE:\n' + str(out['wire']))
 
     # ---- 4. recompile + save (proven stage2 calls)
     try:
@@ -119,12 +136,12 @@ try:
 
     # ---- 5. AFTER evidence (fresh read of the same objects)
     try:
-        out['after'] = lib.describe_uvs_of_expressions(expr_list, uv_name)
+        out['after'] = desc_fn(expr_list, uv_name)
     except Exception as ex:
         out['after'] = 're-describe FAIL %r' % (ex,)
     L('AFTER:\n' + str(out.get('after')))
 
-    wired = out['wire'].count('WIRED')
+    wired = str(out['wire']).count('WIRED')
     out['wired_count'] = wired
     out['status'] = 'OK' if (wired == len(SAMPLE_TARGETS) and out.get('saved') is True) else 'PARTIAL'
 except Exception as e:
