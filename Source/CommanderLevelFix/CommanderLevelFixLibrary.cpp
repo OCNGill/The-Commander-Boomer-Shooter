@@ -19,6 +19,8 @@
 #include "Materials/MaterialExpressionTextureCoordinate.h"
 #include "Materials/MaterialExpressionMultiply.h"
 #include "Materials/MaterialExpressionConstant2Vector.h"
+#include "Materials/MaterialExpressionWorldPosition.h"
+#include "Materials/MaterialExpressionComponentMask.h"
 #include "UObject/UnrealType.h"
 
 namespace
@@ -136,6 +138,95 @@ FString UCommanderLevelFixLibrary::WireUVsIntoExpressions(
         *Constant->GetFName().ToString(), TileScale,
         *Multiply->GetFName().ToString(), *Multiply->GetFName().ToString(),
         *UVInputName);
+
+    for (UMaterialExpression* E : Expressions)
+    {
+        const FString Before = DescribeOne(E, UVInputName);
+        if (E)
+        {
+            FExpressionInput* In = FindNamedInput(E, UVInputName);
+            if (In)
+            {
+                In->Expression = Multiply;
+                In->OutputIndex = 0;
+                Diag += FString::Printf(TEXT("%s: WIRED -> %s.0 (was: %s)\n"),
+                                        *E->GetFName().ToString(),
+                                        *Multiply->GetFName().ToString(), *Before);
+                continue;
+            }
+        }
+        Diag += Before + TEXT("\n");
+    }
+    return Diag;
+}
+
+FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
+    const TArray<UMaterialExpression*>& Expressions,
+    const FString& UVInputName,
+    float Scale,
+    UMaterialExpressionWorldPosition* WorldPosition,
+    UMaterialExpressionComponentMask* Mask,
+    UMaterialExpressionMultiply* Multiply,
+    UMaterialExpressionConstant2Vector* Constant)
+{
+    FString Diag;
+    if (Expressions.Num() == 0)
+    {
+        return TEXT("ERROR: empty expression list");
+    }
+    UObject* Outer = Expressions[0]->GetOuter();
+    if (!Outer)
+    {
+        return TEXT("ERROR: expressions have no outer — new nodes would not serialize");
+    }
+
+    // Reuse-or-create the shared chain (idempotent re-runs pass prior nodes back in).
+    if (!WorldPosition)
+    {
+        WorldPosition = NewObject<UMaterialExpressionWorldPosition>(Outer);
+        if (WorldPosition) WorldPosition->Rename(TEXT("UVWorldFix_Pos"), Outer);
+    }
+    if (!Mask)
+    {
+        Mask = NewObject<UMaterialExpressionComponentMask>(Outer);
+        if (Mask) Mask->Rename(TEXT("UVWorldFix_Mask"), Outer);
+    }
+    if (!Multiply)
+    {
+        Multiply = NewObject<UMaterialExpressionMultiply>(Outer);
+        if (Multiply) Multiply->Rename(TEXT("UVWorldFix_Mul"), Outer);
+    }
+    if (!Constant)
+    {
+        Constant = NewObject<UMaterialExpressionConstant2Vector>(Outer);
+        if (Constant) Constant->Rename(TEXT("UVWorldFix_Const"), Outer);
+    }
+    if (!WorldPosition || !Mask || !Multiply || !Constant)
+    {
+        return TEXT("ERROR: world-aligned chain node creation failed");
+    }
+
+    // Mask keeps X+Y only (2D UV output). Bitfields are uint32 R:1/G:1/B:1/A:1
+    // (header-verified: MaterialExpressionComponentMask.h lines 23-32).
+    Mask->R = 1;
+    Mask->G = 1;
+    Mask->B = 0;
+    Mask->A = 0;
+    Mask->Input.Expression = WorldPosition;
+    Mask->Input.OutputIndex = 0;
+
+    Constant->R = Scale;   // plain float, expands to (Scale,Scale)
+
+    Multiply->A.Expression = Mask;
+    Multiply->A.OutputIndex = 0;
+    Multiply->B.Expression = Constant;
+    Multiply->B.OutputIndex = 0;
+
+    Diag += FString::Printf(
+        TEXT("chain: %s.0 -> %s(R,G).0 -> %s.A | %s.R(%.4f) -> %s.B | %s.0 -> samples.%s\n"),
+        *WorldPosition->GetFName().ToString(), *Mask->GetFName().ToString(),
+        *Multiply->GetFName().ToString(), *Constant->GetFName().ToString(), Scale,
+        *Multiply->GetFName().ToString(), *Multiply->GetFName().ToString(), *UVInputName);
 
     for (UMaterialExpression* E : Expressions)
     {

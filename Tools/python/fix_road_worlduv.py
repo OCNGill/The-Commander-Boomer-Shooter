@@ -1,0 +1,109 @@
+"""fix_road_worlduv.py — world-aligned UV tiling for district floors (Branch A).
+
+Root-cause lane: M_MAT_road renders FLAT in frames despite the verified graph
++ real T_ROAD_01 texture — prime suspect: Cube_PlyFloor UV0 missing/degenerate
+(probe lane: probe_floor_meshuv*.json). This fix bypasses mesh UVs entirely:
+WorldPosition -> ComponentMask(R,G) -> Multiply(Const2Vector 0.016 = 64 tiles
+per 4000uu span) -> sample Coordinates.
+
+Discovery note: UHT mangles WireWorldAlignedUVs to a name containing 'wire'
+and 'world' but NOT 'express' — do not filter candidates on 'express'.
+
+Reuse: nodes named UVWorldFix_* are passed back into the call so re-runs
+rewire in place instead of stacking duplicates.
+
+Report: Docs/generated/fix_road_worlduv.json
+"""
+import unreal
+import os
+import json
+import traceback
+
+PROJ = unreal.SystemLibrary.get_project_directory()
+REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_worlduv.json')
+MAP_PATH = '/Game/Maps/M_Blockout01'
+MAT_PATH = '/Game/Arts/Materials/M_MAT_road'
+UV_INPUT_CANDIDATES = ('Coordinates', 'UV')
+SCALE = 0.016  # 64 tiles across the 4000uu floor span
+
+out = {'steps': []}
+try:
+    unreal.EditorLoadingAndSavingUtils.load_map(MAP_PATH)
+    out['steps'].append('map loaded')
+
+    material = unreal.EditorAssetLibrary.load_asset(MAT_PATH)
+    if material is None:
+        out['steps'].append('ERROR: material not found')
+    else:
+        out['steps'].append('material loaded: %s' % MAT_PATH)
+        expressions = material.get_expression_data()
+        samples = [e for e in expressions if 'TextureSample' in type(e).__name__]
+        out['samples_found'] = len(samples)
+        lib = unreal.CommanderLevelFixLibrary
+        lib_attrs = dir(lib)
+
+        wire_cands = [a for a in lib_attrs if 'wire' in a.lower()]
+        wire_name = next((a for a in wire_cands if 'world' in a.lower()), None)
+        if wire_name is None:
+            out['steps'].append('ERROR: wire-world function not found; candidates=%r' % (wire_cands,))
+        else:
+            desc_name = next((a for a in lib_attrs if 'describ' in a.lower()), None)
+            before = None
+            if desc_name is not None:
+                try:
+                    before = getattr(lib, desc_name)(list(samples), 'Coordinates')
+                except Exception as e:
+                    before = 'DESC-ERR %r' % (str(e)[:80],)
+            out['before'] = before
+            out['steps'].append('wire fn: %s' % wire_name)
+
+            # Reuse prior-run chain nodes if present (idempotent re-runs)
+            def find_expr(prefix):
+                for e in expressions:
+                    try:
+                        if e.get_name().startswith(prefix):
+                            return e
+                    except Exception:
+                        pass
+                return None
+
+            wp = find_expr('UVWorldFix_Pos')
+            mask = find_expr('UVWorldFix_Mask')
+            mul = find_expr('UVWorldFix_Mul')
+            const = find_expr('UVWorldFix_Const')
+            out['reuse'] = {'pos': bool(wp), 'mask': bool(mask), 'mul': bool(mul), 'const': bool(const)}
+
+            diag = getattr(lib, wire_name)(list(samples), 'Coordinates', SCALE, wp, mask, mul, const)
+            out['diag'] = diag
+            out['steps'].append('wire diag:\n%s' % diag)
+
+            after = None
+            if desc_name is not None:
+                try:
+                    after = getattr(lib, desc_name)(list(samples), 'Coordinates')
+                except Exception as e:
+                    after = 'DESC-ERR %r' % (str(e)[:80],)
+            out['after'] = after
+
+            if 'WIRED' not in diag:
+                out['verdict'] = 'NOT-WIRED'
+                out['steps'].append('verdict: NOT-WIRED — not saving')
+            else:
+                save_ok = unreal.EditorAssetLibrary.save_loaded_asset(material)
+                out['steps'].append('save_loaded_asset: %r' % (save_ok,))
+                recomp = material.post_edit_change(None)
+                out['steps'].append('post_edit_change: %r' % (recomp,))
+                out['verdict'] = 'SAVED' if save_ok else 'SAVE-FAILED'
+                out['steps'].append('verdict: %s' % out['verdict'])
+except Exception as e:
+    out['fatal'] = repr(e)
+    traceback.print_exc()
+
+try:
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    with open(REPORT, 'w') as fh:
+        json.dump(out, fh, indent=1)
+    unreal.log('[ROADWORLDUV] verdict=%s steps=%d' % (out.get('verdict'), len(out.get('steps', []))))
+except Exception as e:
+    unreal.log('[ROADWORLDUV] report write failed: %r' % (e,))
+unreal.log('[ROADWORLDUV_DONE]')

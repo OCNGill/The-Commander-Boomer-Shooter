@@ -29,6 +29,8 @@ class UMaterialExpression;
 class UMaterialExpressionTextureCoordinate;
 class UMaterialExpressionMultiply;
 class UMaterialExpressionConstant2Vector;
+class UMaterialExpressionWorldPosition;
+class UMaterialExpressionComponentMask;
 
 UCLASS()
 class UCommanderLevelFixLibrary : public UBlueprintFunctionLibrary
@@ -58,6 +60,23 @@ public:
                                           UMaterialExpressionTextureCoordinate* TexCoord = nullptr,
                                           UMaterialExpressionMultiply* Multiply = nullptr,
                                           UMaterialExpressionConstant2Vector* Constant = nullptr);
+
+    /**
+     * World-position-aligned UV tiling — bypasses mesh UV channels entirely.
+     * Chain: WorldPosition -> ComponentMask(R,G) -> Multiply(Const2Vector(Scale))
+     * -> wired into each passed expression's UV input (same member discovery
+     * as WireUVsIntoExpressions). Use when the mesh UV0 is missing or
+     * degenerate (district-floor flat-read lane: Cube_PlyFloor on M_MAT_road).
+     * Scale = UV units per uu (e.g. 0.016 = 64 tiles per 4000uu span).
+     */
+    UFUNCTION(BlueprintCallable, Category = "Commander|LevelFix")
+    static FString WireWorldAlignedUVs(const TArray<UMaterialExpression*>& Expressions,
+                                       const FString& UVInputName,
+                                       float Scale,
+                                       UMaterialExpressionWorldPosition* WorldPosition = nullptr,
+                                       UMaterialExpressionComponentMask* Mask = nullptr,
+                                       UMaterialExpressionMultiply* Multiply = nullptr,
+                                       UMaterialExpressionConstant2Vector* Constant = nullptr);
 
     /** Read-only evidence: current wiring state of each expression's UV input. */
     UFUNCTION(BlueprintCallable, Category = "Commander|LevelFix")
