@@ -1,0 +1,151 @@
+// CommanderLevelFixLibrary.cpp — see header for the why.
+//
+// API notes: wiring is plain struct assignment (Expression + OutputIndex) —
+// the same thing the engine's own editor code does and the headless Python
+// binding refuses to do. UV input member located via UStruct::FindFProperty
+// by name (driver supplies the name discovered from the live graph; falls
+// back to "UV"/"UVs"). If the member is not found the diagnostic names the
+// sample's class so the driver can re-discover and retry — evidence-driven
+// iteration instead of compile-time guessing.
+
+#include "CommanderLevelFixLibrary.h"
+
+#include "Materials/MaterialExpression.h"
+#include "Materials/MaterialExpressionTextureCoordinate.h"
+#include "Materials/MaterialExpressionMultiply.h"
+#include "Materials/MaterialExpressionConstant2Vector.h"
+#include "UObject/UnrealType.h"
+
+namespace
+{
+    /** Locates the FExpressionInput member by name (class hierarchy walk). */
+    FExpressionInput* FindNamedInput(UMaterialExpression* Expr, const FString& Preferred)
+    {
+        if (!Expr) return nullptr;
+        TArray<FString> Candidates;
+        if (!Preferred.IsEmpty()) Candidates.Add(Preferred);
+        Candidates.Add(TEXT("UV"));
+        Candidates.Add(TEXT("UVs"));
+        UClass* C = Expr->GetClass();
+        while (C)
+        {
+            for (const FString& Cand : Candidates)
+            {
+                FProperty* P = C->FindFProperty(FName(*Cand));
+                if (!P) continue;
+                FStructProperty* SP = CastField<FStructProperty>(P);
+                if (SP && SP->Struct == FExpressionInput::StaticStruct())
+                {
+                    return SP->ContainerPtrToValuePtr<FExpressionInput>(Expr);
+                }
+            }
+            C = C->GetSuperClass();
+        }
+        return nullptr;
+    }
+
+    FString DescribeOne(UMaterialExpression* Expr, const FString& UVInputName)
+    {
+        if (!Expr) return FString(TEXT("expr:NULL"));
+        const FString Name = Expr->GetFName().ToString();
+        FExpressionInput* In = FindNamedInput(Expr, UVInputName);
+        if (!In)
+        {
+            return FString::Printf(TEXT("%s: INPUT-NOT-FOUND (class %s, tried '%s')"),
+                                   *Name, *Expr->GetClass()->GetName(), *UVInputName);
+        }
+        if (!In->Expression)
+        {
+            return FString::Printf(TEXT("%s: %s UNCONNECTED"), *Name, *UVInputName);
+        }
+        return FString::Printf(TEXT("%s: %s <- %s.%d"),
+                               *Name, *UVInputName,
+                               *In->Expression->GetFName().ToString(), In->OutputIndex);
+    }
+}
+
+FString UCommanderLevelFixLibrary::DescribeUVsOfExpressions(
+    const TArray<UMaterialExpression*>& Expressions, const FString& UVInputName)
+{
+    FString Out;
+    for (UMaterialExpression* E : Expressions)
+    {
+        Out += DescribeOne(E, UVInputName);
+        Out += TEXT("\n");
+    }
+    return Out;
+}
+
+FString UCommanderLevelFixLibrary::WireUVsIntoExpressions(
+    const TArray<UMaterialExpression*>& Expressions,
+    const FString& UVInputName,
+    float TileScale,
+    UMaterialExpressionTextureCoordinate* TexCoord,
+    UMaterialExpressionMultiply* Multiply,
+    UMaterialExpressionConstant2Vector* Constant)
+{
+    FString Diag;
+    if (Expressions.Num() == 0)
+    {
+        return TEXT("ERROR: empty expression list");
+    }
+    UObject* Outer = Expressions[0]->GetOuter();
+    if (!Outer)
+    {
+        return TEXT("ERROR: expressions have no outer — new nodes would not serialize");
+    }
+
+    // Reuse-or-create the shared chain, outer'd with the samples.
+    if (!TexCoord)
+    {
+        TexCoord = NewObject<UMaterialExpressionTextureCoordinate>(Outer);
+        if (TexCoord) TexCoord->Rename(TEXT("UVFix_TexCoord"), Outer);
+    }
+    if (!Constant)
+    {
+        Constant = NewObject<UMaterialExpressionConstant2Vector>(Outer);
+        if (Constant) Constant->Rename(TEXT("UVFix_Const"), Outer);
+    }
+    if (!Multiply)
+    {
+        Multiply = NewObject<UMaterialExpressionMultiply>(Outer);
+        if (Multiply) Multiply->Rename(TEXT("UVFix_Multiply"), Outer);
+    }
+    if (!TexCoord || !Constant || !Multiply)
+    {
+        return TEXT("ERROR: chain node creation failed");
+    }
+
+    Constant->R = FVector2f(TileScale, TileScale);
+    Multiply->A.Expression = TexCoord;
+    Multiply->A.OutputIndex = 0;
+    Multiply->B.Expression = Constant;
+    Multiply->B.OutputIndex = 0;
+
+    Diag += FString::Printf(
+        TEXT("chain: %s.0 -> %s.A | %s.R(%.1f) -> %s.B | %s.0 -> samples.%s\n"),
+        *TexCoord->GetFName().ToString(), *Multiply->GetFName().ToString(),
+        *Constant->GetFName().ToString(), TileScale,
+        *Multiply->GetFName().ToString(), *Multiply->GetFName().ToString(),
+        *UVInputName);
+
+    for (UMaterialExpression* E : Expressions)
+    {
+        const FString Before = DescribeOne(E, UVInputName);
+        if (E)
+        {
+            FExpressionInput* In = FindNamedInput(E, UVInputName);
+            if (In)
+            {
+                In->Expression = Multiply;
+                In->OutputIndex = 0;
+                Diag += FString::Printf(TEXT("%s: WIRED -> %s.0 (was: %s)\n"),
+                                        *E->GetFName().ToString(),
+                                        *Multiply->GetFName().ToString(), *Before);
+                continue;
+            }
+        }
+        Diag += Before + TEXT("\n");
+    }
+    return Diag;
+}
