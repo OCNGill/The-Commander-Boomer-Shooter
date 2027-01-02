@@ -1,8 +1,12 @@
 import re, subprocess
 from pathlib import Path
 
-REPO = Path(r"C:\Users\Gillsystems Laptop\source\repos\OCNGill\The_Commander_Boomer_Shooter")
-UE = r"D:\Unreal_Engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ue_paths import editor_cmd
+REPO = Path(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+UE = os.environ.get("UE_EDITOR") or editor_cmd()
+assert UE, "[FATAL] no Unreal Editor found (probed UE_5.9->5.8, F:/D:/C:) - set UE_EDITOR"
 LOG = REPO / "CommandCenter" / "outputs" / "nightshift" / "verify_fixtures.log"
 cmd = [UE, str(REPO / "TheCommander.uproject"), "-ExecutePythonScript=" +
        str(REPO / "Tools" / "python" / "verify_fixtures.py").replace("\\", "/"),

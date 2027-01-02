@@ -35,7 +35,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # the launcher keeps working if the tree is moved or checked out elsewhere.
 PROJECT = os.path.dirname(os.path.dirname(HERE))
 UPROJECT = os.path.join(PROJECT, "TheCommander.uproject")
-EDITOR = r"D:\Unreal_Engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+sys.path.insert(0, HERE)
+from ue_paths import editor_cmd
+EDITOR = os.environ.get("UE_EDITOR") or editor_cmd()
+assert EDITOR, "[FATAL] no Unreal Editor found (probed UE_5.9->5.8) - set UE_EDITOR"
 LOG_DIR = os.path.join(PROJECT, "Saved", "Logs")
 # The engine's own Entry map: renders a real frame without touching any
 # project content, so no project .umap is ever opened or written.

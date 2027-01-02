@@ -2,8 +2,13 @@
 # UnrealEditor.exe (GUI session, ticking loop) + -ExecutePythonScript; the script
 # registers a slate post-tick state machine. An external watcher polls the report
 # for status and then kills ONLY the editor PID we started (never blanket taskkill).
-$repo = "C:\Users\Gillsystems Laptop\source\repos\OCNGill\The_Commander_Boomer_Shooter"
-$editor = "D:\Unreal_Engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+$repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$cand = @("F:\Unreal_engine\UE_5.9", "F:\Unreal_engine\UE_5.8", "D:\Unreal_Engine\UE_5.9", "D:\Unreal_Engine\UE_5.8") |
+    Where-Object { Test-Path (Join-Path $_ "Engine\Binaries\Win64\UnrealEditor.exe") } | Select-Object -First 1
+if ($env:UE_EDITOR_GUI) { $editor = $env:UE_EDITOR_GUI }
+elseif ($cand) { $editor = Join-Path $cand "Engine\Binaries\Win64\UnrealEditor.exe" }
+else { throw "[FATAL] no UnrealEditor.exe found (probed UE_5.9/5.8) - set UE_EDITOR_GUI" }
+Write-Output "[INFO] repo=$repo editor=$editor"
 $script = "$repo\Tools\python\editor_capture_harbor.py"
 $report = "$repo\Docs\generated\editor_captures_report.json"
 $log = "$repo\CommandCenter\outputs\nightshift\editor_capture_full_20261228.log"

@@ -26,6 +26,20 @@ WHAT GETS INSTALLED (into <repo>/Plugins/):
 SHA-256 OF EVERY ARCHIVE IS PINNED BELOW. A hash mismatch aborts the install:
 these bundles are replaced upstream from time to time, and an unpinned
 download would silently change what ships.
+
+UE 5.9 STATUS MATRIX (verified 2027-01-02 — 5.9 is the forward engine lane):
+  - AMD FSR:    newest redistributable plugin (v4.1.2, Nov 2026) supports
+                UE 5.3-5.8 ONLY; no official 5.9 tree. On a 5.9 project the
+                uproject should DISABLE FSR and ship on engine TSR
+                (r.AntiAliasingMethod=2 — engine built-in, no plugin).
+  - NVIDIA DLSS: v8.9.0 covers UE 5.5-5.8 retail; 5.9 = Preview-2 beta only,
+                not shipping-grade. DLSS is DISABLED in this project's uproject.
+  - Intel XeSS:  v3.2.2 (2026-12-11) changelog says "Support Unreal 5.9
+                Assets" but published compiled trees listed at release time
+                stop at UE 5.7 — re-check release assets before relying on a
+                5.9 build. XeSS is DISABLED in this project's uproject.
+  => package_and_smoke_win64.bat enforces the FSR tree ONLY when the uproject
+     enables FSR; the 5.9 lane packages with no plugin tree at all.
 """
 
 import argparse

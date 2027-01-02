@@ -1,7 +1,8 @@
 @echo off
 setlocal
 set REPO=C:\Users\Gillsystems Laptop\source\repos\OCNGill\The_Commander_Boomer_Shooter
-set UE=D:\Unreal_Engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe
+set "UE=%UE_EDITOR%" & if not defined UE for %%R in ("F:\Unreal_engine\UE_5.9" "F:\Unreal_engine\UE_5.8" "D:\Unreal_Engine\UE_5.9" "D:\Unreal_Engine\UE_5.8") do if not defined UE if exist "%%~R\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" set "UE=%%~R\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+if not defined UE ( echo [FATAL] no UnrealEditor-Cmd.exe found (probed UE_5.9->5.8) & exit /b 3 )
 cd /d "%REPO%"
 
 REM --- exclusivity guard: one UnrealEditor-Cmd at a time ---

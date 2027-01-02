@@ -21,7 +21,8 @@ REM  Usage (from a console with a live window - do NOT detach via
 REM  Start-Process: children die when the SSH session closes):
 REM      Tools\ue\package_and_smoke_win64.bat [UE_ROOT] [OUT_DIR]
 REM  Defaults:
-REM      UE_ROOT = F:\Unreal_engine\UE_5.8   (override with arg 1)
+REM      UE_ROOT = auto-detected: UE_5.9 preferred, then UE_5.8 (F: then D: then C:)
+REM                override with arg 1 or the UE_ROOT environment variable
 REM      OUT_DIR = %TEMP%\TheCommander_Pkg   (override with arg 2)
 REM ===========================================================================
 setlocal enabledelayedexpansion
@@ -30,7 +31,14 @@ set "REPO=%~dp0..\.."
 for %%I in ("%REPO%") do set "REPO=%%~fI"
 
 set "UE=%~1"
-if "%UE%"=="" set "UE=F:\Unreal_engine\UE_5.8"
+if not defined UE if defined UE_ROOT set "UE=%UE_ROOT%"
+if not defined UE (
+  for %%R in ("F:\Unreal_engine\UE_5.9" "F:\Unreal_engine\UE_5.8" "D:\Unreal_Engine\UE_5.9" "D:\Unreal_Engine\UE_5.8") do (
+    if not defined UE if exist "%%~R\Engine\Build\BatchFiles\Build.bat" set "UE=%%~R"
+  )
+)
+if not defined UE set "UE=F:\Unreal_engine\UE_5.8"
+echo [INFO] UE_ROOT=%UE%
 set "OUT=%~2"
 if "%OUT%"=="" set "OUT=%TEMP%\TheCommander_Pkg"
 
@@ -53,7 +61,14 @@ set "MERGELOG=%OUT%\_merge.log"
 
 if not exist "%UPROJECT%" ( echo [FATAL] uproject not found: %UPROJECT% & exit /b 2 )
 if not exist "%UE%\Engine\Build\BatchFiles\Build.bat" ( echo [FATAL] UE not found: %UE% & exit /b 3 )
-if not exist "%REPO%\Plugins\FSR\FSR.uplugin" ( echo [FATAL] upscaler plugins missing - run: python Tools\ue\fetch_upscaler_plugins.py & exit /b 4 )
+REM FSR plugin tree is required ONLY when the uproject ENABLES FSR. The 5.9
+REM lane ships on engine TSR (r.AntiAliasingMethod=2) because AMD's newest
+REM redistributable FSR UE plugin (v4.1.2, Nov 2026) tops out at UE 5.8.
+set "FSR_NEEDED=1"
+python -c "import json,sys; d=json.load(open(r'%UPROJECT%',encoding='utf-8')); sys.exit(1 if any(p.get('Name')=='FSR' and p.get('Enabled') for p in d.get('Plugins',[])) else 0)" >nul 2>&1
+if not errorlevel 1 set "FSR_NEEDED=0"
+if "%FSR_NEEDED%"=="1" if not exist "%REPO%\Plugins\FSR\FSR.uplugin" ( echo [FATAL] FSR enabled in uproject but plugin tree missing - run: python Tools/ue/fetch_upscaler_plugins.py & exit /b 4 )
+if "%FSR_NEEDED%"=="0" echo [INFO] FSR disabled in uproject - packaging on engine TSR (no plugin tree required)
 if not exist "%PS1%" ( echo [FATAL] smoke script missing: %PS1% & exit /b 9 )
 
 if not exist "%OUT%" mkdir "%OUT%" >nul 2>&1

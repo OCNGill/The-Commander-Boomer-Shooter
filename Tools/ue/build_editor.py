@@ -1,8 +1,11 @@
 import subprocess, sys, os
 from pathlib import Path
 
-REPO = Path(r"C:\Users\Gillsystems Laptop\source\repos\OCNGill\The_Commander_Boomer_Shooter")
-BUILD = r"D:\Unreal_Engine\UE_5.8\Engine\Build\BatchFiles\Build.bat"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ue_paths import build_bat
+REPO = Path(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+BUILD = os.environ.get("UE_BUILD_BAT") or build_bat()
+assert BUILD, "[FATAL] no UE Build.bat found (probed UE_5.9->5.8) - set UE_BUILD_BAT or UE_ROOT"
 LOG = REPO / "CommandCenter" / "outputs" / "nightshift" / "build_editor_fixtures.log"
 LOG.parent.mkdir(parents=True, exist_ok=True)
 

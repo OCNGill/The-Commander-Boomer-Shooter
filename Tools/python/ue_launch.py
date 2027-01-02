@@ -14,7 +14,12 @@ import subprocess
 import sys
 import time
 
-UE = os.environ.get('UE_EDITOR', r'D:\Unreal_Engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe')
+UE = os.environ.get('UE_EDITOR')
+if not UE:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ue'))
+    from ue_paths import editor_cmd
+    UE = editor_cmd()
+assert UE, '[FATAL] no Unreal Editor found (probed UE_5.9->5.8) - set UE_EDITOR'
 REPO = os.environ.get('UE_REPO', r'C:\Users\Gillsystems Laptop\source\repos\OCNGill\The_Commander_Boomer_Shooter')
 PROJECT = os.path.join(REPO, 'TheCommander.uproject')
 # Optional project-descriptor override. The main descriptor can be in a state
