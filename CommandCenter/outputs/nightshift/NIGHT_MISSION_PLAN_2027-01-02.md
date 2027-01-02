@@ -48,8 +48,13 @@ I'll be back after. Keep working, warm room and all that."
 **UE 5.9 (released 2026-12-10):**
 - [x] Recon: Main ALREADY has F:\Unreal_engine\UE_5.9 (layout present; Build.properties probe
       failed — integrity check in flight: Engine\Build listing, UnrealEditor-Cmd.exe, ToolComplete.txt).
-- [ ] Integrity verdict: complete install vs stub. If incomplete → report (Epic Launcher GUI /
-      Commander credentials = gated; do not force).
+- [x] Integrity verdict: **COMPLETE promoted build 5.9.0 (CL 61469031, installed 12-30)** —
+      UnrealEditor-Cmd.exe + full DLL set verified on Main.
+- [x] **5.9 PROOF EXECUTED** (see UE59_MIGRATION_PROOF_2027-01-02.md): compile ✓, package ✓
+      (no plugin trees), nullrhi boot ✓, **-RenderOffScreen boot ✓ (the bridge)**; windowed
+      RHI boot ✗ = DXGI_ERROR_NOT_CURRENTLY_AVAILABLE @ 604 MiB VRAM free (strata resident;
+      5.8 control boots in identical state → 5.9 preload-viewport allocation change, not decay).
+      Migration recommendation documented for Commander's decision queue.
 - [ ] 5.9 headlines relevant to us: expanded Python APIs (incl. MATERIALS), Unreal MCP
       (experimental, auto-launches with editor, agent viewport screenshots + scene render +
       perf profiling), Unreal Assistant, Unreal Canvas, Gaussian Splats, Web export, new EULA.
@@ -63,13 +68,21 @@ I'll be back after. Keep working, warm room and all that."
       git = safety net (repo fully pushed as of this writing). Decision documented either way.
 
 **Blender (fleet runs 4.2.23-era; current stable = 5.3.1 (2026-12-08), LTS = 5.2.6):**
-- [ ] Inventory live installs: Deck = Steam Blender (path confirmed); HTPC = NOT FOUND on first
-      probe (widen search); Laptop = none; Main = probe in flight.
-- [ ] Install current stable side-by-side where feasible (Main first, then HTPC/Deck as reachable);
-      keep old version as fallback. No uninstall.
-- [ ] Repo script currency: test Tools/blender generators (bestiary_build.py et al.) headless on
-      the new version; fix API breaks; document. 5.3 headline: native Gaussian Splats (PLY/SPZ),
-      asset libraries as extensions — relevant to asset pipeline later.
+- [x] Inventory live installs: Deck = Steam Blender **5.3.1** (already current); HTPC = 4.2.23
+      (~/blender-4.2.23-linux-x64, not on PATH); Main = 4.2.23 (C:\); Laptop = none.
+- [x] Source fix: download.blender.org = 403 bot-wall (both nodes, browser UA too) →
+      **mirror.clarkson.edu** verified 200 (linux 405,880,728 B / windows 425,321,584 B).
+      Downloads + side-by-side extract running (Main → C:\blender-5.3.1-windows-x64,
+      HTPC → ~/blender-5.3.1-linux-x64). Old versions kept as fallback.
+- [x] Repo script currency AUDIT (2027-01-02): main generator bestiary_build.py =
+      Cycles + standard bpy.ops surface (stable across 4.2→5.3). Known fix-points:
+      (1) `bpy.ops.preferences.addon_enable(module='io_scene_fbx')` @ bestiary_build.py:1904 —
+      addons moved to the Extensions platform in 5.x; guard or verify default-enabled at
+      smoke test. (2) one legacy `render.engine = 'BLENDER_EEVEE'` assignment in a secondary
+      script (paired with a BLENDER_EEVEE_NEXT conditional — likely already guarded).
+      No grease-pencil surface; text_add/curve ops stable.
+- [ ] Smoke test on 5.3.1 once installs land: bestiary_build.py headless → scratch out dir →
+      FBX tri counts vs v6.2 manifest; fix any API breaks; update version docstrings.
 
 ## WAVE 3 — Boomer Shooter iteration (starts after Wave 1 digest lands)
 
