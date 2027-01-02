@@ -180,11 +180,25 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
         return TEXT("ERROR: expressions have no outer — new nodes would not serialize");
     }
 
-    // Reuse-or-create the shared chain (idempotent re-runs pass prior nodes back in).
+    // Reuse-or-create the shared chain. REUSE-BY-NAME FIRST: renaming an object
+    // on top of an existing one is a FATAL appError (Obj.cpp:383, observed
+    // 2027-01-02), and get_material_expressions does NOT list NewObject'd inner
+    // nodes — so the driver's reuse lookup misses them and passes nullptr.
+    // StaticFindObject finds the prior-run nodes by name under the outer.
+    if (!WorldPosition)
+    {
+        WorldPosition = StaticFindObject<UMaterialExpressionWorldPosition>(
+            nullptr, Outer, TEXT("UVWorldFix_Pos"));
+    }
     if (!WorldPosition)
     {
         WorldPosition = NewObject<UMaterialExpressionWorldPosition>(Outer);
         if (WorldPosition) WorldPosition->Rename(TEXT("UVWorldFix_Pos"), Outer);
+    }
+    if (!Mask)
+    {
+        Mask = StaticFindObject<UMaterialExpressionComponentMask>(
+            nullptr, Outer, TEXT("UVWorldFix_Mask"));
     }
     if (!Mask)
     {
@@ -193,8 +207,18 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Multiply)
     {
+        Multiply = StaticFindObject<UMaterialExpressionMultiply>(
+            nullptr, Outer, TEXT("UVWorldFix_Mul"));
+    }
+    if (!Multiply)
+    {
         Multiply = NewObject<UMaterialExpressionMultiply>(Outer);
         if (Multiply) Multiply->Rename(TEXT("UVWorldFix_Mul"), Outer);
+    }
+    if (!Constant)
+    {
+        Constant = StaticFindObject<UMaterialExpressionConstant2Vector>(
+            nullptr, Outer, TEXT("UVWorldFix_Const"));
     }
     if (!Constant)
     {
