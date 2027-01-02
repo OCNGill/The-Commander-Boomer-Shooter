@@ -1,10 +1,15 @@
 // CommanderLevelFixLibrary.cpp — see header for the why.
 //
-// API notes: wiring is plain struct assignment (Expression + OutputIndex) —
-// the same thing the engine's own editor code does and the headless Python
-// binding refuses to do. UV input member located via UStruct::FindFProperty
-// by name (driver supplies the name discovered from the live graph; falls
-// back to "UV"/"UVs"). If the member is not found the diagnostic names the
+// API notes (all verified against the 5.8 headers on Main after the first
+// compile round): UStruct::FindPropertyByName(FName) is the property lookup
+// (Class.h); FExpressionInput is NOT a reflected USTRUCT so no StaticStruct
+// comparison — the UV member is located by name on the sample's class chain;
+// UMaterialExpressionConstant2Vector::R is a plain float (MaterialExpression
+// Constant2Vector.h), expanded to (R,R) by the node itself.
+//
+// Wiring is plain struct assignment (Expression + OutputIndex) — the same
+// thing the engine's own editor code does and the headless Python binding
+// refuses to do. If the member is not found the diagnostic names the
 // sample's class so the driver can re-discover and retry — evidence-driven
 // iteration instead of compile-time guessing.
 
@@ -31,10 +36,10 @@ namespace
         {
             for (const FString& Cand : Candidates)
             {
-                FProperty* P = C->FindFProperty(FName(*Cand));
+                FProperty* P = C->FindPropertyByName(FName(*Cand));
                 if (!P) continue;
                 FStructProperty* SP = CastField<FStructProperty>(P);
-                if (SP && SP->Struct == FExpressionInput::StaticStruct())
+                if (SP)
                 {
                     return SP->ContainerPtrToValuePtr<FExpressionInput>(Expr);
                 }
@@ -116,7 +121,7 @@ FString UCommanderLevelFixLibrary::WireUVsIntoExpressions(
         return TEXT("ERROR: chain node creation failed");
     }
 
-    Constant->R = FVector2f(TileScale, TileScale);
+    Constant->R = TileScale;   // plain float (header-verified): expands to (R,R)
     Multiply->A.Expression = TexCoord;
     Multiply->A.OutputIndex = 0;
     Multiply->B.Expression = Constant;
