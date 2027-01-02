@@ -131,6 +131,13 @@ def engine_version(root=None):
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) >= 2 and sys.argv[1] == "root":
+        # Single-line mode for batch-script consumers:
+        #   python ue_paths.py root [editor|build]  -> prints root (empty if none)
+        kind = sys.argv[2] if len(sys.argv) >= 3 else "editor"
+        print(resolve_root(kind) or "")
+        sys.exit(0)
     print("root(editor):", resolve_root("editor"))
     print("root(build): ", resolve_root("build"))
     print("editor_cmd:  ", editor_cmd())

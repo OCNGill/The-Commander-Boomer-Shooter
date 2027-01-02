@@ -21,7 +21,10 @@ REM  Usage (from a console with a live window - do NOT detach via
 REM  Start-Process: children die when the SSH session closes):
 REM      Tools\ue\package_and_smoke_win64.bat [UE_ROOT] [OUT_DIR]
 REM  Defaults:
-REM      UE_ROOT = auto-detected: UE_5.9 preferred, then UE_5.8 (F: then D: then C:)
+REM      UE_ROOT = this repo's uproject EngineAssociation via ue_paths.py
+REM                (association-aware since 2027-01-02: the live 5.8 repo
+REM                builds against 5.8, the 5.9 test copy against 5.9);
+REM                fallback = UE_5.9 preferred, then UE_5.8 (F: then D:)
 REM                override with arg 1 or the UE_ROOT environment variable
 REM      OUT_DIR = %TEMP%\TheCommander_Pkg   (override with arg 2)
 REM ===========================================================================
@@ -32,6 +35,7 @@ for %%I in ("%REPO%") do set "REPO=%%~fI"
 
 set "UE=%~1"
 if not defined UE if defined UE_ROOT set "UE=%UE_ROOT%"
+if not defined UE for /f "usebackq delims=" %%R in (`python "%~dp0ue_paths.py" root build 2^>nul`) do set "UE=%%R"
 if not defined UE (
   for %%R in ("F:\Unreal_engine\UE_5.9" "F:\Unreal_engine\UE_5.8" "D:\Unreal_Engine\UE_5.9" "D:\Unreal_Engine\UE_5.8") do (
     if not defined UE if exist "%%~R\Engine\Build\BatchFiles\Build.bat" set "UE=%%~R"
