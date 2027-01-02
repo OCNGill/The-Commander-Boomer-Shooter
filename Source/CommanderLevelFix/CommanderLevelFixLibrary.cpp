@@ -181,27 +181,16 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
         return TEXT("ERROR: expressions have no outer — new nodes would not serialize");
     }
 
-    // Reuse-or-create the shared chain. REUSE-BY-NAME FIRST: renaming an object
-    // on top of an existing one is a FATAL appError (Obj.cpp:383, observed
-    // 2027-01-02), and get_material_expressions does NOT list NewObject'd inner
-    // nodes — so the driver's reuse lookup misses them and passes nullptr.
-    // StaticObjectId(UClass*, Outer, Name) is the ONLY outer-taking form
-    // (UObjectGlobals.h:373; a template-with-outer-first guess C2672'd) and
-    // returns UObject* — Cast to the node type.
-    if (!WorldPosition)
-    {
-        WorldPosition = Cast<UMaterialExpressionWorldPosition>(StaticObjectId(
-            UMaterialExpressionWorldPosition::StaticClass(), Outer, TEXT("UVWorldFix_Pos")));
-    }
+    // Reuse-or-create the shared chain. The DRIVER passes prior-run nodes in
+    // (found via unreal.load_asset on the exact subobject path — see
+    // fix_road_worlduv.py); when a node arrives non-null we skip creation, so
+    // the rename-on-top-of-existing FATAL appError (Obj.cpp:383) can never
+    // fire. (A C++-side StaticObjectId reuse was tried and is unreachable in
+    // this module context — C3861 despite the header-verified include.)
     if (!WorldPosition)
     {
         WorldPosition = NewObject<UMaterialExpressionWorldPosition>(Outer);
         if (WorldPosition) WorldPosition->Rename(TEXT("UVWorldFix_Pos"), Outer);
-    }
-    if (!Mask)
-    {
-        Mask = Cast<UMaterialExpressionComponentMask>(StaticObjectId(
-            UMaterialExpressionComponentMask::StaticClass(), Outer, TEXT("UVWorldFix_Mask")));
     }
     if (!Mask)
     {
@@ -210,18 +199,8 @@ FString UCommanderLevelFixLibrary::WireWorldAlignedUVs(
     }
     if (!Multiply)
     {
-        Multiply = Cast<UMaterialExpressionMultiply>(StaticObjectId(
-            UMaterialExpressionMultiply::StaticClass(), Outer, TEXT("UVWorldFix_Mul")));
-    }
-    if (!Multiply)
-    {
         Multiply = NewObject<UMaterialExpressionMultiply>(Outer);
         if (Multiply) Multiply->Rename(TEXT("UVWorldFix_Mul"), Outer);
-    }
-    if (!Constant)
-    {
-        Constant = Cast<UMaterialExpressionConstant2Vector>(StaticObjectId(
-            UMaterialExpressionConstant2Vector::StaticClass(), Outer, TEXT("UVWorldFix_Const")));
     }
     if (!Constant)
     {
