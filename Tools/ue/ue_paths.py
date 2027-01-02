@@ -65,11 +65,16 @@ def _association_root(assoc, kind):
     """Map an EngineAssociation string (e.g. '5.8') to a candidate root."""
     if not assoc or not assoc.replace(".", "").isdigit():
         return None  # GUIDs, 'UE5', source-build tags: not a version tag
-    tag = "UE_" + assoc.replace(".", "_")
-    for drive in _ENGINE_DRIVES:
-        root = os.path.join(drive, tag)
-        if os.path.exists(_marker(root, kind)):
-            return root
+    # Engine dirs on every fleet node are named with the DOT (UE_5.8, UE_5.9).
+    # The underscore form ("UE_5_8") never existed on disk — building it alone
+    # silently voided the whole association layer and fell through to the
+    # 5.9-first candidate scan (2027-01-02 root cause). Dot first, underscore
+    # kept only as a fallback for hypothetical renamed installs.
+    for tag in ("UE_" + assoc, "UE_" + assoc.replace(".", "_")):
+        for drive in _ENGINE_DRIVES:
+            root = os.path.join(drive, tag)
+            if os.path.exists(_marker(root, kind)):
+                return root
     return None
 
 
