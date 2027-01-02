@@ -36,7 +36,8 @@ try:
         out['steps'].append('ERROR: material not found')
     else:
         out['steps'].append('material loaded: %s' % MAT_PATH)
-        expressions = material.get_expression_data()
+        mel = unreal.MaterialEditingLibrary
+        expressions = mel.get_material_expressions(material)
         samples = [e for e in expressions if 'TextureSample' in type(e).__name__]
         out['samples_found'] = len(samples)
         lib = unreal.CommanderLevelFixLibrary
