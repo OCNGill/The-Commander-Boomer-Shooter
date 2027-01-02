@@ -22,7 +22,7 @@ import traceback
 PROJ = unreal.SystemLibrary.get_project_directory()
 REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_worlduv.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
-MAT_PATH = '/Game/Arts/Materials/M_MAT_road'
+MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
 UV_INPUT_CANDIDATES = ('Coordinates', 'UV')
 SCALE = 0.016  # 64 tiles across the 4000uu floor span
 
@@ -89,8 +89,8 @@ try:
                 out['verdict'] = 'NOT-WIRED'
                 out['steps'].append('verdict: NOT-WIRED — not saving')
             else:
-                save_ok = unreal.EditorAssetLibrary.save_loaded_asset(material)
-                out['steps'].append('save_loaded_asset: %r' % (save_ok,))
+                save_ok = unreal.EditorAssetLibrary.save_asset(MAT_PATH, only_if_is_dirty=False)
+                out['steps'].append('save_asset: %r' % (save_ok,))
                 recomp = material.post_edit_change(None)
                 out['steps'].append('post_edit_change: %r' % (recomp,))
                 out['verdict'] = 'SAVED' if save_ok else 'SAVE-FAILED'
