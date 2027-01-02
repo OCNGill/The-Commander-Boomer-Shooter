@@ -24,10 +24,16 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_worlduv.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
 MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
 UV_INPUT_CANDIDATES = ('Coordinates', 'UV')
-SCALE = 0.0  # DIAGNOSTIC SWATCH (round-4 follow-up): UV=(0,0) constant -> the
-             # texture samples ONE texel -> ground MUST turn flat solid color IF
-             # the world chain drives the render. No change = chain inert in the
-             # package (cook-side lane). Restore to the final scale after the read.
+SCALE = 0.004  # TEXTURE-SWAP TEST (post-registration fleece follow-up): 2.5m tiles.
+               # The property-feed probe proved BaseColor <- Sample_2 and
+               # Roughness <- Sample_3 (the wired lane). The 0.0 fleece was
+               # AMBIGUOUS (2/7 flat crops + color shift = maybe active; the
+               # rest object-contaminated). Unambiguous test: swap the feed
+               # samples to CONCRETE (gray, unmistakable vs off-white) at a
+               # visible tile scale — gray 2.5m tiles = chain ACTIVE;
+               # off-white streaks = inert (deeper cook lane).
+SWAP_TEXTURE = '/Game/Textures/District/T_dist_concrete_diff'
+SWAP_SAMPLES = ('MaterialExpressionTextureSample_2', 'MaterialExpressionTextureSample_3')
 
 out = {'steps': []}
 try:
@@ -101,6 +107,23 @@ try:
             diag = getattr(lib, wire_name)(list(samples), 'Coordinates', SCALE, wp, mask, mul, const)
             out['diag'] = diag
             out['steps'].append('wire diag:\n%s' % diag)
+
+            # Texture-swap test: point the BaseColor/Roughness feed samples at a
+            # visually unmistakable texture (concrete gray vs asphalt tan).
+            if SWAP_TEXTURE:
+                tex = unreal.EditorAssetLibrary.load_asset(SWAP_TEXTURE)
+                swapped = []
+                for e in samples:
+                    try:
+                        if e.get_name() in SWAP_SAMPLES:
+                            if tex is not None:
+                                e.set_editor_property('texture', tex)
+                                swapped.append(e.get_name())
+                            else:
+                                out['steps'].append('swap: texture load FAILED %s' % SWAP_TEXTURE)
+                    except Exception as ex:
+                        out['steps'].append('swap err %s: %s' % (e.get_name(), str(ex)[:80]))
+                out['steps'].append('texture swap: %r -> %s' % (swapped, SWAP_TEXTURE))
 
             after = None
             if desc_name is not None:
