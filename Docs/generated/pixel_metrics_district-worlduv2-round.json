@@ -1,0 +1,111 @@
+{
+ "label": "worlduv2-round",
+ "dir": "C:/Users/Gillsystems Laptop/AppData/Local/hermes/cache/scratch/shots_worlduv2",
+ "frames": 8,
+ "aggregate_crush_pct": 16.577,
+ "aggregate_blow_pct": 26.157,
+ "worst_crush_pct": 47.192,
+ "worst_blow_pct": 35.341,
+ "frames_crush_fail_gt25": 2,
+ "frames_blow_fail_gt15": 6,
+ "bar": "0 frames >25% crush AND 0 frames >15% blow",
+ "bar_pass": false,
+ "rows": [
+  {
+   "file": "HighresScreenshot00000.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 143.66,
+   "crush_pct": 14.751,
+   "blow_pct": 26.966,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00001.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 118.89,
+   "crush_pct": 26.515,
+   "blow_pct": 34.51,
+   "crush_fail": true,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00002.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 162.74,
+   "crush_pct": 0.264,
+   "blow_pct": 35.341,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00003.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 148.8,
+   "crush_pct": 5.836,
+   "blow_pct": 34.61,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00004.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 95.81,
+   "crush_pct": 47.192,
+   "blow_pct": 11.65,
+   "crush_fail": true,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00005.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 144.55,
+   "crush_pct": 6.092,
+   "blow_pct": 13.167,
+   "crush_fail": false,
+   "blow_fail": false
+  },
+  {
+   "file": "HighresScreenshot00006.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 136.12,
+   "crush_pct": 7.349,
+   "blow_pct": 33.178,
+   "crush_fail": false,
+   "blow_fail": true
+  },
+  {
+   "file": "HighresScreenshot00007.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mean_luma": 122.41,
+   "crush_pct": 24.62,
+   "blow_pct": 19.833,
+   "crush_fail": false,
+   "blow_fail": true
+  }
+ ]
+}
