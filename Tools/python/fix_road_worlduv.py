@@ -61,9 +61,17 @@ try:
             out['before'] = before
             out['steps'].append('wire fn: %s' % wire_name)
 
-            # Reuse prior-run chain nodes if present (idempotent re-runs)
+            # Round-045 pivot: chain nodes are created through the ENGINE's own
+            # registration path (mel.create_material_expression) so the graph
+            # model AND the cook see them. C++ NewObject'd nodes were unregistered
+            # subobjects — invisible to mel.get_material_expressions, cooked as
+            # nothing (the round-045 root cause: raw pointers persisted, the
+            # collection never knew the nodes, every package rendered degenerate).
+            # Reuse by UVWorldFixB_* prefix on re-runs. The B-branch avoids the
+            # orphaned UVWorldFix_* subobjects from the C++-creation era —
+            # renaming onto an existing name is the Obj.cpp:383 FATAL.
             def find_expr(prefix):
-                for e in expressions:
+                for e in mel.get_material_expressions(material):
                     try:
                         if e.get_name().startswith(prefix):
                             return e
@@ -71,44 +79,25 @@ try:
                         pass
                 return None
 
-            # Reuse prior-run chain nodes — TWO lookup paths:
-            #  1. get_material_expressions (misses NewObject'd inner nodes)
-            #  2. unreal.load_asset on the EXACT subobject path the engine's
-            #     own rename-collision appError printed:
-            #     /Game/Plymouth/Materials/M_MAT_road.M_MAT_road:UVWorldFix_Pos
-            # (C++-side StaticObjectId reuse is unreachable in this module —
-            # C3861 despite the header-verified include; pivot to the proven
-            # Python surface.)
-            def find_expr(prefix):
-                for e in expressions:
-                    try:
-                        if e.get_name().startswith(prefix):
-                            return e
-                    except Exception:
-                        pass
-                return None
-
-            def load_inner(name, class_name):
+            def create_or_reuse(prefix, expr_class, x, y):
+                node = find_expr(prefix)
+                if node is not None:
+                    return node, 'reused'
+                node = mel.create_material_expression(material, expr_class, x, y)
+                if node is None:
+                    return None, 'create-FAILED'
                 try:
-                    obj = unreal.load_asset(MAT_PATH + '.M_MAT_road:' + name)
-                except Exception:
-                    return None
-                if obj is None:
-                    return None
-                try:
-                    if obj.get_class().get_name() != class_name:
-                        return None
-                except Exception:
-                    return None
-                return obj
+                    node.rename(prefix)
+                    return node, 'created+renamed'
+                except Exception as e:
+                    return node, 'created(auto=%s; rename-fail:%s)' % (node.get_name(), str(e)[:50])
 
-            wp = find_expr('UVWorldFix_Pos') or load_inner('UVWorldFix_Pos', 'MaterialExpressionWorldPosition')
-            mask = find_expr('UVWorldFix_Mask') or load_inner('UVWorldFix_Mask', 'MaterialExpressionComponentMask')
-            mul = find_expr('UVWorldFix_Mul') or load_inner('UVWorldFix_Mul', 'MaterialExpressionMultiply')
-            const = find_expr('UVWorldFix_Const') or load_inner('UVWorldFix_Const', 'MaterialExpressionConstant2Vector')
-            out['reuse'] = {'pos': bool(wp), 'mask': bool(mask), 'mul': bool(mul), 'const': bool(const)}
-
-            out['steps'].append('python-side reuse: %r — C++ TObjectIterator scan is authoritative for collisions' % (out['reuse'],))
+            wp, wp_how = create_or_reuse('UVWorldFixB_Pos', unreal.MaterialExpressionWorldPosition, -600, 0)
+            mask, mask_how = create_or_reuse('UVWorldFixB_Mask', unreal.MaterialExpressionComponentMask, -400, 0)
+            mul, mul_how = create_or_reuse('UVWorldFixB_Mul', unreal.MaterialExpressionMultiply, -200, 0)
+            const, const_how = create_or_reuse('UVWorldFixB_Const', unreal.MaterialExpressionConstant2Vector, -200, -150)
+            out['nodes'] = {'pos': wp_how, 'mask': mask_how, 'mul': mul_how, 'const': const_how}
+            out['steps'].append('node acquisition: %r' % (out['nodes'],))
             diag = getattr(lib, wire_name)(list(samples), 'Coordinates', SCALE, wp, mask, mul, const)
             out['diag'] = diag
             out['steps'].append('wire diag:\n%s' % diag)
