@@ -942,9 +942,74 @@ def _scene_compositor_tree(sc):
     return tree
 
 
+def _setup_compositor_5x(sc, threshold):
+    """Blender 5.3+ effect-stack compositor path (see setup_compositor docstring).
+
+    Verified live on 5.3.1 (probe rounds c/d/e): compositor_effects collection,
+    ce.new(name), node-group interface sockets, Glare socket params
+    (Type enum = 'Bloom','Ghosts','Streaks','Fog Glow','Simple Star',
+    'Sun Beams','Kernel'; Quality = 'High','Medium','Low'), In->Glare->Out
+    wiring, enable_for_render, and a 128px render with the effect active.
+    """
+    try:
+        ce = sc.compositor_effects
+    except Exception as exc:
+        print('[BESTIARY] WARNING: 5.x scene has no compositor_effects: %s - bloom SKIPPED' % exc)
+        return None
+    try:
+        while len(ce):
+            ce.remove(len(ce) - 1)
+    except Exception:
+        pass
+    try:
+        eff = ce.new('Bestiary_Bloom')
+    except Exception as exc:
+        print('[BESTIARY] WARNING: compositor_effects.new failed: %s - bloom SKIPPED' % exc)
+        return None
+    try:
+        g = bpy.data.node_groups.new('Bestiary_Bloom', 'CompositorNodeTree')
+        iface = g.interface
+        iface.new_socket('Image', in_out='INPUT', socket_type='NodeSocketColor')
+        iface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        gi = g.nodes.new('NodeGroupInput')
+        gl = g.nodes.new('CompositorNodeGlare')
+        # 5.3 Glare params are INPUT SOCKETS (4.x had properties).
+        # 'Fog Glow' is the 5.3 successor of 4.x glare_type 'FOG_GLOW'.
+        # Size intentionally NOT set: 5.3 default 0.5 (float) with no
+        # documented scale vs 4.x int size=8 — visual-confirm tuning later.
+        for sname, val in (('Type', 'Fog Glow'), ('Quality', 'High'),
+                           ('Threshold', threshold), ('Strength', 1.0)):
+            try:
+                if sname in gl.inputs:
+                    gl.inputs[sname].default_value = val
+            except Exception:
+                pass
+        go = g.nodes.new('NodeGroupOutput')
+        g.links.new(gi.outputs['Image'], gl.inputs['Image'])
+        out_sock = gl.outputs['Image'] if 'Image' in [o.name for o in gl.outputs] else gl.outputs[0]
+        g.links.new(out_sock, go.inputs[0])
+        eff.node_group = g
+        eff.enable_for_render = True
+        print('[BESTIARY] 5.x effect bloom wired: %s (Fog Glow, threshold %.2f)' % (eff.name, threshold))
+        return eff
+    except Exception as exc:
+        print('[BESTIARY] WARNING: 5.x effect build failed: %s - bloom SKIPPED' % exc)
+        return None
+
+
 def setup_compositor(threshold=0.85):
-    """EEVEE Next has no legacy bloom: the Glare node is the only way to bloom."""
+    """EEVEE Next has no legacy bloom: the Glare node is the only way to bloom.
+
+    4.x: scene tree RLayers -> Glare -> Composite.
+    5.3+: compositor RE-ARCHITECTED - the Composite node is GONE (~90 other
+    Compositor* types remain); the scene render output is an EFFECT STACK:
+    sc.compositor_effects, each effect wraps a CompositorNodeTree
+    (InterfaceIn -> Glare -> InterfaceOut) and runs when enable_for_render.
+    See _setup_compositor_5x for the verified 5.3 path.
+    """
     sc = bpy.context.scene
+    if bpy.app.version >= (5, 0):
+        return _setup_compositor_5x(sc, threshold)
     try:
         sc.use_nodes = True   # deprecated in 5.x (removal 6.0), still functional
     except Exception:
