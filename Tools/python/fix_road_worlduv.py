@@ -24,7 +24,10 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_worlduv.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
 MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
 UV_INPUT_CANDIDATES = ('Coordinates', 'UV')
-SCALE = 0.016  # 64 tiles across the 4000uu floor span
+SCALE = 0.004  # 2.5m tiles (1 per 250uu): Ebert round-3 found no tile seams at
+               # 0.016 (64 tiles/4000uu) — bigger tiles make the tiling signature
+               # unmistakable: seams visible = path proven; still seam-less = the
+               # rendered ground is NOT sampling this chain (cook-side lane).
 
 out = {'steps': []}
 try:
