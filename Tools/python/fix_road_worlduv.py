@@ -24,10 +24,10 @@ REPORT = os.path.join(PROJ, 'Docs', 'generated', 'fix_road_worlduv.json')
 MAP_PATH = '/Game/Maps/M_Blockout01'
 MAT_PATH = '/Game/Plymouth/Materials/M_MAT_road'
 UV_INPUT_CANDIDATES = ('Coordinates', 'UV')
-SCALE = 0.004  # 2.5m tiles (1 per 250uu): Ebert round-3 found no tile seams at
-               # 0.016 (64 tiles/4000uu) — bigger tiles make the tiling signature
-               # unmistakable: seams visible = path proven; still seam-less = the
-               # rendered ground is NOT sampling this chain (cook-side lane).
+SCALE = 0.0  # DIAGNOSTIC SWATCH (round-4 follow-up): UV=(0,0) constant -> the
+             # texture samples ONE texel -> ground MUST turn flat solid color IF
+             # the world chain drives the render. No change = chain inert in the
+             # package (cook-side lane). Restore to the final scale after the read.
 
 out = {'steps': []}
 try:
