@@ -95,8 +95,9 @@ try:
             else:
                 save_ok = unreal.EditorAssetLibrary.save_asset(MAT_PATH, only_if_is_dirty=False)
                 out['steps'].append('save_asset: %r' % (save_ok,))
-                recomp = material.post_edit_change(None)
-                out['steps'].append('post_edit_change: %r' % (recomp,))
+                # NOTE: no post_edit_change — Material has no such Python attribute
+                # (AttributeError observed 2027-01-02); save_asset is the proven
+                # persist step (fix_road_uv.py lane), recomp happens at cook.
                 out['verdict'] = 'SAVED' if save_ok else 'SAVE-FAILED'
                 out['steps'].append('verdict: %s' % out['verdict'])
 except Exception as e:
