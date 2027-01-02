@@ -32,6 +32,8 @@
 
 **Shipping path on 5.9 without plugins: engine TSR** (`r.AntiAliasingMethod=2`, engine built-in; DefaultDeviceProfiles.ini already sets it). Cost: FSR 4 ML quality on RDNA3 / FSR 3.1.5 analytic on the Deck's RDNA2 is replaced by TSR — a quality/perf trade, not a blocker. `package_and_smoke_win64.bat` now enforces the FSR tree **only when the uproject enables FSR** (commit fc9c96c), so plugin-less 5.9 packages are a first-class lane.
 
+**C++ SOURCE LOCK (measured 2027-01-02):** compiling the live repo (FSR+DLSS+XeSS enabled in uproject) against 5.9 fails inside the **NVIDIA Streamline/DLSS 4.5 plugin sources**: `error C2338: static_assert '%d' expects integral arg` (FormatStringSan strictness) at StreamlineAPI.cpp:101 + StreamlineDLSSG.cpp:681. Plugin C++ built for 5.8 does not pass 5.9's stricter format-string sanitizer → **vendor plugin trees are version-locked**. The 5.9 lane therefore MUST ship without upscaler plugins (TSR path) until NVIDIA/AMD/Intel publish 5.9 sources — a hard migration gate independent of the VRAM issue. (Corollary: the package bat now resolves the engine via the repo's uproject EngineAssociation — commit after the failed run — so a 5.8 project can never silently compile against 5.9 plugin sources again.)
+
 ## 4. TOOLCHAIN CURRENCY (shipped tonight, commit fc9c96c)
 
 - `Tools/ue/ue_paths.py` — version-agnostic engine resolution (env `UE_ROOT` → UE_5.9 → UE_5.8, F:/D:/C:, per-node); every Tools/ script converted (package bat, run_editor, build_editor, ue_launch, capture ps1, arena/pit bats, probe/verify runners). **Live-proven**: the 5.9 test build auto-detected `F:\Unreal_engine\UE_5.9` on first run.
