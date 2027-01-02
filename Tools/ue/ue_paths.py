@@ -2,11 +2,16 @@ r"""Version-agnostic Unreal Engine resolution for The Commander toolchain.
 
 Probe order (first match wins), each verified by a real marker file:
   1. $UE_ROOT                (explicit override; wins over everything)
-  2. F:\Unreal_engine\UE_5.9   (Main - current engine node)
-  3. F:\Unreal_engine\UE_5.8   (Main - legacy)
-  4. D:\Unreal_Engine\UE_5.9   (laptop - if the engine is ever restored)
-  5. D:\Unreal_Engine\UE_5.8   (laptop - legacy)
-  6. C:\Unreal_engine\UE_5.9 / UE_5.8
+  2. THIS repo's .uproject EngineAssociation (e.g. "5.8" -> UE_5.8 root if
+     present) — the project's own association decides its engine, so the
+     live 5.8 repo never silently packages against 5.9 and the 5.9 test
+     copy never falls back to 5.8. Auto-discovered from the repo root;
+     callers need no changes.
+  3. F:\\Unreal_engine\\UE_5.9   (Main - current engine node)
+  4. F:\\Unreal_engine\\UE_5.8   (Main - legacy)
+  5. D:\\Unreal_Engine\\UE_5.9   (laptop - if the engine is ever restored)
+  6. D:\\Unreal_Engine\\UE_5.8   (laptop - legacy)
+  7. C:\\Unreal_engine\\UE_5.9 / UE_5.8
 
 Engine-version policy (2027-01-02): UE 5.9 is the forward lane (installed on
 Main 2026-12-30, promoted build 5.9.0 changelist 61469031). Official upscaler
@@ -16,6 +21,8 @@ advertises UE 5.9 asset support but published compiled trees stopped at 5.7
 at release time - re-verify before relying on it. The project ships on engine
 TSR (r.AntiAliasingMethod=2, engine built-in) when no upscaler plugin tree is
 present, so a 5.9 package works with FSR/DLSS/XeSS all disabled in the uproject.
+5.9 migration status: see CommandCenter/outputs/nightshift/UE59_MIGRATION_PROOF_2027-01-02.md
+(windowed RHI boot needs VRAM headroom; -RenderOffScreen is the bridged lane).
 
 Every script in Tools/ should resolve engines through here so a version bump
 or node move never requires editing N scripts again.
@@ -33,6 +40,8 @@ _CANDIDATES = (
     r"C:\Unreal_engine\UE_5.8",
 )
 
+_ENGINE_DRIVES = (r"F:\Unreal_engine", r"D:\Unreal_Engine", r"C:\Unreal_engine")
+
 
 def _marker(root, kind):
     if kind == "build":
@@ -40,11 +49,46 @@ def _marker(root, kind):
     return os.path.join(root, "Engine", "Binaries", "Win64", "UnrealEditor-Cmd.exe")
 
 
-def resolve_root(kind="editor"):
+def _auto_uproject():
+    """The .uproject at this repo's root (Tools/ue/ue_paths.py -> repo root)."""
+    try:
+        repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        for f in os.listdir(repo):
+            if f.endswith(".uproject"):
+                return os.path.join(repo, f)
+    except Exception:
+        pass
+    return None
+
+
+def _association_root(assoc, kind):
+    """Map an EngineAssociation string (e.g. '5.8') to a candidate root."""
+    if not assoc or not assoc.replace(".", "").isdigit():
+        return None  # GUIDs, 'UE5', source-build tags: not a version tag
+    tag = "UE_" + assoc.replace(".", "_")
+    for drive in _ENGINE_DRIVES:
+        root = os.path.join(drive, tag)
+        if os.path.exists(_marker(root, kind)):
+            return root
+    return None
+
+
+def resolve_root(kind="editor", uproject=None):
     """Return the first existing engine root, or None."""
     env = os.environ.get("UE_ROOT")
     if env and os.path.exists(_marker(env, kind)):
         return env
+    if uproject is None:
+        uproject = _auto_uproject()
+    if uproject:
+        try:
+            with open(uproject, encoding="utf-8") as fh:
+                d = json.load(fh)
+            root = _association_root(d.get("EngineAssociation", ""), kind)
+            if root:
+                return root
+        except Exception:
+            pass
     for root in _CANDIDATES:
         if os.path.exists(_marker(root, kind)):
             return root
